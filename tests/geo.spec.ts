@@ -1,8 +1,10 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { AI_USER_AGENTS, PAGES, SITE_WIDE_SCHEMA } from "./pages";
 import { AI_BOT_TOKENS } from "../lib/crawlers";
 import { ORG_ID, SERVICE_ID, SITE_ID } from "../lib/schema";
-import { AUDIT_HREF, DOMAIN } from "../lib/site";
+import { AUDIT_HREF, BRAND, DOMAIN } from "../lib/site";
 
 /**
  * The dogfood mini-audit (scaffold §5). All checks run against the RAW HTML
@@ -309,12 +311,12 @@ test("every page's WebPage node is part of the site and matches its title", asyn
 });
 
 /**
- * E-E-A-T: articles are written by a named founder. The markdown frontmatter
- * has carried `author` since the articles were written, but until 2026-07-31
- * the schema credited the Organization and the page rendered no byline at all.
+ * Articles are credited to the Organization, in schema and in a visible byline.
+ * From 2026-07-31 they were credited to a named founder (E-E-A-T); the names
+ * left the site on 2026-11-30 (Josh), so the credit moved to the company.
  * Schema must never state what the page does not show, so this checks both.
  */
-test("articles are credited to a named person, visibly and in schema", async ({
+test("articles are credited to the organization, visibly and in schema", async ({
   request,
 }) => {
   const articles = PAGES.filter(
@@ -327,19 +329,43 @@ test("articles are credited to a named person, visibly and in schema", async ({
     const node = extractJsonLd(html).find((b) => b["@type"] === "Article");
     const author = node?.author as Record<string, unknown> | undefined;
 
-    expect(author?.["@type"], `${page.path} author should be a Person`).toBe("Person");
-    expect(author?.["@id"], `${page.path} author needs a stable @id`).toContain(
-      "/about/#"
-    );
+    expect(author, `${page.path} author should be the Organization`).toEqual({
+      "@id": ORG_ID,
+    });
     expect(node?.dateModified, `${page.path} needs a dateModified`).toBeTruthy();
     expect(node?.mainEntityOfPage, `${page.path} should link its WebPage node`).toEqual(
       { "@id": `${DOMAIN}${page.path}#webpage` }
     );
 
-    // The visible byline, in the raw bytes a crawler reads.
-    const name = String(author?.name);
+    // The visible byline, in the raw bytes a crawler reads. The brand alone
+    // is everywhere (the header lockup), so match it running into the date.
     const body = html.slice(html.indexOf("<body"));
-    expect(body, `${page.path}: schema credits ${name} but the page shows no byline`).toContain(name);
+    expect(body, `${page.path}: schema credits ${BRAND} but the page shows no byline`).toContain(
+      `${BRAND}, <time`
+    );
+  }
+});
+
+/**
+ * No founder's name ships (Josh, 2026-11-30: "remove names Josh and Abhi from
+ * the site"). Scans every file in the export, not just the HTML: a name in a
+ * client bundle is a confirmation message someone reads, and one in feed.xml
+ * goes to every reader that polls it. Code comments never reach out/, so the
+ * attributions in them are not affected. Reads the local build, so it checks
+ * the export even when the suite runs against a preview URL.
+ */
+test("no founder's name ships anywhere in the export", () => {
+  const NAMES = /\b(Josh|Joshua|Abhi|Abhinav|Jinka|Noji)\b/;
+  const files = (readdirSync(join(__dirname, "..", "out"), {
+    recursive: true,
+    withFileTypes: true,
+  }) as import("node:fs").Dirent[])
+    .filter((d) => d.isFile() && /\.(html|js|txt|xml|json|webmanifest)$/.test(d.name))
+    .map((d) => join(d.parentPath, d.name));
+  expect(files.length, "expected a built export in out/").toBeGreaterThan(20);
+  for (const file of files) {
+    const hit = readFileSync(file, "utf8").match(NAMES);
+    expect(hit?.[0], `"${hit?.[0]}" ships in ${file.slice(file.indexOf("out"))}`).toBeUndefined();
   }
 });
 

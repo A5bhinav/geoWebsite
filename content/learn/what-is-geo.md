@@ -2,7 +2,6 @@
 title: "What is GEO (Generative Engine Optimization)?"
 description: "GEO is the practice of measuring and improving how often AI engines like ChatGPT, Google AI, and Perplexity mention and recommend your business."
 date: "2026-07-21"
-author: "Josh Noji"
 ---
 
 GEO, short for Generative Engine Optimization, is the practice of measuring and improving how often AI engines like ChatGPT, Google's AI answers, Gemini, and Perplexity mention your business when customers ask them questions. SEO optimized for a list of links. GEO deals with a written answer that names only a few businesses, and the job is being one of them.

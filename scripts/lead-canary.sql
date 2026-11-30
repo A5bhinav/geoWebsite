@@ -57,6 +57,13 @@
 -- a WHEN clause using `<>` would skip the trigger for every organic lead and
 -- silently stop all lead email -- the precise failure this canary exists to
 -- catch, introduced by the canary.
+--
+-- contact-inquiries.sql (2026-11-30) recreates this trigger with this
+-- condition plus one more, which keeps /contact inquiries out of the
+-- free-check email because that file mails them under their own subject. The
+-- extra condition is deliberately NOT here: this file alone must never stop an
+-- inquiry from mailing. So if you apply this file after that one, re-apply
+-- contact-inquiries.sql, or inquiries get both emails (noisy, never lost).
 drop trigger if exists lead_arrived on public.leads;
 create trigger lead_arrived
   after insert on public.leads

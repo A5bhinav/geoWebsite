@@ -2,7 +2,6 @@
 title: "Which sources do AI engines actually cite?"
 description: "AI engines repeatedly cite a small, consistent set of sources per category: review platforms, directories, and pages that answer questions directly."
 date: "2026-07-21"
-author: "Abhi Jinka"
 ---
 
 For any given category and city, AI engines cite a surprisingly small and consistent set of sources: major review platforms, a couple of category-specific directories, local press, and business pages that answer questions directly. Which ones varies by category, which is why it has to be measured for each business.

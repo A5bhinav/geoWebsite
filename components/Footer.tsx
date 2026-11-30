@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { SECTION_X } from "@/lib/layout";
-import { ALL_PAGES, BRAND, EMAIL, FOUNDERS, NAP } from "@/lib/site";
+import { ALL_PAGES, BRAND, EMAIL, NAP } from "@/lib/site";
 import { Lockup } from "./Plume";
 
 /**
  * The footer, as a grey card inside the frame (the sky rework, 2026-11-30):
- * the lockup and one line on the left, the links in three columns, the rights
- * line and both founders' LinkedIns along the foot. It keeps what
- * website-plan §1 requires of the footer, identical on every page: the FULL
- * page list (so /learn and every other page stays one internal link away from
- * anywhere), NAP, the inbox and both founders' LinkedIns.
+ * the lockup and one line on the left, the links in three columns, and the
+ * rights line along the foot. It keeps what website-plan §1 requires of the
+ * footer, identical on every page: the FULL page list (so /learn and every
+ * other page stays one internal link away from anywhere), NAP and the inbox.
+ * The founders' LinkedIn links left 2026-11-30 (Josh).
  *
  * The Giga rework's pastel haze and enormous faint wordmark left with it: the
  * 2026-11-30 audit counted both among the template tells.
@@ -82,20 +82,6 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-line-dark pt-6 text-[13.5px] text-ink-faint">
           <p>{`© ${new Date().getFullYear()} ${BRAND}`}</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {FOUNDERS.map((f) => (
-              <li key={f.name}>
-                <a
-                  href={f.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-ink"
-                >
-                  {`${f.name} on LinkedIn`}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </footer>

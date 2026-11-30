@@ -35,7 +35,8 @@ as `BRAND`; occurrences of `[Brand]` below are historical and read as Sable.
 
 Navigation: Home · How it works · Sample report · Pricing · Learn · About — with
 "Free visibility check" as a persistent button-styled nav item. Footer: full page
-list, business name + city (NAP), email, LinkedIn links for both founders.
+list, business name + city (NAP), email. (The founders' LinkedIn links were
+removed site-wide 2026-11-30, Josh; §6, Contact rework, item 9.)
 
 **Revised 2026-09-14 (Sable redesign, §6):** the header nav is How it works ·
 Sample report · Pricing · About, per the design. Learn is still linked from the
@@ -260,8 +261,12 @@ and these are the pages that answer it.
 Real names, real faces, real city. Abhi (technical — built the measurement
 platform) and Josh (works directly with every client). Why you started it, one
 paragraph each. E-E-A-T is a ranking input for the engines you sell visibility
-in — practice what you preach: Person schema for both, LinkedIn links, Berkeley
-NAP in the footer.
+in — practice what you preach: Person schema for both and Berkeley NAP in the
+footer. (LinkedIn links left the site 2026-11-30, Josh.)
+
+**SUPERSEDED 2026-11-30 (Josh): no founder names on the site** (§6, Contact
+rework, item 10). The page keeps "Two founders" and both cards, led by what
+each founder does, with no names and no Person schema.
 
 ---
 
@@ -280,12 +285,34 @@ publishes their own audit of themselves.
 
 ### Contact (/contact)
 
-Short. Since 2026-11-29 it is where both conversion buttons land until their
-real destinations exist: a `#call` block (the 20-minute call with Josh; the
-booking link once `BOOKING_URL` is set, email for times until then) and an
-`#audit` block (the audit and its price; the checkout once `AUDIT_CHECKOUT_URL`
-is set, email for an invoice until then). Then email, and "Prefer a first look
-before you buy? → Run the free AI visibility check."
+**Rebuilt 2026-11-30 as one form** (Josh: "it should be a lot more streamlined
+... an integrated form / booking link / other things for less friction to
+inquire"; §6, Contact rework). Both conversion buttons land here until their
+real destinations exist, and the hash picks the matching choice (`#audit`,
+`#call`). The composition is /free-check's: head left, the form in a white
+card right, the supporting lines under the head.
+
+> [ Contact ]
+>
+> ## Start your audit or book a call
+>
+> Tell us where to look and what you need. We reply within one business day.
+
+**The form:** "What would you like to do?" with three choices, each with one
+fact under it: Start the audit ($1,197, one-time) · Book a call (20 minutes) ·
+Ask a question (We reply by email). Then Business name · Website (a bare
+hostname is fine) · Email · "Anything we should know? (optional)", which
+becomes "Your question" and turns required for a question. The button names
+the choice: **Request the audit** / **Request a call** / **Send my question**.
+The confirmation names what happens next and the address we will reply to,
+with "Wrong address? Edit and resend".
+
+**Beside it:** "What happens next" (we reply within one business day; a
+20-minute call with Josh if you'd like to talk first; you pay and approve a
+short fact sheet; we run the audit and walk you through it on a call), "Or
+reach us directly" (the email, and the booking and checkout
+links on the day they exist), then "Prefer a first look before you buy? Run
+the free AI visibility check."
 
 ---
 
@@ -317,6 +344,10 @@ before you buy? → Run the free AI visibility check."
   named founder in the markdown frontmatter, not by the Organization**. Schema
   content must match visible text (your own validator checks this), which is
   why the article byline had to become visible in the same change.
+  **Revised 2026-11-30 (Josh): no founder names on the site**, so no Person
+  nodes at all: the Organization has no `founder`, /about carries none, and
+  each Article credits the Organization by `@id` under a visible "Sable"
+  byline. geo.spec.ts checks the byline and fails if a name ships anywhere.
 - **Content structure (Cat 3/4):** Question-form H2s; answer-first paragraphs
   (the first sentence under each heading is the standalone, quotable answer);
   cited statistics with named sources (citation bait); consistent NAP in the
@@ -375,9 +406,10 @@ Cold email / LinkedIn / AI citation / word of mouth
 Not ready to buy → /free-check → email report (1–2 days) → Josh follow-up
 ```
 
-`AUDIT_HREF` and `CALL_HREF` point at the two blocks on /contact until a Stripe
-Payment Link and a booking page exist (`AUDIT_CHECKOUT_URL`, `BOOKING_URL` in
-lib/site.ts). Until then a purchase is an email and an invoice.
+`AUDIT_HREF` and `CALL_HREF` point at the form on /contact (`#audit`, `#call`,
+each choosing its option) until a Stripe Payment Link and a booking page exist
+(`AUDIT_CHECKOUT_URL`, `BOOKING_URL` in lib/site.ts). Until then a purchase is
+a request through that form, then an invoice by email.
 
 Instrument each step (simple analytics: form submits, report-email link clicks,
 call bookings) so you know where the funnel leaks.
@@ -872,9 +904,9 @@ call bookings) so you know where the funnel leaks.
      and the count behind it", was "..., not a screenshot"), the honesty
      block's "Sampled rates. No theater." (was "·"), the footer's rights line
      (dropped "We report measurements, not promises").
-  8. **Open, needs assets:** real photos of Abhi and Josh (`public/team/
-     abhi-jinka.jpg`, `josh-noji.jpg`, 4:3; FounderCards shows them the day
-     they exist), and a real run of the audit on Sable to replace Bluequarry
+  8. **Open, needs assets:** real photos of the founders (`public/team/
+     platform.jpg`, `clients.jpg` since the names left, 4:3; FounderCards
+     shows them the day they exist), and a real run of the audit on Sable to replace Bluequarry
      in the hero window and give /our-score a date.
   9. ~~Open, copy: nine "X, not Y" sentences remain~~ **Done the same day**
      (below).
@@ -908,6 +940,65 @@ call bookings) so you know where the funnel leaks.
   4. **New copy for Josh's sign-off:** the home pricing head ("Start with the
      audit"), the /pricing head ("Start with the audit, or start smaller."),
      the Ongoing GEO card's lines and small print, and the rewrites in item 1.
+
+- **Contact rework (2026-11-30, Josh).** "rework the contact page, it should
+  be a lot more streamlined and stuff to get them to inquire / book. that
+  means an integrated form / booking link / other things for less friction to
+  inquire." /contact was three columns of mailto buttons ("Email us for times",
+  "Start by email"), which hand the visitor to a mail client and lose everyone
+  without one. Decisions:
+  1. **One form on the page, into the queue we already watch.** It writes to
+     the Supabase `leads` table through the same column-scoped anon grant as
+     the free check, so an inquiry gets the RLS posture, the duplicate marker,
+     the 24h SLA alert and the arrival email with no new vendor, no CSP change
+     and no new subprocessor. Rows are told apart by `source`
+     (`contact:<choice>`), the way the canary's are. The leads project is not
+     on Josh's Supabase account, so nothing could be migrated; the form fits
+     the live columns instead (scaffold §6e).
+  2. **Three fields and a note.** Business name, website, email; the note is
+     optional except for a question. No city: the table requires `area`, so
+     the row says "Not asked (contact form)" in words. The Sable design's
+     booking form asked for a person's name too; the table has no column for
+     one, and every field costs replies.
+  3. **The button that brought you picks the choice.** `#audit` chooses the
+     audit, `#call` a call, and a plain visit a call (the smallest step). It is
+     read after hydration and on same-page link clicks, so the header's pair
+     works on /contact itself.
+  4. **The booking link and the checkout light up when they exist.** Fill
+     `BOOKING_URL` and the call choice offers "Open Josh's calendar", the side
+     column a "Pick a time" row and the confirmation "Pick a time now"; the
+     header's "Book a call" then skips /contact. `AUDIT_CHECKOUT_URL` does the
+     same for "Pay $1,197 by card". Both stay plain links. An embedded
+     scheduler still needs `frame-src`/`script-src` in vercel.json first.
+  5. **A failure says so.** A failed send shows the address; with JavaScript
+     off the button stays disabled and a line gives the address, so a submit
+     never reloads the page with the visitor's details in the URL. A typo'd
+     address is the quiet loss, so the confirmation shows it with "Edit and
+     resend".
+  6. **/privacy names the form** (what it collects, why), in the same commit.
+  7. **New copy for Josh's sign-off:** the head ("Start your audit or book a
+     call", "Tell us where to look and what you need."), the three choices and
+     their facts, the button labels, the notes' examples, the three
+     confirmations, "What happens next" and "Or reach us directly". All in
+     lib/contact.ts and app/contact/page.tsx.
+  8. **Open:** `scripts/contact-inquiries.sql` is written, not applied (it
+     gives inquiries their own alert subject; until then they arrive titled
+     "New free check"). Alerts still reach Abhi only (launch-checklist §6), so
+     Josh hears about an inquiry when Abhi forwards it or from the queue.
+  9. **No LinkedIn anywhere** (Josh, the same day: "remove linked in", then
+     yes to the rest). Gone from /contact, the footer, the /about founder cards
+     and the Person schema's `sameAs`; the URLs left `FOUNDERS` too. The
+     founders' Person nodes keep their `@id`, role and `worksFor`.
+  10. **No founder names on the site** (Josh, the same day: "remove names
+     Josh and Abhi from the site"). Copy says "we" or "a founder" (the call
+     is "a 20-minute call with a founder"); /about keeps both cards, led by
+     what each does ("Built the measurement platform", "Works directly with
+     every client"), with the bios starting "He"; the five /learn articles and
+     the feed credit "Sable". Every Person node went with the names, item 9's
+     included. /our-score keeps its "founders named with profiles" check and
+     says we don't publish the names, rather than dropping the check to pass
+     it. geo.spec.ts scans the whole export for the names. Code comments
+     still attribute decisions to Josh and Abhi; they never ship.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

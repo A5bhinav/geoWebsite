@@ -53,11 +53,11 @@ const RESULTS = [
     category: "Cat 4: Local presence",
     check: "Consistent NAP on every page; founders named with profiles",
     status: "Partial",
-    note: "NAP renders site-wide from one source file. The business name and directory listings land with the brand decision.",
+    note: "NAP renders site-wide from one source file. We don't publish the founders' names, and the business name and directory listings land with the brand decision.",
   },
   {
     category: "Cat 5: Structured data",
-    check: "One linked entity graph, plus WebPage, BreadcrumbList, FAQPage, Service, Person and Article, all matching visible text",
+    check: "One linked entity graph, plus WebPage, BreadcrumbList, FAQPage, Service and Article, all matching visible text",
     status: "Pass",
     note: "Schema is generated from the same data structures that render the visible copy, so it cannot drift.",
   },

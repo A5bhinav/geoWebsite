@@ -70,7 +70,6 @@ export default async function Article({
           description: meta.description,
           slug: meta.slug,
           datePublished: meta.date,
-          author: meta.author,
         })}
       />
 
@@ -92,13 +91,15 @@ export default async function Article({
             <h1 className="display mt-4 text-[clamp(34px,3.2vw,64px)] leading-[1.1] text-ink text-pretty">
               {meta.title}
             </h1>
-            {/* The byline is not decoration. The Article JSON-LD credits
-                meta.author as a Person, and this site's rule is that schema
-                never states what the page does not show. Until 2026-07-31 the
-                frontmatter carried an author, the page printed only a date, and
-                the schema credited the Organization. All three now agree. */}
+            {/* The byline is not decoration. The Article JSON-LD credits the
+                Organization, and this site's rule is that schema never states
+                what the page does not show, so the byline names BRAND. It named
+                a founder from 2026-07-31 until the names left the site
+                (2026-11-30). One text node, so the raw HTML reads "Sable, "
+                straight into <time>, which geo.spec.ts checks. */}
             <p className="mt-3 text-sm text-ink-faint">
-              {meta.author}, <time dateTime={meta.date}>{meta.date}</time>
+              {`${BRAND}, `}
+              <time dateTime={meta.date}>{meta.date}</time>
             </p>
           </div>
         </div>

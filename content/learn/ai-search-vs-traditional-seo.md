@@ -2,7 +2,6 @@
 title: "AI search vs. SEO: what actually changed?"
 description: "The answer replaced the list: AI search names 2 or 3 businesses per answer, answers change run to run, and accuracy is now a visibility problem."
 date: "2026-07-21"
-author: "Josh Noji"
 ---
 
 The core change: the answer replaced the list. Traditional search gave your customer ten links and let them choose. AI search hands them a written answer naming two or three businesses. Fewer winners per query, no page two, and the result changes from one run to the next. That changes how visibility works and how you measure it.

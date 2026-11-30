@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ActionLink from "@/components/ActionLink";
+import ContactForm from "@/components/ContactForm";
+import Eyebrow from "@/components/Eyebrow";
 import PageSchema from "@/components/PageSchema";
-import { HEAD_SPLIT, SECTION } from "@/lib/layout";
+import { EYEBROW_GAP, SECTION_X } from "@/lib/layout";
 import { crumb } from "@/lib/schema";
 import {
   AUDIT_CHECKOUT_URL,
@@ -16,30 +17,59 @@ import {
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact: book a call or start your audit",
-  description:
-    "Book a 20-minute call with Josh, or start the Full AI Visibility Audit. Or email us directly. We reply within one business day.",
+  title: "Contact: start your audit or book a call",
+  description: `Start the ${AUDIT_TITLE}, book a ${CALL_LENGTH} call, or ask a question. One short form, and we reply within one business day.`,
   path: "/contact/",
 });
 
-/** A mailto with the subject filled in, so the message arrives already sorted. */
-const mailto = (subject: string) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
+/**
+ * What follows a request, in order (a sequence, so it is numbered). The call's
+ * length is kept on one line: a browser may break after a hyphen, which set
+ * "20-" and "minute call" on two lines at phone width.
+ */
+const NEXT_STEPS: { key: string; text: React.ReactNode }[] = [
+  { key: "reply", text: "We reply within one business day." },
+  {
+    key: "call",
+    text: (
+      <>
+        If you&rsquo;d like to talk first, we set up a{" "}
+        <span className="whitespace-nowrap">{`${CALL_LENGTH} call`}</span>.
+      </>
+    ),
+  },
+  { key: "pay", text: "You pay for the audit and approve a short fact sheet." },
+  { key: "run", text: "We run the audit and walk you through the report on a call." },
+];
+
+const LINK_CLASS =
+  "font-semibold text-ink underline decoration-line-dark underline-offset-4 transition-colors hover:decoration-ink";
 
 /**
- * Where the conversion pair lands until the real destinations exist
- * (2026-11-29). "Book a call" points at #call and "Get your audit" at #audit
- * (CALL_HREF and AUDIT_HREF in lib/site.ts), so each lands on its own block.
+ * Rebuilt 2026-11-30 (Josh: "rework the contact page, it should be a lot more
+ * streamlined ... an integrated form / booking link / other things for less
+ * friction to inquire"). It was three columns of mailto buttons; it is now one
+ * form that sends straight to the leads queue (ContactForm), with what happens
+ * next and the direct routes beside it.
  *
- * Each block shows the real button the day its link is set in lib/site.ts,
- * and until then says plainly that email is the route. A button that pretends
- * to take a payment or a booking it cannot take would be worse than none.
+ * Both conversion buttons land on the form while their real destinations do
+ * not exist (AUDIT_HREF is /contact/#audit, CALL_HREF /contact/#call), and the
+ * hash chooses the matching option. The ids sit on the card's two wrappers, so
+ * either one scrolls to the top of the form. The day BOOKING_URL or
+ * AUDIT_CHECKOUT_URL is set, the header goes straight there and this page
+ * offers the link beside the form.
  *
- * Full width like every page (Josh, 2026-09-14): the three ways to reach us
- * stand side by side from lg up.
+ * The composition is /free-check's, so the site's two forms read as one
+ * system: the head on the left, the form in a white card on the right from lg
+ * up, and the supporting lines under the head. Below lg the order is head,
+ * form, then the rest, by grid placement, so the raw HTML carries every line
+ * once and the form comes before anything a phone would scroll past.
  */
 export default function Contact() {
   return (
-    <div className={SECTION}>
+    <div
+      className={`${SECTION_X} grid items-start gap-12 pb-16 pt-12 md:pb-[100px] md:pt-[68px] lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10 wide:grid-cols-[minmax(0,1fr)_minmax(0,640px)] wide:gap-x-24`}
+    >
       <PageSchema
         meta={metadata}
         path="/contact/"
@@ -47,95 +77,91 @@ export default function Contact() {
         trail={[crumb("/contact/")]}
       />
 
-      <div className={HEAD_SPLIT}>
+      <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+        <Eyebrow>Contact</Eyebrow>
         <h1
-          className="display text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink"
+          className={`display ${EYEBROW_GAP} max-w-[14ch] text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink text-balance`}
         >
-          Contact
+          Start your audit or book a call
         </h1>
-        <p
-          className="max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
-        >
-          {`Book a ${CALL_LENGTH} call with Josh if you have questions, or start the audit if you already want your numbers. No deck either way.`}
+        <p className="mt-5 max-w-[44ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+          Tell us where to look and what you need. We reply within one business
+          day.
         </p>
       </div>
 
-      <div
-        className="mt-14 grid gap-x-10 lg:grid-cols-3 wide:gap-x-16"
-      >
-        <section id="call" className="border-t border-line-dark py-7">
-          <h2 className="text-[clamp(16px,1.111vw,20px)] font-semibold text-ink">
-            Book a call
-          </h2>
-          <p className="mt-2 max-w-[48ch] text-sm leading-6 text-ink-soft">
-            {`A ${CALL_LENGTH} call with Josh. Bring your questions about your business and the audit.`}
-          </p>
-          {BOOKING_URL ? (
-            <ActionLink href={BOOKING_URL} className="btn btn-ink mt-4 px-5 py-3 text-[15px]">
-              {"Pick a time"}
-            </ActionLink>
-          ) : (
-            <a
-              href={mailto("Book a call")}
-              className="btn btn-ink mt-4 px-5 py-3 text-[15px]"
-            >
-              {"Email us for times"}
-            </a>
-          )}
-        </section>
+      <div id="audit" className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div id="call" className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
+          <ContactForm />
+          <noscript>
+            <p className="mt-4 text-sm font-medium leading-6 text-ink">
+              This form needs JavaScript. Email{" "}
+              <a href={`mailto:${EMAIL}`} className={LINK_CLASS}>
+                {EMAIL}
+              </a>{" "}
+              instead, and we&rsquo;ll reply within one business day.
+            </p>
+          </noscript>
+        </div>
+      </div>
 
-        <section id="audit" className="border-t border-line-dark py-7">
-          <h2 className="text-[clamp(16px,1.111vw,20px)] font-semibold text-ink">
-            Start your audit
-          </h2>
-          <p className="mt-2 max-w-[48ch] text-sm leading-6 text-ink-soft">
-            {`The ${AUDIT_TITLE}: ${PRICING.audit}, one-time, with a walkthrough call at the end.`}
-          </p>
-          {AUDIT_CHECKOUT_URL ? (
-            <ActionLink
-              href={AUDIT_CHECKOUT_URL}
-              className="btn btn-ink mt-4 px-5 py-3 text-[15px]"
+      <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+        <h2 className="text-[15px] font-semibold text-ink">What happens next</h2>
+        {/* The type size sits on the list, so its `ch` measure is counted in
+            the size the steps are set in. */}
+        <ol className="mt-4 max-w-[60ch] text-[clamp(15px,1.042vw,19px)]">
+          {NEXT_STEPS.map((step, i) => (
+            <li
+              key={step.key}
+              className="grid grid-cols-[22px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line-dark py-3 leading-[1.55] text-ink text-pretty"
             >
-              {`Pay ${PRICING.audit} `}
-            </ActionLink>
-          ) : (
-            <>
-              <p className="mt-2 max-w-[48ch] text-sm leading-6 text-ink-soft">
-                Email us and we&rsquo;ll reply with an invoice and the
-                fact-sheet template.
-              </p>
-              <a
-                href={mailto("Start my audit")}
-                className="btn btn-ink mt-4 px-5 py-3 text-[15px]"
-              >
-                {"Start by email"}
+              <span aria-hidden="true" className="text-[14px] font-semibold text-ink-faint">
+                {i + 1}
+              </span>
+              <span>{step.text}</span>
+            </li>
+          ))}
+        </ol>
+
+        <h2 className="mt-10 text-[15px] font-semibold text-ink">Or reach us directly</h2>
+        <dl className="mt-4 max-w-[52ch]">
+          <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line-dark py-3">
+            <dt className="text-[14px] font-semibold text-ink-faint">Email</dt>
+            <dd className="text-[clamp(15px,1.042vw,19px)]">
+              <a href={`mailto:${EMAIL}`} className={LINK_CLASS}>
+                {EMAIL}
               </a>
-            </>
-          )}
-        </section>
+            </dd>
+          </div>
+          {BOOKING_URL ? (
+            <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line-dark py-3">
+              <dt className="text-[14px] font-semibold text-ink-faint">Calendar</dt>
+              <dd className="text-[clamp(15px,1.042vw,19px)]">
+                <a href={BOOKING_URL} className={LINK_CLASS}>
+                  {`Pick a time for a ${CALL_LENGTH} call`}
+                </a>
+              </dd>
+            </div>
+          ) : null}
+          {AUDIT_CHECKOUT_URL ? (
+            <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line-dark py-3">
+              <dt className="text-[14px] font-semibold text-ink-faint">Checkout</dt>
+              <dd className="text-[clamp(15px,1.042vw,19px)]">
+                <a href={AUDIT_CHECKOUT_URL} className={LINK_CLASS}>
+                  {`Pay ${PRICING.audit} by card`}
+                </a>
+              </dd>
+            </div>
+          ) : null}
+        </dl>
 
-        <section className="border-t border-line-dark py-7">
-          <h2 className="text-[clamp(16px,1.111vw,20px)] font-semibold text-ink">Email</h2>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="mt-2 inline-block text-[clamp(16px,1.111vw,20px)] font-medium text-ink hover:text-accent"
-          >
-            {EMAIL}
-          </a>
-          <p className="mt-2 text-sm leading-6 text-ink-soft">
-            We reply within one business day.
-          </p>
-          <p className="mt-6 max-w-[48ch] text-sm leading-6 text-ink-soft">
-            {"Prefer a first look before you buy?"}
-            <Link
-              href="/free-check/"
-              className="border-b border-line-dark font-medium text-ink transition-colors hover:border-ink"
-            >
-              {`Run the ${OFFER}`}
-            </Link>
-            .
-          </p>
-        </section>
+        <p className="mt-8 max-w-[52ch] text-sm leading-6 text-ink-soft">
+          Prefer a first look before you buy?{" "}
+          <Link href="/free-check/" className={LINK_CLASS}>
+            {`Run the ${OFFER}`}
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

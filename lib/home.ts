@@ -359,7 +359,7 @@ export const AUDIT_FAQS: Faq[] = [
   },
   {
     question: "Should I book a call first?",
-    answer: `If you're not sure the audit fits, yes. It's a ${CALL_LENGTH} call with Josh, and there is no deck. If you already want your numbers, buy the audit and skip it.`,
+    answer: `If you're not sure the audit fits, yes. It's a ${CALL_LENGTH} call with a founder, and there is no deck. If you already want your numbers, buy the audit and skip it.`,
   },
   {
     question: "Do you do the fixes too?",

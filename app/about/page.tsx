@@ -4,17 +4,15 @@ import ActionLink from "@/components/ActionLink";
 import FounderCards from "@/components/FounderCards";
 import Cta from "@/components/Cta";
 import Eyebrow from "@/components/Eyebrow";
-import JsonLd from "@/components/JsonLd";
 import PageSchema from "@/components/PageSchema";
 import { EYEBROW_GAP, HEAD_SPLIT, SECTION, SECTION_X } from "@/lib/layout";
-import { crumb, person } from "@/lib/schema";
-import { BRAND, CALL_CTA, CALL_HREF, CALL_LENGTH, EMAIL, FOUNDERS, NAP } from "@/lib/site";
+import { crumb } from "@/lib/schema";
+import { BRAND, CALL_CTA, CALL_HREF, CALL_LENGTH, EMAIL, NAP } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "About: the two founders behind Sable",
-  description:
-    "Abhi built the measurement platform. Josh works with every client. Berkeley, CA. We measure, we do the work, and we sell no guarantees.",
+  description: `Two founders in ${NAP.city}, ${NAP.region}. One built the measurement platform, one works with every client. We measure, we do the work, and we sell no guarantees.`,
   path: "/about/",
 });
 
@@ -28,8 +26,10 @@ export const metadata: Metadata = pageMeta({
  * no form, so it is a panel that sends people to /contact instead (Josh). The
  * lead path is untouched.
  *
- * The founders section below is kept from the previous page, because the two
- * Person nodes above must describe people the page visibly shows.
+ * The founders section stays, UNNAMED since 2026-11-30 (Josh: "remove names
+ * Josh and Abhi from the site"). The two Person nodes this page carried left
+ * with the names: a Person needs one, and schema never states what the page
+ * does not show.
  */
 export default function About() {
   return (
@@ -40,9 +40,6 @@ export default function About() {
         type="AboutPage"
         trail={[crumb("/about/")]}
       />
-      {FOUNDERS.map((f) => (
-        <JsonLd key={f.name} data={person(f)} />
-      ))}
 
       {/* The reference's hero on the white page (the sky rework,
           2026-11-30): the story on the left, the booking panel on the right
@@ -88,7 +85,7 @@ export default function About() {
           <div className="min-w-0 rounded-[clamp(22px,2vw,34px)] bg-paper-dim p-7 text-ink sm:p-8 wide:p-10">
             <h2 className="text-[clamp(19px,1.4vw,24px)] font-semibold tracking-[-0.02em] text-ink">Book a call</h2>
             <p className="mt-3 text-[15px] leading-[1.65] text-ink-soft">
-              {`A ${CALL_LENGTH} call with Josh about your business and the audit. Bring your questions.`}
+              {`A ${CALL_LENGTH} call with a founder about your business and the audit. Bring your questions.`}
             </p>
             <dl className="mt-6 flex flex-col gap-[18px]">
               <div>
@@ -128,14 +125,14 @@ export default function About() {
               </h2>
             </div>
             <p className="max-w-[56ch] text-[clamp(16px,1.15vw,20px)] leading-[1.7] text-ink-soft">
-              We&rsquo;re based in {NAP.city}, {NAP.region}. Abhi builds the
-              measurement platform, and Josh works with every client who uses
-              it.
+              We&rsquo;re based in {NAP.city}, {NAP.region}. One of us builds
+              the measurement platform, and the other works with every client
+              who uses it.
             </p>
           </div>
 
-          {/* The same cards as the home (FounderCards): name, role, each
-              founder's own reason, LinkedIn, and a photo the day one exists. */}
+          {/* FounderCards: what each founder does, their own reason, and a
+              photo the day one exists. No names (2026-11-30). */}
           <div className="mt-12">
             <FounderCards />
           </div>

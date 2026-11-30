@@ -25,18 +25,26 @@ export const NAP = {
   country: "US",
 } as const;
 
+/**
+ * The two founders, UNNAMED (Josh, 2026-11-30: "remove names Josh and Abhi
+ * from the site", after removing the LinkedIn links). No name ships anywhere:
+ * not in copy, bylines, the feed, the schema or a file name. The site says
+ * "we" or "a founder", and /about's cards lead with what each one does.
+ * geo.spec.ts fails the build's tests if a name comes back. The named
+ * versions, with LinkedIn and Person schema, are in git before that commit.
+ *
+ * `key` names the card and its photo file (public/team/<key>.jpg).
+ */
 export const FOUNDERS = [
   {
-    name: "Abhi Jinka",
-    role: "Co-founder, built the measurement platform",
-    linkedin: "https://www.linkedin.com/in/abhinavjinka/",
-    bio: "Abhi built the measurement platform: the query runner, the sampling method, and the pipeline that grades every AI answer for presence, prominence, and accuracy. He started this because every 'AI rank tracker' he tested was measuring single-run noise and calling it data.",
+    key: "platform",
+    focus: "Built the measurement platform",
+    bio: "He built the query runner, the sampling method, and the pipeline that grades every AI answer for presence, prominence, and accuracy. He started this because every 'AI rank tracker' he tested was measuring single-run noise and calling it data.",
   },
   {
-    name: "Josh Noji",
-    role: "Co-founder, works directly with every client",
-    linkedin: "https://www.linkedin.com/in/joshuanoji/",
-    bio: "Josh works with every client, from the first call through the audit walkthrough. He started this after watching small businesses pay for SEO reports that never mentioned the AI answers their customers were reading.",
+    key: "clients",
+    focus: "Works directly with every client",
+    bio: "He works with every client, from the first call through the audit walkthrough. He started this after watching small businesses pay for SEO reports that never mentioned the AI answers their customers were reading.",
   },
 ] as const;
 
@@ -83,10 +91,12 @@ export const PRICING = {
  * scheduler would: that means `frame-src` and `script-src` in vercel.json
  * first (CLAUDE.md, "The CSP is two layers").
  *
- * EMPTY UNTIL THEY EXIST, and an empty one falls back to its block on
- * /contact, which says plainly how to buy or book by email in the meantime.
- * Filling either one is the whole launch swap: every button on the site reads
- * AUDIT_HREF and CALL_HREF, never these.
+ * EMPTY UNTIL THEY EXIST, and an empty one falls back to the form on
+ * /contact (2026-11-30), which opens with the matching option already chosen:
+ * `#audit` picks "Start the audit", `#call` picks "Book a call". The request
+ * lands in the leads queue and we reply by email. Filling either one is the
+ * whole launch swap: every button on the site reads AUDIT_HREF and CALL_HREF,
+ * never these, and /contact then offers the link beside its form.
  */
 export const AUDIT_CHECKOUT_URL = "";
 export const BOOKING_URL = "";
@@ -97,7 +107,8 @@ export const CALL_HREF = BOOKING_URL || "/contact/#call";
 export const AUDIT_CTA = "Get your audit";
 export const CALL_CTA = "Book a call";
 /** The call is 20 minutes with Josh (the /contact copy since 2026-07-20). */
-export const CALL_LENGTH = "20-minute";
+export const CALL_MINUTES = 20;
+export const CALL_LENGTH = `${CALL_MINUTES}-minute`;
 
 /**
  * Manual-queue backend (scaffold §6, CLAUDE.md forms invariant): submissions
@@ -128,6 +139,20 @@ export const FORM_ENDPOINT = `${SUPABASE_URL}/rest/v1/leads`;
  * the canary starts emailing Abhi a fake lead every hour.
  */
 export const LEAD_CANARY_SOURCE = "canary:leads-probe";
+
+/**
+ * The `source` prefix that marks a row as a /contact inquiry rather than a
+ * free check (2026-11-30). ContactForm posts `contact:audit`, `contact:call`
+ * or `contact:question`, then `:<campaign code>` when the visitor arrived with
+ * `?src=`. Inquiries share the leads table, its RLS and its alerts, and are
+ * told apart the way the canary is: by `source`, never by a new column or
+ * status (harden-leads-rls.sql scopes the anon grant to the existing columns).
+ *
+ * scripts/contact-inquiries.sql matches `'contact:%'` to give inquiries their
+ * own alert email (optional: without it they mail as free checks). Two copies
+ * of one string, like LEAD_CANARY_SOURCE: change them together.
+ */
+export const CONTACT_SOURCE_PREFIX = "contact:";
 
 /**
  * THE name of the FREE offer. It was the primary call to action until the

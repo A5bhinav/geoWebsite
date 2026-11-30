@@ -89,11 +89,12 @@ that fails its own audit.
 `components/` (Header, Footer, Cta, ActionPair, ActionLink, Scenery,
 ProductWindow, RunStrip, CoverageGrid, QuestionBubbles, StepNotes, ReportPanels,
 ShowcaseCard, FounderCards, Icon, Eyebrow, StatTile, FindingsPanel, StageTabs,
-HonestyBlock, FaqSection, ReportPreview, FreeCheckForm, and the render-nothing
-islands FoldPin, BarFill, StageAutoplay)
+HonestyBlock, FaqSection, ReportPreview, FreeCheckForm, ContactForm, and the
+render-nothing islands FoldPin, BarFill, StageAutoplay)
 · `lib/`
 (`site.ts` brand/NAP/pricing constants, `home.ts` home copy, `offers.ts`
-tiers, `sample.ts` illustrative data, `scenery.ts` the generated skies,
+tiers, `contact.ts` /contact's choices and its row in the queue, `leads.ts`
+the one lead POST both forms share, `sample.ts` illustrative data, `scenery.ts` the generated skies,
 `schema.ts` JSON-LD builders, `stats.ts` cited statistics) · `content/learn/`
 (articles as markdown) · `tests/` (geo.spec.ts, funnel.spec.ts,
 visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
@@ -105,7 +106,7 @@ visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
   of copy and every JSON-LD block must exist in the raw exported HTML with
   JavaScript disabled.
 - **`'use client'` is allowed only for interactivity islands** (FreeCheckForm
-  submit state, mobile nav toggle). Content-bearing components are server
+  and ContactForm submit state, mobile nav toggle). Content-bearing components are server
   components, always. If a component renders copy, headings, or schema, it
   cannot be a client component.
 - **`lib/site.ts` is the single source of truth** for brand name, domain, NAP,
@@ -148,9 +149,21 @@ visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
   form to `/free-check/?site=…` until 2026-11-29; the free-check form still
   prefills from `?site=`, and if a domain field ever returns to the fold it
   stays a GET form, not client JavaScript.
-- **Forms:** `/free-check` submissions go to the manual-queue backend (Supabase
-  insert-only `leads` table — see scaffold.md §6). No client-side secrets; the
-  anon key + RLS insert-only policy is the only browser-facing credential.
+- **Forms:** `/free-check` and `/contact` submissions go to the manual-queue
+  backend (Supabase insert-only `leads` table — see scaffold.md §6). No
+  client-side secrets; the anon key + RLS insert-only policy is the only
+  browser-facing credential. Both forms POST through `lib/leads.ts` and nowhere
+  else.
+  - **A /contact inquiry is a `leads` row marked by `source`** (added
+    2026-11-30, scaffold §6e): `contact:audit`, `contact:call` or
+    `contact:question` (`CONTACT_SOURCE_PREFIX`), never a new column or status.
+    The form may post only the columns in the anon INSERT grant
+    (`harden-leads-rls.sql`); funnel.spec.ts reads that grant and fails on any
+    other key, because an extra column fails the whole insert with 42501.
+    `area` is NOT NULL and the form does not ask for it, so it sends
+    `CONTACT_AREA` ("Not asked (contact form)"), never a guess.
+    `scripts/contact-inquiries.sql` (optional) gives inquiries their own alert
+    email; without it they mail as free checks.
   - **A broken form must never be silent again (added 2026-07-31, scaffold §6d).**
     A dead key makes PostgREST return 401: no row, no `lead_alert_log` entry, no
     email, and the prospect still sees "your report is on the way". The hourly
@@ -434,8 +447,8 @@ filled grey (`.nav-on`, set by NavHighlighter). There is no bottom CTA bar
 (removed 2026-09-14).
 
 **Footer.** A paper-dim card inside the frame: the lockup and one line, NAP
-and the inbox, the links in three columns, then the rights line and both
-founders' LinkedIns. The columns are built from `ALL_PAGES`, and the build
+and the inbox, the links in three columns, then the rights line. No LinkedIn
+links, here or anywhere (Josh, 2026-11-30). The columns are built from `ALL_PAGES`, and the build
 fails if a page in `ALL_PAGES` lands in no column: every page stays one link
 from every other (website-plan §1). The Giga rework's pastel haze and giant
 faint wordmark were removed: both were on the audit's list.
@@ -578,9 +591,13 @@ the markup) · HonestyBlock · FaqSection (`columns`, or `accordion` for native
 included) · ActionPair (THE conversion pair) · ActionLink (a link that may
 leave the site, for the checkout and booking URLs) · Check · StageTabs (with
 `ConsoleCards`, one card per stage) · FounderCards (/about only since
-2026-11-30, when the home's founders section was removed at Josh's ask: a
-photo the day `public/team/<first-last>.jpg` exists, the founder's own reason
-until then; never a generated or stock face). Home only: ProductWindow (the
+2026-11-30, when the home's founders section was removed at Josh's ask;
+UNNAMED since the same day: each card leads with what that founder does, a
+photo the day `public/team/<key>.jpg` exists, the founder's own reason until
+then; never a generated or stock face). **No founder name ships anywhere**
+(Josh, 2026-11-30): not in copy, bylines, the feed, schema or a file name.
+Copy says "we" or "a founder", articles credit the Organization, and
+geo.spec.ts scans the export for the names. Home only: ProductWindow (the
 hero's Questions screen, a real `<table>` of the sample grid, with two
 floating labels, "Fix list" and "Walkthrough"), CoverageGrid (the engines and the crawlers behind them),
 QuestionBubbles, StepNotes, ReportPanels (`VisibilityPanel`, `FixListPanel`),
@@ -589,8 +606,12 @@ site-wide, in the layout. Deleted in the sky rework and in git at the commit
 before it: GlassPanels, Showcase, FeatureColumns, FoldList, StepStack and the
 four landscapes. /sample-report only: `ReportSections` (one artifact per
 section of the report, all reading the illustrative cycle in `lib/sample.ts`)
-and `ReportPreview` (the retrieval checklist). Home copy lives in
-`lib/home.ts` and tier copy in `lib/offers.ts`, never in the page.
+and `ReportPreview` (the retrieval checklist). /contact only: `ContactForm`
+(2026-11-30: three choices as heel-shaped radios, three fields and a note,
+the choice read from `#audit` / `#call` after hydration and from same-page
+link clicks, since Next moves the hash with pushState). Home copy lives in
+`lib/home.ts`, tier copy in `lib/offers.ts` and the contact choices in
+`lib/contact.ts`, never in the page.
 
 **Width and alignment (the scaled column, 2026-11-29).** Daydream sets its
 content in a 1200px column, and Josh chose that column, scaled. `--gutter`

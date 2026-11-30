@@ -70,7 +70,7 @@ geoWebsite/
 │   └── robots.ts               # generates robots.txt (AI-bot allowlist, §4)
 ├── components/
 │   ├── Header.tsx              # fixed header, dressed by the page (data-hero), nav beside the mark, CTA pill
-│   ├── Footer.tsx              # light, under the giant wordmark: full page list, NAP, founder LinkedIns
+│   ├── Footer.tsx              # light, under the giant wordmark: full page list, NAP, the inbox
 │   ├── Cta.tsx                 # closing CTA band on every page but home
 │   ├── ActionPair.tsx          # THE conversion pair: Get your audit + Book a call
 │   ├── ActionLink.tsx          # a link that may leave the site (checkout, booking)
@@ -89,10 +89,13 @@ geoWebsite/
 │   ├── HonestyBlock.tsx        # the no-guarantees block (reused verbatim)
 │   ├── FaqSection.tsx          # renders Q&A pairs + emits FAQPage JSON-LD from same data
 │   ├── ReportPreview.tsx       # sample-report artifacts
-│   └── FreeCheckForm.tsx       # 'use client' island: the form's submit state
+│   ├── FreeCheckForm.tsx       # 'use client' island: the form's submit state
+│   └── ContactForm.tsx         # 'use client' island: /contact's form (2026-11-30, §6e)
 ├── lib/
 │   ├── schema.ts               # JSON-LD builders: org(), faq(), person(), service(), article()
 │   ├── site.ts                 # single source of truth: brand, domain, NAP, founders, links
+│   ├── leads.ts                # the one lead POST, field limits and field style both forms share
+│   ├── contact.ts              # /contact's choices, copy, and its row in the leads queue
 │   ├── scenery.ts              # the four generated landscapes (seeded, drawn at build)
 │   └── stats.ts                # the cited statistics (text + source + url), used by StatTiles
 ├── content/
@@ -126,18 +129,18 @@ here — when the name and prices land, they change in ONE file.
 | /how-it-works | FaqSection (question-form H2s), HonestyBlock, Cta | WebPage + BreadcrumbList + FAQPage |
 | /pricing | 3 tier cards, FaqSection, Cta | WebPage + BreadcrumbList + Service ×2 + FAQPage |
 | /learn | article index, Cta | CollectionPage + BreadcrumbList |
-| /learn/[slug] | markdown render, byline, Cta | WebPage + BreadcrumbList + Article |
-| /about | founder bios, Cta | AboutPage + BreadcrumbList + Person ×2 |
+| /learn/[slug] | markdown render, byline ("Sable"), Cta | WebPage + BreadcrumbList + Article (author: the Organization) |
+| /about | unnamed founder cards, Cta | AboutPage + BreadcrumbList (no Person since 2026-11-30: no names) |
 | /our-score | audit-results table (hand-authored JSON at first), Cta | WebPage + BreadcrumbList |
-| /contact | email, scheduling embed, Cta | ContactPage + BreadcrumbList |
+| /contact | ContactForm (three choices, into the leads queue), what happens next, the direct routes; no Cta (it is where the Cta goes) | ContactPage + BreadcrumbList |
 | /privacy | legal notice | WebPage + BreadcrumbList |
 
 **The graph is `@id`-linked (2026-07-31).** Before this, Organization and
 ProfessionalService were two same-named, same-URL nodes with no `@id` and no
 relation, which is an entity an engine cannot resolve to one company.
 `lib/schema.ts` now exports `ORG_ID`, `SITE_ID` and `SERVICE_ID`; every node
-that refers to the company points at `ORG_ID` instead of restating it, both
-founders get stable Person `@id`s, and each page's WebPage node declares
+that refers to the company points at `ORG_ID` instead of restating it (the
+founders' Person nodes left with their names, 2026-11-30), and each page's WebPage node declares
 `isPartOf: SITE_ID`. `Organization.logo` points at the generated
 `app/icon.png`. `Organization.sameAs` is still empty and stays that way until
 real company profiles exist (open item) — an invented profile URL is worse
@@ -202,7 +205,12 @@ drift from visible text (the thing your own Cat 5 validator checks for).
 `funnel.spec.ts` — from every page: a visible link to the audit or a call
 (`AUDIT_HREF` / `CALL_HREF`, lib/site.ts) in ≤1 click (it was /free-check until
 2026-11-29); the home fold offers both; the free-check form still prefills from
-`?site=`, fills, submits and confirms.
+`?site=`, fills, submits and confirms. The /contact form (2026-11-30): `#audit`
+and `#call` pick their choice, on arrival and from the header on the page
+itself; a submit posts one row whose every key is in the anon INSERT grant
+(read from harden-leads-rls.sql), with the `source` marker and the scheme
+added to a bare hostname; a question cannot go without its question; a
+failed send shows the address. Every submit is stubbed.
 
 `visual.spec.ts` — full-page screenshots at 390 / 768 / 1440 / 1920 px per
 page, saved to `tests/screenshots/` — the artifact for the design-critique
@@ -409,6 +417,40 @@ silently revert whatever else changed live.
 `verify-leads-backend.mjs` now posts the same marker, so it no longer mails a
 fake lead on every run and its row is reaped too. That is what makes it safe to
 run routinely as the pre-deploy gate `npm run verify:leads`.
+
+### 6e. /contact inquiries (`components/ContactForm.tsx`, built 2026-11-30)
+
+**An inquiry is a `leads` row.** The /contact form writes to the same table
+through the same publishable key and the same column-scoped anon grant, via
+`postLead()` in `lib/leads.ts`, which FreeCheckForm uses too. So the canary
+that proves the free check's insert path proves this one, and an inquiry
+inherits the RLS posture, `mark_duplicate_lead()`, the SLA clock and the
+arrival email. No new vendor, no `connect-src` change, no new subprocessor.
+
+**Why not a new table or column.** The leads project is not on Josh's
+Supabase account (§6), so the form had to fit the live schema, and a column
+outside the grant fails the whole insert with 42501. The row:
+
+| Column | From the form |
+| --- | --- |
+| `business`, `website`, `email` | typed; a bare hostname gets `https://` (`leads_website_shape`) |
+| `area` | `CONTACT_AREA`, "Not asked (contact form)": NOT NULL, and not asked |
+| `description` | "Contact form: wants to book a call." then the note, or "No note." |
+| `source` | `contact:audit` / `contact:call` / `contact:question`, then `:<?src= code>` |
+| `referrer` | `document.referrer`, cut to the 500-character bound |
+
+`phone` is never sent: `notify_new_lead()` and `mark_duplicate_lead()` both
+read a non-null phone as the free check's opt-in row.
+
+**The alert.** Without `scripts/contact-inquiries.sql` an inquiry mails as
+"New free check: <business> (Not asked (contact form))", with the choice on
+its "Does:" and "Source:" lines. The SQL adds `notify_new_inquiry()` and an
+`inquiry_arrived` trigger on `source like 'contact:%'`, and recreates
+`lead_arrived` with lead-canary.sql's condition plus one that skips inquiries.
+It rewrites no existing function body (the drift rule in §6d). Apply it after
+lead-canary.sql, or re-apply it after; the wrong order costs a duplicate email,
+never a missing one. The SLA alert is unchanged and fires for an inquiry left
+at status `new`, with free-check wording in its body.
 
 ## 7. Build sequence (each step ships something reviewable)
 

@@ -111,37 +111,51 @@ export const PAGES: PageSpec[] = [
   },
   {
     path: "/learn/what-is-geo/",
-    mustContain: ["GEO", "Generative Engine Optimization", "Josh Noji"],
+    mustContain: ["GEO", "Generative Engine Optimization"],
     schemaTypes: ["WebPage", "BreadcrumbList", "Article"],
   },
   {
     path: "/learn/why-doesnt-chatgpt-mention-my-business/",
-    mustContain: ["three measurable reasons", "Josh Noji"],
+    mustContain: ["three measurable reasons"],
     schemaTypes: ["WebPage", "BreadcrumbList", "Article"],
   },
   {
     path: "/learn/which-sources-do-ai-engines-cite/",
-    mustContain: ["consistent set of sources", "Abhi Jinka"],
+    mustContain: ["consistent set of sources"],
     schemaTypes: ["WebPage", "BreadcrumbList", "Article"],
   },
   {
     path: "/learn/is-your-website-invisible-to-ai-crawlers/",
-    mustContain: ["challenge pages", "Abhi Jinka"],
+    mustContain: ["challenge pages"],
     schemaTypes: ["WebPage", "BreadcrumbList", "Article"],
   },
   {
     path: "/learn/ai-search-vs-traditional-seo/",
-    mustContain: ["the answer replaced the list", "Josh Noji"],
+    mustContain: ["the answer replaced the list"],
     schemaTypes: ["WebPage", "BreadcrumbList", "Article"],
   },
   {
     path: "/about/",
-    mustContain: ["Two founders", "Abhi", "Josh"],
-    schemaTypes: ["AboutPage", "BreadcrumbList", "Person", "Person"],
+    /* Unnamed since 2026-11-30: the cards lead with what each founder does,
+       and the Person nodes left with the names. */
+    mustContain: [
+      "Two founders",
+      "Built the measurement platform",
+      "Works directly with every client",
+    ],
+    schemaTypes: ["AboutPage", "BreadcrumbList"],
   },
   {
     path: "/contact/",
-    mustContain: ["Contact", "20-minute call"],
+    /* Re-pinned 2026-11-30 with the form. The choices and labels come from
+       the ContactForm island, so these also prove its server render ships. */
+    mustContain: [
+      "Start your audit or book a call",
+      "What happens next",
+      "20-minute call",
+      "What would you like to do?",
+      "Start the audit",
+    ],
     schemaTypes: ["ContactPage", "BreadcrumbList"],
   },
   {

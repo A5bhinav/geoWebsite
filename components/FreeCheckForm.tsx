@@ -2,11 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import {
+  INPUT_CLASS,
+  LABEL_CLASS,
+  postLead,
+  referrer,
+  siteFromQuery,
+  type Lead,
+} from "@/lib/leads";
 import { SAMPLE_CLIENT } from "@/lib/sample";
-import { EMAIL, FORM_ENDPOINT, OFFER, SUPABASE_PUBLISHABLE_KEY } from "@/lib/site";
+import { EMAIL, OFFER } from "@/lib/site";
 
 /**
- * The ONE interactive island besides the nav toggle (scaffold §1 rule).
+ * One of the two form islands (with ContactForm, since 2026-11-30) beside the
+ * nav toggle (scaffold §1 rule).
  * Submissions go to the manual-review queue (scaffold §6): POST to
  * FORM_ENDPOINT when configured. While the endpoint is unset the form still
  * validates and confirms, so the funnel is testable end-to-end.
@@ -26,46 +35,8 @@ const FIELDS = [
   { name: "area", label: "City / service area", type: "text", placeholder: "Berkeley, CA" },
 ] as const;
 
-const INPUT_CLASS =
-  "mt-2 w-full rounded-[10px] border border-field bg-white px-[15px] py-[13px] text-[15px] text-ink placeholder:text-ink-faint focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/15";
-
-/* Mono tracked labels, as the Sable design sets its form (the About booking
-   card in mockup/sable-site.dc.html). ink-faint on white is 5.2:1. */
-const LABEL_CLASS =
-  "block text-[13.5px] font-semibold text-ink";
-
-type Lead = Record<string, FormDataEntryValue | null>;
-
-/**
- * A hostname, or an http(s) URL to one. The `site` param is written straight
- * into a field the visitor is about to submit, so anything that is not clearly
- * a domain is dropped rather than cleaned up: a half-parsed value in a
- * prefilled field is worse than an empty one, because the visitor assumes we
- * put something correct there.
- */
-const HOSTLIKE = /^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s]*)?$/i;
-
-/** `?site=` from the home hero's one-field form, normalised for `type=url`. */
-function handedOverSite(): string | null {
-  const raw = new URLSearchParams(window.location.search).get("site")?.trim();
-  if (!raw || raw.length > 200 || !HOSTLIKE.test(raw)) return null;
-  return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-}
-
-async function postLead(lead: Lead): Promise<void> {
-  if (!FORM_ENDPOINT || !SUPABASE_PUBLISHABLE_KEY) return;
-  const res = await fetch(FORM_ENDPOINT, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: SUPABASE_PUBLISHABLE_KEY,
-      Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-      Prefer: "return=minimal",
-    },
-    body: JSON.stringify(lead),
-  });
-  if (!res.ok) throw new Error(`Submit failed: ${res.status}`);
-}
+/* The POST, the `?site=` handling and the field style are shared with
+   ContactForm through lib/leads.ts, so the two forms cannot drift apart. */
 
 export default function FreeCheckForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
@@ -82,7 +53,7 @@ export default function FreeCheckForm() {
   useEffect(() => {
     const input = websiteRef.current;
     if (!input || input.value) return;
-    const site = handedOverSite();
+    const site = siteFromQuery();
     if (site) input.value = site;
   }, []);
 
@@ -101,7 +72,7 @@ export default function FreeCheckForm() {
 
     const data: Lead = Object.fromEntries(form.entries());
     data.source = new URLSearchParams(window.location.search).get("src");
-    data.referrer = document.referrer || null;
+    data.referrer = referrer();
 
     try {
       await postLead(data);
@@ -159,15 +130,15 @@ export default function FreeCheckForm() {
           </p>
         ) : phoneStatus === "done" ? (
           <p className="mt-6 text-sm leading-6 text-ink-soft">
-            Noted. Josh will call once your report is ready.
+            Noted. We&rsquo;ll call once your report is ready.
           </p>
         ) : (
           <form onSubmit={handlePhone} className="mt-6 max-w-sm">
             <label htmlFor="phone" className="block text-sm font-semibold text-ink">
-              Want Josh to walk you through the report? (optional)
+              Want a walkthrough of the report? (optional)
             </label>
             <p className="mt-1 text-xs leading-5 text-ink-faint">
-              Leave a number and he&rsquo;ll call once, when it&rsquo;s ready.
+              Leave a number and we&rsquo;ll call once, when it&rsquo;s ready.
               No texts, no dialler, no sales calls otherwise.
             </p>
             <div className="mt-2 flex gap-2">

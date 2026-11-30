@@ -2,7 +2,6 @@
 title: "Is your website invisible to AI crawlers?"
 description: "Many websites block AI crawlers without knowing it. Firewalls and CDN bot protection silently serve challenge pages to GPTBot and PerplexityBot."
 date: "2026-07-21"
-author: "Abhi Jinka"
 ---
 
 Many business websites are invisible to AI engines and their owners have no idea. Firewalls and CDN bot-protection settings silently serve challenge pages or errors to crawlers like GPTBot, ClaudeBot, and PerplexityBot. If those crawlers can't read your site, the engines answering your customers' questions are working from everyone's content but yours.

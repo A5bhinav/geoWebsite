@@ -10,15 +10,17 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Privacy: what we collect and why",
   description:
-    "What the free check collects, who stores it, and how to have it deleted. No cookies, no trackers, nothing sold.",
+    "What the free check and the contact form collect, who stores it, and how to have it deleted. No cookies, no trackers, nothing sold.",
   path: "/privacy/",
 });
 
 /**
  * DRAFT FOR FOUNDER REVIEW (2026-07-25). Every factual claim below was verified
  * against the code that ships:
- *   - fields come from FIELDS + the post-submit phone ask in FreeCheckForm.tsx
- *   - `source`/`referrer` are set in FreeCheckForm.tsx handleSubmit
+ *   - fields come from FIELDS + the post-submit phone ask in FreeCheckForm.tsx,
+ *     and from ContactForm.tsx (2026-11-30: business, website, email, an
+ *     optional note, and the option picked, which rides in `source`)
+ *   - `source`/`referrer` are set in both forms' handleSubmit
  *   - the honeypot is deleted before the POST, never stored
  *   - the only network destination the BROWSER has is the Supabase project in
  *     lib/site.ts, which is also the only non-self origin in vercel.json
@@ -44,6 +46,11 @@ const POLICY: Faq[] = [
       "Five things you type: your business name, your website, your city or service area, a short description of what you do, and your email address. Nothing else is required.",
   },
   {
+    question: "What does the contact form collect?",
+    answer:
+      "Three things you type, and a note if you add one: your business name, your website and your email address. We also store which option you picked.",
+  },
+  {
     question: "Is anything collected that I did not type?",
     answer:
       "Two things, both about how you arrived. If you followed a link with a campaign code in it, we store that code. We also store the address of the page that referred you, which your browser sends to every site you visit.",
@@ -51,12 +58,12 @@ const POLICY: Faq[] = [
   {
     question: "What about the phone number you ask for afterwards?",
     answer:
-      "That is optional and it is only asked after your check is already submitted. If you leave a number, Josh calls you once, when your report is ready. We do not text it, add it to a dialler, or use it for anything else.",
+      "That is optional and it is only asked after your check is already submitted. If you leave a number, we call you once, when your report is ready. We do not text it, add it to a dialler, or use it for anything else.",
   },
   {
     question: "Why do you collect it?",
     answer:
-      "To run your check and email you the report. Your website and description tell us which questions to ask the AI engines, and your city tells us where to ask them from.",
+      "To run your check and email you the report. Your website and description tell us which questions to ask the AI engines, and your city tells us where to ask them from. What you send through the contact form is used to reply to you.",
   },
   {
     question: "Does this site use cookies or trackers?",
@@ -81,7 +88,7 @@ const POLICY: Faq[] = [
     // this data gets named here in the same commit that adds it.
     question: "Who else can see my details?",
     answer:
-      "Three companies, all acting as our infrastructure: Vercel hosts the site and counts page views, Supabase stores your submission, and Resend delivers the email that tells us your check arrived. We do not sell your details, share them with advertisers, or add you to a marketing list.",
+      "Three companies, all acting as our infrastructure: Vercel hosts the site and counts page views, Supabase stores your submission, and Resend delivers the email that tells us your check or message arrived. We do not sell your details, share them with advertisers, or add you to a marketing list.",
   },
   {
     question: "How long do you keep it?",
@@ -116,7 +123,8 @@ export default function Privacy() {
           <p className="max-w-[60ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
             {BRAND} runs AI visibility checks from {NAP.city}, {NAP.region}. The
             only personal information we hold is what you send through the free
-            check. This page says exactly what that is, in the same plain
+            check or the contact form. This page says exactly what that is, in
+            the same plain
             language as the rest of the site.
           </p>
           <p className="mt-3 text-sm text-ink-faint">In effect since {EFFECTIVE}</p>

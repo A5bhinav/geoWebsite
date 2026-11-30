@@ -21,8 +21,8 @@ that stays here rots.
 | Business details | OPEN | `NAP` in `lib/site.ts`, `lib/schema.ts` | Legal entity name if it differs from Sable, a street address or the decision not to publish one, a phone number or the same decision, hours if wanted. `telephone`, `priceRange` and `geo` are deliberately absent from the schema until they exist. Holds /our-score "Cat 4: Local presence" at Partial. |
 | Profile links | OPEN | Organization `sameAs` in `lib/schema.ts` | Google Business Profile, LinkedIn company page, any directories that should count as the canonical set. Also Cat 4. |
 | Google Search Console | OPEN | `GOOGLE_SITE_VERIFICATION` in `lib/site.ts` | Either the HTML-tag token, or verify by DNS TXT and leave the constant empty. Empty emits no tag, which is correct. |
-| Scheduling link | OPEN | `BOOKING_URL` in `lib/site.ts` | Since 2026-11-29 every "Book a call" button on the site (header, home, closing bands, /about, /pricing) reads `CALL_HREF`, which falls back to the `#call` block on /contact while this is empty. Paste the Cal.com or Calendly page URL and rebuild: a plain link needs no CSP change. An EMBEDDED scheduler would need `frame-src` and `script-src` in vercel.json first. |
-| Checkout link | OPEN | `AUDIT_CHECKOUT_URL` in `lib/site.ts` | The audit's "Get your audit" buttons read `AUDIT_HREF`, which falls back to the `#audit` block on /contact ("email us and we'll reply with an invoice"). A Stripe Payment Link for the $1,197 audit is the whole swap: collect the website URL as a custom field, and redirect after payment to a page that says what happens next (the fact-sheet template, then the walkthrough). |
+| Scheduling link | OPEN | `BOOKING_URL` in `lib/site.ts` | Since 2026-11-29 every "Book a call" button on the site (header, home, closing bands, /about, /pricing) reads `CALL_HREF`, which falls back to the /contact form with "Book a call" chosen while this is empty (requests land in the leads queue). Paste the Cal.com or Calendly page URL and rebuild: a plain link needs no CSP change, and /contact then offers it beside the form and on the confirmation. An EMBEDDED scheduler would need `frame-src` and `script-src` in vercel.json first. |
+| Checkout link | OPEN | `AUDIT_CHECKOUT_URL` in `lib/site.ts` | The audit's "Get your audit" buttons read `AUDIT_HREF`, which falls back to the /contact form with "Start the audit" chosen (the confirmation promises the invoice and the fact-sheet template by email). A Stripe Payment Link for the $1,197 audit is the whole swap: collect the website URL as a custom field, and redirect after payment to a page that says what happens next (the fact-sheet template, then the walkthrough). |
 
 ## 2. Services and prices
 
@@ -146,6 +146,7 @@ publish it.
 | --- | --- | --- |
 | `scripts/harden-leads-rls.sql` | OPEN, unrun | Anon can still write `status`, `notes`, `teaser_url` and `audit_run_id`; the shipped policy is `with check (true)` over unbounded text columns. Verify with `node scripts/verify-leads-hardening.mjs` (exit 0 = hardened). |
 | `scripts/lead-canary.sql` | OPEN, unapplied | Until applied, every hourly probe emails Abhi a fake lead and burns one of the 20 hourly Resend sends real leads need. Apply, confirm with `npm run canary:leads`, then uncomment the schedule in `.github/workflows/leads-canary.yml`. |
+| `scripts/contact-inquiries.sql` | OPEN, optional, unapplied | Gives /contact inquiries their own alert email ("New inquiry, wants to book a call: ..."). Until applied they arrive titled "New free check", with the choice on the "Does:" and "Source:" lines. Apply after `lead-canary.sql`; scaffold §6e. |
 | `scripts/leads-visibility.sql` | OPEN | Ships `password 'CHANGE_ME_BEFORE_USE'`; set a real password immediately after applying. Re-running this file after `lead-email-alerts.sql` silently switches lead emails off, so re-apply the alert SQL after it. |
 | Supabase project ownership | OPEN | The project is not on Josh's account and is believed to be Abhi's. Confirm or transfer; whoever owns it runs the SQL above. |
 | Alert recipients | OPEN | Alerts go only to Abhi's Gmail, sent from Resend's shared `onboarding@resend.dev`. Josh cannot be added until the sending domain is verified: adding a second recipient before that breaks the whole send. |
@@ -177,6 +178,12 @@ No research needed, just a yes or no:
 - ~~/sample-report's "The whole report" and "Nine pages"~~ closed 2026-09-16:
   "Nine pages" is gone and the page now walks every section, so the headline
   describes what it shows.
+- The /contact rework's copy (2026-11-30), in `lib/contact.ts` and
+  `app/contact/page.tsx`: the head, the three choices and their facts, the
+  button labels, the confirmations, "What happens next" and "Or reach us
+  directly" (website-plan §6, Contact rework). Also the unnamed /about cards
+  ("Built the measurement platform", "Works directly with every client", bios
+  starting "He") and "a 20-minute call with a founder" (item 10 there).
 - The console Track card's second run, 15% to 25% named with Google AI flat
   (`SAMPLE_RERUN_ROWS` in `lib/sample.ts`), the only invented figures added
   since the redesign.
@@ -190,7 +197,7 @@ No research needed, just a yes or no:
 | Item | Notes |
 | --- | --- |
 | Brand assets | Re-run `scripts/make-brand-assets.py` whenever the name, hero headline or palette moves. Needs `npm run build` first and a venv with pillow, fonttools and brotli. |
-| Founder photos | None today; bios and personal LinkedIn links are real. Supply if wanted. |
+| Founder photos | None today; the bios are real. Supply if wanted, as `public/team/platform.jpg` and `clients.jpg`: no names ship, file names included (2026-11-30). LinkedIn links were removed the same day. |
 | `README.md` | Two-line stub. |
 | `CLAUDE.md` line 3 | Still calls the brand "[Brand], name TBD"; it is Sable, locked 2026-08-02. |
 | `scaffold.md` | Placeholder section still says `BRAND = '[Brand]'`; only `PRICING` is still `[$X]`. |

@@ -46,7 +46,7 @@ export function GET() {
         `      <link>${xmlEscape(url)}</link>`,
         `      <guid isPermaLink="true">${xmlEscape(url)}</guid>`,
         `      <pubDate>${rfc822(a.date)}</pubDate>`,
-        `      <dc:creator>${xmlEscape(a.author)}</dc:creator>`,
+        `      <dc:creator>${xmlEscape(BRAND)}</dc:creator>`,
         `      <description>${xmlEscape(a.description)}</description>`,
         "    </item>",
       ].join("\n");

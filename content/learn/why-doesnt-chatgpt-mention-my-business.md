@@ -2,7 +2,6 @@
 title: "Why doesn't ChatGPT mention my business?"
 description: "The usual reasons: AI crawlers cannot read your site, the sources AI cites do not know you, or your content never answers what customers ask."
 date: "2026-07-21"
-author: "Josh Noji"
 ---
 
 ChatGPT usually omits a business for one of three measurable reasons: its crawlers can't read your website, the sources it leans on don't list you, or nothing you've published answers the questions customers ask. Each one shows up clearly in an audit.

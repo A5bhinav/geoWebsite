@@ -68,8 +68,10 @@ export type ArticleMeta = {
   title: string;
   description: string;
   date: string; // ISO yyyy-mm-dd (treated as "last updated")
-  author: string;
 };
+
+/* No `author`: articles are credited to the Organization since the founders'
+   names left the site (2026-11-30). The frontmatter no longer carries one. */
 
 export function getArticleSlugs(): string[] {
   return fs
@@ -86,7 +88,6 @@ export function getArticleMeta(slug: string): ArticleMeta {
     title: data.title,
     description: data.description,
     date: data.date,
-    author: data.author,
   };
 }
 
@@ -106,7 +107,6 @@ export function getArticleHtml(slug: string): { meta: ArticleMeta; html: string 
       title: data.title,
       description: data.description,
       date: data.date,
-      author: data.author,
     },
     html,
   };

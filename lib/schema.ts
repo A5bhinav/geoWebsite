@@ -10,11 +10,16 @@
  * url, no `@id` on either and no relation between them: an engine reading the
  * page had two candidate entities and no way to tell they are one company.
  * Every node that refers to the company now points at `ORG_ID` instead of
- * restating its name, and the founders carry stable `@id`s so the Person
- * inside `org()` and the Person on /about resolve to one entity.
+ * restating its name.
+ *
+ * NO PERSON NODES since 2026-11-30 (Josh: "remove names Josh and Abhi from
+ * the site"). A Person needs a name, and schema never states what the page
+ * does not show, so the founders left the graph with their names: no
+ * `founder` on the Organization, no Person on /about, and articles credited
+ * to the Organization.
  */
 
-import { ALL_PAGES, BRAND, DOMAIN, EMAIL, NAP, FOUNDERS } from "./site";
+import { ALL_PAGES, BRAND, DOMAIN, EMAIL, NAP } from "./site";
 
 type JsonLdObject = Record<string, unknown>;
 
@@ -26,11 +31,6 @@ type JsonLdObject = Record<string, unknown>;
 export const ORG_ID = `${DOMAIN}/#organization`;
 export const SITE_ID = `${DOMAIN}/#website`;
 export const SERVICE_ID = `${DOMAIN}/#service`;
-
-/** A founder's node identity, derived from the name so it cannot be typo'd. */
-export function personId(name: string): string {
-  return `${DOMAIN}/about/#${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-}
 
 const POSTAL_ADDRESS = {
   "@type": "PostalAddress",
@@ -52,16 +52,9 @@ export function org(): JsonLdObject {
     // and this URL does not change.
     logo: { "@type": "ImageObject", url: `${DOMAIN}/icon.png` },
     address: POSTAL_ADDRESS,
-    founder: FOUNDERS.map((f) => ({
-      "@type": "Person",
-      "@id": personId(f.name),
-      name: f.name,
-      sameAs: f.linkedin,
-    })),
     // NO `sameAs` here on purpose. It belongs on the company's own profiles,
-    // and the company has none yet (website-plan.md §6 open item). The
-    // founders' LinkedIn URLs are theirs, not the org's, and an invented
-    // profile URL is worse than an absent one.
+    // and the company has none yet (website-plan.md §6 open item). An
+    // invented profile URL is worse than an absent one.
   };
 }
 
@@ -116,22 +109,6 @@ export function faq(faqs: readonly Faq[]): JsonLdObject {
       name: f.question,
       acceptedAnswer: { "@type": "Answer", text: f.answer },
     })),
-  };
-}
-
-export function person(f: {
-  name: string;
-  role: string;
-  linkedin: string;
-}): JsonLdObject {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": personId(f.name),
-    name: f.name,
-    jobTitle: f.role,
-    sameAs: f.linkedin,
-    worksFor: { "@id": ORG_ID },
   };
 }
 
@@ -237,7 +214,6 @@ export function article(a: {
   description: string;
   slug: string;
   datePublished: string;
-  author: string;
 }): JsonLdObject {
   const url = `${DOMAIN}/learn/${a.slug}/`;
   return {
@@ -253,12 +229,11 @@ export function article(a: {
     // be inventing an edit history.
     dateModified: a.datePublished,
     inLanguage: "en-US",
-    // The named founder from the markdown frontmatter, NOT the Organization.
-    // Until 2026-07-31 this credited the company while the frontmatter carried
-    // a person, and the page showed no byline at all — so the fix was as much
-    // about rendering the byline as about the schema. `@id` ties the byline to
-    // the same Person node /about and org() use.
-    author: { "@type": "Person", "@id": personId(a.author), name: a.author },
+    // The Organization, by @id, since the founders' names left the site
+    // (2026-11-30). The page's byline says BRAND, so schema and page agree.
+    // From 2026-07-31 to then this credited the named founder from the
+    // markdown frontmatter.
+    author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
   };
 }
