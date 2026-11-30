@@ -56,16 +56,25 @@ const GEO_TIER = (() => {
  *
  * CUT TO THE REFERENCES' WEIGHT (Josh, 2026-11-29: "still too much
  * information on the initial screen"). The fold is the reference's: the terms
- * in its pill, a five-word headline in two lines, one line, the pair, the
+ * in its pill, a six-word headline in two lines, one line, the pair, the
  * proof line where it runs a star rating, and the product rising out of a sky
  * panel below. About 45 words above a 1440x900 fold. Do not add a sixth thing.
  *
- * A question, not a promise: the audit answers it, and nothing here says what
- * the answer will be or that we can change it.
+ * THE HEADLINE NAMES THE END RESULT (Josh, 2026-11-30). He first asked it to
+ * "lead with what we can do for you, not what may be happening rn", which
+ * retired the question "Is AI recommending your competitors?", then for
+ * "something like get mentioned by ai ... talking about the end result", and
+ * chose the words himself: "get recommended by ai I think", then "maybe get
+ * your business recommended by ai?". That reinstates, nearly word for word,
+ * the line he softened on 2026-09-14 (website-plan §6), on his call. It
+ * states the result and promises nothing about it: no "guaranteed", no rank
+ * or "#1", no number, no timeframe. The no-guarantee lines beside the price
+ * and in the buying FAQ answer for it, so both stay (tests/pages.ts pins
+ * them).
  */
 export const HERO = {
-  heading: "Is AI recommending",
-  headingAccent: "your competitors?",
+  heading: "Get your business",
+  headingAccent: "recommended by AI.",
   /* One line. The name is in it, so the first sentence an engine reads on
      this page says what the company does. */
   lede: `${BRAND} shows you what AI tells your customers about you, and what to fix first.`,

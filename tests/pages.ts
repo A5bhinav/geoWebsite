@@ -27,7 +27,7 @@ export const PAGES: PageSpec[] = [
        security.spec both use it as the "did a crawler get real content"
        probe, so it has to be the page's headline proposition. */
     mustContain: [
-      "Is AI recommending",
+      "Get your business", // the headline's first line (2026-11-30)
       "shows you what AI tells your customers about you",
       /* The report cover's title, and the price card's: the product. */
       "AI visibility audit",
@@ -38,6 +38,10 @@ export const PAGES: PageSpec[] = [
       "BrightLocal, 2026",
       "Can you guarantee ChatGPT will recommend me?",
       "No, and neither can anyone else.",
+      /* The headline names the end result (2026-11-30), so the page's two
+         no-guarantee lines answer for it: the FAQ's, above, and the price
+         card's. Neither may be cut while the headline names a result. */
+      "No plan, at any price, promises rankings.",
     ],
     // No BreadcrumbList: home is the root of every trail, so a one-rung
     // breadcrumb would say nothing. The Service carries the audit's Offer,

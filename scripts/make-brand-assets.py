@@ -29,7 +29,9 @@ fold, the headline in Newsreader over the dusk scene. Regenerated 2026-11-30 for
 sky rework: the headline in Manrope on white over the hero's sky panel
 (out/scenery/sky.svg, rasterised by the Playwright Chromium the test suite
 already installs, so it is the exact picture the site shows), the lockup in
-its own Libre Franklin, and the audit's name in a plume-heeled pill.
+its own Libre Franklin, and the audit's name in a plume-heeled pill. Again the
+same day for the headline that names the end result, "Get your business /
+recommended by AI.".
 Needs Pillow, fontTools and brotli, which the system Python does not have: make
 a venv (`python3 -m venv .venv && .venv/bin/pip install pillow fonttools brotli`).
 """

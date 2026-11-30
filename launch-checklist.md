@@ -170,8 +170,11 @@ No research needed, just a yes or no:
 
 - ~~The hero lede "appears more often" and the Grow line "We get you into the
   ones that matter"~~ closed 2026-11-29: both left with the old home.
+- ~~The home headline~~ closed 2026-11-30: Josh chose "Get your business
+  recommended by AI." himself, in place of "Is AI recommending your
+  competitors?" (website-plan §6).
 - The conversion redesign's new copy (2026-11-29), all in `lib/home.ts`: the
-  headline "Is AI recommending your competitors?" and its line "Sable shows
+  headline's line "Sable shows
   you what AI tells your customers about you, and what to fix first.", "One price. No
   retainer.", the six deliverables, the four steps, the "Start here" badge,
   the buying FAQ and the closing line.

@@ -249,7 +249,8 @@ visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
   2026-11-30 for the sky rework: the card is a still of the new fold, the
   headline in Manrope on white over `out/scenery/cloud.svg`, which it
   rasterises with the Playwright Chromium the test suite installs (Pillow
-  cannot draw the sky's SVG blur and gradients). It needs a venv with Pillow, fontTools and brotli;
+  cannot draw the sky's SVG blur and gradients), and again the same day for
+  the headline "Get your business / recommended by AI.". It needs a venv with Pillow, fontTools and brotli;
   the system Python has none of them.
   Next emits the `og:image`, `twitter:image` and icon
   tags from the file names alone, so nothing else needs editing. It is NOT in
@@ -648,15 +649,30 @@ left-aligned heads.
   the weight Josh set on 2026-11-29: "still too much information on the
   initial screen"; Acctual shows 62 words above the fold, Claude 48, Dovetail
   57). The audit's terms in the reference's pill (linked to the pricing below),
-  a five-word headline in two lines, one line, ActionPair, and the proof line
+  a six-word headline in two lines that names the end result ("Get your
+  business / recommended by AI.", Josh, 2026-11-30), one line, ActionPair,
+  and the proof line
   (a full five-run strip and "Every question runs five times on each engine")
   where the reference runs five stars. Then the sky panel, with the product
   window hung from a fixed offset under the cloud and running off the panel's
   foot, so its header and the illustrative label in it are always on show.
   About 45 words above a 1440x900 fold. **Adding a sixth thing to the fold
   needs a reason, not a preference**, and so does lengthening any of the five.
-  - The headline's 40px floor keeps "Is AI recommending" on one line in a
-    350px phone column at Manrope's widths. Re-measure if the words change.
+  - "recommended by AI." is 341px at the headline's 40px floor, wider than
+    the column of any phone under 400px. So below `sm` the size follows the
+    screen (`clamp(30px,9.5vw,40px)`) and both lines hold down to a 320px
+    screen with 9px to spare; from `sm` it is the 40px floor and 5.7vw, as
+    before (measured 2026-11-30, Chromium and WebKit). Re-measure if the
+    words change.
+  - **The headline states the end result and promises nothing about it**
+    (Josh, 2026-11-30: "talking about the end result", then "maybe get your
+    busienss recommended by ai?"). That is his call, and it reinstates, nearly
+    word for word, the line he softened on 2026-09-14, "Get your brand
+    recommended by AI" (website-plan §6). So
+    the guardrail sits in its words: no "guaranteed", no rank or "#1", no
+    number, no timeframe. The page's two no-guarantee lines answer for it,
+    the price card's and the buying FAQ's, and tests/pages.ts pins both.
+    Neither may be cut while the headline names a result.
   - The fold pins by its foot while the sheet rides over the window
     (`fold-pin`, "Motion"). It starts below the frame and the header's
     clearance, so motion.spec.ts reads its start rather than assuming zero.

@@ -108,7 +108,7 @@ export default function Home() {
 
       {/* ---- THE FOLD ------------------------------------------------------
           The reference's hero, five things and about 45 words: the terms in
-          its pill, a five-word headline in two lines, one line, the pair, and
+          its pill, a six-word headline in two lines, one line, the pair, and
           the proof line where it runs five stars (ours is a full five-run
           strip, the method, since we have no ratings to show). Then the sky
           panel with the product rising out of it.
@@ -129,9 +129,13 @@ export default function Home() {
             {HERO.terms}
           </a>
 
-          {/* 40px floor: "Is AI recommending" holds one line in a 350px phone
-              column at Manrope's widths. */}
-          <h1 className="display display-light mt-7 text-[clamp(40px,5.7vw,120px)] leading-[1.02] text-ink wide:mt-9">
+          {/* "recommended by AI." sets at 341px at 40px, wider than the
+              column of a 320–390px phone (268–338px). So below sm the size
+              follows the screen (9.5vw, 30–40px) and both lines hold down to
+              a 320px screen; from sm it is the 40px floor and 5.7vw, as
+              before. Measured 2026-11-30, Chromium and WebKit. Re-measure if
+              the words change. */}
+          <h1 className="display display-light mt-7 text-[clamp(30px,9.5vw,40px)] leading-[1.02] text-ink sm:text-[clamp(40px,5.7vw,120px)] wide:mt-9">
             <span className="block">{HERO.heading}</span>
             <span className="block">{HERO.headingAccent}</span>
           </h1>

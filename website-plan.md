@@ -74,8 +74,8 @@ section that ends in a decision ends in the same pair: **Get your audit**
 
    > [ $1,197 one-time, walkthrough call included ]  (links to #pricing)
    >
-   > ## Is AI recommending
-   > ## your competitors?
+   > ## Get your business
+   > ## recommended by AI.
    >
    > Sable shows you what AI tells your customers about you, and what to fix
    > first.
@@ -999,6 +999,40 @@ call bookings) so you know where the funnel leaks.
      says we don't publish the names, rather than dropping the check to pass
      it. geo.spec.ts scans the whole export for the names. Code comments
      still attribute decisions to Josh and Abhi; they never ship.
+
+- **The headline names the end result (2026-11-30, Josh).** First: "Don't
+  lead with 'is AI recommending our competitors' It should lead with what we
+  can do for you, not what may be happening rn". Then, shown "Give AI a reason
+  / to name you." (his own 2026-09-14 line): "moreso something like get
+  mentioned by ai ... something more like that taling about th end result".
+  Shown "Get mentioned / in AI answers." with "Get recommended / by AI." as
+  an option: "get recommended by ai I think", then "maybe get your busienss
+  recommended by ai?". Decisions:
+  1. **"Get your business / recommended by AI."** replaces "Is AI
+     recommending / your competitors?". Josh chose it over "Get mentioned in
+     AI answers", which matched the report's mention rate but claimed less,
+     and over the bare "Get recommended by AI.". Six words, one over the
+     fold's five, so the fold is about 46 words.
+  2. **This reinstates, nearly word for word, the line softened on
+     2026-09-14** (Sable redesign, item 4), on Josh's call. That day "Get your
+     brand recommended by AI" became "Give AI a reason to name you" because it
+     came close to an outcome promise. The headline now states the result, so
+     the guardrail sits in its words: no "guaranteed", no rank or "#1", no
+     number, no timeframe. The page's two
+     no-guarantee lines answer for it, and tests/pages.ts pins both: the price
+     card's "No plan, at any price, promises rankings." and the buying FAQ's
+     "Can you guarantee ChatGPT will recommend me? No, and neither can anyone
+     else."
+  3. **The lede stays**: "Sable shows you what AI tells your customers about
+     you, and what to fix first." It says what the audit does toward the
+     result.
+  4. **Below 640px the headline follows the screen.** "recommended by AI." is
+     341px at the old 40px floor, wider than the column of any phone under
+     400px, so it broke onto a third line there. Under `sm` it now sets at
+     9.5vw between 30 and 40px (9px to spare at 320px); from `sm` up nothing
+     changed.
+  5. **The social card was regenerated** with the new headline
+     (`scripts/make-brand-assets.py`).
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 
