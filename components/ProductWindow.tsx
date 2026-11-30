@@ -25,10 +25,12 @@ import {
  * and says so in the sidebar under the client's name, where a real workspace
  * shows its own (CLAUDE.md, "Sample data honesty").
  *
- * The two cursors are the founders, where the reference floats feature
- * labels: Abhi on the measurement, Josh on the walkthrough. That is who works
- * every audit (TEAM, lib/home.ts). Decoration, so aria-hidden; the people are
- * named in words further down the page.
+ * The two cursors are the reference's floating labels, each naming what it
+ * points at: the fix list the report ends on, and the walkthrough call. They
+ * carried the founders' names until the founders' section left the home
+ * (2026-11-30), when a name with no one behind it would only puzzle a
+ * visitor. Decoration, so aria-hidden; both things are named in words below.
+ * From xl the window leaves 130px each side for them.
  *
  * Below md the sidebar and three engine columns go: a phone gets the
  * questions with ChatGPT, Gemini and the total, which still tells the story.
@@ -66,7 +68,7 @@ function Cursor({ fill, className }: { fill: string; className?: string }) {
 
 export default function ProductWindow() {
   return (
-    <figure className="relative mx-auto w-full max-w-[1100px] text-left">
+    <figure className="relative mx-auto w-full max-w-[1100px] text-left xl:max-w-[min(1100px,calc(100%_-_260px))]">
       <div className="grid overflow-hidden rounded-t-[18px] border border-white/70 bg-white shadow-[var(--shadow-float)] md:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[216px_minmax(0,1fr)]">
         {/* ---- Sidebar ---------------------------------------------------- */}
         <aside className="hidden bg-night px-4 pb-10 pt-5 text-white md:block">
@@ -176,26 +178,26 @@ export default function ProductWindow() {
         </div>
       </div>
 
-      {/* The founders' cursors, the reference's floating labels: a name pill
-          outside the window, its cursor pointing in. Abhi at the sidebar's
-          Questions row (the measurement), Josh at the walkthrough button.
-          Decoration, so aria-hidden; the founders are named in words below. */}
+      {/* The reference's floating labels: a pill outside the window, its
+          cursor pointing in. "Fix list" at the sidebar's Fix list row, the
+          page the report ends on; "Walkthrough" at the button that books it.
+          Decoration, so aria-hidden. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[-70px] top-[122px] hidden items-start xl:flex"
+        className="pointer-events-none absolute left-[-88px] top-[330px] hidden items-start xl:flex"
       >
         <span className="heel mt-3.5 bg-ink px-3 py-1.5 text-[12.5px] font-semibold text-white shadow-[var(--shadow-pill)]">
-          Abhi
+          Fix list
         </span>
         <Cursor fill="#7fa6d9" className="-scale-x-100" />
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-62px] top-[40px] hidden items-start xl:flex"
+        className="pointer-events-none absolute right-[-116px] top-[40px] hidden items-start xl:flex"
       >
         <Cursor fill="#0d1b2e" />
         <span className="heel mt-3.5 bg-ink px-3 py-1.5 text-[12.5px] font-semibold text-white shadow-[var(--shadow-pill)]">
-          Josh
+          Walkthrough
         </span>
       </div>
     </figure>

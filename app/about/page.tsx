@@ -12,7 +12,7 @@ import { BRAND, CALL_CTA, CALL_HREF, CALL_LENGTH, EMAIL, FOUNDERS, NAP } from "@
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "About: two founders measuring, not guessing",
+  title: "About: the two founders behind Sable",
   description:
     "Abhi built the measurement platform. Josh works with every client. Berkeley, CA. We measure, we do the work, and we sell no guarantees.",
   path: "/about/",
@@ -88,7 +88,7 @@ export default function About() {
           <div className="min-w-0 rounded-[clamp(22px,2vw,34px)] bg-paper-dim p-7 text-ink sm:p-8 wide:p-10">
             <h2 className="text-[clamp(19px,1.4vw,24px)] font-semibold tracking-[-0.02em] text-ink">Book a call</h2>
             <p className="mt-3 text-[15px] leading-[1.65] text-ink-soft">
-              {`A ${CALL_LENGTH} call with Josh. No deck, just your questions about your business and the audit.`}
+              {`A ${CALL_LENGTH} call with Josh about your business and the audit. Bring your questions.`}
             </p>
             <dl className="mt-6 flex flex-col gap-[18px]">
               <div>
@@ -124,14 +124,13 @@ export default function About() {
           <div className={HEAD_SPLIT}>
             <div className="min-w-0">
               <h2 className="display max-w-[26ch] text-[clamp(30px,3.4vw,72px)] leading-[1.06] text-ink text-pretty">
-                Two founders, measuring the thing everyone else is guessing
-                about.
+                Two founders who run every audit themselves.
               </h2>
             </div>
             <p className="max-w-[56ch] text-[clamp(16px,1.15vw,20px)] leading-[1.7] text-ink-soft">
-              We&rsquo;re based in {NAP.city}, {NAP.region}. One of us builds
-              the measurement platform, the other sits with every client who
-              uses it.
+              We&rsquo;re based in {NAP.city}, {NAP.region}. Abhi builds the
+              measurement platform, and Josh works with every client who uses
+              it.
             </p>
           </div>
 

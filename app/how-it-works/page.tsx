@@ -85,7 +85,7 @@ const SECTIONS = [
   {
     id: "s2",
     label: "2. Sampling",
-    heading: "Five runs, not one screenshot",
+    heading: "Why every question runs five times",
     body: 'AI answers change between runs, so a single fetch is a coin flip. We run every query 5× per engine and report the rate. A single-run "AI rank" is noise.',
     bolds: ["a single fetch is a coin flip", "5× per engine"],
   },
@@ -93,14 +93,14 @@ const SECTIONS = [
     id: "s3",
     label: "3. Judging",
     heading: "Every answer graded against ground truth",
-    body: `A mention isn't enough. Each answer is judged against a fact sheet you approve: present? prominent? accurate? If AI says you only run paid ads when you run full-funnel, that's a finding, not a blind spot.`,
+    body: `Each answer is judged against a fact sheet you approve: are you present, prominent and accurate? If AI says you only run paid ads when you run full-funnel, that error becomes a finding on your fix list.`,
     bolds: ["a fact sheet you approve", "accurate?"],
   },
   {
     id: "s4",
     label: "4. The report and the work",
     heading: "Numbers first, then the roadmap, then the work",
-    body: "Rates by engine and question type, the queries you're losing, who's named instead, and a fix list ranked by what the evidence says moves answers. On the ongoing tier we implement that list and run the whole protocol again, so every change is measured rather than assumed.",
+    body: "Rates by engine and question type, the queries you're losing, who's named in your place, and a fix list ranked by what the evidence says moves answers. On the ongoing tier we implement that list and run the whole protocol again, so you can see what each change did.",
     bolds: ["the queries you're losing", "we implement that list"],
   },
   {
@@ -118,7 +118,7 @@ const QUERY_ROWS = SAMPLE_QUESTIONS.map(({ q, tag }) => ({ q: `"${q}"`, tag }));
 
 const VERDICT_ROWS = [
   { k: "presence", bold: "Mentioned", rest: ": 2nd of 3 named", flag: false },
-  { k: "prominence", bold: "Secondary", rest: ": not the lead recommendation", flag: false },
+  { k: "prominence", bold: "Secondary", rest: ": named after the lead recommendation", flag: false },
   {
     k: "accuracy",
     bold: "1 error",
@@ -129,7 +129,7 @@ const VERDICT_ROWS = [
 
 const DELIVERABLES = [
   { title: "Mention rates", desc: "per engine and per question type" },
-  { title: "Losing queries", desc: "where a rival is named, not you" },
+  { title: "Losing queries", desc: "where a rival is named and you are missing" },
   { title: "Source map", desc: "the sites AI cites, and where you're missing" },
   { title: "Roadmap", desc: "prioritized, evidence-ranked fixes" },
 ] as const;
@@ -282,8 +282,8 @@ export default function HowItWorks() {
           <p
             className="max-w-[56ch] text-[clamp(16.5px,1.146vw,20.5px)] leading-[1.7] text-ink-soft"
           >
-            What we run, how often, and how every answer is judged. Public,
-            because measurement you can&rsquo;t inspect is just marketing.
+            What we run, how often, and how every answer is judged, published
+            so you can check it.
           </p>
         </div>
 

@@ -85,9 +85,9 @@ section that ends in a decision ends in the same pair: **Get your audit**
 
    Under it a sky panel with the **product window** rising out of it: the
    report's Questions screen for the illustrative client, six questions with a
-   five-run strip per engine and a total per question, the founders' cursors
-   (Abhi on the measurement, Josh on the walkthrough) where the reference
-   floats feature labels. The proof line stands where the reference runs a
+   five-run strip per engine and a total per question, and two floating
+   labels where the reference floats its own: "Fix list" at the sidebar's fix
+   list, "Walkthrough" at the button that books it. The proof line stands where the reference runs a
    star rating: we have no ratings, so it carries the method.
 
 2. **Coverage** ("Measured on" / "Five engines, five runs each"): the five
@@ -117,21 +117,20 @@ section that ends in a decision ends in the same pair: **Get your audit**
    facts · We run it · Walk through it, as four tilted sticky notes on a
    dashed path (they are a sequence, so they are numbered).
 
-8. **Pricing**, on the page: "One price. No retainer." The audit's navy card at
-   $1,197 one-time with its six inclusions and the pair; the Ongoing GEO card
-   "Scoped on your walkthrough call" with its three inclusions and "Now
-   booking our first implementation clients". Under them the no-rankings line
-   and the quiet fallback to the free check.
+8. **Pricing**, on the page: "Start with the audit" / "Pay once and keep the
+   report and the fix list, whether or not you work with us after." The
+   audit's navy card at $1,197 one-time with its six inclusions and the pair.
+   Beside it, **Ongoing GEO**: "After the audit, if you want it",
+   **$597–$2,497 a month** (Essential to Authority), one line on the work,
+   and the small print "Each plan adds a one-time onboarding fee in the first
+   month. We're booking our first implementation clients now." No list of the
+   plans, by design (Josh, 2026-11-30). Under the cards the
+   no-rankings line and the quiet fallback to the free check.
 
-9. **Who you work with**: "The founders, not an account team." Two founder
-   cards with each founder's own reason for building this (a photo on each the
-   day one is in `public/team/`), and the bar "We ran this audit on our own
-   site" / "See our score".
+9. **Before you buy**: the eight buying questions as an accordion with its own
+   FAQPage schema. Four answers are shared verbatim with /faq.
 
-10. **Before you buy**: the eight buying questions as an accordion with its own
-    FAQPage schema. Four answers are shared verbatim with /faq.
-
-11. **The close**, on a sky: "See what AI tells your customers about you." /
+10. **The close**, on a sky: "See what AI tells your customers about you." /
     "One audit, five engines, and a fix list you keep. $1,197, one-time." and
     the pair, then the footer card.
 
@@ -209,7 +208,13 @@ Transparency page = credibility page = GEO content. Question-form H2s throughout
 
 ### Pricing (/pricing)
 
-Three tiers, ascending commitment:
+**Rewritten 2026-11-30.** Head: "Start with the audit, or start smaller." /
+"The audit is $1,197, one-time, and ends with a ranked fix list. The free
+check is a shorter version at no cost, and Ongoing GEO runs from $597 to
+$2,497 a month." Three tiers: the free check ($0), the audit ($1,197
+one-time, featured), and **Ongoing GEO** ($597–$2,497 a month, no list of
+plans; the small print carries the onboarding fee). The history below is the tiers as
+first planned:
 
 1. **Free Visibility Check — $0.** The short report. Where you stand on the big
    three engines, who's named instead of you. *[Get started]*
@@ -871,8 +876,38 @@ call bookings) so you know where the funnel leaks.
      abhi-jinka.jpg`, `josh-noji.jpg`, 4:3; FounderCards shows them the day
      they exist), and a real run of the audit on Sable to replace Bluequarry
      in the hero window and give /our-score a date.
-  9. **Open, copy:** nine "X, not Y" sentences remain site-wide; trim most of
-     them with Josh.
+  9. ~~Open, copy: nine "X, not Y" sentences remain~~ **Done the same day**
+     (below).
+- **Copy rework, founders, price range (2026-11-30, Josh, later the same
+  day).** "Rework the writings. Still doing the x not y bit. Also remove the
+  existing founders / people section, also add in to the pricing place
+  something about the other services ... Not listing out individually the
+  other services, but indicating that there are other services ranging from
+  x to y." Decisions:
+  1. **Every "X, not Y" sentence is gone from visible copy**, with its cousins
+     ("rather than", "instead of" as rhetoric, "No deck, just...", "isn't
+     fringe", "X is just marketing"): the home, /how-it-works (its sampling
+     heading is now "Why every question runs five times"), /sample-report,
+     /about, /pricing, /faq, /our-score, the honesty block and four /learn
+     articles. The rule is in CLAUDE.md ("Design system", the principles).
+     The quoted engine answers in lib/sample.ts keep their wording: they are
+     the engines' voice.
+  2. **The founders' section left the home.** /about keeps the founders
+     (FounderCards). The hero window's cursors, which carried the founders'
+     names, now name what they point at ("Fix list", "Walkthrough"). The "We
+     ran this audit on our own site" bar went with the section; /our-score is
+     still in the footer.
+  3. **The pricing shows Ongoing GEO as one range: $597–$2,497 a month**,
+     Essential to Authority, from the v1 price list (launch-checklist §2), in
+     lib/site.ts (`GEO_PLANS_FROM_USD` / `_TO_USD`). Josh chose the GEO plans
+     only ("yeah just the GEO plans") over the whole catalogue from $49. It
+     replaces "Scoped on your walkthrough call" on the home and on /pricing.
+     Its small print says each plan adds a one-time onboarding fee in month
+     one, so a monthly range never hides the first invoice (launch-checklist
+     §2, decision 3). **Josh to confirm the fee line is wanted.**
+  4. **New copy for Josh's sign-off:** the home pricing head ("Start with the
+     audit"), the /pricing head ("Start with the audit, or start smaller."),
+     the Ongoing GEO card's lines and small print, and the rewrites in item 1.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

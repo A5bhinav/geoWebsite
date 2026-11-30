@@ -13,11 +13,11 @@ Maybe not. AI engines learn about businesses from training data and from live re
 
 ## Why does ChatGPT recommend my competitors instead?
 
-Because the sources it cites mention them more often, or more recently. In Foundation Marketing and AirOps' analysis of millions of AI answers, the brand's own website didn't appear at all in 68% of answers about it, and roughly nine in ten citations went to third-party sources. When an engine answers "best marketing agency for startups," it pulls from pages it trusts in that category, and the competitors who show up across those pages get named. The fix starts with knowing which sources the engine cited, which you measure rather than guess.
+Because the sources it cites mention them more often, or more recently. In Foundation Marketing and AirOps' analysis of millions of AI answers, the brand's own website didn't appear at all in 68% of answers about it, and roughly nine in ten citations went to third-party sources. When an engine answers "best marketing agency for startups," it pulls from pages it trusts in that category, and the competitors who show up across those pages get named. The fix starts with knowing which sources the engine cited, and that you can measure.
 
 ## Could ChatGPT be wrong about my business?
 
-Yes, and it's the overlooked half of the problem. An engine can mention you and still get your prices, hours, or services wrong, which is often worse than absence. Any serious visibility check grades accuracy, not just presence.
+Yes, and it's the overlooked half of the problem. An engine can mention you and still get your prices, hours, or services wrong, which is often worse than absence. Any serious visibility check grades accuracy as well as presence.
 
 ## What should I do first?
 

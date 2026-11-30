@@ -53,19 +53,26 @@ export const FOUNDERS = [
 export const AUDIT_TITLE = "Full AI Visibility Audit";
 export const AUDIT_PRICE_USD = 1197;
 
+/**
+ * The Ongoing GEO plans, shown as ONE RANGE beside the audit (Josh,
+ * 2026-11-30: "indicating that there are other services ranging from x to
+ * y", then "yeah just the GEO plans"). The ends come from the v1 price list
+ * (launch-checklist §2): Essential at $597 a month at the low end, Authority
+ * at $2,497 a month at the top, Growth between. Every plan adds a one-time
+ * onboarding fee in its first month. Change these with the price list,
+ * nowhere else.
+ */
+export const GEO_PLANS_FROM_USD = 597;
+export const GEO_PLANS_TO_USD = 2497;
+
 export const PRICING = {
   audit: `$${AUDIT_PRICE_USD.toLocaleString("en-US")}`, // "$1,197", one-time
-  retainer: "[$X]/mo", // Ongoing GEO (implementation + re-measurement). Not public yet.
+  /* The GEO plans as one range, with an en dash as the voice rules allow for
+     ranges: "$597–$2,497", a month. */
+  geo: `$${GEO_PLANS_FROM_USD}–$${GEO_PLANS_TO_USD.toLocaleString("en-US")}`,
+  /* The same range for running prose, where a dash can break a line in two. */
+  geoInWords: `from $${GEO_PLANS_FROM_USD} to $${GEO_PLANS_TO_USD.toLocaleString("en-US")}`,
 } as const;
-
-/**
- * What the site SHOWS for the retainer while its price is not public. The home
- * has said this since 2026-11-29; /pricing printed the raw "[$X]/mo" until
- * 2026-11-30, and a placeholder on a live page is the loudest tell a site can
- * ship. When the retainer gets a public price, set PRICING.retainer and point
- * this at it: one file, as the launch swap promises.
- */
-export const RETAINER_PRICE_LABEL = "Scoped on your walkthrough call";
 
 /**
  * Where the two conversion buttons go.

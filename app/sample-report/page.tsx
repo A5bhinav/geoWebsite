@@ -49,7 +49,7 @@ const SECTIONS = [
   {
     page: "01",
     title: "How often you come up",
-    body: "The headline rate, and the same rate split by engine. It counts answers, not people, searches or traffic.",
+    body: "The headline rate, and the same rate split by engine. It counts answers. People, searches and traffic are outside it.",
     aside:
       "A rise means the engines named you more often than last cycle. It does not claim that caused visits or sales.",
     artifact: <VisibilityCard />,
@@ -57,9 +57,9 @@ const SECTIONS = [
   {
     page: "02",
     title: "Your share of the conversation",
-    body: "Of every brand mention in your category, how many were you. Visibility is about presence; share is about crowding.",
+    body: "Of every brand mention in your category, how many were you. Visibility measures whether you appear. Share measures how crowded the answers are.",
     aside:
-      "The two can move in opposite directions: an engine that starts naming six businesses instead of three leaves your presence intact and your share smaller.",
+      "The two can move in opposite directions: an engine that goes from naming three businesses to six leaves your presence intact and your share smaller.",
     artifact: <ShareCard />,
   },
   {
@@ -73,7 +73,7 @@ const SECTIONS = [
   {
     page: "04",
     title: "Which engines name which brands",
-    body: "Every tracked brand against every engine, on identical questions. A gap between engines is a sourcing difference, not a difference of opinion.",
+    body: "Every tracked brand against every engine, on identical questions. When engines disagree, they are reading different sources.",
     aside:
       "Competitors are measured by the same method in the same cycle, so the columns are directly comparable. Naming a brand is not an endorsement by the engine or by us.",
     artifact: <MatrixCard />,
@@ -83,7 +83,7 @@ const SECTIONS = [
     title: "Where the engines got their information",
     body: "The domains cited across the cycle, and how much of it was your own site. For most businesses the answer is: almost none of it.",
     aside:
-      "This reports which sources were cited and how often. It does not rank them by quality, and being cited is not a judgement of accuracy.",
+      "This reports which sources were cited and how often. A citation says nothing about a source's quality or accuracy.",
     artifact: <CitationsCard />,
   },
   {
@@ -91,13 +91,13 @@ const SECTIONS = [
     title: "Statements that contradict the fact sheet",
     body: "You sign a fact sheet before the cycle runs. Every answer is read against it, and a finding is a checkable fact stated differently.",
     aside:
-      "Severity describes consequence to a buyer, not how often the statement occurred. The five marks show which engines carried it.",
+      "Severity ranks each error by what it would cost a buyer who believed it. The five marks show which engines carried it.",
     artifact: <FactSheetCard />,
   },
   {
     page: "07",
     title: "What the engines said",
-    body: "Verbatim excerpts, chosen by a fixed rule rather than by hand, so the examples are comparable from cycle to cycle. Every answer is in the export.",
+    body: "Verbatim excerpts, chosen by a fixed rule so the examples stay comparable from cycle to cycle. Every answer is in the export.",
     aside:
       "The rule is printed in the appendix: earliest mention, latest mention, first answer naming nobody. Nothing here was picked to flatter or alarm.",
     artifact: <ExcerptsCard />,
@@ -113,7 +113,7 @@ const SECTIONS = [
   {
     page: "09",
     title: "The citation ledger",
-    body: "Every domain the engines cited, ranked, with the answer each citation came from in the export. So a claim about sources can be checked rather than trusted.",
+    body: "Every domain the engines cited, ranked, with the answer each citation came from in the export. So you can check any claim about sources yourself.",
     aside: null,
     artifact: <LedgerCard />,
   },
@@ -149,8 +149,8 @@ export default function SampleReport() {
           className="max-w-[54ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
         >
           {`Every section, built from the same query set we would run for you. The
-          figures below are one illustrative cycle for ${SAMPLE_CLIENT}, not a real
-          client.`}
+          figures below are one illustrative cycle for ${SAMPLE_CLIENT}, a
+          fictional client.`}
         </p>
       </section>
 

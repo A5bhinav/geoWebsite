@@ -37,6 +37,13 @@ sells the Full AI Visibility Audit at the standalone $1,197, published from
 retainer stays unpriced on the site. Josh to confirm the audit price should be
 public; reverting it is one constant.
 
+**Partly settled 2026-11-30 (Josh):** Ongoing GEO shows as one range beside
+the audit, "$597–$2,497 a month" (Essential to Authority), never as a list of
+plans, on the home and /pricing (`GEO_PLANS_FROM_USD` / `_TO_USD` in
+lib/site.ts). Josh chose the GEO plans only, so Track, Site Care and the
+one-time site work stay off the site for now. The small print states the
+one-time onboarding fee in month one, which answers decision 3 for now.
+
 The real catalogue: Snapshot free · Track $49/mo · Track Pro $149/mo ·
 onboarding uplift $897 once on month 1 of any plan · Essential $597/mo ·
 Growth $1,297/mo · Authority $2,497/mo · AI-Ready Site $697 · additional page

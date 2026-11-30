@@ -7,7 +7,6 @@ import CoverageGrid from "@/components/CoverageGrid";
 import Cta from "@/components/Cta";
 import FaqSection from "@/components/FaqSection";
 import FoldPin from "@/components/FoldPin";
-import FounderCards from "@/components/FounderCards";
 import JsonLd from "@/components/JsonLd";
 import PageSchema from "@/components/PageSchema";
 import ProductWindow from "@/components/ProductWindow";
@@ -26,7 +25,6 @@ import {
   PRICE,
   PROBLEM,
   STEPS,
-  TEAM,
 } from "@/lib/home";
 import { SECTION, SECTION_X } from "@/lib/layout";
 import { AUDIT_SCHEMA_DESCRIPTION } from "@/lib/offers";
@@ -73,12 +71,16 @@ const LEDE = "max-w-[46ch] text-[clamp(16px,1.15vw,19.5px)] leading-[1.6] text-i
  *   the list    its navy service list: the six things the audit tells you
  *   artifacts   its captioned photo cards: two pages of the report on a sky
  *   steps       its sticky notes on a dashed path: the four real steps
- *   pricing, the founders, the buying questions, and the close on a sky.
+ *   pricing     the audit as the lead card, the Ongoing GEO plans as one
+ *               range beside it
+ *   then the buying questions, and the close on a sky. The founders' section
+ *   left the home the same day (Josh); the founders are on /about.
  *
  * The principles from the 2026-11-30 audit hold throughout: no label over a
  * heading that restates it, no `·` strings, no arrows on buttons, no coloured
- * phrase in a headline, mono only for machine output, every product figure
- * computed from lib/sample.ts and labelled illustrative where it renders.
+ * phrase in a headline, no "X, not Y" sentences, mono only for machine output,
+ * every product figure computed from lib/sample.ts and labelled illustrative
+ * where it renders.
  *
  * Spacing and the pinned fold follow withdaydream.com (2026-11-29): the scaled
  * column and section rhythm (lib/layout.ts), and the fold held by its foot
@@ -269,11 +271,12 @@ export default function Home() {
         </section>
 
         {/* ---- PRICING -------------------------------------------------------
-            On the page, not a click away. The audit is the navy card; the
-            ongoing work is named and not priced, because its public price is
-            still an open decision (launch-checklist §2). The no-rankings line
-            sits beside the price, where the decision is made, and the free
-            check is the quiet way out for anyone not ready. */}
+            On the page. The audit leads, as the navy card. Beside it, the
+            Ongoing GEO plans as one range (Josh, 2026-11-30: "just the GEO
+            plans"), so a buyer sees what the work after the audit costs and
+            nobody reads a price list. The no-rankings line sits beside the prices,
+            where the decision is made, and the free check is the quiet way out
+            for anyone not ready. */}
         <section id="pricing" className={SECTION}>
           <div className={HEAD_SPLIT_ROW}>
             <h2 className={`${H2} max-w-[12ch]`}>{PRICE.heading}</h2>
@@ -315,27 +318,23 @@ export default function Home() {
 
             <article className="flex min-w-0 flex-col rounded-[clamp(22px,2vw,34px)] bg-paper-dim p-7 sm:p-10 wide:p-14">
               <h3 className="text-[clamp(18px,1.3vw,24px)] font-semibold tracking-[-0.02em] text-ink">
-                {PRICE.ongoing.name}
+                {PRICE.geo.name}
               </h3>
-              <p className="mt-1.5 text-[clamp(14.5px,1vw,17px)] text-ink-faint">{PRICE.ongoing.lead}</p>
-              <p className="display mt-8 text-[clamp(28px,2.4vw,46px)] leading-[1.1] text-ink">
-                {PRICE.ongoing.price}
+              <p className="mt-1.5 text-[clamp(14.5px,1vw,17px)] text-ink-faint">{PRICE.geo.lead}</p>
+              <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="display display-light text-[clamp(48px,4.4vw,96px)] leading-none text-ink">
+                  {PRICE.geo.range}
+                </span>
+                <span className="text-[clamp(15px,1.04vw,18px)] text-ink-soft">{PRICE.geo.unit}</span>
               </p>
-              <p className="mt-5 max-w-[44ch] text-[clamp(15.5px,1.08vw,19px)] leading-[1.6] text-ink-soft">
-                {PRICE.ongoing.description}
+              <p className="mt-6 max-w-[44ch] text-[clamp(15.5px,1.08vw,19px)] leading-[1.6] text-ink-soft">
+                {PRICE.geo.description}
               </p>
-              <ul className="mt-7 flex flex-col gap-3.5 border-t border-line-dark pt-7">
-                {PRICE.ongoing.includes.map((item) => (
-                  <li
-                    key={item}
-                    className="flex gap-2.5 text-[clamp(15px,1.04vw,18px)] leading-[1.5] text-ink"
-                  >
-                    <Check className="mt-[0.2em] h-4 w-4 text-cobalt" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-7 text-[14px] font-medium text-ink-soft">{PRICE.ongoing.note}</p>
+              {PRICE.geo.fineprint && (
+                <p className="mt-6 max-w-[46ch] border-t border-line-dark pt-6 text-[14px] leading-[1.6] text-ink-faint">
+                  {PRICE.geo.fineprint}
+                </p>
+              )}
               <div className="mt-auto pt-10">
                 <ActionLink
                   href={CALL_HREF}
@@ -361,28 +360,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---- WHO YOU WORK WITH ---------------------------------------------
-            The reference's pair of captioned cards, one per founder, in place
-            of testimonials we cannot publish yet. A photo lands on each card
-            the day its file is in public/team/ (FounderCards). Under them, the
-            one proof we own: our own audit. */}
-        <section className={SECTION}>
-          <div className={HEAD_SPLIT_ROW}>
-            <h2 className={`${H2} max-w-[15ch]`}>{TEAM.heading}</h2>
-            <p className={LEDE}>{TEAM.body}</p>
-          </div>
-          <div className="mt-12 md:mt-16">
-            <FounderCards />
-          </div>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[clamp(22px,2vw,34px)] border border-line-dark px-6 py-5 sm:px-8 wide:mt-6">
-            <p className="text-[clamp(17px,1.25vw,21px)] font-semibold tracking-[-0.02em] text-ink">
-              {TEAM.proof.label}
-            </p>
-            <Link href={TEAM.proof.href} className="btn btn-ink px-5 py-2.5 text-[14.5px] wide:text-[15.5px]">
-              {TEAM.proof.cta}
-            </Link>
-          </div>
-        </section>
+        {/* The founders' section (2026-11-29 to 2026-11-30) left the home at
+            Josh's ask; the founders are on /about. */}
 
         {/* ---- BEFORE YOU BUY ------------------------------------------------
             The objections a buyer raises before paying, as an accordion with

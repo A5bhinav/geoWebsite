@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMeta({
 
 const DELIVERABLES = [
   "What the AI engines said, word for word",
-  "The competitors named instead of you",
+  "The competitors named in your place",
   "The sources the AI cited",
   "Whether AI crawlers can read your website",
 ] as const;

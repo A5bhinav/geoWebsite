@@ -21,4 +21,4 @@ It's a second, separate way to be invisible. Vercel and MERJ analyzed 500 millio
 
 ## Should I just allow every bot then?
 
-Allow the crawlers of the engines you want naming you. For most businesses that's OpenAI, Anthropic, Google, and Perplexity, while keeping protection against genuinely abusive traffic. It's a scalpel, not a switch, and the first step is knowing where you stand instead of assuming.
+Allow the crawlers of the engines you want naming you. For most businesses that's OpenAI, Anthropic, Google, and Perplexity, while keeping protection against genuinely abusive traffic. Make that call bot by bot, and start by checking where you stand today.

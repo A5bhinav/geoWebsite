@@ -315,10 +315,14 @@ look". It matched them almost item for item, and nothing on it was real. So:
   marks, filled where the business was named) is the product's unit, K=5,
   and the site's recurring graphic. The plume's square heel is the shape of
   everything that speaks.
-- **Copy:** the voice rules in "Hard invariants" hold, plus few "X, not Y"
-  sentences. Nine shipped on 2026-11-30; trimming them waits on Josh's
-  sign-off (website-plan §6). Keep one only where the contrast is the point
-  ("The founders, not an account team").
+- **Copy: no "X, not Y" sentences** (Josh, 2026-11-30: "Still doing the x
+  not y bit"), and none of their cousins: "rather than" or "instead of" used
+  as rhetoric, "No X, just Y", "isn't X, it's Y", "X is just Y". Say the
+  positive thing plainly ("Every question runs five times", never "Five runs,
+  not one screenshot"). A literal contrast that carries data stays ("named in
+  your place"), and the quoted engine answers in lib/sample.ts are the
+  engines' voice, so they are exempt. The voice rules in "Hard invariants"
+  hold as well.
 
 **Imitate the design, never the brand.** No copy, name, marks, photographs
 or logos from the reference, and nothing that could read as its brand. Where
@@ -326,7 +330,7 @@ it shows something we do not have, the slot carries something true of ours:
 the five engines and the crawlers behind them for its client logos, the
 questions customers ask AI for its portraits, a full five-run strip and the
 method for its star rating, pages of the report for its photographs, and the
-founders' own reasons for its people.
+Ongoing GEO plans as one price range for the tiers it lists.
 
 **The mark** (`components/Plume.tsx`, geometry from brand sheet §01). Three
 rising plumes. Each is a teardrop — `border-radius: 60% 60% 60% 0`, three
@@ -573,11 +577,12 @@ the markup) · HonestyBlock · FaqSection (`columns`, or `accordion` for native
 `<details>`) · Cta (the closing band on a sky, on every page, the home
 included) · ActionPair (THE conversion pair) · ActionLink (a link that may
 leave the site, for the checkout and booking URLs) · Check · StageTabs (with
-`ConsoleCards`, one card per stage) · FounderCards (home and /about: a photo
-the day `public/team/<first-last>.jpg` exists, the founder's own reason until
-then; never a generated or stock face). Home only: ProductWindow (the hero's
-Questions screen, a real `<table>` of the sample grid, with the founders'
-cursors), CoverageGrid (the engines and the crawlers behind them),
+`ConsoleCards`, one card per stage) · FounderCards (/about only since
+2026-11-30, when the home's founders section was removed at Josh's ask: a
+photo the day `public/team/<first-last>.jpg` exists, the founder's own reason
+until then; never a generated or stock face). Home only: ProductWindow (the
+hero's Questions screen, a real `<table>` of the sample grid, with two
+floating labels, "Fix list" and "Walkthrough"), CoverageGrid (the engines and the crawlers behind them),
 QuestionBubbles, StepNotes, ReportPanels (`VisibilityPanel`, `FixListPanel`),
 ShowcaseCard and FoldPin. BarFill (fills the bars in any `data-fill` panel) is
 site-wide, in the layout. Deleted in the sky rework and in git at the commit
@@ -642,7 +647,17 @@ holding ours: the fold · the coverage grid (its client logos) · the problem
 heading among the question bubbles (its portraits) · the statement over three
 stat tiles · the navy deliverables list (its service list) · two showcase
 cards (its captioned photo cards) · the step notes on their dashed path · the
-pricing · the founders · the buying questions · the close on a sky.
+pricing · the buying questions · the close on a sky.
+- **The pricing leads with the audit and shows Ongoing GEO as one range**
+  (Josh, 2026-11-30: "indicating that there are other services ranging from
+  x to y", then "yeah just the GEO plans"). The navy card is the audit; the
+  grey card is Ongoing GEO, `PRICING.geo` ("$597–$2,497", a month: Essential
+  to Authority) from `GEO_PLANS_FROM_USD` / `_TO_USD` in lib/site.ts, with
+  the plans' one-time onboarding fee stated in its small print. Never a list
+  of the plans on the home or /pricing; the ends move with the price list
+  (launch-checklist §2), in lib/site.ts only.
+- **No founders' section on the home** (removed 2026-11-30, Josh). The
+  founders are on /about.
 - **Heads on the light sections share one split** (`HEAD_SPLIT_ROW` in
   app/page.tsx: heading left, lede right, bottom-aligned), so the headings line
   up down the page. The problem and the steps centre theirs, as the reference

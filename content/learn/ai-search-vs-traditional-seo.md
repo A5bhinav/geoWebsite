@@ -9,7 +9,7 @@ The core change: the answer replaced the list. Traditional search gave your cust
 
 ## Is SEO dead, then?
 
-No. Most of what made sites rank still feeds the engines: crawlable pages, real content, consistent business information, presence on trusted sources. What died is the measurement model. A rank is a stable position on a page. An AI answer is a sample from a distribution. And this isn't fringe behavior: [Whitespark's 2025 study](https://whitespark.ca/blog/case-study-the-prevalence-of-ai-overviews-in-local-search/) found Google shows an AI Overview on 68% of local-business searches and 92% of informational ones.
+No. Most of what made sites rank still feeds the engines: crawlable pages, real content, consistent business information, presence on trusted sources. What died is the measurement model. A rank is a stable position on a page. An AI answer is a sample from a distribution. And it is already common: [Whitespark's 2025 study](https://whitespark.ca/blog/case-study-the-prevalence-of-ai-overviews-in-local-search/) found Google shows an AI Overview on 68% of local-business searches and 92% of informational ones.
 
 ## What matters more in AI search than it did in SEO?
 
@@ -21,4 +21,4 @@ By sampling. [SE Ranking's 2025 test](https://seranking.com/blog/ai-mode-volatil
 
 ## What should a business do differently this year?
 
-Four things, in order. Check that AI crawlers can read your site. Find out which sources your engines cite, and make sure those sources know you. Publish pages that answer your customers' questions in the first sentence. Then measure before and after every change. The businesses that win here treat visibility as something you measure, not something you guess at.
+Four things, in order. Check that AI crawlers can read your site. Find out which sources your engines cite, and make sure those sources know you. Publish pages that answer your customers' questions in the first sentence. Then measure before and after every change. The businesses that win here measure their visibility and act on the numbers.

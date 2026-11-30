@@ -37,11 +37,13 @@ import {
   SAMPLE_SHARE,
   SAMPLE_SOURCES,
 } from "@/lib/sample";
-import { BRAND, CALL_LENGTH, OFFER, PRICING, RETAINER_PRICE_LABEL } from "@/lib/site";
+import { BRAND, CALL_LENGTH, OFFER, PRICING } from "@/lib/site";
 
 const pct = (part: number, whole: number) => Math.round((part / whole) * 100);
 
-const ONGOING_TIER = (() => {
+/* Ongoing GEO, one tier with one range (lib/offers.ts). The home reads it
+   rather than retyping it, so the two pages can never disagree. */
+const GEO_TIER = (() => {
   const tier = SERVICE_TIERS.find((t) => t.name === "Ongoing GEO");
   if (!tier) throw new Error("lib/home.ts: no Ongoing GEO tier in lib/offers.ts");
   return tier;
@@ -167,7 +169,7 @@ export const DELIVERABLES = {
     },
     {
       title: "What the engines said, word for word",
-      body: "Verbatim answers, picked by a fixed rule rather than by hand. You read what your customers read.",
+      body: "Verbatim answers, picked by a fixed rule. You read what your customers read.",
       sample: `${FIRST_EXCERPT.rule}: ${FIRST_EXCERPT.engine}, ${FIRST_EXCERPT.run}`,
     },
     {
@@ -238,13 +240,14 @@ export const STEPS = {
 } as const;
 
 /**
- * Pricing, on the page, not one click away. The audit is the card; the
- * ongoing work is named but not priced, because the retainer's public price is
- * still an open decision (launch-checklist §2).
+ * Pricing, on the page. The audit leads; beside it, the Ongoing GEO plans as
+ * one range (Josh, 2026-11-30: "being able to just sort of preview a price
+ * range of the other things", then "yeah just the GEO plans"), never as a
+ * list of plans.
  */
 export const PRICE = {
-  heading: "One price. No retainer.",
-  body: "Pay once for the audit. The report and the fix list are yours, whether or not you work with us after.",
+  heading: "Start with the audit",
+  body: "Pay once and keep the report and the fix list, whether or not you work with us after.",
   audit: {
     badge: "Start here",
     unit: "one-time",
@@ -259,17 +262,14 @@ export const PRICE = {
       "Ranked fix list and a walkthrough call",
     ],
   },
-  ongoing: {
-    name: "Ongoing GEO",
+  /* The /pricing tier, read rather than retyped. */
+  geo: {
+    name: GEO_TIER.name,
     lead: "After the audit, if you want it",
-    description:
-      "We work the fix list for you, on your site and off it. Then we re-run the audit so you can see what each change did.",
-    price: RETAINER_PRICE_LABEL,
-    /* The /pricing tier's own list, read rather than retyped. */
-    includes: ONGOING_TIER.includes,
-    /* Carried wherever this tier appears until there is a book of clients
-       (website-plan §2, Pricing). */
-    note: "Now booking our first implementation clients",
+    range: GEO_TIER.price,
+    unit: "a month",
+    description: GEO_TIER.description,
+    fineprint: GEO_TIER.fineprint,
   },
   /* The no-rankings line belongs beside the price, where the buying decision
      is made. */
@@ -280,21 +280,8 @@ export const PRICE = {
   },
 } as const;
 
-/**
- * Who you work with: the trust section, in place of testimonials we do not
- * have yet. Since the sky rework it is the reference's pair of captioned
- * cards, one per founder (FounderCards), with each founder's own reason for
- * building this. A photo goes on each card the day one is in public/team/.
- */
-export const TEAM = {
-  heading: "The founders, not an account team",
-  body: "Abhi built the measurement platform. Josh works with every client, from the first call to the walkthrough.",
-  proof: {
-    href: "/our-score/",
-    label: "We ran this audit on our own site",
-    cta: "See our score",
-  },
-} as const;
+/* The founders' section left the home 2026-11-30 (Josh: "remove the existing
+   founders / people section"). The founders stay on /about (FounderCards). */
 
 export const CLOSING = {
   heading: "See what AI tells your customers",
@@ -335,7 +322,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "Is the free check a real report or a teaser?",
     answer:
-      "It is a real, shortened report: verbatim answers, mention rates per engine, the competitors named instead of you, the sources cited, and the crawler-access findings. It is smaller in question count, not redacted.",
+      "It is a real, shortened report: verbatim answers, mention rates per engine, the competitors named in your place, the sources cited, and the crawler-access findings. It runs fewer questions, and nothing in it is held back.",
   },
   {
     question: "What do you need from me to start?",

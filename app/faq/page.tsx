@@ -10,9 +10,9 @@ import { crumb, faq } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "FAQ: what we measure, and what we will not promise",
+  title: "FAQ: how AI visibility measurement works",
   description:
-    "The questions we get about AI visibility measurement, answered directly. Sampled rates, never guaranteed rankings, and what we will not claim.",
+    "The questions we get about AI visibility measurement, answered directly, including why nobody can promise an AI ranking.",
   path: "/faq/",
 });
 

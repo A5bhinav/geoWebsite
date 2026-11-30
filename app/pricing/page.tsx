@@ -9,12 +9,11 @@ import { EYEBROW_GAP, HEAD_SPLIT, SECTION_X } from "@/lib/layout";
 import { crumb, service, type Faq } from "@/lib/schema";
 import { AUDIT_SCHEMA_DESCRIPTION, PRICING_COPY, SERVICE_TIERS } from "@/lib/offers";
 import { pageMeta } from "@/lib/seo";
-import { AUDIT_PRICE_USD, AUDIT_TITLE } from "@/lib/site";
+import { AUDIT_PRICE_USD, AUDIT_TITLE, PRICING } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Pricing: audit and ongoing GEO",
-  description:
-    "Start with a free AI visibility check. The full audit and the ongoing work are priced flat. Reports show sampled rates, never guaranteed rankings.",
+  title: "Pricing: the audit and ongoing GEO",
+  description: `The ${AUDIT_TITLE} is ${PRICING.audit}, one-time. Ongoing GEO runs ${PRICING.geoInWords} a month. Every report shows sampled rates.`,
   path: "/pricing/",
 });
 
@@ -34,7 +33,7 @@ const FAQS: Faq[] = [
   {
     question: "How long until AI answers change?",
     answer:
-      "Weeks to months, and it varies by engine and by fix. We measure the change rather than promise it, which is why the ongoing tier pairs the work with a re-run of the audit.",
+      "Weeks to months, and it varies by engine and by fix. We measure the change, which is why the ongoing tier pairs the work with a re-run of the audit.",
   },
   {
     question: "What do you need from me?",
@@ -118,22 +117,35 @@ export default function Pricing() {
                 >
                   {tier.description}
                 </p>
-                <ul className="mb-[30px] mt-[26px] flex flex-col gap-3">
-                  {tier.includes.map((item) => (
-                    <li
-                      key={item}
-                      className={`grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5 text-[clamp(15px,1.042vw,19px)] leading-[1.55] ${
-                        dark ? "text-white" : "text-ink"
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`mt-[0.5em] h-1.5 w-1.5 rounded-full ${dark ? "bg-sky" : "bg-cobalt"}`}
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                {/* Ongoing GEO has no list on purpose: its plans are one
+                    range, never a menu (Josh, 2026-11-30). */}
+                {tier.includes.length > 0 && (
+                  <ul className="mb-[30px] mt-[26px] flex flex-col gap-3">
+                    {tier.includes.map((item) => (
+                      <li
+                        key={item}
+                        className={`grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5 text-[clamp(15px,1.042vw,19px)] leading-[1.55] ${
+                          dark ? "text-white" : "text-ink"
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`mt-[0.5em] h-1.5 w-1.5 rounded-full ${dark ? "bg-sky" : "bg-cobalt"}`}
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {tier.fineprint && (
+                  <p
+                    className={`mb-[30px] mt-6 border-t pt-5 text-[14px] leading-[1.6] ${
+                      dark ? "border-white/[0.14] text-white/70" : "border-line-dark text-ink-faint"
+                    }`}
+                  >
+                    {tier.fineprint}
+                  </p>
+                )}
                 <ActionLink
                   href={tier.cta.href}
                   className={`btn mt-auto w-full py-[14px] text-[15px] ${

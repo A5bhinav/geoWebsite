@@ -70,7 +70,7 @@ export const PAGES: PageSpec[] = [
     path: "/how-it-works/",
     mustContain: [
       "One system, running on", // the Sable hero (2026-09-14)
-      "Five runs, not one screenshot",
+      "Why every question runs five times",
       /* A stage that is not the default tab: it is hidden until chosen, so
          this proves every stage's copy ships in the raw HTML, not just the
          one on show. */

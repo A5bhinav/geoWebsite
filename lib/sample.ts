@@ -86,7 +86,7 @@ export const SAMPLE_RANKING: readonly SampleRank[] = [
   { name: SAMPLE_CLIENT, hits: 5, you: true },
 ];
 
-export const SAMPLE_LABEL = "Illustrative example, not a real client";
+export const SAMPLE_LABEL = "Illustrative example with a fictional client";
 
 /* ---- The /how-it-works console's stage cards (Josh, 2026-09-14) ----------
    Each stage of the console shows its own artifact (components/ConsoleCards).
@@ -345,7 +345,7 @@ export const SAMPLE_METHOD = [
   },
   {
     term: "Severity",
-    value: "By consequence to a buyer, not by how often the statement occurred.",
+    value: "Ranked by what the error would cost a buyer who believed it.",
   },
   {
     term: "Example selection",

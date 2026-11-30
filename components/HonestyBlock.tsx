@@ -25,7 +25,7 @@ export default function HonestyBlock({ withLabel = true }: { withLabel?: boolean
         </p>
         <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] font-medium text-ink-faint">
           <Chip tone="outline">No guarantees</Chip>
-          Sampled rates. No theater.
+          Sampled rates with named sources.
         </p>
       </div>
     </aside>

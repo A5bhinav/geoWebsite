@@ -35,7 +35,7 @@ const RESULTS = [
     // that allows only training crawlers reads as a pass and is not one.
     check: `All ${AI_BOTS.length} AI crawlers we track fetch real pages (no challenge walls)`,
     status: "Pass",
-    note: "robots.txt names the live-answer fetchers too, not just the training crawlers. Vercel challenge mode off.",
+    note: "robots.txt names the live-answer fetchers as well as the training crawlers. Vercel challenge mode off.",
   },
   {
     category: "Cat 2: Rendering",
