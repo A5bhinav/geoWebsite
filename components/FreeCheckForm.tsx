@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SAMPLE_CLIENT } from "@/lib/sample";
-import { FORM_ENDPOINT, OFFER, SUPABASE_PUBLISHABLE_KEY } from "@/lib/site";
+import { EMAIL, FORM_ENDPOINT, OFFER, SUPABASE_PUBLISHABLE_KEY } from "@/lib/site";
 
 /**
  * The ONE interactive island besides the nav toggle (scaffold §1 rule).
@@ -32,7 +32,7 @@ const INPUT_CLASS =
 /* Mono tracked labels, as the Sable design sets its form (the About booking
    card in mockup/sable-site.dc.html). ink-faint on white is 5.2:1. */
 const LABEL_CLASS =
-  "block font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-faint";
+  "block text-[13.5px] font-semibold text-ink";
 
 type Lead = Record<string, FormDataEntryValue | null>;
 
@@ -100,7 +100,6 @@ export default function FreeCheckForm() {
     form.delete("company_website");
 
     const data: Lead = Object.fromEntries(form.entries());
-    // Invisible attribution (leads-table.sql): campaign code + referrer.
     data.source = new URLSearchParams(window.location.search).get("src");
     data.referrer = document.referrer || null;
 
@@ -183,7 +182,7 @@ export default function FreeCheckForm() {
               <button
                 type="submit"
                 disabled={phoneStatus === "sending"}
-                className="btn btn-navy shrink-0 px-4 py-2 text-xs disabled:opacity-60"
+                className="btn btn-ink shrink-0 px-4 py-2 text-[13px] disabled:opacity-60"
               >
                 {phoneStatus === "sending" ? "…" : "Add"}
               </button>
@@ -196,7 +195,6 @@ export default function FreeCheckForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" data-testid="free-check-form">
-      {/* Honeypot — visually hidden, excluded from a11y tree and tab order */}
       <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
         <label htmlFor="company_website">Company website</label>
         <input
@@ -256,7 +254,7 @@ export default function FreeCheckForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="btn btn-mono btn-cobalt w-full px-4 py-[15px] text-[12px] disabled:opacity-60 sm:px-6"
+        className="btn btn-ink w-full px-4 py-[15px] text-[15.5px] disabled:opacity-60 sm:px-6"
       >
         {status === "submitting" ? "Submitting…" : `Run my ${OFFER}`}
       </button>
@@ -274,8 +272,11 @@ export default function FreeCheckForm() {
 
       {status === "error" && (
         <p role="alert" className="text-sm font-medium text-ink">
-          That didn&rsquo;t send. Email us instead and we&rsquo;ll run your
-          check.
+          That didn&rsquo;t send. Email{" "}
+          <a href={`mailto:${EMAIL}`} className="underline underline-offset-2 hover:text-accent">
+            {EMAIL}
+          </a>{" "}
+          and we&rsquo;ll run your check.
         </p>
       )}
     </form>

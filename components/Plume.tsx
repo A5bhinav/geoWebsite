@@ -26,15 +26,12 @@ import { BRAND } from "@/lib/site";
  * aria-hidden and contributes no accessible text.
  */
 
-type Tone = "light" | "dark" | "header" | "mono";
+type Tone = "light" | "dark" | "mono";
 
 /** Tallest-last, so slicing off the faint end is a single `.slice()`. */
 const TONES: Record<Tone, readonly [string, string, string]> = {
   light: ["rgba(14,35,64,0.32)", "rgba(14,35,64,0.6)", "var(--color-sky)"],
   dark: ["rgba(255,255,255,0.42)", "rgba(255,255,255,0.78)", "var(--color-sky)"],
-  // Follows the header's dress, which the page underneath decides
-  // (globals.css, `.site-header`).
-  header: ["var(--plume-1)", "var(--plume-2)", "var(--plume-3)"],
   // Single-colour lockup (brand sheet §02) — inherits from the parent.
   mono: ["currentColor", "currentColor", "currentColor"],
 };
@@ -82,10 +79,10 @@ export default function Plume({
 /**
  * The lockup: mark, then the wordmark in Libre Franklin 500.
  *
- * The optional `subline` is the tracked "AI SEO" label (Josh, 2026-08-02). The
- * header sets it on the wordmark's baseline (`layout="row"`); the footer
- * stacks it underneath in mono (`layout="stack"`), which is how the design
- * draws the two.
+ * The optional `subline` is the tracked "AI SEO" label (Josh, 2026-08-02), set
+ * on the wordmark's baseline (`layout="row"`) or under it (`layout="stack"`).
+ * It is part of the mark, so it keeps the brand's tracked capitals even though
+ * the site's labels are sentence case (CLAUDE.md, "Design system").
  *
  * The wordmark renders BRAND from lib/site.ts, never a literal, so the launch
  * rename stays a one-file change.
@@ -114,15 +111,17 @@ export function Lockup({
         className={stacked ? "flex flex-col" : "flex items-baseline"}
         style={{ gap: stacked ? "5px" : "9px" }}
       >
+        {/* Libre Franklin, the lockup's own face (brand sheet §07), whatever
+            the page around it is set in. */}
         <span
-          className="font-medium leading-none"
+          className="font-brand font-medium leading-none"
           style={{ fontSize: `${size}px`, letterSpacing: "-0.02em" }}
         >
           {BRAND}
         </span>
         {subline ? (
           <span
-            className={`uppercase leading-none ${stacked ? "font-mono" : "font-medium"}`}
+            className="font-brand font-medium uppercase leading-none"
             style={{
               fontSize: `${Math.max(9, size * 0.45)}px`,
               letterSpacing: "0.3em",

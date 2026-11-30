@@ -1,9 +1,12 @@
 # geoWebsite — root guide
 
-Marketing website for the GEO measurement service ([Brand], name TBD). Goal:
-communicate what we do, then move visitors to `/free-check` (primary CTA — feeds
-the teaser pipeline in `geoPromptRunner`) or `/contact`. Founders: Abhi
-(technical), Josh (sales/clients).
+Marketing website for the GEO measurement service (Sable). Goal: get visitors
+to **pay for the Full AI Visibility Audit or book a call** (conversion
+redesign, 2026-11-29, Josh). Both buttons read their destinations from
+`AUDIT_HREF` / `CALL_HREF` in `lib/site.ts`, which fall back to /contact until a
+Stripe Payment Link and a booking page exist. `/free-check` (feeds the teaser
+pipeline in `geoPromptRunner`) is now the quiet fallback, not the primary CTA.
+Founders: Abhi (technical), Josh (sales/clients).
 
 **Before non-trivial work, read `website-plan.md`** (sitemap + approved copy +
 decisions) **and `scaffold.md`** (structure, component inventory, GEO wiring,
@@ -13,12 +16,24 @@ contradicts them — change the doc first, then the code.
 ## Stack & commands
 
 Next.js (App Router) + TypeScript + Tailwind, **static export** (`output:
-'export'`), deployed on Vercel. **Design reference: `mockup/sable-site.dc.html`
-(the "Sable" system, imported from Claude Design 2026-09-14 — read it before
-styling anything).** It is a Design Components file: the markup and the data
-behind every section read as source, but it needs the Claude Design runtime to
-render, so treat it as the spec rather than a page to open. Its Google Fonts
-`<link>` is fine because it is a local reference and never ships.
+'export'`), deployed on Vercel. **Design reference since 2026-11-30: a light fintech
+landing page Josh supplied as screenshots** (Josh: "Overhaul the current
+design, imitating the site of the screenshots attached and when rebuilding use
+the principles you just established"), the same morning he called the Giga
+rework (2026-11-29, giga.ai) "very boring and definitely vibe coded".
+**Spacing and scroll motion stay withdaydream.com's** (2026-11-29): the scaled
+column, Daydream's section rhythm, the pinned fold and no fade-ins. **The
+principles from the 2026-11-30 audit of AI-default tells bind every change.**
+The system that came out of all three is written down in "Design system"
+below; read that before styling anything. We imitate the reference's
+composition, type and rhythm, never its brand: none of its copy, name, marks,
+photographs or logos. `mockup/sable-site.dc.html` (the "Sable"
+system, imported from Claude Design 2026-09-14) still documents the parts the
+rework kept: the /how-it-works console, the artifact cards and the report
+sections. It is a Design Components file: the markup and the data behind every
+section read as source, but it needs the Claude Design runtime to render, so
+treat it as the spec rather than a page to open. Its Google Fonts `<link>` is
+fine because it is a local reference and never ships.
 `mockup/sable-brand-sheet.html` (the "Berkeley" system, 2026-08-02) stays
 canonical for the mark only: plume geometry, the reduction rule and the lockup
 (§01–§03, §07). Its type and palette are superseded. `mockup/weir-style.html`
@@ -29,7 +44,7 @@ against. The IBM Plex mockups before that were deleted 2026-07-25; `git show
 ```bash
 npm run dev              # local dev
 npm run build            # static export → out/ + harden-export.mjs — warning-free
-npm test                 # geo + funnel + visual + security — gate for every change
+npm test                 # geo + funnel + visual + security + motion — gate for every change
 npm run lint             # eslint
 npm run verify:leads     # PRE-DEPLOY: live check that /free-check still accepts a lead
 npm run canary:leads     # the hourly probe, by hand (CANARY_TARGET=<url> for a preview)
@@ -45,8 +60,9 @@ not deployable without it (no meta CSP, no /.well-known/security.txt).
 
 `npm test` runs three projects: **chromium, webkit (Desktop Safari) and
 mobile-safari (iPhone)**. WebKit is not optional here: `Header` is
-`position: fixed` with a `backdrop-filter` on every page, and its dress is
-picked with `:has()`, all of which Safari handles differently. `visual.spec.ts`
+`position: fixed` pills on every page, the home fold pins with `position:
+sticky`, and the /how-it-works console runs on `:has()`, all of which Safari
+handles differently. `visual.spec.ts`
 writes chromium shots to `tests/screenshots/` (the design-critique loop) and
 WebKit shots to `tests/screenshots/webkit/`; diff the pair when touching
 anything fixed-position. Browsers install with
@@ -70,13 +86,17 @@ that fails its own audit.
 ## Layout
 
 `app/` (one folder per route — see scaffold.md §2 for the full tree) ·
-`components/` (Header, Footer, Cta, ClosingCta, Beams, Eyebrow, StatTile,
-CapabilityRow, FindingsPanel, StageTabs, HonestyBlock, FaqSection,
-ReportPreview, FreeCheckForm) · `lib/` (`site.ts` brand/NAP/pricing constants,
-`home.ts` home copy, `offers.ts` tiers, `sample.ts` illustrative data,
+`components/` (Header, Footer, Cta, ActionPair, ActionLink, Scenery,
+ProductWindow, RunStrip, CoverageGrid, QuestionBubbles, StepNotes, ReportPanels,
+ShowcaseCard, FounderCards, Icon, Eyebrow, StatTile, FindingsPanel, StageTabs,
+HonestyBlock, FaqSection, ReportPreview, FreeCheckForm, and the render-nothing
+islands FoldPin, BarFill, StageAutoplay)
+· `lib/`
+(`site.ts` brand/NAP/pricing constants, `home.ts` home copy, `offers.ts`
+tiers, `sample.ts` illustrative data, `scenery.ts` the generated skies,
 `schema.ts` JSON-LD builders, `stats.ts` cited statistics) · `content/learn/`
 (articles as markdown) · `tests/` (geo.spec.ts, funnel.spec.ts,
-visual.spec.ts, security.spec.ts) · `public/`.
+visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
 
 ## Hard invariants
 
@@ -111,16 +131,23 @@ visual.spec.ts, security.spec.ts) · `public/`.
   follows website-plan.md or gets Josh's sign-off first.
 - **Voice: plain and short (locked 2026-07-25, website-plan §6).** No em dashes
   in any visible copy, including metadata titles and card headers — use a
-  period, comma, colon, or `·`. En dashes stay for ranges ("1–2 business days",
+  period, comma or colon. `·` is for `<title>` separators only ("How it works
+  · Sable"): in visible copy a `·` meta string is a template tell (the
+  2026-11-30 audit, "Design system"). En dashes stay for ranges ("1–2 business days",
   "Cat 1–6"). Two clauses per sentence max; prefer two sentences to one long
   one. No filler intensifiers ("actually", "exactly") or "real X, real Y, real
   Z" triads. `npm run build && grep -r "—" out/` must return nothing.
 - **Every stat lives in `lib/stats.ts`** with text + source + URL. No unsourced
   numbers anywhere on the site.
-- **The home hero's domain field is a plain GET form**, not an island: it
-  navigates to `/free-check/?site=…` and the real form prefills from the param
-  after mount. Keep it that way. Turning the fold's primary action into client
-  JavaScript would put the site's main call to action behind hydration.
+- **The conversion buttons are links, never islands.** "Get your audit" and
+  "Book a call" (`ActionPair`, the header pair) are plain navigations to
+  `AUDIT_HREF` / `CALL_HREF`, so the sale works with JavaScript off and needs no
+  CSP change: a Stripe Payment Link or a Cal.com page is a navigation, not a
+  fetch. An EMBEDDED checkout or scheduler would need `frame-src` /
+  `script-src` in vercel.json first. The fold took a domain through a plain GET
+  form to `/free-check/?site=…` until 2026-11-29; the free-check form still
+  prefills from `?site=`, and if a domain field ever returns to the fold it
+  stays a GET form, not client JavaScript.
 - **Forms:** `/free-check` submissions go to the manual-queue backend (Supabase
   insert-only `leads` table — see scaffold.md §6). No client-side secrets; the
   anon key + RLS insert-only policy is the only browser-facing credential.
@@ -196,16 +223,21 @@ visual.spec.ts, security.spec.ts) · `public/`.
   changes the shape, add it deliberately; never widen the pattern to "any".
 - **Brand images are generated, not hand-drawn.** `app/opengraph-image.png`,
   `app/icon.png` and `app/favicon.ico` come from
-  `scripts/make-brand-assets.py`, which reads `BRAND` and `OFFER_TITLE` from
-  `lib/site.ts`, the hero headline from `lib/home.ts`, and pulls both families
-  out of the woff2 `next/font` already downloaded into `out/` (weight 400
-  exists in Libre Franklin, its italic and JetBrains Mono, so `face()` matches
-  on family + weight + style — matching weight alone returns whichever
-  `@font-face` the CSS concatenation happened to put first).
-  **Re-run it when the brand name, the hero headline or the palette moves**,
-  or every link shared anywhere keeps the old card. Last regenerated
-  2026-09-14 for the Sable system. It needs a venv with Pillow, fontTools and
-  brotli; the system Python has none of them.
+  `scripts/make-brand-assets.py`, which reads `BRAND` and `AUDIT_TITLE` from
+  `lib/site.ts`, the hero headline from `lib/home.ts`, and pulls Manrope and
+  Libre Franklin out of the woff2 `next/font` already downloaded into `out/`
+  (`face()` matches on family + weight + style, since matching weight alone
+  returns whichever `@font-face` the CSS concatenation happened to put first;
+  both may ship as one variable face with a weight range, which `face()`
+  matches by range, and the script pins the weight axis, because a variable
+  face's default instance is its thinnest).
+  **Re-run it when the brand name, the hero headline, a scene or the palette
+  moves**, or every link shared anywhere keeps the old card. Last regenerated
+  2026-11-30 for the sky rework: the card is a still of the new fold, the
+  headline in Manrope on white over `out/scenery/cloud.svg`, which it
+  rasterises with the Playwright Chromium the test suite installs (Pillow
+  cannot draw the sky's SVG blur and gradients). It needs a venv with Pillow, fontTools and brotli;
+  the system Python has none of them.
   Next emits the `og:image`, `twitter:image` and icon
   tags from the file names alone, so nothing else needs editing. It is NOT in
   `npm run build` on purpose: Vercel's build image has no guaranteed Python,
@@ -231,14 +263,70 @@ visual.spec.ts, security.spec.ts) · `public/`.
   option. If a feature seems to need a heavy dependency, it's probably the
   wrong feature.
 
-## Design system (locked 2026-09-14 — the "Sable" system; canonical: `mockup/sable-site.dc.html`)
+## Design system (the sky rework of Sable, 2026-11-30)
 
-Replaces the "Berkeley" system (locked 2026-08-02,
-`mockup/sable-brand-sheet.html`), which set Cormorant display type over warm
-paper, rationed Sky to navy bands and carried the long-form home. Before that,
-the "weir" system (`mockup/weir-style.html`). What each page kept, what was
-softened and what was held back from the design are product decisions, recorded
-in website-plan.md §6.
+Josh, 2026-11-30, the morning after the Giga rework: "The current site feels
+very boring and definitely vibe coded". After an audit of what makes a page
+read as generated (the principles below), he asked: "Overhaul the current
+design, imitating the site of the screenshots attached and when rebuilding use
+the principles you just established", with four screenshots of a light
+fintech landing page (a fictional "Ledger & Co." template). So the site now
+wears that page's look: the whole page in a white rounded frame on a pale sky,
+a floating pill nav, a centred hero over a sky panel with the product rising
+out of it, grey tiles, captioned cards, a navy list panel and tilted sticky
+notes on a dashed path. It keeps the Sable name, the plume mark, Sky, the copy
+and every rule below that is not a colour or a font. It replaces the Giga
+rework (2026-11-29: dark bands over generated landscapes, Newsreader, mono
+eyebrows behind a dot), which is in git at the commit before this one. Before
+that came the 2026-09-14 "Sable" look, the "Berkeley" system and the "weir"
+system. What each page shows is a product decision, recorded in
+website-plan.md §2 and §6.
+
+**Spacing and the pinned fold still follow withdaydream.com** (2026-11-29,
+Josh: "see how they do spacing and scroll animations ... and then
+implement"): the scaled column, the section rhythm, the fold pinned by its
+foot under one sheet, and no fade-ins. The Daydream stacking steps left with
+the sky rework, because the reference sets its steps as sticky notes.
+
+**The principles (the 2026-11-30 audit). They bind every change.** The audit
+measured the Giga rework against the 2026 AI-default looks, which Anthropic's
+own frontend-design guidance lists and the design press calls "the Claude
+look". It matched them almost item for item, and nothing on it was real. So:
+- **Never ship the defaults.** No warm cream ground under a serif display;
+  no near-black page with one bright accent; no tracked all-caps mono label
+  over every heading; no `·` meta strings in visible copy; no arrow appended
+  to a button or link label; no single phrase of a headline in another colour;
+  no frosted glass; no gradient haze as decoration; no giant faint wordmark;
+  no icon over every feature; no numbers on content that is not a sequence.
+  Before shipping a section, count them from the computed styles (mono plus
+  uppercase, `·`, `→`, `backdrop-filter`, a coloured `<span>` in an `h1` or
+  `h2`).
+- **Mono means a machine produced it**: rates, run counts, query strings,
+  crawler tokens, report headers. Never a marketing label, a source, a button
+  or fine print.
+- **A label goes over a heading only when it says something the heading does
+  not**: the page's name over an inner page's headline, the terms over the
+  home's. Never a restatement (no "Pricing" over "One price").
+- **Every slot carries something true of ours.** No placeholder may render
+  (`[$X]`, `[agency]`, "Pending first deploy"). No generated picture may claim
+  to be a place or a person, and no stock face ships. Where the reference has
+  a photograph or a logo we lack, the slot holds our own material instead.
+- **Own the device.** The five-run marker (`RunStrip`: five plume-shaped
+  marks, filled where the business was named) is the product's unit, K=5,
+  and the site's recurring graphic. The plume's square heel is the shape of
+  everything that speaks.
+- **Copy:** the voice rules in "Hard invariants" hold, plus few "X, not Y"
+  sentences. Nine shipped on 2026-11-30; trimming them waits on Josh's
+  sign-off (website-plan §6). Keep one only where the contrast is the point
+  ("The founders, not an account team").
+
+**Imitate the design, never the brand.** No copy, name, marks, photographs
+or logos from the reference, and nothing that could read as its brand. Where
+it shows something we do not have, the slot carries something true of ours:
+the five engines and the crawlers behind them for its client logos, the
+questions customers ask AI for its portraits, a full five-run strip and the
+method for its star rating, pages of the report for its photographs, and the
+founders' own reasons for its people.
 
 **The mark** (`components/Plume.tsx`, geometry from brand sheet §01). Three
 rising plumes. Each is a teardrop — `border-radius: 60% 60% 60% 0`, three
@@ -247,116 +335,164 @@ Every dimension derives from one unit `u`: heights `1.7u · 2.3u · 2.9u`, gap
 `0.3u`. `Plume` takes `u` and nothing else, because brand sheet §07 forbids
 stretching, squashing and re-proportioning. **§03 reduction rule:** under 20px
 tall the mark drops to two plumes, under 16px to one; `Plume` applies it
-itself, so callers just pass a smaller `u`. Colour follows the Sable design:
-the two short plumes are the ground's ink at two strengths and the tallest is
-Sky, on dark and on light alike (`tone`: `light` | `dark` | `header` | `mono`;
-`header` reads CSS variables, so the mark follows the header's dress).
-`Lockup` = mark + wordmark in Libre Franklin 500 + optional tracked subline.
-`layout="row"` sets the subline on the wordmark's baseline (header);
-`layout="stack"` stacks it in mono (footer). The wordmark renders `BRAND` from
-`lib/site.ts`, never a literal. **The header lockup carries the "AI SEO"
-subline** (Josh, 2026-08-02).
+itself, so callers just pass a smaller `u`. The two short plumes are the
+ground's ink at two strengths and the tallest is Sky, on light and on dark
+alike (`tone`: `light` | `dark` | `mono`). `Lockup` = mark + wordmark in
+Libre Franklin 500 (`font-brand`, whatever the page is set in) + optional
+tracked subline, on the wordmark's baseline (`layout="row"`) or under it
+(`layout="stack"`). The wordmark renders `BRAND` from `lib/site.ts`, never a
+literal. **The header lockup carries the "AI SEO" subline** (Josh,
+2026-08-02); its tracked capitals are part of the mark, the one place the site
+sets capitals.
 
-**Typography.** Two families. **Libre Franklin** carries everything a person
-reads: headings at 600 with tight negative tracking via `.display`, body at
-400, and the one light hero headline at 300 via `.display-light`. **JetBrains
-Mono** carries eyebrows, labels, sources, data cells and the compact buttons,
-uppercase with wide tracking (.1–.16em). Both via `next/font/google`
-(self-hosted at build; never a fonts CDN `<link>` — it would break the static
-export). Nothing is heavier than 600.
+**Typography.** Three families, all via `next/font/google` (self-hosted at
+build; never a fonts CDN `<link>`, which would break the static export).
+**Manrope** carries everything a person reads, headlines to footnotes, loaded
+as the variable font: `.display` sets it at 460 and tracks it to -0.035em, and
+`.display-light` (380, -0.042em) is the hero's headline and the price.
+**Libre Franklin** is the wordmark and nothing else (the lockup is canonical,
+brand sheet §07). **JetBrains Mono** is machine output only (the principles).
+Labels are sentence case in Manrope semibold. Nothing is heavier than
+Manrope's 650.
 - `.display` in globals.css is **deliberately unlayered**, so it beats the
   `font-bold` and `tracking-*` utilities on headings across the site without
-  touching any of them. `.display-light` comes after it and wins when both are
-  set.
+  touching any of them. `.display-light` comes after it and wins when both
+  are set.
 
-**Tokens** (`app/globals.css` `@theme`). One navy hue over a cool grey ground.
-ink `#0e2340` (headings, fills) · accent `#12325c` (links) · ink-soft `#3c4c66`
-(body) · ink-faint `#5e6e88` (labels, meta, sources) · ink-dim `#8c9bb5`
-(**non-text only**) · slate `#4a5b80` (second chart series, the stepped-down
-side of a comparison) · paper `#ffffff` (cards) · paper-dim `#eef1f5` (the
-ground) · inset `#f7f9fc` (rows inside a white panel) · frost `#f4f7fb` /
-frost-dim `#e7ecf4` (light panels on a dark band, and their header strip) ·
-night `#04080f` (dark bands, footer) · sky `#7fa6d9` · cobalt `#2f6fd0` · line
-`#e1e8f2` / line-dark `#d5ddea` · track `#dce4ef` · field `#c9d5e6` (inputs) ·
-the status pairs risk, caution, ok and note (text on its own tint, chips only) ·
-shadows `card`, `float` and `glass`, and no fourth.
-- **The contrast ratios are the invariant, not the hex values.** On the ground,
-  ink-soft is 7.7:1 and ink-faint 4.56:1, which makes ink-faint the floor for
-  any text. The design also set meta text in `#8c9bb5` (2.8:1 on white), so
-  every text use of it moved to ink-faint. Each status pair is at least 5.5:1.
-  Re-measure before changing any of them.
+**Tokens** (`app/globals.css` `@theme`). Navy ink on white inside a sky frame.
+ink `#0d1b2e` (headings, fills: a chosen navy, never a `#111`) · accent
+`#24364f` (hover on ink fills) · ink-soft `#4a5568` (body) · ink-faint
+`#636d80` (labels, meta, sources) · ink-dim `#a3abb8` (**non-text only**) ·
+slate `#4a5b80` (second chart series, the stepped-down side of a comparison)
+· paper `#ffffff` (the page) · paper-dim `#f3f5f8` (tiles and cards: a cool
+grey, never cream) · inset `#f7f9fb` · frost / frost-dim (light panels on
+navy) · night `#0b1628` (the navy panels, the product's sidebar, the console)
+· night-raised `#13223a` · frame `#d5e6f5` (the sky around the page) · the
+note pastels paper-sky, paper-lilac, paper-peach and paper-mint (fills only)
+· sky `#7fa6d9` · sky-soft · sky-pale `#e4f0fb` · cobalt `#2f6fd0` · line /
+line-dark · track · field · the status pairs risk, caution, ok and note (text
+on its own tint, chips only) · shadows `card`, `float` and `pill`, and no
+fourth.
+- **The contrast ratios are the invariant, not the hex values.** On white,
+  ink-soft is 7.5:1 and ink-faint 5.2:1. On paper-dim, the harder light
+  surface, ink-faint is 4.77:1 and is the floor for any text on light. On the
+  navy panels white at 60% is the floor for small text (4.8:1 at the
+  gradient's lightest corner). Each status pair is at least 5.5:1, and ink-soft
+  on every note pastel is above 5.9:1. Re-measure before changing any of them.
+- **Text on a sky panel is ink, never ink-soft.** The sky's darkest stop,
+  `#9cc9ee` at the top, takes ink at 9.9:1 and ink-soft at only 4.3:1. The
+  skies (lib/scenery.ts) stay at or lighter than that stop wherever copy
+  lands; re-measure from the pixels if a sky or the copy on one moves.
 
-**The two bright notes, and neither crosses over.** **Sky is the bright note on
-dark:** eyebrows, the headline accent, and the fill of the primary button on a
-dark band (`.btn-sky`). **Cobalt is the bright note on light:** the headline
-accent, bars, list dots and the compact form button (`.btn-cobalt`). Cobalt is
-4.9:1 on white but 4.3:1 on the ground, so on the ground it is large text or a
-mark only; that is why the /sample-report numerals are accent, not cobalt. The
-Berkeley "Sky once per navy band" rule went with that system.
+**The bright notes.** **Sky** is the brand's own (the plume's tallest): the
+sky panels, the run marks and checks on navy, the selection. **Cobalt** is
+the bright note on white: the run marks and bars on light, a link in long
+copy. Cobalt is 4.9:1 on white but 4.4:1 on paper-dim, so on a tile it is a
+mark or large text only. The PRIMARY BUTTON is neither: it is ink on light and
+white on navy (`.btn-ink`, `.btn-white`), the reference's dark button.
 
-**Ground and bands.** The ground is flat `paper-dim`; white sections and white
-cards step up from it. The dark device is a full-bleed `night` band. A band that
-opens a page, or carries the home's steps or its close, sits on the light beams
-(`Beams`: `hero` | `band` | `page`): stacked CSS gradients cut with
-`clip-path`, decorative, `aria-hidden`, and faded so copy always sits on
-near-black. Dark on the home: the fold, How it works, What you get, the closing
-band. Dark heroes elsewhere: /how-it-works and /about. **A page whose first
-section is dark marks that section `data-hero="dark"`.** That one attribute
-dresses the header light-on-dark and lets the hero run up behind it
-(`body:has(...)` in globals.css). Forget it and the page gets a light header
-over a dark hero.
+**The frame, the grounds and the sheet.** The whole page is one white sheet
+(`.site-frame`: rounded, `overflow: clip`) inset `--frame` from the window on
+the pale sky: the reference's signature. Inside it, four grounds and no
+fifth: white (the page), paper-dim tiles and cards, **sky panels** and **navy
+panels**. A sky panel (`.sky-panel` plus a generated sky laid by `Scenery`)
+holds a product artifact: the hero's product window, the showcase cards, the
+closing band and the /how-it-works console. A navy panel (`.navy-panel`) is
+the reference's dark list: the deliverables, and the audit's price card. The
+skies come from `lib/scenery.ts` and are served as .svg files by
+`app/scenery/[name]/route.ts`. Each is a gradient, faint streaks and one
+cumulus from a seeded generator: `sky` (the hero, its cloud high so it peeks
+over the window), `cloud` (the close, its cloud behind the ask) and `haze`
+(the showcase cards). A sky depicts no place and carries no words; it is a
+CSS background, never inline SVG, which would ship every path twice through
+the RSC payload. The four Giga landscapes were removed with the rework, one
+of them because it was captioned "Berkeley, CA" and was not Berkeley. **On
+the home, everything after the fold rides on one sheet** (`.fold-sheet`:
+opaque white, rounded at the top, `overflow: clip` so anything sticky inside
+still pins to the window) that slides up over the pinned fold ("Motion"). A
+new home section goes inside the sheet, or the pinned fold shows through it;
+motion.spec.ts fails on a section outside it. No page has a dark hero any
+more, so `data-hero` and the header's two dresses are gone.
 
-**Header.** Fixed, 72px, translucent with a backdrop blur, in one of two dresses
-chosen by `data-hero` as above. `.site-main` pads every other page by 72px so
-content starts below the bar. The dress is a set of CSS variables (`--hdr-*`,
-`--plume-*`) consumed by `.nav-link`, `.nav-on`, `.nav-cta` and `.nav-panel`, so
-`MobileNav` follows it without knowing the page. **There is no bottom CTA bar**
-any more (removed 2026-09-14): the fixed header's CTA is the ≤1-click route to
-/free-check on every page.
+**Header.** The reference's floating nav: nothing spans the window. Three
+white pills (`.hdr-pill`, shadow `pill`) ride `--frame` + 12px from the top on
+the content's edges: the lockup on the left, the nav dead centre, and the
+actions on the right, "Book a call" as text beside the one filled `.btn-ink`
+"Get your audit". The reference centres its logo with its nav and carries no
+action; ours keeps the lockup and the sale in the bar, so the three spread to
+the edges. One dress on every page: each pill is white, so it reads over
+white, sky and navy alike, and no page has to tell the header what is under
+it. The bar itself lets clicks through (`pointer-events: none`); only the
+pills take them. `.site-main` pads 84px to clear it. Below 1024px: the
+lockup, the button and a round menu button (`.nav-cta`), with "Book a call"
+moved into the MobileNav card (`.nav-panel`). The current page's link is
+filled grey (`.nav-on`, set by NavHighlighter). There is no bottom CTA bar
+(removed 2026-09-14).
 
-**Shapes and buttons.** Radii: 10px inputs and compact buttons, 11px buttons,
-12–14px tiles and tier cards, 16px panels and artifact cards, 18px the console,
-22px panel wells, 30px the shift chart card, 999px pills. **Buttons are `.btn`
-plus one tone:** `.btn-navy` (primary on light), `.btn-sky` (primary on dark),
-`.btn-cobalt`, `.btn-white` (on a navy card), `.btn-ghost` (secondary on dark),
-`.btn-outline` (secondary on light), with `.btn-mono` as the compact modifier.
-Radius, weight and tracking live in globals.css and are unlayered, so a
-`rounded-*` or `tracking-*` utility at the call site loses silently; padding and
-font size stay at the call site. The header CTA is its own outline pill
-(`.nav-cta`).
+**Footer.** A paper-dim card inside the frame: the lockup and one line, NAP
+and the inbox, the links in three columns, then the rights line and both
+founders' LinkedIns. The columns are built from `ALL_PAGES`, and the build
+fails if a page in `ALL_PAGES` lands in no column: every page stays one link
+from every other (website-plan §1). The Giga rework's pastel haze and giant
+faint wordmark were removed: both were on the audit's list.
 
-**Motion** (revised 2026-09-14, Josh: "make it feel more premium"). All CSS
-(one island only moves the console's stage on), no library, reduced-motion
-safe, and none of it ever keeps a word out of the raw HTML. Five kinds, and a
-sixth needs a reason, not a preference:
-- **Reveal** (`data-reveal`, toggled once by `ScrollReveal`): fade, rise and
-  de-blur on a long expo ease. Variants: `fade`, `scale`, `left` / `right`
-  (sideways from md up only, so a phone never widens mid-animation), `stagger`
-  (the children cascade 70ms apart; short lists only, while long lists such as
-  an FAQ put `data-reveal` on each item) and `draw` (the chart). Rate bars
-  (`.bar-fill`) fill once their panel arrives.
+**Shapes and buttons.** **The plume's heel:** everything that speaks
+(buttons, label capsules, chips, the question bubbles, the note and cursor
+pills, the run marks) has three round corners and one square bottom-left
+corner, the mark's own teardrop. On a button that is `border-radius: 999px
+999px 999px 0`, which the browser scales to a true pill end on three corners
+and a square heel on the fourth at any height (`.heel`, and built into
+`.btn`). Containers stay fully rounded: 16–18px the product panels and tiles,
+22px the stat tiles, 20–34px (clamped) the panels, cards and the frame, 6px
+the sticky notes. **Buttons are `.btn` plus one tone:** `.btn-ink` (primary
+on light), `.btn-white` (primary on navy), `.btn-soft` (secondary on white, a
+grey button), `.btn-outline` (secondary on a sky or a tile, where grey would
+vanish), `.btn-ghost` (secondary on navy), `.btn-sky` and `.btn-cobalt`.
+**No arrow is ever appended to a label**: the shape says "press" and the
+words say what happens. Radius, weight and tracking live in globals.css and
+are unlayered, so a `rounded-*` or `tracking-*` utility at the call site loses
+silently; padding and font size stay at the call site. Every `.btn` carries a
+1px border (transparent on the filled tones), so a filled and an outlined
+button side by side are one height. **The sale is always `ActionPair`**
+("Get your audit" filled, "Book a call" beside it; `tone` light, sky or
+dark): never hand-build the pair at a call site, or a page can drift from the
+destinations in lib/site.ts. The header pair is its own markup.
+
+**Motion** (2026-11-29 after withdaydream.com, trimmed by the sky rework). The
+page moves by structure, never by fading things in. No library, reduced-motion
+safe, and none of it ever keeps a word out of the raw HTML. Six kinds, and a
+seventh needs a reason, not a preference:
+- **The pinned fold** (`position: sticky`, globals.css "The pinned fold"). The
+  home fold pins BY ITS FOOT (the bottom of its sky panel) and the rest of the
+  page rides up over the product window as one opaque sheet. Where it pins is
+  screen height minus fold height, which CSS cannot know, so the
+  behavior-only `FoldPin` island measures it into `--fold-top` and marks the
+  fold `data-pinned`; no script, no pin. It stands down for reduced motion.
+- **Data fills**: rate bars (`.bar-fill`) fill once their panel is in view.
+  The panel carries `data-fill` and the `BarFill` island puts `.is-in` on it
+  once; each row's delay is its inline `--stagger`. **Nothing fades, rises or
+  de-blurs into place**: copy is at full strength the moment it is on screen,
+  and motion.spec.ts fails on any `data-reveal` in the export. The bars' empty
+  state hangs off `html.js-reveal`, a name kept because the inline script that
+  sets it is hash-pinned in harden-export.mjs.
 - **Scroll depth** (scroll-linked, inside `@supports (animation-timeline:
-  view())`): a dark hero's `.beams` sink while its `.hero-copy` lifts away and
-  dims; a dark band's beams drift as it passes; `.depth-in` objects (the shift
-  chart, the capability panels, the console) settle from 94%. **Never put
-  opacity or a filter on an ANCESTOR of a glass card**: it makes that ancestor
-  a backdrop root and the card's blur goes flat. That is why `.hero-copy` goes
-  on the home hero's headline and copy, never on its panel column, and why
-  `LiveAnswer`, `StageTabs` and the home steps' glass cards carry their own
-  reveal (the steps are a stagger's children, and a stagger container never
-  fades). A `.depth-in` element must not use the `scale` reveal variant.
-- **The chart draw** and **the typing loop** in the hero's live customer
-  questions (`LiveAnswer`, the `.prompt-*` rules, cut for six questions; it
-  throws at build time if the count changes).
-- **The header fill** over a dark hero.
+  view())`): the pinned fold's copy (`.hero-copy`) lifts away and dims while
+  the sheet covers it, timed by the sheet's own view timeline (hoisted to
+  `.site-main` with `timeline-scope`), and `.depth-in` objects (the console)
+  settle from 94%. View timelines here set `view-timeline-inset: 0`: the
+  default takes the page's 96px scroll-padding.
+- **The accordion icons**: the FAQ's plus turns to a cross as a `<details>`
+  opens. The browser does the opening; CSS only turns the icon.
+- **The step notes straighten when pointed at** (`.step-note:hover`): motion
+  that answers the hand, and only that.
 - **The console's stage bar** on /how-it-works: the checked tab's bar fills and
   hands on to the next stage, and the panels crossfade. The timing is CSS; the
   one script is the behavior-only `StageAutoplay` island that moves the radio
   on ("Interactive without JavaScript" below).
-Everything animates opacity, translate, scale or filter, never a layout
-property, using the individual `translate` / `scale` properties so scroll depth
-and reveal compose. Nothing pins, hijacks or smooths the scroll. Put a reveal
-on a wrapper, never on a `.btn`, whose hover transition it would replace.
+Everything animates opacity, translate, scale or rotate, never a layout
+property, using the individual `translate` / `scale` / `rotate` properties so
+they compose. The only pin is the fold; nothing snaps, hijacks or smooths the
+scroll.
 
 **Interactive without JavaScript.** The /how-it-works console (`StageTabs`) is
 four visually hidden radio inputs and `:has()` selectors: every stage's copy is
@@ -365,7 +501,7 @@ script to work. The first panel shows by default, so a browser without `:has()`
 still shows stage one. The selectors are written for four stages, and
 `StageTabs` throws at build time if the count changes.
 - **Autoplay is an enhancement on top** (Josh, 2026-09-14). `StageAutoplay` is
-  a behavior-only island like `ScrollReveal` and renders nothing. The checked
+  a behavior-only island like `BarFill` and `FoldPin` and renders nothing. The checked
   tab's bar fills over `--stage-dwell` (6.4s, in `globals.css`), and on
   `animationend` the island checks the next stage, looping. It only ever sets
   `checked`, so the radio group always names the stage on show. The first
@@ -388,42 +524,27 @@ the engines we audit will read it. No charting library. Real `<text>` nodes,
 never paths, so the numbers stay quotable. Measured data is solid; anything
 extrapolated is dashed inside a tinted zone and labelled as a projection.
 Methodology caveats ship next to the chart, not behind a link.
-- **The home shift chart draws readings plus the SOURCE'S OWN projection, and
-  never ours** (stripped 2026-09-17, "strip it down to just the bare
-  minimum"; made starker 2026-09-18, the graph "isn't extreme enough. It
-  should really demonstrate and exaggerate the shift"). It plots the four
-  readings and Forrester's own 2027 point, dashed inside the tinted zone and
-  labelled, because that is the point that takes the agentic line above where
-  the click line ends. **Our own 2028 pair stays out**, flagged `ours` in
-  `lib/stats.ts`, which is the filter the chart applies. A `projected` point
-  without that flag is a source projecting its own data and is citable; one
-  with it is ours and never renders.
-- **Make the reading stark, never the data.** Asked three times over two days
-  to push the shift harder, and every lever spent was presentation: a 40
-  ceiling instead of 70, a cobalt filled area instead of an ink stroke, a
-  heavier stroke on the rising series than the falling one, bigger value
-  labels, and the plot at the box's full height with the one-screen fit paid
-  for out of PADDING. Nothing is re-based, re-indexed, or extended past what a
-  source published, and no value has moved.
-  - **Our own extrapolation may shape the curve and may never be a figure**
-    (Josh, 2026-09-18: "change the data in the graph then ... surely the
-    expectation ... is parabolic to the upside"). The forward curve past
-    Forrester's 2027 is ours. It is drawn dashed, inside the tinted zone, and
-    **carries no number**, which is what keeps every figure on the card
-    attributable to the organisation named beside it. `labelled` in
-    SearchShiftChart enforces that from the `ours` flag. Labelling that
-    endpoint would turn an expectation into a quotable claim, and it is the
-    one edit on this card that must never be made.
+- **The home shift chart was retired 2026-11-29** with the rest of the old
+  home (the conversion redesign, website-plan §6). `SearchShiftChart.tsx` and
+  the full history of its rules are in git at `ca08027`; its series, with their
+  sourcing notes, stay in `lib/stats.ts` (`AGENTIC_SHARE`, `SEARCH_CLICKS`,
+  `AGENTIC_2030`). If it comes back, its rules come back with it, and four of
+  them bind any chart on this site:
+  - **Our own extrapolation may shape a curve and may never be a figure.** A
+    point flagged `ours` in lib/stats.ts is drawn dashed inside the tinted zone
+    and carries no number, so every figure on a card is attributable to the
+    organisation named beside it. A `projected` point without the flag is a
+    source projecting its own data, and is citable.
+  - **Make the reading stark, never the data.** Ceilings, strokes, fills and
+    label sizes are fair game. Re-basing, re-indexing or extending past what a
+    source published is not.
   - **Two levers are off the table, permanently.** A baseline above zero, and
-    moving a measured reading. Both make the line steeper by lying about it,
-    and a chart that overstates its own evidence is the exact failure this
-    company sells an audit of.
+    moving a measured reading. Both make a line steeper by lying about it, and
+    a chart that overstates its own evidence is the exact failure this company
+    sells an audit of.
   - **The caveat outranks the drama.** Forrester's own commentary says most
-    agentic behaviour today is assistive and that hype is running ahead of
-    behaviour (research-validation.md §5). The card says so under the chart. A
-    steeper curve does not license quieting that line, and `AGENTIC_2030` in
-    `lib/stats.ts` records the cited 2030 forecasts for the day someone wants
-    the far end to be evidence rather than expectation.
+    agentic behaviour today is assistive (research-validation.md §5). A steeper
+    curve never licenses quieting the line that says so.
 - **The source links and the caveats are the floor, not part of the strip.**
   On a chart they are the last thing to cut, and the answer is "not these". A
   company that audits other people's evidence does not get to hide the
@@ -441,132 +562,124 @@ Methodology caveats ship next to the chart, not behind a link.
   by design.)
 
 **Recurring components** (in `components/`, reuse — never fork): Plume / Lockup
-· Eyebrow (dot + mono label, `onDark`) · Chip (`solid` | `outline` | `sky`) ·
-Beams · ArtifactCard (white panel, navy mono header strip) · SamplingCard ·
-FindingsPanel (a titled panel of finding rows, each with a bar or a note and a
-status chip) · StatTile · HonestyBlock · FaqSection · Cta (the closing band on
-every page but home) · StageTabs (with `ConsoleCards`, one card per stage). Home only: LiveAnswer (the live customer
-questions panel in the design's glass card) · SearchShiftChart (the chart
-card) · CapabilityRow · CompareTable · ClosingCta. /sample-report only:
-`ReportSections` (one artifact per section of the report, all reading the
-illustrative cycle in `lib/sample.ts`) and `ReportPreview` (the retrieval
-checklist). Home copy lives in `lib/home.ts` and tier copy in
-`lib/offers.ts`, never in the page.
+· Eyebrow (the sentence-case capsule over a head, only where it adds
+something) · Chip (`solid` | `outline` | `sky`) · Scenery (a generated sky
+behind a sky panel) · RunStrip (the five-run marker) · Icon (ten line icons,
+drawn here, no library) · ArtifactCard (white panel, ink mono header strip) ·
+SamplingCard · FindingsPanel (a titled panel of finding rows, each with a bar
+or a note and a status chip) · StatTile (the reference's grey stat card: the
+sentence and its source on top, the figure at the foot, the figure first in
+the markup) · HonestyBlock · FaqSection (`columns`, or `accordion` for native
+`<details>`) · Cta (the closing band on a sky, on every page, the home
+included) · ActionPair (THE conversion pair) · ActionLink (a link that may
+leave the site, for the checkout and booking URLs) · Check · StageTabs (with
+`ConsoleCards`, one card per stage) · FounderCards (home and /about: a photo
+the day `public/team/<first-last>.jpg` exists, the founder's own reason until
+then; never a generated or stock face). Home only: ProductWindow (the hero's
+Questions screen, a real `<table>` of the sample grid, with the founders'
+cursors), CoverageGrid (the engines and the crawlers behind them),
+QuestionBubbles, StepNotes, ReportPanels (`VisibilityPanel`, `FixListPanel`),
+ShowcaseCard and FoldPin. BarFill (fills the bars in any `data-fill` panel) is
+site-wide, in the layout. Deleted in the sky rework and in git at the commit
+before it: GlassPanels, Showcase, FeatureColumns, FoldList, StepStack and the
+four landscapes. /sample-report only: `ReportSections` (one artifact per
+section of the report, all reading the illustrative cycle in `lib/sample.ts`)
+and `ReportPreview` (the retrieval checklist). Home copy lives in
+`lib/home.ts` and tier copy in `lib/offers.ts`, never in the page.
 
-**Width and alignment (revised 2026-09-14).** Every page runs the full width of
-the screen (Josh: "make sure it fills the entire width of the page when
-fullscreen"). There is no max-width container: `lib/layout.ts` gives each
-section the whole row inside a gutter that widens on large screens, and the
-header and footer share that gutter. Type is set in clamps that equal the
-design at 1440 and keep growing past it, so a 1728 or 2560 screen gets the same
-composition larger rather than a 1440 box with margins; nothing changes at 1440
-or below. Reading copy keeps a `ch` measure, so a paragraph is never stretched
-across a row. Width is filled by the grid instead: from 1600px a text-only head
-splits into heading left and copy right (`HEAD_SPLIT`), FAQ sets run two or
-three across (`FaqSection columns`), and an article's title column sits beside
-its body. Inner pages are left-aligned, as every page in the design is; the
-pages once centred by founder decision (/contact, /our-score, /404) went full
-width with the rest. The home varies its section heads on purpose ("Section
-variation" below).
+**Width and alignment (the scaled column, 2026-11-29).** Daydream sets its
+content in a 1200px column, and Josh chose that column, scaled. `--gutter`
+(globals.css, read through `GUTTER` in lib/layout.ts) is 20px on phones, 32px
+from sm and Daydream's 40px from md; from 1280 it widens as fast as the screen
+does, so the content holds at Daydream's 1200px until 1440 (a 120px gutter),
+and past 1440 it is 8.333vw a side, so the content stays five sixths of the
+screen. There is no fixed box: a 1728 or 2560 screen gets the same
+composition larger. The frame sits `--frame` (6px, 10px from md) inside the
+window, and the sky panels sit a hair inside the frame (8–18px), wider than
+the text column, as the reference's do. Type is set in clamps that equal the
+design at 1440 and keep growing past it. Past 1280, a gap between columns is a
+share of the screen too (`xl:gap-x-[4.444vw]`); a fixed `wide:` gap bump eats a
+narrower column. Reading copy keeps a `ch` measure, so a paragraph is never
+stretched across a row. Width is filled by the grid instead: from 1600px a
+text-only head splits into heading left and copy right (`HEAD_SPLIT`), FAQ sets
+run two or three across (`FaqSection columns`), and an article's title column
+sits beside its body. The home and /how-it-works centre their heroes, as the
+reference does; /about, /pricing, /sample-report and the rest keep
+left-aligned heads.
+- **Vertical rhythm is Daydream's** (`SECTION_Y`, from `SECTION_TOP` and
+  `SECTION_BOTTOM`): more room above a section's head than below its last
+  block, so each section reads as its own room. 64 / 56px on phones, 96 / 80
+  from md, 112 / 96 at 1440, growing with the screen past it. A label capsule
+  sits `EYEBROW_GAP` (16px) over its heading, so the room goes around the
+  group, not inside it.
 - **Wide-screen overrides use the `wide:` (1600px) and `ultra:` (2200px)
   theme breakpoints** declared in `globals.css`, never arbitrary
   `min-[1600px]:` variants. Tailwind v4 cannot sort a px breakpoint against
   its rem ones, so an arbitrary px override is emitted before `sm:`/`md:`/`lg:`
   and silently loses to them. The first full-width pass shipped exactly that:
   every wide gutter, gap and column ratio was in the CSS and none applied.
-- **The home fold anchors bottom-left** (Josh, 2026-09-14, after the
-  Cerebrium homepage). From lg the headline sits in the bottom-left corner in
-  three lines, the lede and actions sit bottom-right on its last baseline, and
-  and the live customer questions sit behind everything (below). The headline
-  is sized from its
-  own column (`@container`, `9.6cqi`), so it holds the corner at every width
-  and always sets in the same three lines; its `11em` cap holds them where the
-  size ceiling leaves slack. It is kept off the corner itself (Josh: "too close
-  to the bottom left corner"): from lg its column is inset from the gutter and
-  the fold's bottom padding is the fluid `--fold-bottom`, which the copy rises
-  with because it sits on the headline's baseline. Placement is grid lines
-  only: the markup order is headline, copy, panel, which is what phones and
-  crawlers read.
-- **The live customer questions are a layer behind the fold, not a column in
-  it** (Josh, 2026-09-17: "the live customer questions item be really big and
-  sit translucently behind everything", "in the bottom right"). Below lg the
-  card is exactly what it always was, in flow and full strength. From lg it
-  leaves the flow and fills the fold's right side, anchored `top-[14%]` with
-  the gutter inset on the right: one `scale` on the wrapper (2.5x from
-  `origin-top-right`) takes the card, its type, its rules and its radii up
-  together, so nothing inside LiveAnswer is re-sized and it costs no layout.
-  At `opacity-30` the headline, the lede, the actions and the domain form all
-  read over it.
-  - **It is anchored from the TOP even though the brief said bottom right**
-    (Josh, "in the bottom right", then "make it way bigger"). At this size the
-    card is taller than the space under the header, so it has to bleed off one
-    edge. Scaling from the bottom crops the top, which is the card's label and
-    the question being typed, the two things that make it legible as a
-    customer asking an engine. Scaling from the top instead bleeds off the
-    bottom, and at 1440x900 only about 18px of it goes. Its mass still sits
-    right and low, which is what the brief was after.
-  - **`pointer-events-none` is load-bearing.** The layer covers the lede, the
-    actions and the form, and without it the card would swallow their clicks.
-    `funnel.spec.ts` submits that form, so a regression here fails the suite.
-  - **The opacity flattens the card's backdrop blur**, which is a bug
-    everywhere else (see Motion). It is deliberate for a background layer on a
-    night band, where there is nothing behind it to blur but the beams. Do not
-    copy the pattern onto a card that is still in front.
-  - The headline, the copy and the form block each carry `lg:relative lg:z-10`
-    to sit above the layer. An absolutely positioned sibling paints over static
-    ones, so dropping the `z-10` puts the card over the copy, and a negative
-    `z-index` instead would drop it behind the section's own background.
-  **The fold is the one layout that must fit the screen's height.** The card
-  used to compete for that height, which is why the grid had two
-  viewport-height modes; out of flow it no longer does, so the grid is one
-  `lg:grid-rows-[1fr_auto]` and the `tall:` / `short:` variants (`globals.css`,
-  53rem, mutually exclusive) now only cap the headline. That cap still
-  reserves room for a panel that is no longer in flow, which is conservative
-  rather than wrong: at every width measured, `9.6cqi` is the binding term and
-  the cap never fires. **The fold now fits 100svh at every viewport measured
-  from 1024 to 2560**, where it used to run 24-43px past it at 1440x900 and
-  1600x900, because the card is no longer competing for the height. Re-measure
-  if the copy or the bottom padding grows.
+- **The home fold is five things over the product** (the sky rework, keeping
+  the weight Josh set on 2026-11-29: "still too much information on the
+  initial screen"; Acctual shows 62 words above the fold, Claude 48, Dovetail
+  57). The audit's terms in the reference's pill (linked to the pricing below),
+  a five-word headline in two lines, one line, ActionPair, and the proof line
+  (a full five-run strip and "Every question runs five times on each engine")
+  where the reference runs five stars. Then the sky panel, with the product
+  window hung from a fixed offset under the cloud and running off the panel's
+  foot, so its header and the illustrative label in it are always on show.
+  About 45 words above a 1440x900 fold. **Adding a sixth thing to the fold
+  needs a reason, not a preference**, and so does lengthening any of the five.
+  - The headline's 40px floor keeps "Is AI recommending" on one line in a
+    350px phone column at Manrope's widths. Re-measure if the words change.
+  - The fold pins by its foot while the sheet rides over the window
+    (`fold-pin`, "Motion"). It starts below the frame and the header's
+    clearance, so motion.spec.ts reads its start rather than assuming zero.
+  - Below md the window drops its sidebar and three engine columns: a phone
+    gets the questions with ChatGPT, Gemini and the total.
 
-**Section variation (home, added 2026-09-14).** Josh: the section headings sat
-"in the same spot every single time", which made the long scroll feel stale,
-and bare text everywhere read as generic. So the home varies where each head
-sits and gives text a container where one earns it. Subtly, on purpose:
-- **Heads, top to bottom:** the fold bottom-left, the problem left and centred
-  beside its chart, the solution centred over the capability rows (its action centred
-  under them), the steps band left, What you get mirrored (list left, head
-  right, from lg), Why Sable centred, the close left. **No two neighbouring
-  sections put their head in the same place**; keep it that way when a section
-  is added or moved.
-- **Centring is for a short head over a set** (the capability rows, the
-  comparison), from md up only. The paragraph under a centred head stays short,
-  and phones stay left-aligned.
-- **Containers:** the three steps sit in glass cards on the beams, and the
-  comparison sits in a white card with our column tinted. Everything else stays
-  bare. A third card treatment would be the same repetition in boxes.
-- Mirroring and centring are grid placement and alignment only. The markup
-  order never changes, so the head still comes first for phones, screen
-  readers and crawlers. Inner pages keep left-aligned heads.
+**Section rhythm (home, the sky rework).** The reference's order, each slot
+holding ours: the fold · the coverage grid (its client logos) · the problem
+heading among the question bubbles (its portraits) · the statement over three
+stat tiles · the navy deliverables list (its service list) · two showcase
+cards (its captioned photo cards) · the step notes on their dashed path · the
+pricing · the founders · the buying questions · the close on a sky.
+- **Heads on the light sections share one split** (`HEAD_SPLIT_ROW` in
+  app/page.tsx: heading left, lede right, bottom-aligned), so the headings line
+  up down the page. The problem and the steps centre theirs, as the reference
+  centres its portraits' headline and its protocols.
+- **Grounds alternate by object, not by band:** white sections carry grey
+  tiles, sky panels and navy panels as cards inside the column. There is no
+  full-bleed dark band any more.
+- Positioning is CSS only (the bubbles and the notes take fixed spots from xl
+  and run as lists below it). The markup order never changes, so the copy
+  comes first for phones, screen readers and crawlers.
 
 **Claim + artifact rule.** No section ships as text-only. Every claim is paired
-with a concrete artifact (the findings panels, the shift chart, the console's
-stage cards, the query set card, the judge verdict). Every page gets one
-signature element (home: the live customer questions; /how-it-works: the
-console).
+with a concrete artifact (the product window, the report panels, the stat
+tiles, the console's stage cards, the query set card, the judge verdict).
+Every page gets one signature element (home: the product window on its sky;
+/how-it-works: the console). On the home every one of the six deliverables also
+carries one mono line from the illustrative report, computed from
+lib/sample.ts, in the navy list, so each claim shows its artifact in
+miniature.
 
 **Sample data honesty.** All illustrative mention-rate numbers come from
-`lib/sample.ts` and are labeled "illustrative example" wherever they render.
-The Bluequarry dataset is ONE canonical set, and every panel that shows it
-computes from it rather than retyping it (the home measure panel, the
-/how-it-works console's stage cards). The Track card's second run
-(`SAMPLE_RERUN_ROWS`) is the only figure set not derived from `SAMPLE_ROWS`:
-modest and mixed on purpose, with Google AI flat, so it cannot read as a
-promised result. The hero's live customer questions show no rates at all, and the
-businesses their answers name are not named: the answer draws the three it
-listed as redacted bars, because nobody has verified eighteen invented names
-and the shape of the reply is the point (Josh, 2026-09-16). Never label
-invented data as a real or anonymized client — swap in a real run via
-lib/sample.ts when one is cleared (website-plan §6).
+`lib/sample.ts` and are labeled "illustrative example" wherever they render
+(`SAMPLE_LABEL`, "Illustrative example, not a real client"). The Bluequarry
+dataset is ONE canonical set, and every panel that shows it computes from it
+rather than retyping it (the product window, the report panels, the navy
+list's sample lines, the /how-it-works console's stage cards). The hero's
+question grid (`SAMPLE_GRID`) is part of that set: its category row IS
+`SAMPLE_ROWS`, and every row sits where its question type lands in
+`SAMPLE_BY_TYPE`. The Track card's second run (`SAMPLE_RERUN_ROWS`) is the only
+figure set not derived from `SAMPLE_ROWS`: modest and mixed on purpose, with
+Google AI flat, so it cannot read as a promised result. The product window
+carries `SAMPLE_LABEL` under the client's name in its sidebar (in its header
+below md), each report panel in its own header, and the navy list's sample
+lines in a caption. The competitors are the fictional cast already verified for
+/sample-report, never a real business. Never label invented data as a real or
+anonymized client — swap in a real run via lib/sample.ts when one is cleared
+(website-plan §6).
 
 ## Process
 

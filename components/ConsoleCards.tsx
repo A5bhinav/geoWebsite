@@ -55,7 +55,7 @@ export function QuestionsCard() {
   const engines = SAMPLE_ROWS.length;
   const runs = SAMPLE_ROWS[0].runs;
   return (
-    <ConsoleCard title={`Question set · ${SAMPLE_VERTICAL}`} meta="locked per cycle">
+    <ConsoleCard title={`Question set: ${SAMPLE_VERTICAL}`} meta="locked per cycle">
       <ul>
         {SAMPLE_QUESTIONS.map(({ q, tag }) => (
           <li

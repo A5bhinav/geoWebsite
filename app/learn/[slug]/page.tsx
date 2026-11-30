@@ -10,7 +10,6 @@ import {
   type ArticleMeta,
 } from "@/lib/articles";
 import { SECTION } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
 import { BRAND } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
@@ -89,7 +88,7 @@ export default async function Article({
           >
             ← All articles
           </Link>
-          <div data-reveal>
+          <div>
             <h1 className="display mt-4 text-[clamp(34px,3.2vw,64px)] leading-[1.1] text-ink text-pretty">
               {meta.title}
             </h1>
@@ -99,21 +98,19 @@ export default async function Article({
                 frontmatter carried an author, the page printed only a date, and
                 the schema credited the Organization. All three now agree. */}
             <p className="mt-3 text-sm text-ink-faint">
-              <time dateTime={meta.date}>{meta.date}</time> · {meta.author}
+              {meta.author}, <time dateTime={meta.date}>{meta.date}</time>
             </p>
           </div>
         </div>
-        {/* The article body reveals as one block. Its HTML comes from
-            lib/articles.ts, so there are no per-element hooks to stagger, and
-            fading paragraphs in one by one would fight the act of reading.
-            The attribute goes on a WRAPPER, never on .article itself: the
+        {/* The article body's HTML comes from lib/articles.ts. Anything the
+            layout needs goes on this WRAPPER, never on .article itself: the
             raw-HTML test in geo.spec.ts locates the body with
             /<div class="article[^"]*">/ and asserts the markup inside carries
             no class= or style=. Extra attributes on that div break the match
             and silently blind a security check on untrusted markdown. The
             wrapper must hold the .article div and nothing else, because the
             same test ends the body at the first `</div></div>`. */}
-        <div data-reveal style={delay(110)} className="min-w-0">
+        <div className="min-w-0">
           <div
             className="article max-w-[72ch]"
             dangerouslySetInnerHTML={{ __html: html }}

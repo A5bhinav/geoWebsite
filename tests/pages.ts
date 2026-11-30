@@ -17,31 +17,32 @@ export const SITE_WIDE_SCHEMA = ["Organization", "WebSite", "ProfessionalService
 export const PAGES: PageSpec[] = [
   {
     path: "/",
-    /* Re-pinned 2026-09-14 for the Sable redesign. The pricing tiers and the
-       stage console left the home page, so their two strings were replaced
-       with the new page's load-bearing copy rather than dropped: the lede, the
-       first capability, and the comparison. The count is unchanged on purpose,
-       and so is the point of the test. */
+    /* Re-pinned 2026-11-29 for the conversion redesign (website-plan §6).
+       The live customer questions, the shift chart, the capabilities and the
+       comparison left the page; these pin what replaced them, one string per
+       section that carries the sale: the headline, the definition, the
+       report card, what the audit tells you, the steps, the cited stats, and
+       an FAQ answer (proof that a closed accordion still ships its text). */
     /* mustContain[0] is load-bearing beyond this file: geo.spec and
        security.spec both use it as the "did a crawler get real content"
        probe, so it has to be the page's headline proposition. */
     mustContain: [
-      "Your customers are asking AI who to hire",
-      "We optimize your website, content, and brand presence",
-      /* Capability one's heading: pins the capability sequence itself. */
-      "See where you appear across AI search",
-      "Built for AI search, not retrofitted to it",
-      "The shortlist got smaller",
+      "Is AI recommending",
+      "shows you what AI tells your customers about you",
+      /* The report cover's title, and the price card's: the product. */
+      "AI visibility audit",
+      "Full AI Visibility Audit",
+      "What the audit tells you",
+      "Four steps from kickoff to fix list",
       "of U.S. consumers used AI tools to find local businesses",
       "BrightLocal, 2026",
-      /* The hero's live customer questions are CSS-only precisely so every
-         question and answer is in the raw bytes. If this ever fails, the panel
-         has become a client component and a crawler is seeing an empty box. */
-      "what is the best restaurant in my area?",
+      "Can you guarantee ChatGPT will recommend me?",
+      "No, and neither can anyone else.",
     ],
     // No BreadcrumbList: home is the root of every trail, so a one-rung
-    // breadcrumb would say nothing.
-    schemaTypes: ["WebPage"],
+    // breadcrumb would say nothing. The Service carries the audit's Offer,
+    // because the price is on the page; the FAQPage comes from the accordion.
+    schemaTypes: ["WebPage", "Service", "FAQPage"],
   },
   {
     path: "/free-check/",
@@ -61,7 +62,7 @@ export const PAGES: PageSpec[] = [
       /* Deep in the walkthrough: proves the whole report ships as text, not
          as a picture of a report (2026-09-16). */
       "Statements that contradict the fact sheet",
-      "what the engines actually said",
+      "what the engines said",
     ],
     schemaTypes: ["WebPage", "BreadcrumbList"],
   },

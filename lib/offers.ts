@@ -1,12 +1,25 @@
-import { OFFER_TITLE, PRICING } from "@/lib/site";
+import {
+  AUDIT_CTA,
+  AUDIT_HREF,
+  AUDIT_TITLE,
+  CALL_CTA,
+  CALL_HREF,
+  OFFER_TITLE,
+  PRICING,
+  RETAINER_PRICE_LABEL,
+} from "@/lib/site";
 
 /**
  * The three commercial options, in one place so no price on the site can
  * silently disagree with another. /pricing renders them.
  *
- * PRICES ARE STILL PLACEHOLDERS. `PRICING.audit` and `PRICING.retainer` are
- * "[$X]" in lib/site.ts and nothing here invents a number, an inclusion or a
- * guarantee to cover for that.
+ * The audit's price is real since 2026-11-29 (`PRICING.audit`, from the v1
+ * price list). The retainer's is still "[$X]" in lib/site.ts, and nothing
+ * here invents a number, an inclusion or a guarantee to cover for that.
+ *
+ * The paid tiers' buttons use AUDIT_HREF and CALL_HREF, so they follow the
+ * checkout and booking links the day those exist. A `cta.href` may therefore
+ * be an absolute URL: render it with ActionLink, never next/link.
  */
 export type ServiceTier = {
   name: string;
@@ -19,6 +32,13 @@ export type ServiceTier = {
   cta: { label: string; href: string };
   featured: boolean;
 };
+
+/**
+ * The audit's Service description, for the JSON-LD on the home page and on
+ * /pricing alike. One string, so the two nodes describe one service.
+ */
+export const AUDIT_SCHEMA_DESCRIPTION =
+  "One-time audit of how ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews answer a business's customers: mention rates per engine from repeated runs, share of voice, verbatim answers, cited sources, accuracy against an approved fact sheet, a crawler and site audit, and a ranked fix list with a walkthrough call.";
 
 export const SERVICE_TIERS: readonly ServiceTier[] = [
   {
@@ -36,7 +56,7 @@ export const SERVICE_TIERS: readonly ServiceTier[] = [
     featured: false,
   },
   {
-    name: "Full AI Visibility Audit",
+    name: AUDIT_TITLE,
     price: `${PRICING.audit} one-time`,
     priceNote: "Report and a walkthrough call",
     description:
@@ -47,12 +67,12 @@ export const SERVICE_TIERS: readonly ServiceTier[] = [
       "Site and off-site audit",
       "Prioritized roadmap and a walkthrough call",
     ],
-    cta: { label: "Book a call", href: "/contact/" },
+    cta: { label: AUDIT_CTA, href: AUDIT_HREF },
     featured: true,
   },
   {
     name: "Ongoing GEO",
-    price: PRICING.retainer,
+    price: RETAINER_PRICE_LABEL,
     /* Implementation is the newest part of the offering, so it says so rather
        than implying a running book of clients (website-plan §6, 2026-07-25). */
     priceNote: "Now booking our first implementation clients",
@@ -63,7 +83,7 @@ export const SERVICE_TIERS: readonly ServiceTier[] = [
       "The audit re-run on the same query set",
       "Before and after rates, new competitors and sources",
     ],
-    cta: { label: "Book a call", href: "/contact/" },
+    cta: { label: CALL_CTA, href: CALL_HREF },
     featured: false,
   },
 ];

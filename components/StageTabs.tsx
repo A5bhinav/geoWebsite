@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import StageAutoplay from "./StageAutoplay";
-import { delay } from "@/lib/reveal";
 
 export type Stage = {
   label: string;
@@ -47,18 +46,12 @@ export default function StageTabs({ stages }: { stages: readonly Stage[] }) {
   }
 
   return (
-    /* Frosted night glass rather than the design's 5% white: the page hero's
-       beams run behind the console, and without the blur one crossed the
-       fourth tab's label.
-
-       The console carries its own reveal and `depth-in` rather than a
-       wrapper's: opacity or a filter on an ANCESTOR of this backdrop blur
-       would flatten it (globals.css, "Scroll depth"). */
+    /* Solid night since the sky rework (2026-11-30): it sits on a sky panel
+       as the product window does on the home, and frosted glass was one of
+       the template tells the 2026-11-30 audit counted. */
     <div
       id={CONSOLE_ID}
-      data-reveal="fade"
-      style={delay(120)}
-      className="stages depth-in relative overflow-hidden rounded-[18px] border border-white/12 bg-night/55 backdrop-blur-[14px]"
+      className="stages depth-in relative overflow-hidden rounded-[20px] bg-night shadow-[var(--shadow-float)]"
     >
       {stages.map((stage, i) => (
         <input
@@ -76,7 +69,7 @@ export default function StageTabs({ stages }: { stages: readonly Stage[] }) {
           <label
             key={stage.label}
             htmlFor={`stage-${i + 1}`}
-            className="stage-tab px-4 py-5 font-mono text-[12px] uppercase tracking-[0.14em] sm:px-[22px]"
+            className="stage-tab px-4 py-5 text-[14.5px] font-semibold tracking-[-0.01em] sm:px-[22px]"
           >
             <span className="mr-2 opacity-55">{String(i + 1).padStart(2, "0")}</span>
             {stage.label}

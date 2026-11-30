@@ -23,7 +23,7 @@ export default function CrawlerLog({ log = CRAWLER_HITS }: { log?: Log | null })
 
   return (
     <ArtifactCard
-      title="crawler log · this site"
+      title="crawler log: this site"
       meta={`${log.from} to ${log.to}`}
       footer={log.source}
     >
@@ -39,7 +39,7 @@ export default function CrawlerLog({ log = CRAWLER_HITS }: { log?: Log | null })
             >
               <span className="min-w-0 font-mono text-[12.5px] text-ink">
                 {bot.label}
-                <span className="text-ink-faint"> · {bot.engine}</span>
+                <span className="text-ink-faint">, {bot.engine}</span>
               </span>
               <span
                 className={`whitespace-nowrap font-mono text-[12.5px] font-semibold ${
@@ -49,8 +49,7 @@ export default function CrawlerLog({ log = CRAWLER_HITS }: { log?: Log | null })
                 {absent ? "not seen" : `${requests.toLocaleString()} req`}
                 {!absent && hit && hit.paths > 0 && (
                   <span className="font-normal text-ink-faint">
-                    {" "}
-                    · {hit.paths} path{hit.paths === 1 ? "" : "s"}
+                    , {hit.paths} path{hit.paths === 1 ? "" : "s"}
                   </span>
                 )}
               </span>
@@ -59,7 +58,7 @@ export default function CrawlerLog({ log = CRAWLER_HITS }: { log?: Log | null })
         })}
       </div>
       <div className="border-t border-line px-4 py-2.5 font-mono text-[11px] text-ink-faint">
-        {total.toLocaleString()} requests · {seen} of {AI_BOTS.length} crawlers seen
+        {total.toLocaleString()} requests, {seen} of {AI_BOTS.length} crawlers seen
       </div>
     </ArtifactCard>
   );
@@ -73,9 +72,9 @@ export function CrawlerLogSection({ log = CRAWLER_HITS }: { log?: Log | null }) 
   if (!hasCrawlerData(log)) return null;
 
   return (
-    <section data-reveal className="mt-16 max-w-3xl">
+    <section className="mt-16 max-w-3xl">
       <h2 className="display text-2xl font-bold tracking-tight text-ink">
-        Who actually crawled us
+        Who crawled us
       </h2>
       <p className="mt-3 text-base leading-7 text-ink-soft">
         Analytics counts humans. AI crawlers never run JavaScript, so a beacon

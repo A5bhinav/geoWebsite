@@ -86,7 +86,7 @@ export const SAMPLE_RANKING: readonly SampleRank[] = [
   { name: SAMPLE_CLIENT, hits: 5, you: true },
 ];
 
-export const SAMPLE_LABEL = "illustrative example · not a real client";
+export const SAMPLE_LABEL = "Illustrative example, not a real client";
 
 /* ---- The /how-it-works console's stage cards (Josh, 2026-09-14) ----------
    Each stage of the console shows its own artifact (components/ConsoleCards).
@@ -97,10 +97,12 @@ export const SAMPLE_LABEL = "illustrative example · not a real client";
     Tagged with the buckets the Track report uses, which run from the end of
     the buying journey back to the start. */
 export const SAMPLE_QUESTIONS = [
-  { q: SAMPLE_QUERY, tag: "CATEGORY" },
-  { q: "how much should a startup spend on a marketing agency", tag: "PROBLEM-AWARE" },
-  { q: "marketing agency vs first marketing hire", tag: "COMPARISON" },
-  { q: "is [agency] worth it for a seed-stage company", tag: "BRAND" },
+  { q: SAMPLE_QUERY, tag: "Category" },
+  { q: "how much should a startup spend on a marketing agency", tag: "Problem-aware" },
+  { q: "marketing agency vs first marketing hire", tag: "Comparison" },
+  /* Was "is [agency] worth it", which read as an unfilled template on the
+     page (2026-11-30). A brand question names the brand: the client's. */
+  { q: `is ${SAMPLE_CLIENT} worth it for a seed-stage company`, tag: "Brand" },
 ] as const;
 
 /** The third-party lists the engines cite for the category, and how many list the client. */
@@ -171,8 +173,8 @@ export const SAMPLE_CYCLE = {
   /** Every brand mention, of any business, across the same answers. */
   mentions: 4210,
   window: "9 to 10 September 2026",
-  geography: "United States · English · signed out, no personalisation",
-  questionSet: "v1 · locked for the cycle",
+  geography: "United States, English, signed out, no personalisation",
+  questionSet: "v1, locked for the cycle",
 } as const;
 
 /** Section one: the same 618, split by engine. 500 answers per engine. */
@@ -186,7 +188,7 @@ export const SAMPLE_BY_ENGINE = [
 
 /** Section three: the same 618, split by what the buyer was doing. */
 export const SAMPLE_BY_TYPE = [
-  { type: "Brand", example: "is [agency] worth it for a seed-stage company", questions: 15, answers: 375, named: 341 },
+  { type: "Brand", example: `is ${SAMPLE_CLIENT} worth it for a seed-stage company`, questions: 15, answers: 375, named: 341 },
   { type: "Category", example: SAMPLE_QUERY, questions: 30, answers: 750, named: 165 },
   { type: "Comparison", example: "marketing agency vs first marketing hire", questions: 20, answers: 500, named: 88 },
   { type: "Problem-aware", example: "how do we get more qualified pipeline", questions: 25, answers: 625, named: 19 },
@@ -303,7 +305,7 @@ export const SAMPLE_EXCERPTS = [
     type: "category",
     text: `For seed-stage B2B, ${SAMPLE_COMPETITORS[0]} and ${SAMPLE_COMPETITORS[1]} come up most often, and ${SAMPLE_COMPETITORS[2]} is strong on content. ${SAMPLE_CLIENT} is also worth a look if you want demand gen and content under one roof.`,
     note: "Named in the last sentence, after three competitors.",
-    cited: "industrypub.com · reviewsite.com",
+    cited: "industrypub.com, reviewsite.com",
   },
   {
     rule: "Not named",
@@ -313,7 +315,7 @@ export const SAMPLE_EXCERPTS = [
     type: "problem-aware",
     text: "Tighten the ICP first, then run a small paid test against two segments and measure meetings booked rather than clicks. Most teams also need a clearer comparison page before outbound converts.",
     note: "No agency named in this answer at all.",
-    cited: "foundersforum.com · industrypub.com",
+    cited: "foundersforum.com, industrypub.com",
   },
   {
     rule: "Carries an urgent finding",
@@ -323,7 +325,7 @@ export const SAMPLE_EXCERPTS = [
     type: "brand",
     text: `${SAMPLE_CLIENT} is a paid-media agency, so they fit if you mainly need ad buying rather than content or lifecycle work.`,
     note: "The fact sheet says full-funnel. Observed in 3 of 5 runs on this engine.",
-    cited: "agencyrank.com · citylist.com",
+    cited: "agencyrank.com, citylist.com",
   },
 ] as const;
 
@@ -360,3 +362,26 @@ export const SAMPLE_RERUN_ROWS = SAMPLE_ROWS.map((row) => {
   }
   return { engine: row.engine, runs: row.runs, before: row.you, after };
 });
+
+/* ---- The home hero's Questions view (2026-11-30) --------------------------
+   Six questions from the cycle as the report's Questions screen lists them:
+   each run five times on each engine, the runs that named the client filled.
+   ILLUSTRATIVE, like the rest of this file, and held to it. The category row
+   IS SAMPLE_ROWS (read, not retyped), and every row sits where its question
+   type lands in SAMPLE_BY_TYPE: brand questions named almost every time,
+   problem-aware ones almost never. The excerpts agree as well: Gemini named
+   the client on the brand question, and Perplexity named nobody on the
+   pipeline question. Counts are runs naming the client, out of
+   SAMPLE_CYCLE.runs, in SAMPLE_BY_ENGINE order. */
+export const SAMPLE_GRID: readonly {
+  q: string;
+  type: string;
+  byEngine: readonly number[];
+}[] = [
+  { q: `is ${SAMPLE_CLIENT} worth it for a seed-stage company`, type: "Brand", byEngine: [5, 5, 4, 5, 4] },
+  { q: SAMPLE_QUERY, type: "Category", byEngine: SAMPLE_ROWS.map((row) => row.you) },
+  { q: "marketing agency vs first marketing hire", type: "Comparison", byEngine: [1, 0, 2, 1, 0] },
+  { q: "how much should a startup spend on a marketing agency", type: "Problem-aware", byEngine: [1, 1, 1, 0, 0] },
+  { q: "how do we get more qualified pipeline", type: "Problem-aware", byEngine: [0, 0, 1, 0, 0] },
+  { q: "what does a good demand-gen plan look like", type: "Adjacent", byEngine: [0, 0, 0, 0, 0] },
+];

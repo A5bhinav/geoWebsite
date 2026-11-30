@@ -3,7 +3,6 @@ import Link from "next/link";
 import FaqSection from "@/components/FaqSection";
 import PageSchema from "@/components/PageSchema";
 import { HEAD_SPLIT, SECTION } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
 import { crumb, type Faq } from "@/lib/schema";
 import { BRAND, EMAIL, NAP } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -109,12 +108,11 @@ export default function Privacy() {
           its own reading measure (CLAUDE.md "Width and alignment"). */}
       <div className={HEAD_SPLIT}>
         <h1
-          data-reveal
           className="display text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink"
         >
           Privacy
         </h1>
-        <div data-reveal style={delay(100)} className="min-w-0">
+        <div className="min-w-0">
           <p className="max-w-[60ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
             {BRAND} runs AI visibility checks from {NAP.city}, {NAP.region}. The
             only personal information we hold is what you send through the free
@@ -131,7 +129,7 @@ export default function Privacy() {
         <FaqSection faqs={POLICY} withSchema={false} columns={2} />
       </div>
 
-      <div data-reveal className="mt-12 max-w-2xl border-t-2 border-ink pt-6">
+      <div className="mt-12 max-w-2xl border-t-2 border-ink pt-6">
         <h2 className="display text-2xl font-bold tracking-tight text-ink">
           Questions, or a request?
         </h2>
@@ -146,7 +144,7 @@ export default function Privacy() {
           . If we change this policy, we change the date above and the page
           history is public in our repository.
         </p>
-        <Link href="/contact/" className="btn btn-navy mt-6 px-5 py-3 text-[15px]">
+        <Link href="/contact/" className="btn btn-ink mt-6 px-5 py-3 text-[15px]">
           Contact us
         </Link>
       </div>

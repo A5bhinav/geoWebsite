@@ -21,7 +21,8 @@ that stays here rots.
 | Business details | OPEN | `NAP` in `lib/site.ts`, `lib/schema.ts` | Legal entity name if it differs from Sable, a street address or the decision not to publish one, a phone number or the same decision, hours if wanted. `telephone`, `priceRange` and `geo` are deliberately absent from the schema until they exist. Holds /our-score "Cat 4: Local presence" at Partial. |
 | Profile links | OPEN | Organization `sameAs` in `lib/schema.ts` | Google Business Profile, LinkedIn company page, any directories that should count as the canonical set. Also Cat 4. |
 | Google Search Console | OPEN | `GOOGLE_SITE_VERIFICATION` in `lib/site.ts` | Either the HTML-tag token, or verify by DNS TXT and leave the constant empty. Empty emits no tag, which is correct. |
-| Scheduling link | OPEN | `app/contact/page.tsx`, /about booking panel | Cal.com or Calendly embed replaces the "comes with launch" stub. Same slot, no layout change. |
+| Scheduling link | OPEN | `BOOKING_URL` in `lib/site.ts` | Since 2026-11-29 every "Book a call" button on the site (header, home, closing bands, /about, /pricing) reads `CALL_HREF`, which falls back to the `#call` block on /contact while this is empty. Paste the Cal.com or Calendly page URL and rebuild: a plain link needs no CSP change. An EMBEDDED scheduler would need `frame-src` and `script-src` in vercel.json first. |
+| Checkout link | OPEN | `AUDIT_CHECKOUT_URL` in `lib/site.ts` | The audit's "Get your audit" buttons read `AUDIT_HREF`, which falls back to the `#audit` block on /contact ("email us and we'll reply with an invoice"). A Stripe Payment Link for the $1,197 audit is the whole swap: collect the website URL as a custom field, and redirect after payment to a page that says what happens next (the fact-sheet template, then the walkthrough). |
 
 ## 2. Services and prices
 
@@ -29,6 +30,12 @@ Source: `v1PriceList.pdf` (INTERNAL). Costs, labour hours, margins and capacity
 stay in that document and never reach the site. Client-facing facts only below.
 
 **Status: READY on numbers, DECISION on how the site presents them.**
+
+**Partly settled 2026-11-29 (conversion redesign, website-plan §6):** the home
+sells the Full AI Visibility Audit at the standalone $1,197, published from
+`AUDIT_PRICE_USD` in lib/site.ts, which also fills /pricing's audit tier. The
+retainer stays unpriced on the site. Josh to confirm the audit price should be
+public; reverting it is one constant.
 
 The real catalogue: Snapshot free · Track $49/mo · Track Pro $149/mo ·
 onboarding uplift $897 once on month 1 of any plan · Essential $597/mo ·
@@ -123,7 +130,7 @@ publish it.
 | --- | --- | --- |
 | "3× fewer businesses appear in AI answers" | `lib/stats.ts`, `content/learn/what-is-geo.md` | Verified in substance; both places link the publisher's homepage instead of the study. Pin the article URL in both. |
 | Forrester agentic-commerce series | `lib/stats.ts` | Reaches us through trade coverage of a paywalled report, so it is sourced but not verified. Secondary write-ups disagree on the baseline and the 2027 figure; the chart plots the conservative reading. Reading the primary report settles it. |
-| The 2028 points on both chart series | `lib/stats.ts` | Ours, not anyone's published projection. Keep only while the page labels them as a projection in all three places. |
+| The 2028 points on both chart series | `lib/stats.ts` | Ours, not anyone's published projection. Not rendered since 2026-11-29, when the shift chart left the home; if it returns, keep them only while the page labels them as a projection in all three places. |
 | `REVENUE_STATS`, `ATTRIBUTION_NOTE` | `lib/stats.ts` | Orphaned since the redesign removed their section. Delete or re-home. |
 
 ## 6. Email, forms and database
@@ -153,10 +160,13 @@ publish it.
 
 No research needed, just a yes or no:
 
-- The hero lede, "so your company appears more often in ChatGPT, Google AI
-  Overviews, and other AI search results" (`lib/home.ts`).
-- The Grow capability line, "We get you into the ones that matter"
-  (`lib/home.ts`).
+- ~~The hero lede "appears more often" and the Grow line "We get you into the
+  ones that matter"~~ closed 2026-11-29: both left with the old home.
+- The conversion redesign's new copy (2026-11-29), all in `lib/home.ts`: the
+  headline "Is AI recommending your competitors?" and its line "Sable shows
+  you what AI tells your customers about you, and what to fix first.", "One price. No
+  retainer.", the six deliverables, the four steps, the "Start here" badge,
+  the buying FAQ and the closing line.
 - ~~/sample-report's "The whole report" and "Nine pages"~~ closed 2026-09-16:
   "Nine pages" is gone and the page now walks every section, so the headline
   describes what it shows.
@@ -188,16 +198,19 @@ No research needed, just a yes or no:
 For whoever does the swap, so nothing is discovered in CI:
 
 - **Sample-data swap** touches test pins in `tests/pages.ts`: "Same 40 answers,
-  re-run" (pins 40 answers), "The whole report", "mention rate", "what is the
-  best restaurant in my area?"; and the funnel fixtures in
-  `tests/funnel.spec.ts` (`bluequarry-test.example.com`).
-- **Question-count change** hits the hard build-time guard in `LiveAnswer.tsx`:
-  exactly six questions, because the typing keyframes in `globals.css` are cut
-  into sixths.
+  re-run" (pins 40 answers), "The whole report", "mention rate"; and the funnel
+  fixtures in `tests/funnel.spec.ts` (`bluequarry-test.example.com`). The home
+  report card and the deliverables' sample lines compute from lib/sample.ts,
+  so they follow the swap with no edit; the card's header label follows
+  `SAMPLE_LABEL`.
+- **Checkout and booking links** need no test changes: `funnel.spec.ts` reads
+  `AUDIT_HREF` and `CALL_HREF` from lib/site.ts.
 - **Domain swap** flows automatically into the canonical, WebPage, feed and
   breadcrumb assertions, since they all derive from `DOMAIN`, but the export
   must be rebuilt and `scripts/canary-leads.mjs` retargets with it.
-- **Prices** need no test changes; the pins are tier names only.
+- **Prices** need no test changes; the pins are tier names only. The audit's
+  price also feeds the home and /pricing Service Offers and the FAQ question
+  "What do I get for $1,197?", all from `AUDIT_PRICE_USD`.
 - **Visual screenshots** in `tests/screenshots/` are local review artifacts and
   simply regenerate.
 - **Gate for every change:** `npm run build && npm test && npm run lint`, plus

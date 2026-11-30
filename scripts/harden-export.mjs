@@ -69,8 +69,9 @@ const ALLOWED_INLINE = [
   // Next.js flight payload + runtime bootstrap.
   /^\(self\.__next_f\s*=\s*self\.__next_f\s*\|\|\s*\[\]\)/,
   /^self\.__next_f\.push\(/,
-  // The scroll-reveal failsafe in app/layout.tsx (the one hand-written inline
-  // script on the site). Pinned by its opening statement.
+  // The rate-bar failsafe in app/layout.tsx (the one hand-written inline
+  // script on the site; it still adds the class `js-reveal`, from when copy
+  // faded in too). Pinned by its opening statement.
   /^\(function\(\)\{var d=document\.documentElement;d\.classList\.add\('js-reveal'\)/,
 ];
 

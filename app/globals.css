@@ -1,64 +1,86 @@
 @import "tailwindcss";
 
-/* Design tokens: the "Sable" system (canonical: mockup/sable-site.dc.html,
-   imported from Claude Design 2026-09-14; rules in CLAUDE.md "Design system").
+/* Design tokens: the sky rework of the Sable system (2026-11-30, Josh:
+   "Overhaul the current design, imitating the site of the screenshots
+   attached and when rebuilding use the principles you just established").
+   Rules in CLAUDE.md, "Design system".
 
-   Replaces the Berkeley brand-sheet system, which set Cormorant display type
-   over warm paper and rationed Sky to navy bands. Two families now: Libre
-   Franklin carries everything a person reads, JetBrains Mono carries labels,
-   data and the compact buttons. One navy hue over a cool grey ground, a
-   near-black "night" for the full-bleed bands, Sky as the bright note on dark
-   and cobalt as the bright note on light. Light-only: one canonical appearance
-   for the review loop and for AI-crawler rendering. */
+   The reference is a light fintech page Josh supplied as screenshots: the
+   whole page set in a white rounded frame on a pale sky, a floating pill nav,
+   a centred hero over a sky panel with the product rising out of it, grey
+   tiles, captioned cards, a navy list panel and tilted sticky notes. One sans
+   for everything a person reads (Manrope), the brand's Libre Franklin for the
+   wordmark only, JetBrains Mono for machine output only. Navy ink on white,
+   a cool grey for tiles, Sky as the bright note.
+
+   The principles came from the 2026-11-30 audit of the Giga rework, which
+   matched the 2026 AI-default look item for item. So, on purpose: no warm
+   cream ground and no serif display, no mono all-caps eyebrow over every
+   heading, no `·` meta strings, no arrows on buttons, no coloured phrase in a
+   headline, no frosted glass, no gradient haze, no giant faint wordmark. Mono
+   means "a machine produced this", and the one shape the brand owns, the
+   plume's teardrop (three round corners, one square heel), is the shape of
+   everything that speaks: buttons, labels, the question bubbles, the run
+   marks. Light-only at the root: the navy panels are sections, not a theme. */
 @theme inline {
-  --font-sans: var(--font-franklin);
+  --font-sans: var(--font-manrope);
   --font-mono: var(--font-jetbrains);
+  --font-brand: var(--font-franklin);
 
-  /* ---- Ink. Text on the light ground steps down in three tones. ----
+  /* ---- Ink. Text on white steps down in three tones. ----
 
-     THE CONTRAST RATIOS ARE THE INVARIANT, NOT THE HEX VALUES. Measured on the
-     ground (#eef1f5), the harder of the two light surfaces: ink-soft 7.7:1,
-     ink-faint 4.56:1. ink-faint is the floor for any text. The design also set
-     meta text in #8c9bb5, which measures 2.8:1 on white, so every text use of
-     it moved to ink-faint and ink-dim survives as a non-text tone only.
-     Re-measure before touching any of these. */
-  --color-ink: #0e2340; /* headings, fills */
-  --color-accent: #12325c; /* links, hover on navy fills */
-  --color-ink-soft: #3c4c66; /* body copy */
-  --color-ink-faint: #5e6e88; /* labels, meta, sources */
-  --color-ink-dim: #8c9bb5; /* NON-TEXT ONLY */
+     THE CONTRAST RATIOS ARE THE INVARIANT, NOT THE HEX VALUES. On white:
+     ink 17:1, ink-soft 7.5:1, ink-faint 5.2:1. On paper-dim (the tiles), the
+     harder light surface: ink-faint 4.77:1, the floor for any text on light.
+     ink-dim is a non-text tone only. On the navy panels, white at 60% is the
+     floor for small text (4.8:1 at the panel's lightest corner). Re-measure
+     before touching any of these. */
+  --color-ink: #0d1b2e; /* headings, fills: a navy, chosen, never a #111 */
+  --color-accent: #24364f; /* hover on ink fills */
+  --color-ink-soft: #4a5568; /* body copy */
+  --color-ink-faint: #636d80; /* labels, meta, sources */
+  --color-ink-dim: #a3abb8; /* NON-TEXT ONLY */
   --color-slate: #4a5b80; /* second chart series */
 
   /* ---- Surfaces ---- */
-  --color-paper: #ffffff; /* cards */
-  --color-paper-dim: #eef1f5; /* the ground */
-  --color-inset: #f7f9fc; /* rows inside a white panel */
-  --color-frost: #f4f7fb; /* light panels sitting on a dark band */
-  --color-frost-dim: #e7ecf4; /* their header strip */
-  --color-night: #04080f; /* full-bleed dark bands and the footer */
+  --color-paper: #ffffff; /* the page inside the frame */
+  --color-paper-dim: #f3f5f8; /* tiles and cards: a cool grey, never cream */
+  --color-inset: #f7f9fb; /* rows inside a white panel */
+  --color-frost: #eef3f9; /* light panels on a navy band */
+  --color-frost-dim: #e2e9f2; /* their header strip */
+  --color-night: #0b1628; /* the navy panels and the product's sidebar */
+  --color-night-raised: #13223a; /* cards on navy */
+  --color-frame: #d5e6f5; /* the sky around the page */
 
-  /* ---- The two bright notes, and neither crosses over. ----
-     Sky is the bright note ON DARK: eyebrows, the headline accent, the primary
-     button fill. Cobalt is the bright note ON LIGHT: the headline accent, bars,
-     list dots, the compact form button. Cobalt measures 4.9:1 on white and
-     4.3:1 on the ground, so on the ground it is legal only as large text or as
-     a mark. */
+  /* The step notes' pastels, after the reference's sticky notes. Fills only:
+     ink on each measures 13:1 or better. */
+  --color-paper-sky: #d6ebfb;
+  --color-paper-lilac: #e6e1fa;
+  --color-paper-peach: #fde5d0;
+  --color-paper-mint: #d8efe2;
+
+  /* ---- The bright notes. ----
+     Sky is the brand's (the plume's tallest): the run marks on navy, the sky
+     panels, the selection. Cobalt is the bright note on white: the run marks
+     and bars on light, links in long copy. Cobalt measures 4.9:1 on white and
+     4.4:1 on paper-dim, so on a tile it is a mark or large text only. */
   --color-sky: #7fa6d9;
-  --color-sky-soft: #a6c3e6; /* sky button hover */
+  --color-sky-soft: #a6c3e6;
+  --color-sky-pale: #e4f0fb;
   --color-cobalt: #2f6fd0;
 
   /* ---- Rules and tracks ---- */
-  --color-line: #e1e8f2; /* hairline on white */
-  --color-line-dark: #d5ddea; /* hairline on the ground, chart grid */
-  --color-track: #dce4ef; /* bar tracks, pill borders */
-  --color-field: #c9d5e6; /* input borders */
+  --color-line: #e8ecf1; /* hairline on white */
+  --color-line-dark: #dbe1e9; /* hairline on a tile, chart grid */
+  --color-track: #e2e7ee; /* bar tracks, empty run marks */
+  --color-field: #c9d1dc; /* input and outline borders */
 
   /* ---- Comparison, and flagged findings. ----
      A COMPARISON (you vs a competitor, crawler seen vs not seen) steps DOWN to
      slate and paler dots. A FLAGGED FINDING (a blocked crawler, absence from a
-     cited source) is a status chip, and the design gives chips three hues.
-     Each pair measures at least 5.5:1, text on its own tint. Chips only: never
-     a text colour on its own, never a section fill. */
+     cited source) is a status chip in one of the design's hues. Each pair
+     measures at least 5.5:1, text on its own tint. Chips only: never a text
+     colour on its own, never a section fill. */
   --color-bad: #4a5b80;
   --color-dot: #c9d5e6;
   --color-dot-bad: #dce4ef;
@@ -72,14 +94,14 @@
   --color-note-bg: #eaf0fa;
 
   /* ---- Depth. Three shadows and no fourth. ----
-     card: panels and report artifacts. float: the one big object in a section
-     (the shift chart). glass: the translucent card on a dark band. */
+     card: tiles, notes and report artifacts. float: the one big object in a
+     section (the product window, the menu). pill: the floating header. */
   --shadow-card:
-    0 1px 2px rgba(14, 35, 64, 0.05), 0 18px 40px -22px rgba(14, 35, 64, 0.28);
+    0 1px 2px rgba(13, 27, 46, 0.05), 0 18px 40px -24px rgba(13, 27, 46, 0.22);
   --shadow-float:
-    0 2px 6px rgba(14, 35, 64, 0.06), 0 20px 44px -16px rgba(14, 35, 64, 0.18),
-    0 56px 100px -50px rgba(14, 35, 64, 0.34);
-  --shadow-glass: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+    0 2px 6px rgba(13, 27, 46, 0.06), 0 24px 48px -22px rgba(13, 27, 46, 0.24),
+    0 64px 120px -60px rgba(13, 27, 46, 0.4);
+  --shadow-pill: 0 1px 2px rgba(13, 27, 46, 0.06), 0 10px 26px -14px rgba(13, 27, 46, 0.3);
 }
 
 /* The two breakpoints past the design's 1440 track, where the site keeps
@@ -96,193 +118,203 @@
   --breakpoint-ultra: 137.5rem;
 }
 
-/* Viewport HEIGHT, for the home fold (app/page.tsx), the one layout that has
-   to fit the screen rather than the page. From 53rem (848px) tall the live
-   customer questions float above the copy; below that they drop under it, so
-   a short laptop still gets the headline whole in the bottom-left corner
-   instead of cut off at the fold. 848px is measured, not round: the stacked
-   column needs 835px at 1440 wide and more at 1024, so a 1440x900 laptop's
-   browser window (789px) gets the short layout. It was 49rem until the live
-   answer took the shape of a real reply (2026-09-16) and the panel grew ~46px;
-   re-measure whenever it changes again. The two ranges exclude each other, so
-   a `tall:` class and a `short:` class never depend on source order. */
-@custom-variant tall (@media (height >= 53rem));
-@custom-variant short (@media (height < 53rem));
-
 html {
-  /* The header is fixed, so an in-page anchor would otherwise land under it. */
+  /* The header floats over the page, so an in-page anchor would otherwise
+     land under it. */
   scroll-padding-top: 96px;
 }
 
+/* ---- The gutter and the frame (lib/layout.ts) -----------------------------
+   The scaled column (2026-11-29, after withdaydream.com): 20px on phones,
+   32px from sm, 40px from md, Daydream's 1200px column at 1440, then 8.333vw
+   a side, so a bigger screen gets the same composition larger.
+
+   The frame (the sky rework): the whole page sits in a white sheet with
+   rounded corners, `--frame` in from the edge of the window, on a pale sky.
+   The reference's signature, and the reason every page reads as one object. */
+:root {
+  --gutter: 20px;
+  --frame: 6px;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 40px;
+    --frame: 10px;
+  }
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --gutter: max(40px, min(50vw - 600px, 8.333vw));
+  }
+}
+
 body {
+  background: linear-gradient(180deg, #cde2f4 0%, #d9e9f7 45%, #e6f0fa 100%) fixed;
+  background-color: var(--color-frame);
+  color: var(--color-ink);
+  padding: var(--frame);
+}
+
+.site-frame {
+  position: relative;
+  display: flex;
+  min-height: calc(100svh - 2 * var(--frame));
+  flex-direction: column;
+  /* clip, never hidden: hidden makes a scroll container, and the pinned fold
+     inside would then stick to the frame instead of the window. */
+  overflow: clip;
+  border-radius: clamp(18px, 1.9vw, 34px);
+  background: var(--color-paper);
+}
+
+::selection {
+  background: var(--color-sky-soft);
+  color: var(--color-ink);
+}
+
+/* ---- Display type --------------------------------------------------------
+   Headings are Manrope, the reference's kind of sans: geometric, set at a
+   regular weight and tracked in hard at display sizes, so a headline reads as
+   one shape. The same family carries the body, so the type is one voice and
+   the hierarchy comes from size and weight alone.
+
+   The class is deliberately unlayered: Tailwind's utilities live in its
+   `utilities` cascade layer, and unlayered CSS beats layered CSS regardless of
+   specificity, so `.display` overrides the `font-bold` and `tracking-*`
+   utilities on headings across the site without touching each one.
+
+   `.display-light` is the hero's and the price's lighter cut. It comes after
+   `.display` so it wins when both are on an element. */
+.display {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-weight: 460;
+  letter-spacing: -0.035em;
+}
+
+.display-light {
+  font-weight: 380;
+  letter-spacing: -0.042em;
+}
+
+/* ---- Header --------------------------------------------------------------
+   The reference's floating nav: nothing spans the window. Three white pills
+   ride over the page, the lockup on the left, the nav centred, the actions on
+   the right, each casting a soft shadow so it reads over white, over the sky
+   panels and over navy alike. One dress on every page, so no page has to tell
+   the header what is under it. The bar itself lets clicks through; only the
+   pills take them. */
+.site-header {
+  position: fixed;
+  inset-inline: 0;
+  top: calc(var(--frame) + 12px);
+  z-index: 40;
+  padding-inline: calc(var(--frame) + var(--gutter) - 6px);
+  pointer-events: none;
+}
+
+.hdr-pill {
+  pointer-events: auto;
+  border: 1px solid rgba(13, 27, 46, 0.07);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: var(--shadow-pill);
+}
+
+/* Content starts below the floating pills. */
+.site-main {
+  padding-top: 84px;
+}
+
+.nav-link {
+  border-radius: 999px;
+  color: var(--color-ink-soft);
+  transition:
+    color 150ms,
+    background-color 150ms;
+}
+
+.nav-link:hover {
   background: var(--color-paper-dim);
   color: var(--color-ink);
 }
 
-::selection {
-  background: var(--color-sky);
-  color: var(--color-night);
-}
-
-/* ---- Display type --------------------------------------------------------
-   Headings are Libre Franklin at 600 with tight negative tracking. The class
-   is deliberately unlayered: Tailwind's utilities live in its `utilities`
-   cascade layer, and unlayered CSS beats layered CSS regardless of
-   specificity, so `.display` overrides the `font-bold` and `tracking-*`
-   utilities on headings across the site without touching each one.
-
-   `.display-light` is the design's one 300: the home hero headline. It comes
-   after `.display` so it wins when both are on an element. */
-.display {
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-.display-light {
-  font-weight: 300;
-  letter-spacing: -0.035em;
-}
-
-/* ---- Header --------------------------------------------------------------
-   Fixed, translucent, blurred, and in one of two dresses. A page whose first
-   section is a dark band marks that section `data-hero="dark"`, and the header
-   turns light-on-dark for the whole page; every other page gets dark-on-light.
-   Decided in CSS with :has(), so there is no client component and nothing to
-   flash on hydration.
-
-   The design fades the bar to fully transparent. It is a translucent fill here
-   because the bar keeps one dress for the whole page: on the home page the
-   white nav would otherwise sit over the white sections below the fold with
-   nothing behind it. Over its own hero the fill is invisible. */
-.site-header {
-  --hdr-bg: rgba(238, 241, 245, 0.86);
-  --hdr-ink: #0e2340;
-  --hdr-muted: #5e6e88;
-  --hdr-active: #2f6fd0;
-  --hdr-rule: rgba(14, 35, 64, 0.3);
-  --hdr-hover: rgba(14, 35, 64, 0.06);
-  --hdr-panel: #ffffff;
-  --hdr-panel-rule: #e1e8f2;
-  --plume-1: rgba(14, 35, 64, 0.32);
-  --plume-2: rgba(14, 35, 64, 0.6);
-  --plume-3: #7fa6d9;
-  background: var(--hdr-bg);
-  color: var(--hdr-ink);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
-/* 0.9, not lower: this dress is kept for the whole page, and at 0.78 the bar
-   read as a muddy grey once it sat over the white sections below the fold. */
-body:has([data-hero="dark"]) .site-header {
-  --hdr-bg: rgba(4, 8, 15, 0.9);
-  --hdr-ink: #ffffff;
-  --hdr-muted: rgba(255, 255, 255, 0.72);
-  --hdr-active: #7fa6d9;
-  --hdr-rule: rgba(255, 255, 255, 0.35);
-  --hdr-hover: rgba(255, 255, 255, 0.1);
-  --hdr-panel: #04080f;
-  --hdr-panel-rule: rgba(255, 255, 255, 0.12);
-  --plume-1: rgba(255, 255, 255, 0.42);
-  --plume-2: rgba(255, 255, 255, 0.78);
-}
-
-/* Over a dark hero the bar starts clear, as the design draws it, and fills in
-   across the first 120px of scroll. A filled bar from the top left a visible
-   seam where the hero's beams ran under it; a bar that never fills would leave
-   the white nav bare over the white sections further down. Scroll-driven, so
-   no JavaScript: a browser without scroll timelines simply keeps the filled
-   bar from the start. */
-@supports (animation-timeline: scroll()) {
-  body:has([data-hero="dark"]) .site-header {
-    animation: header-fill linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 120px;
-  }
-}
-
-@keyframes header-fill {
-  from {
-    background-color: rgba(4, 8, 15, 0);
-    -webkit-backdrop-filter: blur(0);
-    backdrop-filter: blur(0);
-  }
-  to {
-    background-color: rgba(4, 8, 15, 0.9);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-}
-
-/* Content starts below the 72px bar, except on a page with a dark hero, which
-   runs up behind the bar on purpose and carries its own top padding. */
-.site-main {
-  padding-top: 72px;
-}
-
-body:has([data-hero="dark"]) .site-main {
-  padding-top: 0;
-}
-
-.nav-link {
-  color: var(--hdr-muted);
-  border-bottom: 1px solid transparent;
-  transition:
-    color 150ms,
-    border-color 150ms;
-}
-
-.nav-link:hover {
-  color: var(--hdr-ink);
-}
-
 /* The current page, applied by NavHighlighter. */
 .nav-on {
-  color: var(--hdr-ink);
-  border-bottom-color: var(--hdr-active);
+  background: var(--color-paper-dim);
+  color: var(--color-ink);
 }
 
-/* The header CTA pill and the menu button share one outline. */
+/* "Book a call" in the header: plain text beside the one filled button. */
+.nav-cta-text {
+  color: var(--color-ink);
+  transition: color 150ms;
+}
+
+.nav-cta-text:hover {
+  color: var(--color-ink-faint);
+}
+
+/* The menu button below 1024px: a round white pill like the rest. */
 .nav-cta {
-  border: 1px solid var(--hdr-rule);
-  color: var(--hdr-ink);
-  transition: background-color 150ms;
-}
-
-.nav-cta:hover {
-  background: var(--hdr-hover);
-  color: var(--hdr-ink);
+  pointer-events: auto;
+  border: 1px solid rgba(13, 27, 46, 0.07);
+  background: #fff;
+  box-shadow: var(--shadow-pill);
+  color: var(--color-ink);
 }
 
 .nav-panel {
-  background: var(--hdr-panel);
-  border-bottom: 1px solid var(--hdr-panel-rule);
+  pointer-events: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--shadow-float);
 }
 
-.nav-panel li {
-  border-bottom: 1px solid var(--hdr-panel-rule);
-}
-
-.nav-panel li:last-child {
-  border-bottom: 0;
+.nav-panel li + li {
+  border-top: 1px solid var(--color-line);
 }
 
 .nav-panel a {
-  color: var(--hdr-ink);
+  color: var(--color-ink);
+}
+
+/* ---- Shape: the plume's heel ---------------------------------------------
+   The mark is three teardrops, each with three round corners and one square
+   heel (brand sheet §01). Everything on the site that speaks wears that
+   shape: buttons, labels, the question bubbles, the run marks. With 999px on
+   the round corners the browser scales every radius down by the same factor,
+   which leaves a perfect pill end on three corners and a true square heel on
+   the fourth, the plume's own geometry at any height. Containers (panels,
+   tiles, the frame) stay fully rounded: they hold things, they do not speak. */
+.heel {
+  border-radius: 999px 999px 999px 0;
 }
 
 /* ---- Buttons -------------------------------------------------------------
-   `.btn` is the shape and one tone class sits beside it. Padding and font size
-   stay at the call site, because the same tone runs at hero size and at form
-   size. Radius, weight and tracking live here and nowhere else: these rules
-   are unlayered, so a `tracking-*` or `rounded-*` utility at the call site
-   loses to them silently. */
+   `.btn` is the shape and one tone class sits beside it. Padding and font
+   size stay at the call site, because the same tone runs at hero size and at
+   card size. Radius, weight and tracking live here and nowhere else: these
+   rules are unlayered, so a `tracking-*` or `rounded-*` utility at the call
+   site loses to them silently. No arrow is ever appended to a label: the
+   shape says "press", the words say what happens. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  border-radius: 11px;
+  /* Transparent on the filled tones, coloured on the outlined ones, so a
+     filled button and an outlined one side by side are the same height. */
+  border: 1px solid transparent;
+  border-radius: 999px 999px 999px 0;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -293,29 +325,75 @@ body:has([data-hero="dark"]) .site-main {
     border-color 150ms;
 }
 
-.btn-navy {
+/* The primary on light: the reference's dark button. */
+.btn-ink {
   background: var(--color-ink);
   color: #fff;
 }
 
-.btn-navy:hover {
+.btn-ink:hover {
   background: var(--color-accent);
   color: #fff;
 }
 
-/* The primary action on a dark band. Sky is the brightest thing on night, so
-   the one thing to press wears it. */
+/* The primary on navy. */
+.btn-white {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.btn-white:hover {
+  background: var(--color-sky-pale);
+  color: var(--color-ink);
+}
+
+/* The secondary on light: a grey button, the reference's quiet action. */
+.btn-soft {
+  background: var(--color-paper-dim);
+  color: var(--color-ink);
+}
+
+.btn-soft:hover {
+  background: var(--color-line-dark);
+  color: var(--color-ink);
+}
+
+/* The secondary where grey would vanish (on a tile, on a sky panel). */
+.btn-outline {
+  border-color: var(--color-field);
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+/* The secondary on navy. */
+.btn-ghost {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
 .btn-sky {
   background: var(--color-sky);
-  color: var(--color-night);
-  box-shadow: 0 18px 44px -20px rgba(127, 166, 217, 0.8);
+  color: var(--color-ink);
 }
 
 .btn-sky:hover {
   background: var(--color-sky-soft);
-  color: var(--color-night);
+  color: var(--color-ink);
 }
 
+/* The form submit on /free-check. */
 .btn-cobalt {
   background: var(--color-cobalt);
   color: #fff;
@@ -326,330 +404,107 @@ body:has([data-hero="dark"]) .site-main {
   color: #fff;
 }
 
-/* On a navy card: the featured pricing tier. */
-.btn-white {
-  background: #fff;
-  color: var(--color-ink);
-}
+/* ---- Data fills -----------------------------------------------------------
+   Rate bars fill from their left edge once the panel holding them is in view,
+   each a beat after the row before, so the numbers visibly land. The panel
+   carries `data-fill`; BarFill.tsx puts `.is-in` on it once, and the delay
+   rides each row's `--stagger`, set inline where the rows are drawn.
 
-.btn-white:hover {
-  background: var(--color-frost-dim);
-  color: var(--color-ink);
-}
+   Nothing else on the site fades, rises or de-blurs into place (Josh,
+   2026-11-29, after withdaydream.com): copy is simply there when it scrolls
+   into view.
 
-/* Secondary on dark. */
-.btn-ghost {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 10px;
-  color: #fff;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-}
-
-.btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-}
-
-/* Secondary on light. */
-.btn-outline {
-  border: 1px solid var(--color-field);
-  border-radius: 10px;
-  color: var(--color-ink);
-  font-weight: 500;
-  letter-spacing: -0.005em;
-}
-
-.btn-outline:hover {
-  border-color: var(--color-ink);
-  color: var(--color-ink);
-}
-
-/* The compact form: mono, tracked, uppercase. Form submits and card buttons.
-   Last, so its radius and weight win over the tone it is paired with. */
-.btn-mono {
-  border-radius: 10px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* ---- Scroll reveal -------------------------------------------------------
-   Content arrives as it enters the viewport: it fades in, rises, and comes
-   into focus from a slight blur, on a long expo ease-out so it settles rather
-   than stops. ScrollReveal.tsx only toggles `.is-in`; everything else is here.
-
-   REVISED 2026-09-14 (Josh: "make it feel more premium"). The move is longer
-   and softer than it was, adds the de-blur, and gained the stagger and bar
-   rules below. It animates the individual `translate`, `scale` and `filter`
-   properties rather than `transform`, so the scroll-linked depth further down
-   can scale an element that is also revealing without either one clobbering
-   the other.
-
-   The hidden state is gated behind `.js-reveal`, which an inline script in
-   layout.tsx puts on <html> before first paint. Without JavaScript the class
-   never lands, so every word renders at full opacity: the raw HTML an AI
-   crawler reads is never animated away. Gating in CSS rather than defaulting
-   to opacity:0 is the whole trick.
-
-   Variants, set as the attribute's value:
-     (none)   rise and focus. The default for copy.
-     fade     no movement, for anything that already moves on its own.
-     scale    a shorter rise from 96%, for product objects.
-     left     arrive from the left, and `right` from the right, for panels
-              beside copy. Sideways from md up only: on a phone a sideways
-              start would push the page wider for a moment.
-     stagger  the element stays put and its CHILDREN arrive in turn, 70ms
-              apart. For short lists only: on a long one the bottom of the
-              cascade plays out below the fold before anyone scrolls to it, so
-              long lists put `data-reveal` on each item instead.
-     draw     the chart. See the next block. */
-
+   The empty state is gated behind `.js-reveal`, which the inline script in
+   layout.tsx puts on <html> before first paint. The class kept its old name
+   because that script is hash-pinned in harden-export.mjs. Without JavaScript
+   the class never lands and the bars are simply full: they are data, and every
+   figure is also printed beside its bar in the raw HTML. */
 :root {
-  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.js-reveal [data-reveal] {
-  opacity: 0;
-  translate: 0 28px;
-  filter: blur(6px);
-  transition:
-    opacity 900ms var(--ease-reveal) var(--reveal-delay, 0ms),
-    translate 1100ms var(--ease-reveal) var(--reveal-delay, 0ms),
-    scale 1100ms var(--ease-reveal) var(--reveal-delay, 0ms),
-    filter 900ms var(--ease-reveal) var(--reveal-delay, 0ms);
-}
-
-.js-reveal [data-reveal="fade"] {
-  translate: none;
-}
-
-.js-reveal [data-reveal="scale"] {
-  translate: 0 16px;
-  scale: 0.96;
-}
-
-@media (min-width: 768px) {
-  .js-reveal [data-reveal="left"] {
-    translate: -48px 0;
-  }
-
-  .js-reveal [data-reveal="right"] {
-    translate: 48px 0;
-  }
-}
-
-.js-reveal [data-reveal].is-in {
-  opacity: 1;
-  translate: none;
-  scale: none;
-  filter: none;
-}
-
-/* A stagger container never hides itself; its children carry the reveal,
-   starting 120ms after the container is seen so a cascade nested inside a
-   revealing column begins once the column has mostly settled. */
-.js-reveal [data-reveal="stagger"] {
-  opacity: 1;
-  translate: none;
-  filter: none;
-}
-
-.js-reveal [data-reveal="stagger"] > * {
-  opacity: 0;
-  translate: 0 18px;
-  filter: blur(4px);
-  transition:
-    opacity 800ms var(--ease-reveal)
-      calc(var(--reveal-delay, 0ms) + 120ms + var(--stagger, 0ms)),
-    translate 1000ms var(--ease-reveal)
-      calc(var(--reveal-delay, 0ms) + 120ms + var(--stagger, 0ms)),
-    filter 800ms var(--ease-reveal)
-      calc(var(--reveal-delay, 0ms) + 120ms + var(--stagger, 0ms));
-}
-
-.js-reveal [data-reveal="stagger"].is-in > * {
-  opacity: 1;
-  translate: none;
-  filter: none;
-}
-
-[data-reveal="stagger"] > :nth-child(2) {
-  --stagger: 70ms;
-}
-[data-reveal="stagger"] > :nth-child(3) {
-  --stagger: 140ms;
-}
-[data-reveal="stagger"] > :nth-child(4) {
-  --stagger: 210ms;
-}
-[data-reveal="stagger"] > :nth-child(5) {
-  --stagger: 280ms;
-}
-[data-reveal="stagger"] > :nth-child(6) {
-  --stagger: 350ms;
-}
-[data-reveal="stagger"] > :nth-child(7) {
-  --stagger: 420ms;
-}
-[data-reveal="stagger"] > :nth-child(8) {
-  --stagger: 490ms;
-}
-[data-reveal="stagger"] > :nth-child(9) {
-  --stagger: 560ms;
-}
-[data-reveal="stagger"] > :nth-child(10) {
-  --stagger: 630ms;
-}
-[data-reveal="stagger"] > :nth-child(n + 11) {
-  --stagger: 700ms;
-}
-
-/* Rate bars fill from their left edge once the panel holding them arrives,
-   each a beat after its own row, so the numbers visibly land. Keyed off any
-   revealed ancestor; the delay rides the row's --stagger. Bars are data, so
-   with JavaScript off (no `.js-reveal`) they are simply full. */
 .js-reveal .bar-fill {
   scale: 0 1;
   transform-origin: left center;
-  transition: scale 1400ms var(--ease-reveal)
-    calc(var(--reveal-delay, 0ms) + 320ms + var(--stagger, 0ms));
+  transition: scale 1400ms var(--ease-out-expo) calc(320ms + var(--stagger, 0ms));
 }
 
 .js-reveal .is-in .bar-fill {
   scale: 1 1;
 }
 
-/* ---- Chart draw (home search-shift chart) --------------------------------
-   The measured lines draw themselves from the left when the chart scrolls in,
-   then the dots, the value labels and the projection fade in behind them.
-
-   Keyed off the same `.is-in` class ScrollReveal already toggles, so the chart
-   needs no second observer and no client boundary: SearchShiftChart stays a
-   server component, which the copy-bearing invariant requires.
-
-   The draw works because each measured path carries `pathLength="100"`, which
-   normalises its length: one dasharray value then draws any line correctly
-   regardless of its real geometry. The projection cannot use the same trick,
-   because its dashes ARE a stroke-dasharray, so it fades in instead. */
-.js-reveal [data-reveal="draw"] {
-  translate: none;
-  filter: none;
-}
-
-.js-reveal [data-reveal="draw"] .chart-line {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  transition: stroke-dashoffset 1500ms cubic-bezier(0.33, 0.72, 0.36, 1)
-    var(--reveal-delay, 0ms);
-}
-
-.js-reveal [data-reveal="draw"].is-in .chart-line {
-  stroke-dashoffset: 0;
-}
-
-.js-reveal [data-reveal="draw"] .chart-late {
-  opacity: 0;
-  transition: opacity 550ms ease 1150ms;
-}
-
-.js-reveal [data-reveal="draw"].is-in .chart-late {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .js-reveal [data-reveal],
-  .js-reveal [data-reveal="stagger"] > * {
-    opacity: 1;
-    translate: none;
-    scale: none;
-    filter: none;
-    transition: none;
-  }
-
-  /* Bars are data: with motion off they are simply full. */
   .js-reveal .bar-fill {
     scale: none;
     transition: none;
   }
+}
 
-  /* The lines are content, not decoration: with motion off they are simply
-     already drawn. Never leave them at dashoffset 100, which would render an
-     empty chart. */
-  .js-reveal [data-reveal="draw"] .chart-line {
-    stroke-dashoffset: 0;
-    transition: none;
-  }
+/* ---- The pinned fold (2026-11-29, after withdaydream.com) -----------------
+   The home fold stays pinned while the rest of the page rises over it as one
+   sheet. `position: sticky`, so the scroll itself is never touched: no
+   snapping, no smoothing, no scripted speed. It stands down for anyone who
+   prefers reduced motion, and the page is then the same layout in normal
+   flow. Nothing is hidden: the fold's copy is in the raw HTML and on screen.
 
-  .js-reveal [data-reveal="draw"] .chart-late {
-    opacity: 1;
-    transition: none;
+   The fold pins by its FOOT: it scrolls until the bottom of its sky panel is
+   on screen, then holds while the sheet comes up over the product window.
+   That top is (screen height - fold height), which CSS cannot know, so
+   FoldPin.tsx measures it into `--fold-top` and marks the fold `data-pinned`.
+   No script, no pin. */
+@media (prefers-reduced-motion: no-preference) {
+  .fold-pin[data-pinned] {
+    position: sticky;
+    top: var(--fold-top, 0px);
+    z-index: 0;
   }
 }
 
+/* The sheet: everything on the home page after the fold, in one white box
+   that rides up over it. Opaque all the way down, or the pinned fold would
+   show through. Rounded at the top and shadowed upward, so its edge reads as a
+   sheet coming over the sky. `overflow: clip`, never `hidden`: clip makes no
+   scroll container, so anything sticky inside still pins to the window. */
+.fold-sheet {
+  view-timeline: --sheet block;
+  view-timeline-inset: 0;
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  border-radius: clamp(20px, 2vw, 36px) clamp(20px, 2vw, 36px) 0 0;
+  background: var(--color-paper);
+  box-shadow: 0 -30px 60px -34px rgba(13, 27, 46, 0.32);
+}
+
 /* ---- Scroll depth ---------------------------------------------------------
-   Scroll-LINKED motion, where the reveal above is scroll-TRIGGERED: these
-   track the scrollbar frame by frame, so the page answers the hand that is
-   moving it. Added 2026-09-14 with the reveal revision (Josh).
+   Scroll-LINKED motion, frame by frame with the scrollbar. CSS scroll-driven
+   animations: no JavaScript, no library, progressive (a browser without scroll
+   timelines gets the still page, and so does anyone who prefers reduced
+   motion). Opacity, translate and scale only. Two moves are left:
 
-   - A dark hero recedes as it leaves: its beams sink and swell behind the
-     copy while `.hero-copy` lifts away a little faster and dims. The depth is
-     the two moving at different rates.
-   - A dark band's beams drift through it as it passes, slower than the page.
-   - The page's large objects (`.depth-in`: the shift chart, the capability
-     panels, the /how-it-works console) settle from 94% as they come in.
-
-   CSS scroll-driven animations: no JavaScript, no library. Progressive, so a
-   browser without view timelines gets the still page, and so does anyone who
-   prefers reduced motion. Opacity, translate and scale only. Nothing here
-   pins or hijacks the scroll.
-
-   Two traps avoided on purpose. First, never put opacity or a filter on an
-   ANCESTOR of a glass card: either makes that ancestor a backdrop root and the
-   card's backdrop blur goes flat. That is why `.hero-copy` goes on the home
-   hero's headline and copy blocks, never the column holding LiveAnswer, and
-   why LiveAnswer and StageTabs carry their own reveal instead of a wrapper's.
-   Second, scale comes from the individual `scale` property so it composes
-   with the reveal's `translate`; an element with `.depth-in` must not also
-   use the `scale` reveal variant, which would animate the same property
-   twice. */
+   - The pinned fold's copy lifts away and dims while the sheet covers it,
+     timed by the sheet's own view timeline (hoisted with `timeline-scope`).
+   - The page's large objects (`.depth-in`: the /how-it-works console) settle
+     from 94% as they come in. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    [data-hero="dark"] {
-      view-timeline: --hero block;
-    }
-
-    [data-hero="dark"] > .beams {
-      animation: beams-sink linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 100%;
-    }
-
-    [data-hero="dark"] .hero-copy {
-      animation: hero-recede linear both;
-      animation-timeline: --hero;
-      animation-range: exit 0% exit 75%;
-    }
-
-    section:not([data-hero]) > .beams {
-      animation: beams-drift linear both;
-      animation-timeline: view();
-      animation-range: cover 0% cover 100%;
-    }
-
     .depth-in {
       animation: depth-in linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
   }
-}
 
-@keyframes beams-sink {
-  to {
-    translate: 0 16%;
-    scale: 1.06;
+  @supports (animation-timeline: view()) and (timeline-scope: none) {
+    .site-main {
+      timeline-scope: --sheet;
+    }
+
+    .fold-pin[data-pinned] .hero-copy {
+      animation: hero-recede linear both;
+      animation-timeline: --sheet;
+      animation-range: entry 0% entry 70%;
+    }
   }
 }
 
@@ -657,15 +512,6 @@ body:has([data-hero="dark"]) .site-main {
   to {
     opacity: 0.25;
     translate: 0 -56px;
-  }
-}
-
-@keyframes beams-drift {
-  from {
-    translate: 0 -7%;
-  }
-  to {
-    translate: 0 7%;
   }
 }
 
@@ -678,267 +524,39 @@ body:has([data-hero="dark"]) .site-main {
   }
 }
 
-/* ---- Live customer questions (home hero, LiveAnswer) ---------------------
-   A mock AI input that types a question, erases it, and types the next, with
-   the engine's answer under each. CSS only, for the same reason the chart draw
-   is: LiveAnswer renders copy, so it stays a server component and all six
-   questions and answers must exist in the exported HTML with JavaScript off.
-
-   HOW IT WORKS. Each question is a real, fully-rendered span, and the six are
-   stacked into ONE inline-grid cell so the slot is as wide as the longest and
-   nothing reflows when they swap. Three animations run per question:
-   `prompt-live` on the span decides whose turn it is, `prompt-type` on its
-   cover does the typing and erasing, and `prompt-caret` blinks the cursor.
-
-   The cover is an opaque block pinned to its question's right edge whose LEFT
-   edge animates from 0 to 100% and back. At left:0 it hides the question
-   entirely; at left:100% it has collapsed to nothing and the question is
-   fully exposed. The caret rides that left edge, which is the trick that
-   makes this exact: the percentages resolve against the question's OWN width,
-   so the caret lands on the last character of a 31-character question and a
-   39-character one alike, with no measurement and no JavaScript.
-
-   `prompt-live` is not optional. An idle question's cover is an opaque
-   rectangle as wide as that question, and all six stack in one cell, so five
-   idle covers would paint straight over whichever question is currently
-   typing and only the last one in the DOM would ever be legible. Hiding the
-   idle spans outright also keeps them from being selected or announced on top
-   of the live one.
-
-   Animation fill-mode is deliberately left at `none`: with `backwards` the 0%
-   keyframe would apply during each cover's delay and all six carets would sit
-   stacked at the slot's left edge. */
-.prompt-slot {
-  display: inline-grid;
-}
-
-.prompt-word {
+/* ---- The sky panel and the navy panel ------------------------------------
+   The reference's two grounds inside the white page. A sky panel holds a
+   product artifact (the hero's window, the showcase cards, the close); its
+   picture is a generated sky (lib/scenery.ts) and its CSS background is the
+   same gradient, so nothing waits on the file. The navy panel is the
+   reference's dark service list: white text measured at its lightest corner. */
+.sky-panel {
   position: relative;
-  grid-area: 1 / 1;
-  /* Content width, not the cell's. The cover's percentages depend on this. */
-  justify-self: start;
-  white-space: nowrap;
-  visibility: hidden;
-  animation-name: prompt-live;
-  animation-duration: var(--prompt-cycle);
-  animation-delay: var(--prompt-slot-start);
-  animation-iteration-count: infinite;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg, #9cc9ee 0%, #bfdef6 45%, #dcedfa 80%, #e9f3fc 100%);
 }
 
-.prompt-cover {
-  position: absolute;
-  /* Overshoot the line box so ascenders and descenders cannot peek out. */
-  top: -0.12em;
-  bottom: -0.12em;
-  left: 0;
-  /* 2px past the last character, so the caret has somewhere to stand when the
-     question is fully typed. */
-  right: -2px;
-  /* The cover has to match whatever it sits on exactly, or it paints a
-     rectangle over the untyped text. LiveAnswer sets this to its query box's
-     colour, which is why that box is opaque. */
-  background: var(--prompt-bg, #fff);
-  animation-name: prompt-type;
-  animation-duration: var(--prompt-cycle);
-  animation-delay: var(--prompt-slot-start);
-  animation-iteration-count: infinite;
+.navy-panel {
+  background: linear-gradient(168deg, #23426c 0%, #142a4b 42%, #0b1628 100%);
 }
 
-/* The caret is a CHILD of the cover, pinned to the cover's left edge, so it
-   tracks the typing position for free: the cover's left edge IS the position.
-   It was the cover's own `border-left` until the blink was added, and it had
-   to move out. The cover carries `steps(n)` so the text types character by
-   character, and a timing function applies to every property in the
-   animation, so a blink written into those keyframes would have faded through
-   n steps instead of snapping. Its own element gets its own `step-end`. */
-.prompt-caret {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--prompt-caret, var(--color-ink));
-  opacity: 0;
-  animation-name: prompt-caret;
-  animation-duration: var(--prompt-cycle);
-  animation-delay: var(--prompt-slot-start);
-  animation-iteration-count: infinite;
-  animation-timing-function: step-end;
+/* ---- The step notes (StepNotes.tsx) --------------------------------------
+   The reference's sticky notes on a dashed path. Each note is tilted by its
+   own `--tilt` and straightens when pointed at: motion that answers the hand,
+   the one kind the site adds without a reason in writing. */
+.step-note {
+  rotate: var(--tilt, 0deg);
+  box-shadow: var(--shadow-card);
 }
 
-/* Present for its own slot, gone for the other five. Stops hard rather than
-   interpolating: the stops either side of 16.66% are what make the handover a
-   cut. */
-@keyframes prompt-live {
-  0%,
-  16.66% {
-    visibility: visible;
-  }
-  16.67%,
-  100% {
-    visibility: hidden;
-  }
-}
-
-/* Type, hold, erase, then sit idle for the other five slots.
-
-   THE STOPS ENCODE THE QUESTION COUNT AND THE SLOT SHAPE. A slot is 1/6 of
-   the loop (16.67%); inside it, typing runs to 28% of the slot, the query then
-   sits complete until 85%, and the erase takes the last 15%. The hold is the
-   long part on purpose (Josh, 2026-09-16: more pause before the deletion, so a
-   reader can actually read the answer), and the erase still gets less of the
-   slot than the typing, because reading back your own deletion is not
-   interesting. Change the number of questions and these have to be recut.
-   LiveAnswer.tsx throws at build time if they drift apart. */
-@keyframes prompt-type {
-  0% {
-    left: 0;
-  }
-  4.7% {
-    left: 100%;
-  }
-  14.2% {
-    left: 100%;
-  }
-  16.67% {
-    left: 0;
-  }
-  100% {
-    left: 0;
-  }
-}
-
-/* The caret: solid while typing, blinking through the hold, solid again while
-   it erases, dark for the other five slots. `step-end` on the element means
-   every one of these is a hard switch.
-
-   The blink stops are half-second beats measured against the CURRENT slot
-   (1.11% of a 45s loop each), so they scale with SLOT_SECONDS rather than
-   staying at half a second if it changes. That degrades gracefully: a longer
-   slot blinks a little slower, which is still a blink. */
-@keyframes prompt-caret {
-  0% {
-    opacity: 1;
-  }
-  /* Typed. Hold one beat solid before blinking, the way a cursor does when
-     you stop typing rather than the instant you do. */
-  4.7% {
-    opacity: 1;
-  }
-  5.81% {
-    opacity: 0;
-  }
-  6.92% {
-    opacity: 1;
-  }
-  8.03% {
-    opacity: 0;
-  }
-  9.14% {
-    opacity: 1;
-  }
-  10.25% {
-    opacity: 0;
-  }
-  11.36% {
-    opacity: 1;
-  }
-  12.47% {
-    opacity: 0;
-  }
-  /* Solid from here through the erase. */
-  13.58% {
-    opacity: 1;
-  }
-  16.67% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* The answer for the question currently on screen. Same clock as everything
-   else in the widget: it waits out the typing (to 4.7%), holds while the query
-   sits complete, and leaves as the erase begins at 14.2%. That hold runs about
-   three seconds at the current slot, which is the whole point of it: a reader
-   sees a question asked AND answered, which is the behaviour Sable measures,
-   rather than a query box that types into nothing. */
-.prompt-answer {
-  visibility: hidden;
-  opacity: 0;
-  transform: translateY(6px);
-  animation-name: prompt-answer;
-  animation-duration: var(--prompt-cycle);
-  animation-delay: var(--prompt-slot-start);
-  animation-iteration-count: infinite;
-  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-@keyframes prompt-answer {
-  0%,
-  4.9% {
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  6.2% {
-    visibility: visible;
-    opacity: 1;
-    transform: translateY(0);
-  }
-  12.9% {
-    visibility: visible;
-    opacity: 1;
-    transform: translateY(0);
-  }
-  14.2% {
-    visibility: visible;
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  14.3%,
-  100% {
-    visibility: hidden;
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* With motion off the first answer is simply present, matching the first
-     question the reduced-motion fallback leaves typed. */
-  .prompt-answer {
-    animation: none;
+@media (prefers-reduced-motion: no-preference) {
+  .step-note {
+    transition: rotate 320ms var(--ease-out-expo);
   }
 
-  .prompt-answer:first-child {
-    visibility: visible;
-    opacity: 1;
-    transform: none;
-  }
-
-  /* The questions are content, not decoration: with motion off the box shows
-     the first one fully typed rather than an empty field. The other five stay
-     at the base `visibility: hidden`, which is what keeps them from printing
-     on top of it. */
-  .prompt-word {
-    animation: none;
-  }
-
-  .prompt-word:first-child {
-    visibility: visible;
-  }
-
-  /* The caret needs no rule: its base opacity is already 0, so switching the
-     animation off leaves the question typed and the cursor gone. */
-  .prompt-cover {
-    animation: none;
-    left: 100%;
-  }
-
-  .prompt-caret {
-    animation: none;
+  .step-note:hover {
+    rotate: 0deg;
   }
 }
 
@@ -952,12 +570,11 @@ body:has([data-hero="dark"]) .site-main {
    empty console.
 
    Each stage has two slots, its copy and its card, and each set of four shares
-   one grid cell (`.stage-stack` > `.stage-slot`), like the live customer
-   questions. So the console is always as tall as its longest stage: nothing
-   below it moves when the stage changes, which matters once autoplay changes
-   it every few seconds. The outgoing slot fades quickly and the next one comes
-   up just behind it, so two texts never sit on top of each other at half
-   strength.
+   one grid cell (`.stage-stack` > `.stage-slot`). So the console is always as
+   tall as its longest stage: nothing below it moves when the stage changes,
+   which matters once autoplay changes it every few seconds. The outgoing slot
+   fades quickly and the next one comes up just behind it, so two texts never
+   sit on top of each other at half strength.
 
    AUTOPLAY (Josh, 2026-09-14) is StageAutoplay, a script-only enhancement. It
    sets `data-autoplay` while it runs and `data-paused` while the console is off
@@ -974,7 +591,7 @@ body:has([data-hero="dark"]) .site-main {
 @media (prefers-reduced-motion: no-preference) {
   .stages {
     --stage-out: opacity 220ms ease, visibility 0s linear 220ms;
-    --stage-in: opacity 520ms var(--ease-reveal) 160ms, visibility 0s;
+    --stage-in: opacity 520ms var(--ease-out-expo) 160ms, visibility 0s;
   }
 }
 
@@ -1009,7 +626,7 @@ body:has([data-hero="dark"]) .site-main {
 .stage-tab {
   position: relative;
   border-bottom: 2px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.62);
   cursor: pointer;
   transition: color 150ms;
 }
@@ -1081,15 +698,47 @@ body:has([data-hero="dark"]) .site-main {
   }
 }
 
+/* ---- The FAQ accordion (FaqSection `accordion`) --------------------------
+   Native <details>, so it opens and closes with no script. The marker is
+   replaced by the plus, which turns to a cross when the item is open. */
+.faq-item > summary {
+  list-style: none;
+}
+
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item .faq-icon {
+  transition:
+    rotate 220ms var(--ease-out-expo),
+    background-color 150ms;
+}
+
+.faq-item[open] .faq-icon {
+  rotate: 45deg;
+}
+
+.faq-item > summary:hover .faq-icon {
+  background: var(--color-paper-dim);
+}
+
+.faq-item > summary:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 /* ---- Markdown article body (/learn/[slug]) -------------------------------
    Styled here because the HTML comes from marked, not JSX, so no per-element
    classes can be applied. The h2 values mirror `.display`. */
 .article h2 {
   margin-top: 2.5rem;
-  font-size: 1.625rem;
-  line-height: 2.125rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 1.65rem;
+  line-height: 2.15rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   color: var(--color-ink);
 }
 
@@ -1126,7 +775,7 @@ body:has([data-hero="dark"]) .site-main {
 }
 
 .article a {
-  color: var(--color-accent);
+  color: var(--color-cobalt);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -1137,7 +786,7 @@ body:has([data-hero="dark"]) .site-main {
 
 .article strong {
   color: var(--color-ink);
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .article blockquote {

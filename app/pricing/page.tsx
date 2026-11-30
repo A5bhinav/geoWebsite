@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import ActionLink from "@/components/ActionLink";
 import Cta from "@/components/Cta";
 import Eyebrow from "@/components/Eyebrow";
 import FaqSection from "@/components/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import PageSchema from "@/components/PageSchema";
-import { HEAD_SPLIT, SECTION_X } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
+import { EYEBROW_GAP, HEAD_SPLIT, SECTION_X } from "@/lib/layout";
 import { crumb, service, type Faq } from "@/lib/schema";
-import { PRICING_COPY, SERVICE_TIERS } from "@/lib/offers";
+import { AUDIT_SCHEMA_DESCRIPTION, PRICING_COPY, SERVICE_TIERS } from "@/lib/offers";
 import { pageMeta } from "@/lib/seo";
+import { AUDIT_PRICE_USD, AUDIT_TITLE } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Pricing: audit and ongoing GEO",
@@ -49,9 +49,9 @@ export default function Pricing() {
       <PageSchema meta={metadata} path="/pricing/" trail={[crumb("/pricing/")]} />
       <JsonLd
         data={service({
-          name: "Full AI Visibility Audit",
-          description:
-            "One-time audit: full query set across all major AI engines, sampled runs, judged answers, accuracy findings, site and off-site audit, prioritized roadmap.",
+          name: AUDIT_TITLE,
+          priceUsd: AUDIT_PRICE_USD,
+          description: AUDIT_SCHEMA_DESCRIPTION,
         })}
       />
       <JsonLd
@@ -63,16 +63,13 @@ export default function Pricing() {
       />
 
       <section className={`${SECTION_X} ${HEAD_SPLIT} pb-12 pt-14 md:pb-14 md:pt-[68px]`}>
-        <div data-reveal className="min-w-0">
+        <div className="min-w-0">
           <Eyebrow>{PRICING_COPY.eyebrow}</Eyebrow>
-          <h1 className="display mt-6 max-w-[18ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty">
-            {`${PRICING_COPY.heading} `}
-            <span className="text-cobalt">{PRICING_COPY.headingAccent}</span>
+          <h1 className={`display ${EYEBROW_GAP} max-w-[18ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty`}>
+            {`${PRICING_COPY.heading} ${PRICING_COPY.headingAccent}`}
           </h1>
         </div>
         <p
-          data-reveal
-          style={delay(100)}
           className="max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
         >
           {PRICING_COPY.body}
@@ -81,28 +78,29 @@ export default function Pricing() {
 
       <section className={`${SECTION_X} pb-16 md:pb-[100px]`}>
         <div className="grid items-stretch gap-4 lg:grid-cols-3 wide:gap-6">
-          {SERVICE_TIERS.map((tier, i) => {
+          {SERVICE_TIERS.map((tier) => {
             const dark = tier.featured;
             return (
               <div
                 key={tier.name}
-                data-reveal
-                style={delay(i * 90)}
-                className={`flex min-w-0 flex-col rounded-[14px] border p-7 sm:p-8 wide:p-10 ${
-                  dark ? "border-ink bg-ink text-white" : "border-track bg-white"
+                className={`flex min-w-0 flex-col rounded-[clamp(20px,1.8vw,30px)] p-7 sm:p-8 wide:p-10 ${
+                  dark ? "navy-panel text-white" : "bg-paper-dim"
                 }`}
               >
                 <h2
-                  className={`font-mono text-[10.5px] font-normal uppercase tracking-[0.16em] ${
-                    dark ? "text-sky" : "text-ink-faint"
+                  className={`text-[clamp(17px,1.2vw,21px)] font-semibold tracking-[-0.02em] ${
+                    dark ? "text-white" : "text-ink"
                   }`}
                 >
                   {tier.name}
                 </h2>
+                {/* A figure at price size; words (the unpriced retainer's
+                    "Scoped on your walkthrough call") a size down, so they
+                    sit in two lines instead of three. */}
                 <p
-                  className={`mt-[22px] text-[clamp(38px,3.4vw,72px)] font-light leading-[1.05] tracking-[-0.04em] ${
-                    dark ? "text-white" : "text-ink"
-                  }`}
+                  className={`mt-[22px] font-light leading-[1.05] tracking-[-0.04em] ${
+                    /\d/.test(tier.price) ? "text-[clamp(38px,3.4vw,72px)]" : "text-[clamp(28px,2.3vw,46px)]"
+                  } ${dark ? "text-white" : "text-ink"}`}
                 >
                   {tier.price}
                 </p>
@@ -136,20 +134,19 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
-                <Link
+                <ActionLink
                   href={tier.cta.href}
-                  className={`btn btn-mono mt-auto w-full py-[15px] text-[11.5px] ${
-                    dark ? "btn-white" : "btn-navy"
+                  className={`btn mt-auto w-full py-[14px] text-[15px] ${
+                    dark ? "btn-white" : "btn-ink"
                   }`}
                 >
                   {tier.cta.label}
-                </Link>
+                </ActionLink>
               </div>
             );
           })}
         </div>
         <p
-          data-reveal
           className="mt-6 max-w-[60ch] text-[clamp(14px,0.972vw,17px)] leading-[1.6] text-ink-faint"
         >
           {PRICING_COPY.honesty}

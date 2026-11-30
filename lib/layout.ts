@@ -7,13 +7,16 @@
  * individual section was fine and the page still read as unstructured, because
  * the eye tracks the left edge and that edge never held still.
  *
- * FULL WIDTH SINCE 2026-09-14 (Josh: "make sure it fills the entire width of
- * the page when fullscreen"). The Sable redesign first capped every section at
- * its 1440px track, which on a 1728px laptop screen boxed the content into the
- * middle 80% of the page. There is no max-width container now: every section
- * runs gutter to gutter at every width, the gutter widens on large screens,
- * and headings keep scaling with the viewport past 1440 so the composition
- * holds instead of thinning out. At 1440 and below nothing changed.
+ * THE SCALED COLUMN (2026-11-29, Josh, after withdaydream.com: "see how they
+ * do spacing ... and then implement"). Daydream sets its content in a 1200px
+ * column, 120px from each edge of a 1440 screen. Josh chose that column, scaled:
+ * the gutter is Daydream's 40px up to 1280, opens to Daydream's 120px at 1440,
+ * and past 1440 grows in step with the screen (8.333vw a side), so a 1728 or
+ * 2560 screen gets the same composition larger, never a fixed box with empty
+ * sides. That keeps the point of the 2026-09-14 rule ("make sure it fills the
+ * entire width of the page when fullscreen"): the composition still scales
+ * with the screen, and headings keep growing past 1440 with it. The function
+ * lives once, as `--gutter` in globals.css.
  *
  * What still has a measure is reading copy, set in `ch`: a line stays legible
  * to roughly 75 characters however wide the screen is, so a paragraph is never
@@ -24,17 +27,37 @@
  * Import these. Do not retype the classes at a call site.
  */
 
-/** Side padding: 20px on phones, the design's 32px from sm, wider on large screens. */
-export const GUTTER = "px-5 sm:px-8 wide:px-12 ultra:px-16";
+/**
+ * Side padding: `--gutter` (globals.css). 20px on phones, 32px from sm,
+ * Daydream's 40px from md, Daydream's 1200px column at 1440, then 8.333vw a
+ * side.
+ */
+export const GUTTER = "px-[var(--gutter)]";
 
 /** The content column: the whole width of the page, inside the gutter. */
 export const SECTION_X = `w-full ${GUTTER}`;
 
-/** Standard vertical rhythm: 64px on phones, the design's 100px from md up. */
-export const SECTION_Y = "py-16 md:py-[100px]";
+/**
+ * Daydream's vertical rhythm (2026-11-29): more room above a section's head
+ * than below its last block, so each section reads as its own room. 64 / 56
+ * on phones, 96 / 80 from md, 112 / 96 at 1440 (Daydream's home measures 96 to
+ * 112 above and 80 below), then growing with the screen like the type does.
+ * The two halves are exported for the sections that end somewhere else, such
+ * as the home's close, which runs straight into the footer.
+ */
+export const SECTION_TOP = "pt-16 md:pt-24 xl:pt-[clamp(96px,7.78vw,200px)]";
+export const SECTION_BOTTOM = "pb-14 md:pb-20 xl:pb-[clamp(80px,6.67vw,170px)]";
+export const SECTION_Y = `${SECTION_TOP} ${SECTION_BOTTOM}`;
 
 /** Both, which is what almost every call site wants. */
 export const SECTION = `${SECTION_X} ${SECTION_Y}`;
+
+/**
+ * Daydream's head stack: the eyebrow sits 16px over its heading (Daydream
+ * sets 14px), so the label and the heading read as one unit and the room
+ * goes around the group instead of inside it.
+ */
+export const EYEBROW_GAP = "mt-4 wide:mt-5";
 
 /**
  * A text-only head (a heading and its copy) that stacks below 1600px and

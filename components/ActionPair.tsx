@@ -1,0 +1,53 @@
+import ActionLink from "./ActionLink";
+import { AUDIT_CTA, AUDIT_HREF, CALL_CTA, CALL_HREF } from "@/lib/site";
+
+/**
+ * THE conversion pair, used everywhere the site asks for the sale (conversion
+ * redesign, 2026-11-29): "Get your audit" as the filled primary, "Book a call"
+ * as the quiet alternative. Labels and destinations come from lib/site.ts, so
+ * the day a checkout link or a booking page exists, every pair on the site
+ * follows it from one constant.
+ *
+ * Since the sky rework (2026-11-30): the reference's dark button on light and
+ * a grey one beside it, both in the plume's shape (`.btn`, three round
+ * corners and a square heel). The reference hangs an arrow in a circle off
+ * its button; ours carries no arrow (CLAUDE.md, "Design system"), so the
+ * shape is the signature and the label says what happens.
+ *
+ * `tone`: light (on white), sky (on a sky panel, where grey would vanish), or
+ * dark (on navy). The pair wraps on a phone with the primary first and full
+ * width, so the thing to press is never the second.
+ */
+export default function ActionPair({
+  tone = "light",
+  size = "lg",
+  align = "start",
+  className = "",
+}: {
+  tone?: "light" | "sky" | "dark";
+  size?: "lg" | "md";
+  align?: "start" | "center";
+  className?: string;
+}) {
+  const sizing =
+    size === "lg"
+      ? "px-7 py-[15px] text-[16px] wide:px-8 wide:py-[17px] wide:text-[17.5px]"
+      : "px-6 py-3 text-[15px] wide:px-7 wide:py-3.5 wide:text-[16px]";
+  const primary = tone === "dark" ? "btn-white" : "btn-ink";
+  const secondary = tone === "dark" ? "btn-ghost" : tone === "sky" ? "btn-outline" : "btn-soft";
+
+  return (
+    <div
+      className={`flex flex-wrap items-center gap-3 ${
+        align === "center" ? "justify-center" : ""
+      } ${className}`}
+    >
+      <ActionLink href={AUDIT_HREF} className={`btn ${primary} ${sizing} w-full sm:w-auto`}>
+        {AUDIT_CTA}
+      </ActionLink>
+      <ActionLink href={CALL_HREF} className={`btn ${secondary} ${sizing} w-full sm:w-auto`}>
+        {CALL_CTA}
+      </ActionLink>
+    </div>
+  );
+}

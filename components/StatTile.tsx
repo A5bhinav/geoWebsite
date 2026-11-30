@@ -1,38 +1,37 @@
 import type { Stat } from "@/lib/stats";
 
 /**
- * A cited statistic (mockup/sable-site.dc.html, the two tiles under the shift
- * chart): a white tile, the figure large on the left, the sentence and its
- * named source beside it. The source links out wherever lib/stats.ts has a
- * URL, because every number on this site has to be checkable.
+ * A cited statistic, as the reference's grey stat card (the sky rework,
+ * 2026-11-30): the sentence and its named source at the top, the figure large
+ * at the foot. Every number on this site has to be checkable, so the source
+ * is linked wherever lib/stats.ts has a URL.
  *
- * The figure stacks above the sentence on narrow phones, where "3× fewer" at
- * 40px would otherwise squeeze the sentence into a one-word column.
+ * The figure comes first in the markup and is moved to the foot with flex
+ * order, so a crawler and a screen reader get "45% of U.S. consumers ..." in
+ * the order a person would say it.
  */
 export default function StatTile({ stat }: { stat: Stat }) {
   return (
-    <figure className="grid h-full items-center gap-x-5 gap-y-2.5 rounded-xl bg-white px-6 py-5 min-[420px]:grid-cols-[auto_minmax(0,1fr)] wide:gap-x-7 wide:px-8 wide:py-6">
-      <p className="whitespace-nowrap text-[clamp(42px,3.1vw,60px)] font-semibold leading-none tracking-[-0.035em] text-ink">
+    <figure className="flex h-full min-h-[clamp(250px,21vw,380px)] flex-col rounded-[22px] bg-paper-dim p-[clamp(22px,2vw,36px)]">
+      <p className="order-3 mt-auto pt-10 text-[clamp(48px,4.6vw,100px)] font-normal leading-none tracking-[-0.05em] text-ink">
         {stat.value}
       </p>
-      <div>
-        <blockquote className="text-[clamp(14.5px,1.007vw,18px)] leading-[1.55] text-ink-soft">
-          {stat.text}
-        </blockquote>
-        <figcaption className="mt-[7px] font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
-          {stat.url ? (
-            <a
-              href={stat.url}
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
-            >
-              {stat.source}
-            </a>
-          ) : (
-            stat.source
-          )}
-        </figcaption>
-      </div>
+      <blockquote className="order-1 max-w-[32ch] text-[clamp(15px,1.04vw,18px)] leading-[1.55] text-ink-soft">
+        {stat.text}
+      </blockquote>
+      <figcaption className="order-2 mt-3 text-[13.5px] text-ink-faint">
+        {stat.url ? (
+          <a
+            href={stat.url}
+            rel="noopener noreferrer"
+            className="border-b border-ink-faint/40 transition-colors hover:border-ink hover:text-ink"
+          >
+            {stat.source}
+          </a>
+        ) : (
+          stat.source
+        )}
+      </figcaption>
     </figure>
   );
 }

@@ -16,8 +16,7 @@ import {
   ShareCard,
   VisibilityCard,
 } from "@/components/ReportSections";
-import { HEAD_SPLIT, SECTION, SECTION_X } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
+import { EYEBROW_GAP, HEAD_SPLIT, SECTION, SECTION_X } from "@/lib/layout";
 import { SAMPLE_CLIENT, SAMPLE_CYCLE, SAMPLE_FIXES } from "@/lib/sample";
 import { crumb } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
@@ -68,7 +67,7 @@ const SECTIONS = [
     title: "Where in the buying journey you appear",
     body: "The same answers, tagged by what the buyer was doing. This is usually the section that changes what a business does next.",
     aside:
-      "A single blended number hides this: a business can look moderately present everywhere when it is really near-universal at one end of the journey and absent at the other.",
+      "A single blended number hides this: a business can look moderately present everywhere when it is near-universal at one end of the journey and absent at the other.",
     artifact: <JourneyCard />,
   },
   {
@@ -97,7 +96,7 @@ const SECTIONS = [
   },
   {
     page: "07",
-    title: "What the engines actually said",
+    title: "What the engines said",
     body: "Verbatim excerpts, chosen by a fixed rule rather than by hand, so the examples are comparable from cycle to cycle. Every answer is in the export.",
     aside:
       "The rule is printed in the appendix: earliest mention, latest mention, first answer naming nobody. Nothing here was picked to flatter or alarm.",
@@ -123,7 +122,7 @@ const SECTIONS = [
     title: "How this was measured",
     body: "The window, the geography, the question set, and what each term means. The appendix exists so the rest of the report can be argued with.",
     aside:
-      "These systems are non-deterministic, so the same question can return a different answer tomorrow. That is why every question runs five times and every figure counts answers actually read.",
+      "These systems are non-deterministic, so the same question can return a different answer tomorrow. That is why every question runs five times and every figure counts the answers read.",
     artifact: <MethodCard />,
   },
 ];
@@ -140,16 +139,13 @@ export default function SampleReport() {
       <section
         className={`${SECTION_X} ${HEAD_SPLIT} pb-12 pt-14 md:pb-[60px] md:pt-[68px]`}
       >
-        <div data-reveal className="min-w-0">
+        <div className="min-w-0">
           <Eyebrow>Sample report</Eyebrow>
-          <h1 className="display mt-6 max-w-[17ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty">
-            {"The whole report, "}
-            <span className="text-cobalt">before you pay for one</span>
+          <h1 className={`display ${EYEBROW_GAP} max-w-[17ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty`}>
+            The whole report, before you pay for one
           </h1>
         </div>
         <p
-          data-reveal
-          style={delay(100)}
           className="max-w-[54ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
         >
           {`Every section, built from the same query set we would run for you. The
@@ -161,7 +157,7 @@ export default function SampleReport() {
       {/* The cycle in four numbers, before any section: a reader should know
           the size of the thing before reading a rate out of it. */}
       <section className="border-y border-line-dark bg-white">
-        <div data-reveal className={`${SECTION_X} py-12 md:py-16`}>
+        <div className={`${SECTION_X} py-12 md:py-16`}>
           <CycleTopLine />
         </div>
       </section>
@@ -176,8 +172,8 @@ export default function SampleReport() {
           <div
             className={`${SECTION_X} grid items-start gap-8 py-12 md:py-[68px] lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-16 wide:gap-24`}
           >
-            <div data-reveal className="min-w-0 lg:sticky lg:top-[104px]">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-faint">
+            <div className="min-w-0 lg:sticky lg:top-[104px]">
+              <p className="text-[13.5px] font-semibold text-ink-faint">
                 {`Page ${section.page}`}
               </p>
               <h2 className="display mt-4 max-w-[18ch] text-[clamp(26px,2.6vw,50px)] leading-[1.1] text-ink text-pretty">
@@ -192,7 +188,7 @@ export default function SampleReport() {
                 </p>
               )}
             </div>
-            <div data-reveal="scale" style={delay(100)} className="min-w-0">
+            <div data-fill className="min-w-0">
               {section.artifact}
             </div>
           </div>
@@ -205,7 +201,7 @@ export default function SampleReport() {
         <div
           className={`${SECTION} grid gap-10 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:gap-24`}
         >
-          <div data-reveal className="min-w-0">
+          <div className="min-w-0">
             <h2 className="display max-w-[20ch] text-[clamp(30px,3.4vw,72px)] leading-[1.08] text-ink text-pretty">
               The prioritized fix list
             </h2>
@@ -215,15 +211,12 @@ export default function SampleReport() {
             </p>
             <Link
               href="/free-check/"
-              className="btn btn-mono btn-cobalt mt-8 px-6 py-[15px] text-[12px]"
+              className="btn btn-ink mt-8 px-6 py-[14px] text-[15px]"
             >
-              {"Run my free check "}
-              <span aria-hidden="true">→</span>
+              Run my free check
             </Link>
           </div>
           <ol
-            data-reveal="stagger"
-            style={delay(100)}
             className="min-w-0 max-w-3xl wide:max-w-none"
           >
             {SAMPLE_FIXES.map((item, i) => (
@@ -250,7 +243,7 @@ export default function SampleReport() {
 
       <Cta
         heading="Want yours?"
-        sub={`The free AI visibility check takes one minute. It runs a short question set on the same ${SAMPLE_CYCLE.engines} engines, and the report lands within 1–2 business days.`}
+        sub={`The audit runs your customers' questions on the same ${SAMPLE_CYCLE.engines} engines, ${SAMPLE_CYCLE.runs} times each. It ends with a ranked fix list and a walkthrough call.`}
       />
     </>
   );

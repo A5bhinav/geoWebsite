@@ -12,10 +12,10 @@ export default defineConfig({
   reporter: [["list"]],
   use: {
     baseURL: BASE_URL,
-    // Scroll-reveal (globals.css + ScrollReveal.tsx) honours this by showing
-    // every [data-reveal] element immediately. Without it, full-page
-    // screenshots would capture below-the-fold sections still at opacity 0,
-    // since they never scrolled into view.
+    // Reduced motion is the stable state to screenshot and assert against:
+    // the home fold does not pin and the steps do not stack (globals.css,
+    // "Pin and stack"), the rate bars are full, and the console never
+    // autoplays. motion.spec.ts opts back in where motion is the subject.
     contextOptions: { reducedMotion: "reduce" },
   },
 

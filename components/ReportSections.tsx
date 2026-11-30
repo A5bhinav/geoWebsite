@@ -37,7 +37,7 @@ const n = (value: number) => value.toLocaleString("en-US");
    the navy ramp, per the comparison rule in CLAUDE.md. */
 const SHARE_FILL = ["bg-ink", "bg-accent", "bg-slate", "bg-cobalt", "bg-track"];
 
-const SEVERITY_TONE: Record<string, FindingTone> = {
+export const SEVERITY_TONE: Record<string, FindingTone> = {
   Urgent: "risk",
   High: "caution",
   Medium: "note",
@@ -52,7 +52,7 @@ export function CycleTopLine() {
     {
       label: "Engines",
       value: String(SAMPLE_CYCLE.engines),
-      note: SAMPLE_BY_ENGINE.map((row) => row.engine).join(" · "),
+      note: SAMPLE_BY_ENGINE.map((row) => row.engine).join(", "),
     },
     { label: "Runs", value: String(SAMPLE_CYCLE.runs), note: "Each question, each engine" },
     {
@@ -67,7 +67,7 @@ export function CycleTopLine() {
       <dl className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
         {figures.map((figure) => (
           <div key={figure.label} className="min-w-0 border-t border-line-dark pt-4">
-            <dt className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-faint">
+            <dt className="text-[12.5px] font-semibold text-ink-faint">
               {figure.label}
             </dt>
             <dd className="mt-2.5 text-[clamp(30px,2.4vw,44px)] font-semibold leading-none tracking-[-0.03em] text-ink">
@@ -92,7 +92,7 @@ export function CycleTopLine() {
 export function VisibilityCard() {
   return (
     <ArtifactCard
-      title={`mention rate · ${SAMPLE_CYCLE.questions} questions`}
+      title={`mention rate: ${SAMPLE_CYCLE.questions} questions`}
       meta={`${n(SAMPLE_CYCLE.named)} of ${n(SAMPLE_CYCLE.answers)} answers`}
       footer={SAMPLE_LABEL}
     >
@@ -192,7 +192,7 @@ export function JourneyCard() {
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <p className="text-[14.5px] font-semibold text-ink">{row.type}</p>
                 <p className="tabular-nums text-[13.5px] text-ink-soft">
-                  {`${row.named} of ${row.answers} · ${pct(row.named, row.answers)}%`}
+                  {`${row.named} of ${row.answers}, ${pct(row.named, row.answers)}%`}
                 </p>
               </div>
               <p className="mt-0.5 truncate text-[13px] text-ink-faint">{`“${row.example}”`}</p>
@@ -224,7 +224,7 @@ export function MatrixCard() {
       <div className="overflow-x-auto px-5 pb-5 pt-[22px]">
         <table className="w-full min-w-[440px] border-collapse text-[14px]">
           <thead>
-            <tr className="border-b border-ink text-[11px] uppercase tracking-[0.1em] text-ink-faint">
+            <tr className="border-b border-ink text-[12px] font-semibold text-ink-faint">
               <th scope="col" className="py-2 pr-3 text-left font-normal">
                 Brand
               </th>
@@ -279,7 +279,7 @@ export function CitationsCard() {
   return (
     <ArtifactCard
       title="most-cited sources"
-      meta={`${n(SAMPLE_CITATIONS.total)} citations · ${SAMPLE_CITATIONS.domains} domains`}
+      meta={`${n(SAMPLE_CITATIONS.total)} citations, ${SAMPLE_CITATIONS.domains} domains`}
       footer={SAMPLE_LABEL}
     >
       <div className="px-5 pb-5 pt-[22px]">
@@ -347,7 +347,7 @@ export function FactSheetCard() {
   return (
     <ArtifactCard
       title="statements that contradict the fact sheet"
-      meta={`${SAMPLE_FACT_FINDINGS.length} open · ${urgent} urgent`}
+      meta={`${SAMPLE_FACT_FINDINGS.length} open, ${urgent} urgent`}
       footer={SAMPLE_LABEL}
     >
       <ul className="px-5 pb-5 pt-[18px]">
@@ -390,7 +390,7 @@ export function FactSheetCard() {
 export function ExcerptsCard() {
   return (
     <ArtifactCard
-      title="what the engines actually said"
+      title="what the engines said"
       meta="chosen by a fixed rule"
       footer={SAMPLE_LABEL}
     >
@@ -399,12 +399,12 @@ export function ExcerptsCard() {
           <li key={excerpt.rule} className="border-t border-line py-4 first:border-t-0 first:pt-0">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <p className="text-[14.5px] font-semibold text-ink">{excerpt.rule}</p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">
-                {`${excerpt.engine} · ${excerpt.run}`}
+              <p className="text-[12.5px] font-semibold text-ink-faint">
+                {`${excerpt.engine}, ${excerpt.run}`}
               </p>
             </div>
             <p className="mt-1 text-[13px] text-ink-faint">
-              {`“${excerpt.question}” · ${excerpt.type}`}
+              {`“${excerpt.question}”, ${excerpt.type}`}
             </p>
             <blockquote className="mt-3 border-l-2 border-track pl-4 text-[14.5px] leading-[1.6] text-ink-soft">
               {`“${excerpt.text}”`}
@@ -430,7 +430,7 @@ export function LedgerCard() {
       <div className="overflow-x-auto px-5 pb-5 pt-[22px]">
         <table className="w-full min-w-[420px] border-collapse text-[14px]">
           <thead>
-            <tr className="border-b border-ink text-[11px] uppercase tracking-[0.1em] text-ink-faint">
+            <tr className="border-b border-ink text-[12px] font-semibold text-ink-faint">
               <th scope="col" className="py-2 pr-3 text-left font-normal">
                 Domain
               </th>
@@ -496,7 +496,7 @@ export function MethodCard() {
             key={row.term}
             className="grid gap-1 border-t border-line py-3 first:border-t-0 first:pt-0 sm:grid-cols-[132px_minmax(0,1fr)] sm:gap-4"
           >
-            <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint sm:pt-1">
+            <dt className="text-[12.5px] font-semibold text-ink-faint sm:pt-1">
               {row.term}
             </dt>
             <dd className="text-[14.5px] leading-[1.55] text-ink-soft">{row.value}</dd>

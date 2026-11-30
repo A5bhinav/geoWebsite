@@ -5,8 +5,7 @@ import FaqSection from "@/components/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import PageSchema from "@/components/PageSchema";
 import { HOME_FAQS } from "@/lib/home";
-import { HEAD_SPLIT, SECTION } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
+import { EYEBROW_GAP, HEAD_SPLIT, SECTION } from "@/lib/layout";
 import { crumb, faq } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
@@ -39,19 +38,16 @@ export default function FaqPage() {
       <section>
         <div className={SECTION}>
           <div className={HEAD_SPLIT}>
-            <div data-reveal className="min-w-0">
-              <Eyebrow>Frequently asked</Eyebrow>
-              <h1 className="display mt-6 max-w-[18ch] text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink text-pretty">
+            <div className="min-w-0">
+              <Eyebrow>FAQ</Eyebrow>
+              <h1 className={`display ${EYEBROW_GAP} max-w-[18ch] text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink text-pretty`}>
                 The questions we get, answered directly.
               </h1>
             </div>
             <p
-              data-reveal
-              style={delay(100)}
               className="max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
             >
-              Including the ones with answers you may not want. We would rather
-              you know now.
+              Including the ones with answers you may not want.
             </p>
           </div>
 

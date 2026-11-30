@@ -40,7 +40,8 @@ const nextConfig = {
 
 Rule for the whole codebase: **no `'use client'` for anything content-bearing.**
 Client components are allowed only for interactivity islands (mobile nav toggle,
-form submit state, the scroll reveal, the /how-it-works console's autoplay). All
+form submit state) and behavior-only islands that render nothing (the rate-bar
+fill, the home fold's pin measurement, the /how-it-works console's autoplay). All
 copy, headings, and JSON-LD must be in server components so they land in the
 exported HTML.
 
@@ -64,14 +65,24 @@ geoWebsite/
 │   ├── about/page.tsx
 │   ├── contact/page.tsx
 │   ├── our-score/page.tsx
+│   ├── scenery/[name]/route.ts # the generated landscapes as static .svg files (lib/scenery.ts)
 │   ├── sitemap.ts              # generates sitemap.xml at build
 │   └── robots.ts               # generates robots.txt (AI-bot allowlist, §4)
 ├── components/
-│   ├── Header.tsx              # fixed header, dressed by the page (data-hero), CTA pill
-│   ├── Footer.tsx              # night band: full page list, NAP, founder LinkedIns
+│   ├── Header.tsx              # fixed header, dressed by the page (data-hero), nav beside the mark, CTA pill
+│   ├── Footer.tsx              # light, under the giant wordmark: full page list, NAP, founder LinkedIns
 │   ├── Cta.tsx                 # closing CTA band on every page but home
-│   ├── ClosingCta.tsx          # home's closing band, on the light beams
-│   ├── Beams.tsx               # the light-beam backgrounds behind dark bands
+│   ├── ActionPair.tsx          # THE conversion pair: Get your audit + Book a call
+│   ├── ActionLink.tsx          # a link that may leave the site (checkout, booking)
+│   ├── Scenery.tsx             # a generated landscape behind a section or in a showcase well
+│   ├── Showcase.tsx            # Giga's showcase card: copy one side, scene + product panel the other
+│   ├── FeatureColumns.tsx      # short items hung from hairlines beside a section head
+│   ├── StepStack.tsx           # home's four steps as sticky cards that stack a title bar apart (CSS only)
+│   ├── FoldPin.tsx             # 'use client' behavior-only island: measures where the home fold pins
+│   ├── BarFill.tsx             # 'use client' behavior-only island: fills rate bars in [data-fill] panels
+│   ├── FoldList.tsx            # one-open-at-a-time list in a showcase card (<details name>)
+│   ├── GlassPanels.tsx         # home only: the product panels floating on the scenes
+│   ├── Icon.tsx                # the ten line icons (no icon library)
 │   ├── StatTile.tsx            # stat + source line
 │   ├── StageTabs.tsx           # /how-it-works console: CSS-only radio tabs, works with JS off
 │   ├── StageAutoplay.tsx       # 'use client' behavior-only island: console autoplay, renders nothing
@@ -82,13 +93,16 @@ geoWebsite/
 ├── lib/
 │   ├── schema.ts               # JSON-LD builders: org(), faq(), person(), service(), article()
 │   ├── site.ts                 # single source of truth: brand, domain, NAP, founders, links
+│   ├── scenery.ts              # the four generated landscapes (seeded, drawn at build)
 │   └── stats.ts                # the cited statistics (text + source + url), used by StatTiles
 ├── content/
 │   └── learn/*.md              # articles as markdown + frontmatter
 ├── tests/
 │   ├── geo.spec.ts             # the mini-audit (§5) — runs in CI
 │   ├── funnel.spec.ts          # every page → /free-check ≤1 click; form submits
-│   └── visual.spec.ts          # screenshots at 390/768/1440 for review loop
+│   ├── visual.spec.ts          # screenshots at 390/768/1440/1920 for review loop
+│   ├── security.spec.ts        # headers, hash-pinned CSP, the console island under it
+│   └── motion.spec.ts          # no fade-ins; the pinned fold, the sheet, the step stack, the bar fills
 ├── public/                     # favicon, og-image, report screenshots
 ├── playwright.config.ts
 ├── next.config.ts
@@ -106,7 +120,7 @@ here — when the name and prices land, they change in ONE file.
 | Page | Composition | Schema (JSON-LD) |
 |---|---|---|
 | layout | Header, Footer | Organization + WebSite + ProfessionalService (site-wide) |
-| / | Hero, StatTile×3, problem section, what-we-do, StepList, HonestyBlock, ReportPreview, Cta | WebPage (inherits Org/WebSite/Service) |
+| / | White fold (terms pill, headline, pair, RunStrip proof line) over a sky panel with ProductWindow, CoverageGrid, QuestionBubbles, statement + StatTile×3, the navy deliverables list, ShowcaseCard×2 (VisibilityPanel, FixListPanel), StepNotes, pricing, FounderCards, FaqSection (accordion), Cta; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30) | WebPage + Service (audit Offer) + FAQPage |
 | /free-check | Slim header, FreeCheckForm, what-you'll-get list | WebPage + BreadcrumbList |
 | /sample-report | ReportPreview (full), annotations, Cta | WebPage + BreadcrumbList |
 | /how-it-works | FaqSection (question-form H2s), HonestyBlock, Cta | WebPage + BreadcrumbList + FAQPage |
@@ -185,11 +199,22 @@ drift from visible text (the thing your own Cat 5 validator checks for).
 4. Assert unique `<title>` + meta description per page; robots.txt and
    sitemap.xml exist and parse.
 
-`funnel.spec.ts` — from every page: a link/button to /free-check reachable in
-≤1 click; form fills and submits; confirmation state renders.
+`funnel.spec.ts` — from every page: a visible link to the audit or a call
+(`AUDIT_HREF` / `CALL_HREF`, lib/site.ts) in ≤1 click (it was /free-check until
+2026-11-29); the home fold offers both; the free-check form still prefills from
+`?site=`, fills, submits and confirms.
 
-`visual.spec.ts` — full-page screenshots at 390 / 768 / 1440 px per page, saved
-to `tests/screenshots/` — the artifact for the design-critique loop.
+`visual.spec.ts` — full-page screenshots at 390 / 768 / 1440 / 1920 px per
+page, saved to `tests/screenshots/` — the artifact for the design-critique
+loop.
+
+`motion.spec.ts` (added 2026-11-29 with the Daydream motion layer) — no page
+ships a fade-in hook and no copy loads below full strength; the home fold pins
+by its foot (its sky panel's bottom is on screen when it pins) and the opaque
+sheet covers it; rate bars fill in view and are full with reduced motion or
+JavaScript off. The stacking-steps test left with the steps on 2026-11-30
+(the sky rework set them as sticky notes). Runs in all three browser
+projects, because sticky positioning is what WebKit handles differently.
 
 CI: GitHub Actions (or Vercel build step) — `npm run build && npx playwright
 test`. A Cat-check failure blocks deploy: the GEO-audit company cannot ship a

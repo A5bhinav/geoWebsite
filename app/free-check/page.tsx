@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Eyebrow from "@/components/Eyebrow";
 import FreeCheckForm from "@/components/FreeCheckForm";
 import PageSchema from "@/components/PageSchema";
-import { SECTION_X } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
+import { EYEBROW_GAP, SECTION_X } from "@/lib/layout";
 import { crumb } from "@/lib/schema";
 import { OFFER_TITLE } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -19,7 +18,7 @@ const DELIVERABLES = [
   "What the AI engines said, word for word",
   "The competitors named instead of you",
   "The sources the AI cited",
-  "Whether AI bots can even read your website",
+  "Whether AI crawlers can read your website",
 ] as const;
 
 /**
@@ -40,34 +39,29 @@ export default function FreeCheck() {
     >
       <PageSchema meta={metadata} path="/free-check/" trail={[crumb("/free-check/")]} />
 
-      <div data-reveal className="min-w-0 lg:col-start-1 lg:row-start-1">
+      <div className="min-w-0 lg:col-start-1 lg:row-start-1">
         <Eyebrow>{OFFER_TITLE}</Eyebrow>
-        <h1 className="display mt-6 max-w-[18ch] text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink text-pretty">
+        <h1 className={`display ${EYEBROW_GAP} max-w-[18ch] text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink text-pretty`}>
           What does AI say when customers ask about businesses like yours?
         </h1>
         <p className="mt-5 max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
-          Tell us who you are. We&rsquo;ll run real customer questions through
-          ChatGPT, Google&rsquo;s AI answers, Gemini, and Perplexity, then email
-          you a short report: whether you&rsquo;re mentioned, who&rsquo;s named
-          instead, and which sources shaped the answer. Free, no call required.
+          We&rsquo;ll run real customer questions through ChatGPT, Claude, Gemini,
+          Perplexity and Google AI Overviews, then email you a short report. Free,
+          no call required.
         </p>
       </div>
 
-      {/* The form reveals as one block. Staggering the fields would delay the
-          thing the visitor came here to use. */}
       <div
-        data-reveal
-        style={delay(110)}
         className="min-w-0 rounded-2xl bg-white p-6 shadow-card sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
       >
         <FreeCheckForm />
       </div>
 
-      <div data-reveal style={delay(220)} className="min-w-0 lg:col-start-1 lg:row-start-2">
-        <h2 className="font-mono text-[10.5px] font-normal uppercase tracking-[0.16em] text-ink-faint">
+      <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+        <h2 className="text-[15px] font-semibold text-ink">
           What you&rsquo;ll get
         </h2>
-        <ul data-reveal="stagger" className="mt-4 max-w-[52ch]">
+        <ul className="mt-4 max-w-[52ch]">
           {DELIVERABLES.map((item) => (
             <li
               key={item}

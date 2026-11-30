@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * Autoplay for the /how-it-works console. Presentation-only, like ScrollReveal:
+ * Autoplay for the /how-it-works console. Presentation-only, like BarFill:
  * it renders nothing and owns no copy. StageTabs stays a server component that
  * works with JavaScript off, as four radio inputs and :has().
  *

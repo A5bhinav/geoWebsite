@@ -72,8 +72,7 @@ export function SamplingRows({ rows }: { rows: readonly SamplingRow[] }) {
        320px phone in a two-column section has less than that. Past that point
        the card scrolls inside itself; the page never does. */
     <div className="overflow-x-auto p-4">
-      {/* Column headers over the split */}
-      <div className="grid grid-cols-[52px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-2 pb-2 lg:grid-cols-[76px_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-4 text-[10.5px] font-semibold uppercase tracking-[0.06em]">
+      <div className="grid grid-cols-[52px_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-2 pb-2 lg:grid-cols-[76px_minmax(0,1fr)_minmax(0,1fr)] lg:gap-x-4 text-[12px] font-semibold">
         <span aria-hidden="true" />
         <span className="text-ink-faint">You</span>
         <span className="border-l border-line pl-2.5 text-bad lg:pl-4">Competitor</span>

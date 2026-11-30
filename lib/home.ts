@@ -1,332 +1,312 @@
 /**
- * Home-page copy for the Sable redesign (2026-09-14), taken from the Claude
- * Design file `mockup/sable-site.dc.html`.
+ * Home-page copy for the conversion redesign (2026-11-29, Josh: "reimagine the
+ * entire landing page ... the goal is not necessarily to inform about every
+ * bit of AI seo and why it's important, but the flow should be centered
+ * around getting them to pay for an audit / book a call").
+ *
+ * So the page sells one thing, the Full AI Visibility Audit, and offers one
+ * alternative, a 20-minute call. Every section either shows what the audit
+ * delivers or removes a reason not to buy it.
+ *
+ * RE-LAID OUT 2026-11-30 in the sky rework (Josh: "Overhaul the current
+ * design, imitating the site of the screenshots attached and when rebuilding
+ * use the principles you just established"). The words and their order mostly
+ * stayed; the slots the new composition needed are marked NEW (sky rework)
+ * below and wait on Josh's sign-off like the rest of this file did. The
+ * principles shaped the copy too: no `·` strings, no arrows on buttons, no
+ * label that restates the heading under it, and every slot filled with
+ * something true of ours (CLAUDE.md, "Design system").
  *
  * Copy lives here rather than in JSX so it stays greppable against the copy
- * rules in CLAUDE.md (no em dashes, no guarantees, sourced numbers). Lines
- * softened from the design with Josh, and design lines held back because rules
- * forbid them, are listed in website-plan.md §6 and noted beside their lines
- * below.
+ * rules in CLAUDE.md (no em dashes, two clauses a sentence, no guarantees,
+ * sourced numbers). The decision log is website-plan.md §6.
  *
- * HOME_FAQS at the bottom is no longer home copy: it renders /faq and feeds
- * that page's FAQPage JSON-LD from the same array.
+ * HOME_FAQS at the bottom renders /faq. AUDIT_FAQS renders the home page's own
+ * buying questions and borrows four answers from HOME_FAQS by question, so the
+ * two pages can never give different answers to the same question.
  */
 
-import type { Capability } from "@/components/CapabilityRow";
-import type { FindingRow } from "@/components/FindingsPanel";
+import { AI_BOTS } from "@/lib/crawlers";
+import { SERVICE_TIERS } from "@/lib/offers";
 import type { Faq } from "@/lib/schema";
-import { SAMPLE_ROWS, SAMPLE_RUNS_TOTAL } from "@/lib/sample";
-import { BRAND } from "@/lib/site";
+import {
+  SAMPLE_COMPETITORS,
+  SAMPLE_EXCERPTS,
+  SAMPLE_FACT_FINDINGS,
+  SAMPLE_ROWS,
+  SAMPLE_SHARE,
+  SAMPLE_SOURCES,
+} from "@/lib/sample";
+import { BRAND, CALL_LENGTH, OFFER, PRICING, RETAINER_PRICE_LABEL } from "@/lib/site";
 
-/** The fold. The h1 is carried over unchanged from the previous home page. */
-export const HERO = {
-  heading: "Your customers are asking AI who to hire.",
-  headingAccent: "Are you in the answer?",
-  /* The design's lede, as drawn. It says what we do rather than what we
-     measure, which has been the business since the Ongoing GEO decision
-     (website-plan §6, 2026-07-25). "Appears more often" states the aim of the
-     work, not a promised rate; it is flagged for Josh in website-plan §6. */
-  lede: "We optimize your website, content, and brand presence so your company appears more often in ChatGPT, Google AI Overviews, and other AI search results.",
-  secondary: "See how it works",
-  /* The design said "results in 60 seconds". The queue is manual and the
-     promise everywhere else on the site is 1–2 business days. */
-  fineprint: "Free · no card · five engines · report in 1–2 business days",
-  /* The design's "Trusted by" strip of placeholder client logos is not here.
-     website-plan §2 rules out borrowed logos and unnamed "trusted by" copy
-     until a real client result is cleared. This line is the credential we do
-     have: nobody else in the category publishes an audit of themselves. */
-  proof: "We ran this audit on our own site",
-  sample: "View a sample report",
-} as const;
+const pct = (part: number, whole: number) => Math.round((part / whole) * 100);
+
+const ONGOING_TIER = (() => {
+  const tier = SERVICE_TIERS.find((t) => t.name === "Ongoing GEO");
+  if (!tier) throw new Error("lib/home.ts: no Ongoing GEO tier in lib/offers.ts");
+  return tier;
+})();
 
 /**
- * The live customer questions panel beside the fold (LiveAnswer). Restored
- * 2026-09-14 at Josh's request from the previous home page, in place of the
- * design's static before/after card: a query box types each question out, the
- * engine answers, and the answer names three businesses with the reader's
- * slot left empty.
+ * The fold. `heading` and `headingAccent` are also read by
+ * scripts/make-brand-assets.py for the social card, by regex, so both stay
+ * plain double-quoted strings on their own lines.
  *
- * The questions are deliberately generic consumer categories rather than our
- * own: the point is the moment a customer asks, and a reader recognises that
- * moment faster in a hair salon than in a B2B agency. They are illustrative
- * examples, not sampled data. Nothing here is a measurement, which is why the
- * panel carries no rates.
+ * CUT TO THE REFERENCES' WEIGHT (Josh, 2026-11-29: "still too much
+ * information on the initial screen"). The fold is the reference's: the terms
+ * in its pill, a five-word headline in two lines, one line, the pair, the
+ * proof line where it runs a star rating, and the product rising out of a sky
+ * panel below. About 45 words above a 1440x900 fold. Do not add a sixth thing.
  *
- * EACH ENTRY IS A WHOLE QUESTION, and the openings vary (Josh, 2026-08-03). A
- * fixed "what is the best" with only the category swapping was one shape of
- * question, and people do not ask in one shape.
- *
- * THE QUESTION COUNT IS LOAD-BEARING. One shared CSS keyframe set drives all
- * six and each is delayed into its own slot, so the stops in globals.css cut
- * the loop into sixths. LiveAnswer.tsx throws at build time if the two fall
- * out of step.
+ * A question, not a promise: the audit answers it, and nothing here says what
+ * the answer will be or that we can change it.
  */
-export const PROMPT_DEMO = {
-  label: "Live customer questions",
-  /** ORDER IS THE CYCLE, and it alternates openings on purpose. Lowercase,
-      because that is how people type into these things.
-
-      NO BUSINESS IS NAMED IN THE ANSWERS. LiveAnswer draws the three the
-      engine listed as redacted bars, because lib/sample.ts forbids putting
-      words in a real company's mouth and eighteen invented names would each
-      need verifying. See the note in LiveAnswer.tsx. */
-  questions: [
-    {
-      q: "what is the best restaurant in my area?",
-      engine: "ChatGPT",
-      lead: "A few that come up often in {your city}:",
-    },
-    {
-      q: "where should I get my hair done?",
-      engine: "Google AI Overviews",
-      lead: "Based on reviews and recent write-ups, the ones most often recommended:",
-    },
-    {
-      q: "what is the best skincare for dry skin?",
-      engine: "Perplexity",
-      lead: "Most comparison guides point to the same three:",
-    },
-    {
-      q: "which shoe brand is most comfortable?",
-      engine: "Gemini",
-      lead: "Named most consistently across the reviews I can see:",
-    },
-    {
-      q: "what is the best gym for beginners?",
-      engine: "Claude",
-      lead: "For someone starting out, I would look at:",
-    },
-    {
-      q: "who does good plumbing near me?",
-      engine: "Google AI Overviews",
-      lead: "In {your city}, these come up the most:",
-    },
-  ],
+export const HERO = {
+  heading: "Is AI recommending",
+  headingAccent: "your competitors?",
+  /* One line. The name is in it, so the first sentence an engine reads on
+     this page says what the company does. */
+  lede: `${BRAND} shows you what AI tells your customers about you, and what to fix first.`,
+  /* The terms of the purchase, in the reference's pill above the headline,
+     linked to the pricing section. */
+  terms: `${PRICING.audit} one-time, walkthrough call included`,
+  /* NEW (sky rework): the line under the buttons, where the reference runs
+     five stars and a total. We have no ratings, so the five marks are a full
+     five-run strip and the line is the method they stand for. */
+  proof: "Every question runs five times on each engine",
 } as const;
 
 /**
- * CUT BACK 2026-09-17 (Josh: "i feel like there is too much text on the home
- * page. Take the 'The Problem' segment for example. rather htan a whole
- * explanation. just, 'Your customers are searching differently'").
- *
- * The heading, and then three cited figures in place of the paragraph and the
- * three prose points that used to follow it: the growth, the shortlist, the
- * money. They are PROBLEM_STATS in lib/stats.ts, and each carries its own
- * source. What the prose asserted, the figures now show.
- *
- * The claim-plus-artifact rule still holds, by the chart and the tiles rather
- * than by explanation. Do not put the paragraph back: the section is short on
- * purpose.
+ * The coverage grid, where the reference runs its client logos (2026-11-30).
+ * Names as words, never logos: we name no client and borrow no marks. Each
+ * engine carries the crawlers that feed it, which the audit checks, as their
+ * own user-agent tokens: machine identifiers, so they are set in mono.
+ */
+const ENGINE_COVERAGE = [
+  { name: "ChatGPT", maker: "OpenAI", bots: ["GPTBot", "OAI-SearchBot", "ChatGPT-User"] },
+  { name: "Claude", maker: "Anthropic", bots: ["ClaudeBot", "Claude-SearchBot", "Claude-User"] },
+  { name: "Gemini", maker: "Google", bots: ["Google-Extended"] },
+  { name: "Perplexity", maker: "Perplexity", bots: ["PerplexityBot", "Perplexity-User"] },
+  { name: "Google AI Overviews", maker: "Google Search", bots: ["Googlebot"] },
+] as const;
+
+/* Every token must be one the crawler roster tracks (lib/crawlers.ts), so the
+   grid can never name a bot the audit does not check. Fails the build. */
+const KNOWN_BOTS = new Set<string>(AI_BOTS.map((b) => b.token));
+for (const engine of ENGINE_COVERAGE) {
+  for (const bot of engine.bots) {
+    if (!KNOWN_BOTS.has(bot)) {
+      throw new Error(`lib/home.ts: ${bot} is not in AI_BOTS (lib/crawlers.ts)`);
+    }
+  }
+}
+
+export const COVERAGE = {
+  /* NEW (sky rework): the grid's two labels, the reference's "Our clients"
+     and its date range. */
+  label: "Measured on",
+  note: "Five engines, five runs each",
+  engines: ENGINE_COVERAGE,
+} as const;
+
+/**
+ * The problem: the heading among the questions customers ask (the reference's
+ * portraits around a headline), then the sentence as the big statement over
+ * the three cited figures (PROBLEM_STATS in lib/stats.ts).
  */
 export const PROBLEM = {
-  eyebrow: "The problem",
-  heading: "Your customers are searching differently",
+  heading: "Two or three names per answer. Is yours one of them?",
+  body: "When a customer asks AI who to hire, it answers with a short list. If you're not on it, you never hear about that customer.",
+  /* NEW (sky rework): the questions floating around the heading, where the
+     reference floats portraits. Kinds of question real customers ask, across
+     the mix of businesses the site serves (website-plan §6, audience-general),
+     and no business is named in any of them. `who` is the label on each. */
+  questions: [
+    { q: "Who's the best emergency plumber in Oakland?", who: "Home services" },
+    { q: "Best B2B marketing agency for a seed-stage startup?", who: "Agencies" },
+    { q: "Which dentist near me takes new patients on Saturdays?", who: "Dental" },
+    { q: "What's the easiest CRM for a ten-person sales team?", who: "Software" },
+    { q: "Is a fee-only financial advisor worth it?", who: "Financial advice" },
+    { q: "Where should we host a 40-person team dinner in SF?", who: "Restaurants" },
+  ],
+  link: { href: "/sample-report/", label: "Read a full sample report" },
 } as const;
 
-export const SOLUTION = {
-  eyebrow: "The solution",
-  /* The design said "Get your brand recommended by AI". The work gives an
-     engine reasons to name you; whether it does is not ours to promise
-     (softened with Josh, 2026-09-14). */
-  heading: "Give AI a reason to",
-  headingAccent: "name you",
-  body: "Three things decide whether a model names you: what it can measure about you, what it can verify, and what it can cite. We work all three.",
+export type Deliverable = {
+  title: string;
+  body: string;
+  /** One line from the illustrative report, in mono: machine output. */
+  sample: string;
+};
+
+const TOP_SHARE = SAMPLE_SHARE[0];
+const SHARE_TOTAL = SAMPLE_SHARE.reduce((sum, row) => sum + row.mentions, 0);
+const FIRST_EXCERPT = SAMPLE_EXCERPTS[0];
+const FIRST_FINDING = SAMPLE_FACT_FINDINGS[0];
+
+/**
+ * What the audit tells you. Six findings and the payoff. The sample lines are
+ * computed from lib/sample.ts, never retyped, so they cannot disagree with the
+ * product panels or with /sample-report. Since the sky rework they are the
+ * rows of the navy panel, the reference's service list, each with its sample
+ * line where the reference puts a tag.
+ */
+export const DELIVERABLES = {
+  heading: "What the audit tells you",
+  body: "Built from the questions your customers ask. Every number is a rate from repeated runs, with the count beside it.",
+  items: [
+    {
+      title: "How often each engine names you",
+      body: "Every question runs five times on each of the five engines. You get a rate per engine, and the count behind it.",
+      sample: `${SAMPLE_ROWS[0].engine}: named in ${SAMPLE_ROWS[0].you} of ${SAMPLE_ROWS[0].runs} runs`,
+    },
+    {
+      title: "Who gets named instead",
+      body: "The competitors the engines pick in your place, and their share of every answer.",
+      sample: `${SAMPLE_COMPETITORS[0]}: ${pct(TOP_SHARE.mentions, SHARE_TOTAL)}% share of voice`,
+    },
+    {
+      title: "What the engines said, word for word",
+      body: "Verbatim answers, picked by a fixed rule rather than by hand. You read what your customers read.",
+      sample: `${FIRST_EXCERPT.rule}: ${FIRST_EXCERPT.engine}, ${FIRST_EXCERPT.run}`,
+    },
+    {
+      title: "The sources behind the answers",
+      body: "The sites each engine read before it answered, and whether you appear on them.",
+      sample: `${SAMPLE_SOURCES.listed} of ${SAMPLE_SOURCES.cited} cited lists include you`,
+    },
+    {
+      title: "What AI gets wrong about you",
+      body: "Every statement that contradicts the fact sheet you approve, ranked by how much it would mislead a buyer.",
+      sample: `${FIRST_FINDING.severity}: ${FIRST_FINDING.statement.split(";")[0]}`,
+    },
+    {
+      title: "Whether AI crawlers can read your site",
+      body: "Robots rules, firewall challenges, pages that need JavaScript, and structured data. Checked the way the engines fetch.",
+      /* The first fix in SAMPLE_FIXES: the crawlers got challenge pages. */
+      sample: "GPTBot: served a challenge page",
+    },
+  ] satisfies Deliverable[],
+  /* The two showcase cards under the list, the reference's captioned photo
+     cards: the report, and the fix list it ends with. */
+  card: {
+    title: "The visibility report",
+    link: { href: "/sample-report/", label: "Read a full sample report" },
+  },
+  payoff: {
+    title: "A ranked fix list, walked through on a call",
+    body: "Each fix comes with the evidence behind it and where it lives: your site, your content, or off site. You keep the report and the list either way.",
+    /* NEW (sky rework): the card's link. */
+    link: { href: "/how-it-works/", label: "See how the work runs" },
+  },
 } as const;
 
-/** The measure panel is the canonical sample dataset, not a second copy of it. */
-const VISIBILITY_ROWS: readonly FindingRow[] = SAMPLE_ROWS.map((row) => ({
-  label: row.engine,
-  bar: row.you / row.runs,
-  value: `${row.you}/${row.runs}`,
-  tone: row.you === 0 ? "risk" : "note",
-}));
-
-export const CAPABILITIES: readonly Capability[] = [
-  {
-    no: "01",
-    name: "Measure",
-    /* The design said "See exactly where you appear". "Exactly" is one of
-       the filler intensifiers the voice rule cuts. */
-    heading: "See where you appear across AI search",
-    body: "Real buying questions for your category, run five times each across five engines, scored the same way every month.",
-    points: [
-      "Mention rate per engine",
-      "Share of voice against the names beating you",
-      "The sources each answer was built from",
-    ],
-    panel: {
-      title: "Visibility by engine",
-      meta: `${SAMPLE_RUNS_TOTAL} answers · illustrative example`,
-      rows: VISIBILITY_ROWS,
-    },
-  },
-  {
-    no: "02",
-    name: "Optimize",
-    heading: "Fix what keeps models from citing you",
-    body: "Crawler access, structured data, entity clarity and the category pages models reach for when they answer.",
-    points: [
-      "Crawler and structured data audit",
-      "Comparison and alternatives pages",
-      "Entity and accuracy corrections",
-    ],
-    panel: {
-      title: "Audit findings",
-      meta: "12 open · illustrative example",
-      rows: [
-        {
-          label: "GPTBot blocked in robots.txt",
-          sub: "Site-wide · affects every answer",
-          value: "Blocking",
-          tone: "risk",
-        },
-        {
-          label: "No comparison or alternatives page",
-          sub: "Models cite competitors' instead",
-          value: "High",
-          tone: "caution",
-        },
-        {
-          label: "Product schema missing on 38 pages",
-          sub: "Blocks entity resolution",
-          value: "High",
-          tone: "caution",
-        },
-        {
-          label: "Service area pages thin",
-          sub: "Under 200 words each",
-          value: "Medium",
-          tone: "note",
-        },
-      ],
-    },
-  },
-  {
-    no: "03",
-    name: "Grow",
-    heading: "Earn the third-party sources that decide answers",
-    /* Shipped as designed; "we get you into" is flagged for Josh in
-       website-plan §6 as the other line nearest the no-guarantees rule. */
-    body: "Models lean on a small set of trusted sites per category. We get you into the ones that matter and keep them current.",
-    points: [
-      "Source placement and digital PR",
-      "Answer-shaped content production",
-      "Monthly re-measurement on the same query set",
-    ],
-    panel: {
-      title: "Sources behind your category",
-      meta: `cited in ${SAMPLE_RUNS_TOTAL} answers · illustrative example`,
-      rows: [
-        {
-          label: "industrypub.com",
-          sub: "Cited in 14 answers",
-          value: "You: absent",
-          tone: "risk",
-        },
-        {
-          label: "reviewsite.com",
-          sub: "Cited in 11 answers",
-          value: "You: listed",
-          tone: "ok",
-        },
-        {
-          label: "citylist.com",
-          sub: "Cited in 7 answers",
-          value: "You: outdated",
-          tone: "caution",
-        },
-        {
-          label: "yourdomain.com",
-          sub: "Cited in 4 answers",
-          value: "Owned",
-          tone: "note",
-        },
-      ],
-    },
-  },
-];
-
+/**
+ * What happens after you pay. A service sale stalls on "and then what", so
+ * the steps answer it. They ARE a sequence, which is why they are numbered
+ * (CLAUDE.md, "Design system": numbers only on a real sequence). No turnaround
+ * time is stated: none has been decided, and the site does not invent
+ * operational promises (launch-checklist §2).
+ */
 export const STEPS = {
-  eyebrow: "How it works",
-  /* The design said "From invisible to recommended in three steps". The steps
-     are a routine we run, not a route to a result (softened with Josh,
-     2026-09-14). */
-  heading: "Three steps, repeated every month",
+  heading: "Four steps from kickoff to fix list",
+  /* NEW (sky rework): the line under the centred head. */
+  body: "What happens after you pay, and how much of your time it takes.",
   steps: [
     {
       no: "01",
-      name: "Audit",
-      body: "We measure where your brand appears today across ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews, and trace every answer back to its sources.",
+      name: "Start",
+      body: `Buy the audit, or book a ${CALL_LENGTH} call first if you want to talk it through.`,
     },
     {
       no: "02",
-      name: "Execute",
-      body: "We optimize your site, your content and your off-site authority, in the order that moves answer share fastest.",
+      name: "Approve the facts",
+      /* The /pricing FAQ's "a fact sheet ... and 30 minutes to approve it". */
+      body: "We send a fact-sheet template and the draft question set. It takes about 30 minutes of your time.",
     },
     {
       no: "03",
-      name: "Measure",
-      /* "Exactly" cut, per the voice rule. */
-      body: "We re-run the identical query set each month, so you see what each change did rather than a vanity chart.",
+      name: "We run it",
+      body: "Each question runs five times on every engine. We grade every answer for presence, prominence and accuracy.",
+    },
+    {
+      no: "04",
+      name: "Walk through it",
+      body: "We take you through the report on a call and hand over the ranked fix list. Want us to do the fixes? We can.",
     },
   ],
 } as const;
 
-export const SERVICES = {
-  eyebrow: "What you get",
-  heading: "Everything we handle",
-  body: "One team for the measurement and the work. You don't need a second agency for the on-site fixes.",
-  items: [
-    "AI visibility tracking",
-    "Technical SEO",
-    "Structured data and schema",
-    "Entity and brand disambiguation",
-    "Content strategy",
-    "Answer-shaped content production",
-    "Source placement and digital PR",
-    "Accuracy monitoring",
-    "Competitor answer tracking",
-    "Monthly reporting",
-  ],
-} as const;
-
-export type ComparisonRow = {
-  label: string;
-  /** `true` renders a tick, `false` a cross, a string renders as written. */
-  us: boolean | string;
-  agency: boolean | string;
-};
-
-export const COMPARISON: {
-  eyebrow: string;
-  heading: string;
-  rival: string;
-  rows: readonly ComparisonRow[];
-} = {
-  eyebrow: `Why ${BRAND}`,
-  heading: "Built for AI search, not retrofitted to it",
-  rival: "Traditional SEO agency",
-  rows: [
-    { label: "Google SEO", us: true, agency: true },
-    { label: "AI answer tracking", us: true, agency: "Sometimes" },
-    { label: "Per-engine mention rate", us: true, agency: false },
-    { label: "Sampled runs, not screenshots", us: true, agency: false },
-    { label: "Source placement", us: true, agency: "Add-on" },
-    { label: "Implementation on your site", us: true, agency: "Add-on" },
-    { label: "Same query set re-run monthly", us: true, agency: false },
-  ],
-};
-
-export const CLOSING = {
-  heading: "See where your brand stands in",
-  headingAccent: "AI search",
-  body: "We'll analyze how your company appears across ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews, and show you the biggest opportunities.",
-  fineprint: "Free · no card · no commitment",
+/**
+ * Pricing, on the page, not one click away. The audit is the card; the
+ * ongoing work is named but not priced, because the retainer's public price is
+ * still an open decision (launch-checklist §2).
+ */
+export const PRICE = {
+  heading: "One price. No retainer.",
+  body: "Pay once for the audit. The report and the fix list are yours, whether or not you work with us after.",
+  audit: {
+    badge: "Start here",
+    unit: "one-time",
+    description:
+      "Your customers' questions, run across five AI engines, graded, and turned into a ranked fix list.",
+    includes: [
+      "Your full question set, five runs on each engine",
+      "Mention rate and share of voice per engine",
+      "Verbatim answers and the sources behind them",
+      "Accuracy checked against your fact sheet",
+      "Crawler and site audit",
+      "Ranked fix list and a walkthrough call",
+    ],
+  },
+  ongoing: {
+    name: "Ongoing GEO",
+    lead: "After the audit, if you want it",
+    description:
+      "We work the fix list for you, on your site and off it. Then we re-run the audit so you can see what each change did.",
+    price: RETAINER_PRICE_LABEL,
+    /* The /pricing tier's own list, read rather than retyped. */
+    includes: ONGOING_TIER.includes,
+    /* Carried wherever this tier appears until there is a book of clients
+       (website-plan §2, Pricing). */
+    note: "Now booking our first implementation clients",
+  },
+  /* The no-rankings line belongs beside the price, where the buying decision
+     is made. */
+  honesty: "Every number we report is a sampled rate. No plan, at any price, promises rankings.",
+  fallback: {
+    lead: "Not ready to buy?",
+    link: `Start with the ${OFFER}`,
+  },
 } as const;
 
 /**
- * The FAQ. Renders the visible questions AND the FAQPage JSON-LD on /faq
- * through FaqSection, so the two can never drift (the Cat 5 check).
+ * Who you work with: the trust section, in place of testimonials we do not
+ * have yet. Since the sky rework it is the reference's pair of captioned
+ * cards, one per founder (FounderCards), with each founder's own reason for
+ * building this. A photo goes on each card the day one is in public/team/.
+ */
+export const TEAM = {
+  heading: "The founders, not an account team",
+  body: "Abhi built the measurement platform. Josh works with every client, from the first call to the walkthrough.",
+  proof: {
+    href: "/our-score/",
+    label: "We ran this audit on our own site",
+    cta: "See our score",
+  },
+} as const;
+
+export const CLOSING = {
+  heading: "See what AI tells your customers",
+  headingAccent: "about you.",
+  body: `One audit, five engines, and a fix list you keep. ${PRICING.audit}, one-time.`,
+  fineprint: "Walkthrough call included. No retainer.",
+} as const;
+
+/**
+ * The /faq page's questions. Renders the visible questions AND the FAQPage
+ * JSON-LD on /faq through FaqSection, so the two can never drift (the Cat 5
+ * check). Kept under this name since 2026-08-03, when the block moved there.
  *
  * Two questions overlap /pricing's FAQ by design: they are the two things
  * people ask on both pages. The answers are kept consistent between them.
@@ -362,4 +342,43 @@ export const HOME_FAQS: Faq[] = [
     answer:
       "Your business name, website, service area, and a plain description of what you do. That is enough to build a first question set. If you have a fact sheet or price list, accuracy scoring gets sharper.",
   },
+];
+
+/** One of HOME_FAQS by its question, so a shared answer is written once. */
+function shared(question: string): Faq {
+  const found = HOME_FAQS.find((f) => f.question === question);
+  if (!found) {
+    throw new Error(`lib/home.ts: no HOME_FAQS entry for "${question}"`);
+  }
+  return found;
+}
+
+/**
+ * The home page's FAQ: the questions a buyer asks before paying. Rendered as
+ * an accordion with its own FAQPage JSON-LD from this same array.
+ */
+export const AUDIT_FAQS: Faq[] = [
+  {
+    question: `What do I get for ${PRICING.audit}?`,
+    answer:
+      "A report on how ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews answer your customers' questions, with five runs on each engine. It covers how often you're named, who's named instead, the sources behind the answers, and what the engines get wrong. It ends with a ranked fix list and a walkthrough call.",
+  },
+  shared("Can you guarantee ChatGPT will recommend me?"),
+  shared("How is this different from an SEO audit?"),
+  {
+    question: "What do you need from me?",
+    answer:
+      "Your website and a plain description of what you do. We send a fact-sheet template, and approving it takes about 30 minutes. Everything else runs on our side.",
+  },
+  {
+    question: "Should I book a call first?",
+    answer: `If you're not sure the audit fits, yes. It's a ${CALL_LENGTH} call with Josh, and there is no deck. If you already want your numbers, buy the audit and skip it.`,
+  },
+  {
+    question: "Do you do the fixes too?",
+    answer:
+      "Yes, if you want us to. Ongoing GEO is the fix list worked for you, on your site and off it, with the audit re-run so you can see what changed. We scope it on your walkthrough call.",
+  },
+  shared("How long until anything changes?"),
+  shared("Why run the same question five times?"),
 ];

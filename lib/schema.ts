@@ -135,10 +135,16 @@ export function person(f: {
   };
 }
 
+/**
+ * A Service, optionally with its Offer. Pass `price` only where the same price
+ * is visible on the page: an Offer the reader cannot see is schema that
+ * describes nothing, which is the drift this file exists to prevent.
+ */
 export function service(s: {
   name: string;
   description: string;
-  price?: string;
+  /** Whole US dollars, e.g. AUDIT_PRICE_USD. */
+  priceUsd?: number;
 }): JsonLdObject {
   return {
     "@context": "https://schema.org",
@@ -147,7 +153,15 @@ export function service(s: {
     description: s.description,
     provider: { "@id": ORG_ID },
     areaServed: "US",
-    ...(s.price ? { offers: { "@type": "Offer", price: s.price } } : {}),
+    ...(s.priceUsd
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: String(s.priceUsd),
+            priceCurrency: "USD",
+          },
+        }
+      : {}),
   };
 }
 

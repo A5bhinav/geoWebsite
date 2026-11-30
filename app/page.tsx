@@ -1,432 +1,421 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Beams from "@/components/Beams";
-import CapabilityRow from "@/components/CapabilityRow";
-import ClosingCta from "@/components/ClosingCta";
-import CompareTable from "@/components/CompareTable";
-import Eyebrow from "@/components/Eyebrow";
-import LiveAnswer from "@/components/LiveAnswer";
+import ActionLink from "@/components/ActionLink";
+import ActionPair from "@/components/ActionPair";
+import Check from "@/components/Check";
+import CoverageGrid from "@/components/CoverageGrid";
+import Cta from "@/components/Cta";
+import FaqSection from "@/components/FaqSection";
+import FoldPin from "@/components/FoldPin";
+import FounderCards from "@/components/FounderCards";
+import JsonLd from "@/components/JsonLd";
 import PageSchema from "@/components/PageSchema";
-import SearchShiftChart from "@/components/SearchShiftChart";
+import ProductWindow from "@/components/ProductWindow";
+import QuestionBubbles from "@/components/QuestionBubbles";
+import { FixListPanel, VisibilityPanel } from "@/components/ReportPanels";
+import RunStrip from "@/components/RunStrip";
+import Scenery from "@/components/Scenery";
+import ShowcaseCard from "@/components/ShowcaseCard";
 import StatTile from "@/components/StatTile";
+import StepNotes from "@/components/StepNotes";
 import {
-  CAPABILITIES,
-  COMPARISON,
+  AUDIT_FAQS,
+  CLOSING,
+  DELIVERABLES,
   HERO,
+  PRICE,
   PROBLEM,
-  SERVICES,
-  SOLUTION,
   STEPS,
+  TEAM,
 } from "@/lib/home";
 import { SECTION, SECTION_X } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
+import { AUDIT_SCHEMA_DESCRIPTION } from "@/lib/offers";
+import { SAMPLE_LABEL } from "@/lib/sample";
+import { service } from "@/lib/schema";
 import { PROBLEM_STATS } from "@/lib/stats";
-import { BRAND, OFFER, OFFER_SHORT } from "@/lib/site";
+import {
+  AUDIT_PRICE_USD,
+  AUDIT_TITLE,
+  BRAND,
+  CALL_CTA,
+  CALL_HREF,
+  EMAIL,
+  PRICING,
+} from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: `${BRAND}: does AI recommend your business?`,
-  description:
-    "ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews name only a few businesses per answer. We measure whether you are one of them, and who is.",
+  title: `${BRAND}: the AI visibility audit for your business`,
+  description: `We audit how ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews answer your customers, then hand you a ranked fix list. ${PRICING.audit}, one-time.`,
   path: "/",
   absoluteTitle: true,
 });
 
-/* One text node, not two: `Run my {x}` would ship as `Run my <!-- -->free AI
-   visibility check` and split the label in the raw bytes a crawler reads. */
-const PRIMARY = `Run my ${OFFER} `;
-
-/* The in-flow primary button, at the design's size and a step larger on the
-   wide screens where everything around it has grown. */
-const PRIMARY_SIZE =
-  "px-7 py-4 text-[16.5px] sm:px-[30px] sm:py-[17px] wide:px-9 wide:py-5 wide:text-[19px]";
+/* The heads share one scale and one two-column split down the page, so every
+   heading starts on the same left edge and every lede on the same line. */
+const H2 = "display text-[clamp(34px,3.8vw,72px)] leading-[1.04] text-ink text-balance";
+const HEAD_SPLIT_ROW =
+  "grid gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end xl:gap-x-[4.444vw]";
+const LEDE = "max-w-[46ch] text-[clamp(16px,1.15vw,19.5px)] leading-[1.6] text-ink-soft text-pretty";
 
 /**
- * The home page, rebuilt 2026-09-14 from the Sable design
- * (mockup/sable-site.dc.html), section for section: the fold, the problem with
- * the shift chart, three capabilities, how it works, what you get, the
- * comparison, and the closing band. Copy lives in lib/home.ts.
+ * THE HOME PAGE. Rebuilt 2026-11-29 to sell the audit (website-plan §2), and
+ * re-laid out 2026-11-30 in the sky rework (Josh: "Overhaul the current
+ * design, imitating the site of the screenshots attached and when rebuilding
+ * use the principles you just established").
  *
- * Every section runs the full width of the page (lib/layout.ts). Type sizes
- * are clamps that equal the design at 1440 and keep growing past it, so a
- * large screen gets the same composition larger rather than a 1440 box with
- * margins either side.
+ * The reference's order, with Sable's own content in every slot:
+ *   fold        its centred hero over a sky panel; the product rising out of
+ *               it is the report's Questions screen (ProductWindow)
+ *   coverage    its client-logo grid: the five engines and their crawlers
+ *   problem     its portraits around a headline: the questions customers ask
+ *   evidence    its big statement over three grey stat cards (cited figures)
+ *   the list    its navy service list: the six things the audit tells you
+ *   artifacts   its captioned photo cards: two pages of the report on a sky
+ *   steps       its sticky notes on a dashed path: the four real steps
+ *   pricing, the founders, the buying questions, and the close on a sky.
+ *
+ * The principles from the 2026-11-30 audit hold throughout: no label over a
+ * heading that restates it, no `·` strings, no arrows on buttons, no coloured
+ * phrase in a headline, mono only for machine output, every product figure
+ * computed from lib/sample.ts and labelled illustrative where it renders.
+ *
+ * Spacing and the pinned fold follow withdaydream.com (2026-11-29): the scaled
+ * column and section rhythm (lib/layout.ts), and the fold held by its foot
+ * while the rest of the page rides up over it as one sheet. Nothing fades in.
+ *
+ * Copy lives in lib/home.ts; figures in lib/sample.ts and lib/stats.ts. Every
+ * word is server-rendered, the FAQ answers included, so the page reads the
+ * same to a crawler with JavaScript off as it does to a buyer. The skies are
+ * CSS backgrounds and carry no words.
  */
 export default function Home() {
   return (
     <>
       {/* No breadcrumb: the home page is the root of every trail. */}
       <PageSchema meta={metadata} path="/" />
+      {/* The audit as a Service with its Offer, because the price is visible
+          on this page. Same name and description as /pricing's node. */}
+      <JsonLd
+        data={service({
+          name: AUDIT_TITLE,
+          description: AUDIT_SCHEMA_DESCRIPTION,
+          priceUsd: AUDIT_PRICE_USD,
+        })}
+      />
 
       {/* ---- THE FOLD ------------------------------------------------------
-          data-hero="dark" dresses the header light-on-dark for this page and
-          lets the fold run up behind it (globals.css, "Header").
+          The reference's hero, five things and about 45 words: the terms in
+          its pill, a five-word headline in two lines, one line, the pair, and
+          the proof line where it runs five stars (ours is a full five-run
+          strip, the method, since we have no ratings to show). Then the sky
+          panel with the product rising out of it.
 
-          THE COMPOSITION (Josh, 2026-09-14, after the Cerebrium homepage).
-          From lg up the headline anchors the bottom-left corner in three
-          lines, the lede and the actions sit bottom-right on its last
-          baseline, and the live customer questions float in the open space
-          above them. In a window too short to hold both (under 784px) the
-          questions drop just below the copy instead, so the headline is never
-          what gets cut off at the fold. That is grid placement only: the
-          markup still runs headline, copy, panel, so a phone and a crawler
-          read the order they always have.
-
-          The GET form stays a plain form, not an island: the fold's primary
-          action must never wait on hydration, and `form-action 'self'` in the
-          CSP already allows it. /free-check reads `site` and prefills the
-          website field. #site and the button's name are pinned by
-          funnel.spec.ts. */}
-      <section data-hero="dark" className="relative overflow-hidden bg-night text-white">
-        <Beams variant="hero" />
+          `fold-pin` (after withdaydream.com, 2026-11-29): the fold holds by
+          its foot while the sheet below rides up over the product window, and
+          its copy lifts away as it is covered. FoldPin measures where it pins.
+          Never pinned for reduced motion or with JavaScript off. */}
+      <FoldPin />
+      <section className="fold-pin relative bg-paper">
         <div
-          className={`relative ${SECTION_X} grid min-h-[100svh] content-end pb-[var(--fold-bottom)] pt-28 [--fold-bottom:44px] lg:grid-cols-[minmax(0,1fr)_clamp(440px,37vw,660px)] lg:gap-x-[clamp(48px,5vw,112px)] lg:pt-24 lg:[--fold-bottom:clamp(72px,5.5vw,128px)] lg:grid-rows-[1fr_auto] lg:gap-y-10`}
+          className={`hero-copy ${SECTION_X} flex flex-col items-center pb-[clamp(40px,4.4vw,76px)] pt-[clamp(36px,4.4vw,84px)] text-center`}
         >
-          {/* `hero-copy` lifts away and dims as the fold scrolls off
-              (globals.css, "Scroll depth"). It goes on the headline and on the
-              copy, never on the panel column, whose glass would go flat.
-
-              The headline is sized from its own column (`@container`). At
-              9.6cqi its widest line, "Are you in the answer?" (9.64em in
-              Franklin 300), spans 93% of the column, so it holds the corner at
-              any width and never wraps to a fourth line. The 11em cap keeps the
-              same three lines where the size ceiling leaves the column wider,
-              and in a browser without text-wrap: balance.
-
-              KEPT OFF THE CORNER (Josh: "too close to the bottom left corner").
-              From lg the column is inset from the gutter, and `--fold-bottom`,
-              the fold's bottom padding, grows with the width. The copy sits on
-              the headline's baseline, so it rises with it. In a short window
-              the panel's gap is that padding plus 24px, so the panel starts
-              just below the fold instead of peeking into it.
-
-              On a tall screen the panel stacks above the copy, so the headline
-              also yields to the height: (100svh - 540px - --fold-bottom) / 3.1
-              is the largest three-line headline that leaves room for the panel
-              (540px is the top padding, the gap and the panel column, which
-              grew to ~400px when the live answer took the shape of a real
-              reply), which keeps it clear of the fold on wide, shallow
-              windows. */}
-          <div className="hero-copy @container min-w-0 lg:relative lg:z-10 lg:col-start-1 lg:row-start-2 lg:self-baseline-last lg:pl-[clamp(24px,2vw,56px)]">
-            <h1
-              data-reveal
-              className="display display-light max-w-[11em] text-[clamp(30px,9.6cqi,68px)] leading-[1.03] text-white text-balance lg:short:text-[clamp(40px,9.6cqi,136px)] lg:tall:text-[clamp(40px,min(9.6cqi,calc((100svh_-_480px_-_var(--fold-bottom))/3.1)),136px)]"
-            >
-              {`${HERO.heading} `}
-              <span className="block text-sky">{HERO.headingAccent}</span>
-            </h1>
-          </div>
-
-          <div className="hero-copy mt-5 min-w-0 lg:relative lg:z-10 lg:col-start-2 lg:row-start-2 lg:mt-0 lg:self-baseline-last">
-            <p
-              data-reveal
-              style={delay(80)}
-              className="max-w-[48ch] text-[clamp(16.5px,1.146vw,20.5px)] leading-[1.65] text-white/86 text-pretty"
-            >
-              {HERO.lede}
-            </p>
-            <div
-              data-reveal
-              style={delay(160)}
-              className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4 wide:mt-9"
-            >
-              <Link
-                href="/free-check/"
-                className="btn btn-sky px-7 py-4 text-[17px] sm:px-[34px] sm:py-[19px] sm:text-[18px] wide:px-10 wide:py-[22px] wide:text-[20px]"
-              >
-                {PRIMARY}
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link
-                href="/how-it-works/"
-                className="border-b border-white/30 pb-0.5 text-[clamp(15.5px,1.076vw,19px)] text-white/85 transition-colors hover:text-white"
-              >
-                {`${HERO.secondary} `}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-            <p
-              data-reveal
-              style={delay(220)}
-              className="mt-3.5 text-[clamp(13.5px,0.9375vw,16px)] text-white/70"
-            >
-              {HERO.fineprint}
-            </p>
-          </div>
-
-          {/* THE LIVE CUSTOMER QUESTIONS, BEHIND EVERYTHING (Josh,
-              2026-09-17: "the live customer questions item be really big and
-              sit translucently behind everything", "in the bottom right").
-              Kept from the previous home page in place of the design's
-              before/after card (Josh, 2026-09-14).
-
-              Below lg it is what it always was: an in-flow card, full
-              strength, readable, in the markup order headline, copy, panel.
-              From lg it leaves the flow, anchors the fold's bottom-right
-              corner and grows from it, faint enough that the lede and the
-              actions read over it.
-
-              ONE TRANSFORM, NOT A BIGGER FONT. `scale` grows the card, its
-              type, its rules and its radii together, in proportion, and costs
-              no layout because the card is already out of flow. Sizing the
-              type instead would need every clamp inside LiveAnswer rewritten.
-
-              `pointer-events-none` matters: the layer covers the lede and the
-              actions, and without it the corner of the card would swallow
-              clicks meant for them.
-
-              THE OPACITY HERE FLATTENS THE CARD'S BACKDROP BLUR, which is a
-              bug everywhere else in this codebase (globals.css, "Scroll
-              depth"). It is deliberate here: this is a background layer on a
-              night band, so there is nothing behind it to blur but the beams.
-              Do not copy the pattern to a card that is still in front. */}
-          <div className="mt-12 w-full min-w-0 max-w-[430px] lg:pointer-events-none lg:absolute lg:top-[14%] lg:right-[clamp(12px,2.2vw,56px)] lg:mt-0 lg:w-[460px] lg:max-w-none lg:origin-top-right lg:scale-[2.5] lg:opacity-30">
-            <LiveAnswer />
-          </div>
-
-          {/* The domain form and the two proof links stay in flow, in the
-              right column just above the lede, and above the layer. */}
-          <div className="mt-[18px] w-full min-w-0 max-w-[430px] lg:relative lg:z-10 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-end">
-            <form
-              action="/free-check/"
-              method="get"
-              data-reveal
-              style={delay(380)}
-              className="flex flex-wrap gap-2.5"
-            >
-              <label htmlFor="site" className="sr-only">
-                Your website
-              </label>
-              <input
-                id="site"
-                name="site"
-                type="text"
-                inputMode="url"
-                autoComplete="url"
-                required
-                maxLength={200}
-                placeholder="yourbusiness.com"
-                className="min-w-[170px] flex-1 rounded-[10px] border border-white/22 bg-white/[0.08] px-4 py-[13px] font-mono text-[15px] text-white placeholder:text-white/55 focus:border-sky focus:outline-none"
-              />
-              {/* `grow` so that when a phone wraps the button under the field it
-                  takes the full width rather than sitting short on the left. */}
-              <button
-                type="submit"
-                className="btn btn-mono btn-sky grow px-[22px] py-[13px] text-[12px] sm:grow-0"
-              >
-                {`${OFFER_SHORT} `}
-                <span aria-hidden="true">→</span>
-              </button>
-            </form>
-            <p
-              data-reveal
-              style={delay(440)}
-              className="mt-3.5 flex flex-wrap gap-x-2 gap-y-1 text-[clamp(14px,0.972vw,16.5px)] text-white/80"
-            >
-              <Link href="/our-score/" className="transition-colors hover:text-white">
-                {HERO.proof}
-              </Link>
-              {/* Hidden on phones, where the two links wrap onto two lines and
-                  the dot would dangle at the end of the first. */}
-              <span aria-hidden="true" className="hidden sm:inline">
-                ·
-              </span>
-              <Link href="/sample-report/" className="transition-colors hover:text-white">
-                {HERO.sample}
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ---- THE PROBLEM ---------------------------------------------------
-          CUT BACK 2026-09-17 (Josh: "there is too much text on the home page
-          ... rather htan a whole explanation"). The heading, the chart, and
-          three cited figures. The paragraph and the three prose points that
-          used to sit under the heading are gone, and what they asserted the
-          figures now show: the growth, the shortlist, the money. Copy in
-          lib/home.ts, figures in lib/stats.ts PROBLEM_STATS. */}
-      <section className="bg-paper-dim">
-        <div
-          className={`${SECTION_X} grid items-start gap-10 pb-12 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(340px,1fr)_minmax(0,1.5fr)] lg:items-center lg:gap-[52px] wide:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] wide:gap-20`}
-        >
-          {/* ONE ROW, not two (Josh, 2026-09-18: "the problem graph and stats
-              cards barely fit onto one screen"). The figures moved out of a
-              full-width strip under the chart and into the reading column
-              beside it, which both shortens the section by about 400px and
-              puts them higher up the page than the chart's own footnotes. */}
-          <div className="min-w-0">
-            <div data-reveal>
-              <Eyebrow>{PROBLEM.eyebrow}</Eyebrow>
-              <h2 className="display mt-[18px] max-w-[16ch] text-[clamp(28px,2.4vw,52px)] leading-[1.12] text-ink text-pretty">
-                {PROBLEM.heading}
-              </h2>
-            </div>
-            <div className="mt-7 flex flex-col gap-3 wide:mt-9 wide:gap-4">
-              {PROBLEM_STATS.map((stat, i) => (
-                <div
-                  key={stat.source}
-                  data-reveal
-                  style={delay(i * 110)}
-                  className="min-w-0"
-                >
-                  <StatTile stat={stat} />
-                </div>
-              ))}
-            </div>
-          </div>
-          <SearchShiftChart />
-        </div>
-      </section>
-
-      {/* ---- THE SOLUTION --------------------------------------------------
-          The head centres over the capability rows and the closing action
-          centres under them, so the zig-zag between reads as one set. From md
-          up only: a phone stacks everything, and a centred paragraph there is
-          just harder to read. Heads vary down the page on purpose (CLAUDE.md,
-          "Section variation"). */}
-      <section className="bg-white">
-        <div className={`${SECTION_X} pb-4 pt-16 md:pb-10 md:pt-[100px] md:text-center`}>
-          <div data-reveal>
-            <Eyebrow>{SOLUTION.eyebrow}</Eyebrow>
-            <h2 className="display mt-6 max-w-[16ch] text-[clamp(34px,4.2vw,90px)] leading-[1.05] text-ink text-pretty md:mx-auto md:text-balance">
-              {`${SOLUTION.heading} `}
-              <span className="text-cobalt">{SOLUTION.headingAccent}</span>
-            </h2>
-          </div>
-          <p
-            data-reveal
-            style={delay(100)}
-            className="mt-5 max-w-[52ch] text-[clamp(16.5px,1.146vw,20.5px)] leading-[1.7] text-ink-soft md:mx-auto wide:mt-7"
+          <a
+            href="#pricing"
+            className="heel bg-paper-dim px-4 py-2 text-[13.5px] font-semibold text-ink-soft transition-colors hover:bg-line-dark hover:text-ink wide:text-[14.5px]"
           >
-            {SOLUTION.body}
+            {HERO.terms}
+          </a>
+
+          {/* 40px floor: "Is AI recommending" holds one line in a 350px phone
+              column at Manrope's widths. */}
+          <h1 className="display display-light mt-7 text-[clamp(40px,5.7vw,120px)] leading-[1.02] text-ink wide:mt-9">
+            <span className="block">{HERO.heading}</span>
+            <span className="block">{HERO.headingAccent}</span>
+          </h1>
+
+          <p className="mt-6 max-w-[40ch] text-[clamp(16.5px,1.25vw,21px)] leading-[1.55] text-ink-soft text-pretty">
+            {HERO.lede}
+          </p>
+
+          <ActionPair align="center" className="mt-9 w-full max-w-[420px] sm:max-w-none" />
+
+          <p className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[14.5px] font-medium text-ink-soft wide:text-[15.5px]">
+            <RunStrip named={5} tone="ink" size={9} label={false} />
+            {HERO.proof}
           </p>
         </div>
-        {CAPABILITIES.map((capability, i) => (
-          <CapabilityRow key={capability.no} capability={capability} flip={i % 2 === 1} />
-        ))}
-        <div
-          data-reveal
-          className={`${SECTION_X} pb-16 pt-6 md:flex md:justify-center md:pb-[100px]`}
-        >
-          <Link href="/free-check/" className={`btn btn-navy ${PRIMARY_SIZE}`}>
-            {PRIMARY}
-            <span aria-hidden="true">→</span>
-          </Link>
+
+        <div className="px-[clamp(8px,1.1vw,18px)]">
+          {/* The window hangs from a fixed offset under the cloud and runs off
+              the panel's foot, as the reference crops its screenshot: its
+              header (and the illustrative label in it) is always on show,
+              and only the last row is cut. */}
+          <div className="sky-panel flex h-[clamp(420px,38vw,700px)] items-start justify-center rounded-[clamp(20px,2vw,34px)] px-3 pt-[clamp(56px,9vw,170px)] sm:px-8">
+            <Scenery scene="sky" priority position="center 30%" />
+            <ProductWindow />
+          </div>
         </div>
       </section>
 
-      {/* ---- HOW IT WORKS --------------------------------------------------
-          The three steps sit in glass cards on the beams. The bright core
-          crosses the third one, and the frosted card keeps its copy legible
-          without the text-shadow halo the bare columns needed. The stagger
-          reveal lands on the cards themselves, never on an ancestor, or the
-          glass goes flat (CLAUDE.md, "Motion"). Stacked until lg, where three
-          padded cards side by side still leave the copy a workable measure. */}
-      <section className="relative flex items-center overflow-hidden bg-night text-white lg:min-h-screen">
-        <Beams variant="band" />
-        <div className={`relative ${SECTION}`}>
-          <div data-reveal>
-            <Eyebrow onDark>{STEPS.eyebrow}</Eyebrow>
-            <h2 className="display mt-6 max-w-[17ch] text-[clamp(34px,4.2vw,90px)] leading-[1.05] text-white text-pretty">
-              {STEPS.heading}
-            </h2>
-          </div>
-          <ol
-            data-reveal="stagger"
-            className="mt-12 grid gap-4 md:mt-14 lg:grid-cols-3 lg:gap-5 wide:gap-8"
-          >
-            {STEPS.steps.map((step) => (
-              <li
-                key={step.no}
-                className="rounded-2xl border border-white/14 bg-night/55 p-6 shadow-glass backdrop-blur-[14px] sm:p-7 wide:p-9"
+      {/* ---- THE SHEET -----------------------------------------------------
+          Everything after the fold, in one opaque box that rides up over it
+          (globals.css, "The pinned fold"). Every section below lives inside
+          it, so none can let the fold show through. */}
+      <div className="fold-sheet">
+        {/* ---- COVERAGE (the reference's client grid) ---------------------- */}
+        <section className={`${SECTION_X} pb-[clamp(16px,2vw,32px)] pt-[clamp(40px,4.4vw,80px)]`}>
+          <CoverageGrid />
+        </section>
+
+        {/* ---- THE PROBLEM, among the questions customers ask --------------- */}
+        <section className={SECTION}>
+          <div className="relative xl:min-h-[clamp(600px,48vw,760px)]">
+            <div className="relative z-10 mx-auto flex max-w-[620px] flex-col items-center text-center xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2">
+              <h2 className={`${H2} max-w-[17ch]`}>
+                {/* One sentence a line from sm, so neither breaks mid-thought. */}
+                {PROBLEM.heading.split(/(?<=\.) /).map((sentence) => (
+                  <span key={sentence} className="sm:block">
+                    {`${sentence} `}
+                  </span>
+                ))}
+              </h2>
+              <Link
+                href={PROBLEM.link.href}
+                className="btn btn-ink mt-8 px-6 py-3 text-[15px] wide:text-[16px]"
               >
-                <h3 className="font-mono text-[clamp(11px,0.764vw,13px)] font-normal uppercase tracking-[0.16em] text-sky">
-                  {`${step.no} · ${step.name}`}
+                {PROBLEM.link.label}
+              </Link>
+            </div>
+            <div className="mt-16 xl:mt-0">
+              <QuestionBubbles />
+            </div>
+          </div>
+        </section>
+
+        {/* ---- THE EVIDENCE: the statement over three cited figures --------- */}
+        <section className={`${SECTION_X} pb-[clamp(56px,6.67vw,170px)]`}>
+          <h2 className="max-w-[31ch] text-[clamp(26px,2.6vw,50px)] font-normal leading-[1.18] tracking-[-0.03em] text-ink text-pretty">
+            {PROBLEM.body}
+          </h2>
+          <div className="mt-10 grid gap-3 sm:grid-cols-3 md:mt-14 wide:gap-4">
+            {PROBLEM_STATS.map((stat) => (
+              <StatTile key={stat.source + stat.value} stat={stat} />
+            ))}
+          </div>
+        </section>
+
+        {/* ---- WHAT THE AUDIT TELLS YOU (the reference's navy list) --------
+            All six findings, each with one line of the illustrative report in
+            mono where the reference puts a tag, so every claim shows its
+            artifact in miniature. */}
+        <section className={SECTION_X}>
+          <div className="navy-panel rounded-[clamp(22px,2vw,34px)] px-[clamp(24px,4.4vw,88px)] pb-[clamp(32px,3.6vw,64px)] pt-[clamp(48px,5.6vw,112px)] text-white">
+            <h2 className="display max-w-[13ch] text-[clamp(34px,3.8vw,72px)] leading-[1.04] text-white">
+              {DELIVERABLES.heading}
+            </h2>
+            <ul className="mt-[clamp(40px,4.4vw,88px)] border-t border-white/[0.14]">
+              {DELIVERABLES.items.map((item) => (
+                <li
+                  key={item.title}
+                  className="grid gap-x-16 gap-y-3 border-b border-white/[0.14] py-[clamp(22px,2.2vw,38px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-x-[4.444vw]"
+                >
+                  <h3 className="max-w-[22ch] text-[clamp(22px,2vw,38px)] font-light leading-[1.15] tracking-[-0.035em] text-white">
+                    {item.title}
+                  </h3>
+                  <div className="min-w-0">
+                    <p className="max-w-[50ch] text-[clamp(15px,1.04vw,17.5px)] leading-[1.6] text-white/75">
+                      {item.body}
+                    </p>
+                    <p className="mt-3 font-mono text-[12px] text-white/70 wide:text-[13px]">{item.sample}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-[13px] text-white/65">{`Sample lines: ${SAMPLE_LABEL.toLowerCase()}`}</p>
+          </div>
+        </section>
+
+        {/* ---- THE ARTIFACTS (the reference's captioned photo cards) ------- */}
+        <section className={`${SECTION_X} pt-4 md:pt-6`}>
+          <div className="grid gap-x-4 gap-y-12 lg:grid-cols-2 wide:gap-x-6">
+            <ShowcaseCard
+              title={DELIVERABLES.card.title}
+              body={DELIVERABLES.body}
+              link={DELIVERABLES.card.link}
+              art={<VisibilityPanel />}
+            />
+            <ShowcaseCard
+              title={DELIVERABLES.payoff.title}
+              body={DELIVERABLES.payoff.body}
+              link={DELIVERABLES.payoff.link}
+              art={<FixListPanel />}
+            />
+          </div>
+        </section>
+
+        {/* ---- HOW IT WORKS (the reference's sticky notes) -----------------
+            What happens after you pay, so the purchase has no "and then what".
+            A real sequence, so the notes are numbered and a dashed path joins
+            them in order. */}
+        <section className={SECTION}>
+          <div className="mx-auto max-w-[760px] text-center">
+            <h2 className={`${H2} mx-auto max-w-[16ch]`}>{STEPS.heading}</h2>
+            <p className={`${LEDE} mx-auto mt-5`}>{STEPS.body}</p>
+          </div>
+          <div className="mt-16 md:mt-20">
+            <StepNotes />
+          </div>
+        </section>
+
+        {/* ---- PRICING -------------------------------------------------------
+            On the page, not a click away. The audit is the navy card; the
+            ongoing work is named and not priced, because its public price is
+            still an open decision (launch-checklist §2). The no-rankings line
+            sits beside the price, where the decision is made, and the free
+            check is the quiet way out for anyone not ready. */}
+        <section id="pricing" className={SECTION}>
+          <div className={HEAD_SPLIT_ROW}>
+            <h2 className={`${H2} max-w-[12ch]`}>{PRICE.heading}</h2>
+            <p className={LEDE}>{PRICE.body}</p>
+          </div>
+
+          <div className="mt-12 grid items-stretch gap-4 md:mt-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] wide:gap-6">
+            <article className="navy-panel flex min-w-0 flex-col rounded-[clamp(22px,2vw,34px)] p-7 text-white sm:p-10 wide:p-14">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-[clamp(18px,1.3vw,24px)] font-semibold tracking-[-0.02em] text-white">
+                  {AUDIT_TITLE}
                 </h3>
-                <p className="mt-3.5 text-[clamp(16.5px,1.146vw,20.5px)] leading-[1.7] text-white/88">
-                  {step.body}
-                </p>
-              </li>
-            ))}
-          </ol>
-          {/* The reveal sits on a wrapper, not on the button: the reveal's
-              transition list would replace the button's hover transition. */}
-          <div data-reveal className="mt-11">
-            <Link href="/free-check/" className={`btn btn-sky ${PRIMARY_SIZE}`}>
-              {PRIMARY}
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+                <span className="heel bg-white/[0.12] px-3 py-1.5 text-[13px] font-semibold text-white">
+                  {PRICE.audit.badge}
+                </span>
+              </div>
+              <p className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="display display-light text-[clamp(64px,6.4vw,136px)] leading-none text-white">
+                  {PRICING.audit}
+                </span>
+                <span className="text-[clamp(15px,1.04vw,18px)] text-white/75">{PRICE.audit.unit}</span>
+              </p>
+              <p className="mt-6 max-w-[50ch] text-[clamp(15.5px,1.08vw,19px)] leading-[1.6] text-white/75">
+                {PRICE.audit.description}
+              </p>
+              <ul className="mt-8 grid gap-x-8 gap-y-3.5 border-t border-white/[0.14] pt-8 sm:grid-cols-2">
+                {PRICE.audit.includes.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-2.5 text-[clamp(15px,1.04vw,18px)] leading-[1.5] text-white/90"
+                  >
+                    <Check className="mt-[0.2em] h-4 w-4 text-sky" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <ActionPair tone="dark" size="md" className="mt-10" />
+            </article>
 
-      {/* ---- WHAT YOU GET --------------------------------------------------
-          Mirrored from lg: the list on the left, the head on the right. It
-          follows the steps band, whose head sits left, and the flip is what
-          tells two dark sections in a row apart. The head stays first in the
-          markup, so phones and crawlers still read it before the list. */}
-      <section className="bg-night text-white">
-        <div
-          className={`${SECTION} grid items-start gap-12 lg:grid-cols-2 lg:gap-14 wide:gap-24`}
-        >
-          <div data-reveal className="lg:col-start-2 lg:row-start-1">
-            <Eyebrow onDark>{SERVICES.eyebrow}</Eyebrow>
-            <h2 className="display mt-6 max-w-[14ch] text-[clamp(32px,3.8vw,80px)] leading-[1.06] text-white">
-              {SERVICES.heading}
-            </h2>
-            <p className="mt-5 max-w-[42ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-white/84">
-              {SERVICES.body}
-            </p>
-            <Link
-              href="/pricing/"
-              className="btn btn-ghost mt-7 px-6 py-3.5 text-[15px] wide:px-8 wide:py-4 wide:text-[17px]"
-            >
-              See pricing
-            </Link>
+            <article className="flex min-w-0 flex-col rounded-[clamp(22px,2vw,34px)] bg-paper-dim p-7 sm:p-10 wide:p-14">
+              <h3 className="text-[clamp(18px,1.3vw,24px)] font-semibold tracking-[-0.02em] text-ink">
+                {PRICE.ongoing.name}
+              </h3>
+              <p className="mt-1.5 text-[clamp(14.5px,1vw,17px)] text-ink-faint">{PRICE.ongoing.lead}</p>
+              <p className="display mt-8 text-[clamp(28px,2.4vw,46px)] leading-[1.1] text-ink">
+                {PRICE.ongoing.price}
+              </p>
+              <p className="mt-5 max-w-[44ch] text-[clamp(15.5px,1.08vw,19px)] leading-[1.6] text-ink-soft">
+                {PRICE.ongoing.description}
+              </p>
+              <ul className="mt-7 flex flex-col gap-3.5 border-t border-line-dark pt-7">
+                {PRICE.ongoing.includes.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-2.5 text-[clamp(15px,1.04vw,18px)] leading-[1.5] text-ink"
+                  >
+                    <Check className="mt-[0.2em] h-4 w-4 text-cobalt" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-7 text-[14px] font-medium text-ink-soft">{PRICE.ongoing.note}</p>
+              <div className="mt-auto pt-10">
+                <ActionLink
+                  href={CALL_HREF}
+                  className="btn btn-outline px-6 py-3 text-[15px] wide:px-7 wide:py-3.5 wide:text-[16px]"
+                >
+                  {CALL_CTA}
+                </ActionLink>
+              </div>
+            </article>
           </div>
-          <ul
-            data-reveal="stagger"
-            style={delay(120)}
-            className="grid gap-x-8 sm:grid-cols-2 lg:col-start-1 lg:row-start-1 wide:gap-x-12"
-          >
-            {SERVICES.items.map((item) => (
-              <li
-                key={item}
-                className="border-t border-white/18 py-[15px] text-[clamp(16px,1.111vw,20px)] text-white wide:py-5"
+
+          <div className="mt-7 flex flex-wrap justify-between gap-x-10 gap-y-3 text-[clamp(14px,0.97vw,16.5px)] leading-[1.6]">
+            <p className="max-w-[62ch] text-ink-faint">{PRICE.honesty}</p>
+            <p className="text-ink-soft">
+              {`${PRICE.fallback.lead} `}
+              <Link
+                href="/free-check/"
+                className="border-b border-ink/30 pb-px font-semibold text-ink transition-colors hover:border-ink"
               >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ---- WHY SABLE -----------------------------------------------------
-          The head centres over the comparison, and the table sits in a white
-          card on the ground with our column tinted (CompareTable), so the one
-          table on the page reads as an object rather than more running text.
-          The card runs full width like every section; the head centres from
-          md up and stays left on phones. */}
-      <section className="bg-paper-dim">
-        <div className={SECTION}>
-          <div data-reveal className="md:text-center">
-            <Eyebrow>{COMPARISON.eyebrow}</Eyebrow>
-            <h2 className="display mt-6 max-w-[18ch] text-[clamp(32px,3.8vw,80px)] leading-[1.06] text-ink text-pretty md:mx-auto md:text-balance">
-              {COMPARISON.heading}
-            </h2>
+                {PRICE.fallback.link}
+              </Link>
+            </p>
           </div>
-          <div
-            data-reveal
-            style={delay(120)}
-            className="mt-10 min-w-0 rounded-2xl bg-white px-3 shadow-card sm:px-8 md:mt-14 wide:px-12"
-          >
-            <CompareTable />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <ClosingCta />
+        {/* ---- WHO YOU WORK WITH ---------------------------------------------
+            The reference's pair of captioned cards, one per founder, in place
+            of testimonials we cannot publish yet. A photo lands on each card
+            the day its file is in public/team/ (FounderCards). Under them, the
+            one proof we own: our own audit. */}
+        <section className={SECTION}>
+          <div className={HEAD_SPLIT_ROW}>
+            <h2 className={`${H2} max-w-[15ch]`}>{TEAM.heading}</h2>
+            <p className={LEDE}>{TEAM.body}</p>
+          </div>
+          <div className="mt-12 md:mt-16">
+            <FounderCards />
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[clamp(22px,2vw,34px)] border border-line-dark px-6 py-5 sm:px-8 wide:mt-6">
+            <p className="text-[clamp(17px,1.25vw,21px)] font-semibold tracking-[-0.02em] text-ink">
+              {TEAM.proof.label}
+            </p>
+            <Link href={TEAM.proof.href} className="btn btn-ink px-5 py-2.5 text-[14.5px] wide:text-[15.5px]">
+              {TEAM.proof.cta}
+            </Link>
+          </div>
+        </section>
+
+        {/* ---- BEFORE YOU BUY ------------------------------------------------
+            The objections a buyer raises before paying, as an accordion with
+            its own FAQPage JSON-LD (FaqSection). Native <details>: no script,
+            and every answer is in the raw HTML whether it is open or not. */}
+        <section className={SECTION}>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 wide:gap-24">
+            <div className="min-w-0">
+              <h2 className={`${H2} max-w-[12ch]`}>Before you buy</h2>
+              <p className={`${LEDE} mt-5`}>
+                {"Something else? Email "}
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="border-b border-ink/30 font-semibold text-ink transition-colors hover:border-ink"
+                >
+                  {EMAIL}
+                </a>
+                {". We reply within one business day."}
+              </p>
+            </div>
+            <div className="min-w-0">
+              <FaqSection faqs={AUDIT_FAQS} accordion />
+            </div>
+          </div>
+        </section>
+
+        {/* ---- THE ASK, AGAIN: the close on a sky, as the page began -------- */}
+        <Cta
+          heading={`${CLOSING.heading} ${CLOSING.headingAccent}`}
+          sub={CLOSING.body}
+          fineprint={CLOSING.fineprint}
+        />
+      </div>
     </>
   );
 }

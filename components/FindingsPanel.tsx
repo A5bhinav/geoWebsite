@@ -46,13 +46,13 @@ export default function FindingsPanel({
         <p className="text-[15px] font-semibold text-ink">{title}</p>
         <p className="text-[12.5px] text-ink-faint">{meta}</p>
       </div>
-      <ul
-        data-reveal="stagger"
-        className="flex flex-col gap-2.5 px-4 pb-5 pt-[18px] sm:px-5"
-      >
-        {rows.map((row) => (
+      {/* `data-fill`: the bars fill once the panel is in view, each row 70ms
+          after the one above (globals.css, "Data fills"). */}
+      <ul data-fill className="flex flex-col gap-2.5 px-4 pb-5 pt-[18px] sm:px-5">
+        {rows.map((row, i) => (
           <li
             key={row.label}
+            style={{ "--stagger": `${i * 70}ms` } as React.CSSProperties}
             className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3.5 rounded-[10px] bg-inset px-3.5 py-3"
           >
             <div className="min-w-0">

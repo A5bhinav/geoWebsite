@@ -23,9 +23,9 @@ export default function HonestyBlock({ withLabel = true }: { withLabel?: boolean
           <em className="font-semibold not-italic text-ink">{parts.accent}</em>
           {parts.rest}
         </p>
-        <p className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-faint">
+        <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[14px] font-medium text-ink-faint">
           <Chip tone="outline">No guarantees</Chip>
-          Sampled rates · No theater
+          Sampled rates. No theater.
         </p>
       </div>
     </aside>

@@ -1,11 +1,14 @@
 /**
- * The section eyebrow (mockup/sable-site.dc.html): a dot and a tracked mono
- * label. Replaces RuleEyebrow, whose rule-and-label belonged to the Berkeley
- * system.
+ * The small label above a head, after the reference's hero pill (the sky
+ * rework, 2026-11-30): a grey capsule in the plume's shape, the words in
+ * sentence case, in the body face.
  *
- * The dot is its own aria-hidden span, so the label is plain words in the raw
- * HTML a crawler reads and in what a screen reader announces. Sky on a dark
- * band, ink-faint on light.
+ * It used to be a mono, all-caps, tracked label behind a coloured dot over
+ * every heading, which the 2026-11-30 audit named as the commonest tell of a
+ * generated page. So two rules now: it is never mono and never capitals, and
+ * it goes only where it carries something the heading under it does not (the
+ * page's name above an inner page's headline, the terms above the home's).
+ * Never as a restatement: no "Pricing" over "One price".
  */
 export default function Eyebrow({
   children,
@@ -18,13 +21,10 @@ export default function Eyebrow({
 }) {
   return (
     <p
-      className={`font-mono text-[11px] uppercase tracking-[0.16em] ${
-        onDark ? "text-sky" : "text-ink-faint"
+      className={`heel inline-flex items-center px-3.5 py-1.5 text-[13px] font-semibold leading-none tracking-[-0.005em] wide:text-[14px] ${
+        onDark ? "bg-white/10 text-white/90" : "bg-paper-dim text-ink-soft"
       } ${className}`}
     >
-      <span aria-hidden="true" className="mr-2">
-        ●
-      </span>
       {children}
     </p>
   );

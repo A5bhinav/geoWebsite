@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Beams from "@/components/Beams";
+import ActionLink from "@/components/ActionLink";
+import FounderCards from "@/components/FounderCards";
 import Cta from "@/components/Cta";
 import Eyebrow from "@/components/Eyebrow";
 import JsonLd from "@/components/JsonLd";
 import PageSchema from "@/components/PageSchema";
-import { HEAD_SPLIT, SECTION, SECTION_X } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
+import { EYEBROW_GAP, HEAD_SPLIT, SECTION, SECTION_X } from "@/lib/layout";
 import { crumb, person } from "@/lib/schema";
-import { BRAND, EMAIL, FOUNDERS, NAP } from "@/lib/site";
+import { BRAND, CALL_CTA, CALL_HREF, CALL_LENGTH, EMAIL, FOUNDERS, NAP } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -19,8 +19,9 @@ export const metadata: Metadata = pageMeta({
 });
 
 /**
- * Rebuilt 2026-09-14 from the Sable design (mockup/sable-site.dc.html): a dark
- * hero with the story on the left and a booking panel on the right.
+ * Rebuilt 2026-09-14 from the Sable design (mockup/sable-site.dc.html), and
+ * re-dressed 2026-11-30 in the sky rework: a light hero with the story on the
+ * left and a booking panel on the right, then the founders' cards.
  *
  * THE DESIGN'S PANEL WAS A FORM (name, work email, domain, goal). Nothing on
  * the backend accepts one, and a form that swallows submissions is worse than
@@ -43,30 +44,29 @@ export default function About() {
         <JsonLd key={f.name} data={person(f)} />
       ))}
 
-      <section data-hero="dark" className="relative overflow-hidden bg-night text-white">
-        <Beams variant="page" />
+      {/* The reference's hero on the white page (the sky rework,
+          2026-11-30): the story on the left, the booking panel on the right
+          as a grey card. */}
+      <section>
         <div
-          className={`relative ${SECTION_X} grid items-start gap-14 pb-20 pt-32 md:pb-[110px] md:pt-[150px] lg:grid-cols-2 wide:gap-24`}
+          className={`${SECTION_X} grid items-start gap-12 pb-16 pt-[clamp(36px,4.4vw,84px)] md:pb-[100px] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] wide:gap-24`}
         >
-          {/* The copy cascades in, then lifts away and dims as the hero
-              scrolls off (`hero-copy`, globals.css "Scroll depth"). */}
-          <div data-reveal="stagger" className="hero-copy min-w-0">
-            <Eyebrow onDark>About</Eyebrow>
-            <h1 className="display mt-6 max-w-[16ch] text-[clamp(38px,4.8vw,104px)] leading-[1.04] text-white text-pretty">
-              {"We measure first, "}
-              <span className="text-sky">then we do the work</span>
+          <div className="min-w-0">
+            <Eyebrow>About</Eyebrow>
+            <h1 className={`display display-light ${EYEBROW_GAP} max-w-[15ch] text-[clamp(40px,5vw,104px)] leading-[1.03] text-ink text-pretty`}>
+              We measure first, then we do the work
             </h1>
-            <p className="mt-6 max-w-[50ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-white/88">
+            <p className="mt-6 max-w-[54ch] text-[clamp(16px,1.15vw,20px)] leading-[1.7] text-ink-soft">
               {BRAND} is a small team working on one problem: getting businesses
               named in the answers their customers read. We run the same query
               set every month, publish what moved, and implement the fixes
               ourselves when you want us to.
             </p>
-            <p className="mt-5 max-w-[50ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-white/88">
+            <p className="mt-5 max-w-[54ch] text-[clamp(16px,1.15vw,20px)] leading-[1.7] text-ink-soft">
               We ran the audit on{" "}
               <Link
                 href="/our-score/"
-                className="border-b border-white/40 transition-colors hover:border-white"
+                className="border-b border-ink/30 font-semibold text-ink transition-colors hover:border-ink"
               >
                 our own site
               </Link>{" "}
@@ -75,33 +75,25 @@ export default function About() {
             <div className="mt-8 flex flex-col items-start gap-2.5">
               <a
                 href={`mailto:${EMAIL}`}
-                className="text-[clamp(16px,1.111vw,20px)] text-white transition-colors hover:text-sky"
+                className="text-[clamp(16px,1.15vw,20px)] font-semibold text-ink transition-colors hover:text-cobalt"
               >
                 {EMAIL}
               </a>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/70">
+              <p className="text-[14.5px] font-medium text-ink-soft">
                 Now booking our first implementation clients
               </p>
             </div>
           </div>
 
-          <div
-            data-reveal="scale"
-            style={delay(120)}
-            className="min-w-0 rounded-2xl bg-frost p-7 text-ink sm:p-8 wide:p-10"
-          >
-            <h2 className="text-[20px] font-medium text-ink">Book a call</h2>
+          <div className="min-w-0 rounded-[clamp(22px,2vw,34px)] bg-paper-dim p-7 text-ink sm:p-8 wide:p-10">
+            <h2 className="text-[clamp(19px,1.4vw,24px)] font-semibold tracking-[-0.02em] text-ink">Book a call</h2>
             <p className="mt-3 text-[15px] leading-[1.65] text-ink-soft">
-              The fastest route is a 20-minute call with Josh. No deck, just
-              your questions and, if you&rsquo;ve run the free AI visibility
-              check, your numbers.
+              {`A ${CALL_LENGTH} call with Josh. No deck, just your questions about your business and the audit.`}
             </p>
             <dl className="mt-6 flex flex-col gap-[18px]">
               <div>
-                <dt className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-faint">
-                  Email
-                </dt>
-                <dd className="mt-2">
+                <dt className="text-[13px] font-semibold text-ink-faint">Email</dt>
+                <dd className="mt-1.5">
                   <a
                     href={`mailto:${EMAIL}`}
                     className="text-[15px] text-ink transition-colors hover:text-accent"
@@ -111,21 +103,15 @@ export default function About() {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-faint">
-                  Based in
-                </dt>
-                <dd className="mt-2 text-[15px] text-ink">
+                <dt className="text-[13px] font-semibold text-ink-faint">Based in</dt>
+                <dd className="mt-1.5 text-[15px] text-ink">
                   {NAP.city}, {NAP.region}
                 </dd>
               </div>
             </dl>
-            <Link
-              href="/contact/"
-              className="btn btn-mono btn-cobalt mt-7 w-full py-[15px] text-[11.5px]"
-            >
-              {"Book a call "}
-              <span aria-hidden="true">→</span>
-            </Link>
+            <ActionLink href={CALL_HREF} className="btn btn-ink mt-7 w-full py-[14px] text-[15px]">
+              {CALL_CTA}
+            </ActionLink>
             <p className="mt-3 text-center text-[13px] text-ink-faint">
               We reply within one business day.
             </p>
@@ -136,55 +122,28 @@ export default function About() {
       <section>
         <div className={SECTION}>
           <div className={HEAD_SPLIT}>
-            <div data-reveal className="min-w-0">
-              <Eyebrow>The founders</Eyebrow>
-              <h2 className="display mt-6 max-w-[26ch] text-[clamp(30px,3.6vw,76px)] leading-[1.08] text-ink text-pretty">
+            <div className="min-w-0">
+              <h2 className="display max-w-[26ch] text-[clamp(30px,3.4vw,72px)] leading-[1.06] text-ink text-pretty">
                 Two founders, measuring the thing everyone else is guessing
-                about. Then doing something about it.
+                about.
               </h2>
             </div>
-            <p
-              data-reveal
-              style={delay(100)}
-              className="max-w-[56ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
-            >
+            <p className="max-w-[56ch] text-[clamp(16px,1.15vw,20px)] leading-[1.7] text-ink-soft">
               We&rsquo;re based in {NAP.city}, {NAP.region}. One of us builds
               the measurement platform, the other sits with every client who
               uses it.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2 wide:gap-6">
-            {FOUNDERS.map((f, i) => (
-              <article
-                key={f.name}
-                data-reveal
-                style={delay(i * 110)}
-                className="flex min-w-0 flex-col rounded-2xl bg-white p-7 sm:p-8 wide:p-10"
-              >
-                <h3 className="display text-[clamp(26px,1.806vw,36px)] leading-tight text-ink">
-                  {f.name}
-                </h3>
-                <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-faint">
-                  {f.role}
-                </p>
-                <p className="mt-5 max-w-[64ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
-                  {f.bio}
-                </p>
-                <a
-                  href={f.linkedin}
-                  rel="noopener noreferrer"
-                  className="mt-6 self-start border-b border-line-dark pb-0.5 text-[15px] font-medium text-ink transition-colors hover:border-ink"
-                >
-                  {f.name} on LinkedIn ↗
-                </a>
-              </article>
-            ))}
+          {/* The same cards as the home (FounderCards): name, role, each
+              founder's own reason, LinkedIn, and a photo the day one exists. */}
+          <div className="mt-12">
+            <FounderCards />
           </div>
         </div>
       </section>
 
-      <Cta secondaryLabel="Book a call" secondaryHref="/contact/" />
+      <Cta />
     </>
   );
 }

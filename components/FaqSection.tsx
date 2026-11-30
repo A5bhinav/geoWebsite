@@ -15,10 +15,20 @@ export default function FaqSection({
   withSchema = true,
   compact = false,
   columns = 1,
+  accordion = false,
 }: {
   faqs: readonly Faq[];
   detail?: Record<string, React.ReactNode>;
   withSchema?: boolean;
+  /**
+   * Each question as a native <details> disclosure (the home page, 2026-11-29,
+   * after Claude's and Acctual's FAQs). No JavaScript: the browser opens and
+   * closes them, and every answer is in the raw HTML whether open or not, so
+   * a crawler and the FAQPage JSON-LD read the same words. The first one
+   * starts open so the pattern is visible. Questions are h3s here, under the
+   * section's own h2.
+   */
+  accordion?: boolean;
   /**
    * Smaller type for a half-width column. Same markup and same schema: only
    * the scale drops, because a large question set in a narrow column reads as
@@ -32,6 +42,45 @@ export default function FaqSection({
    */
   columns?: 1 | 2 | 3;
 }) {
+  if (accordion) {
+    return (
+      <section>
+        {withSchema && <JsonLd data={faq(faqs)} />}
+        <div className="border-t border-line-dark">
+          {faqs.map((f, i) => (
+            <details
+              key={f.question}
+              open={i === 0 ? true : undefined}
+              className="faq-item border-b border-line-dark"
+            >
+              <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 wide:py-7">
+                <h3 className="text-[clamp(17px,1.2vw,22px)] font-medium leading-[1.35] tracking-[-0.01em] text-ink text-pretty">
+                  {f.question}
+                </h3>
+                <span
+                  aria-hidden="true"
+                  className="faq-icon mt-[0.15em] flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line-dark text-ink"
+                >
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="none">
+                    <path
+                      d="M6 1.5v9M1.5 6h9"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+              </summary>
+              <p className="max-w-[66ch] pb-7 pr-12 text-[clamp(16px,1.111vw,19.5px)] leading-[1.7] text-ink-soft">
+                {f.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
   const grid =
     columns === 3
       ? "grid gap-x-16 lg:grid-cols-3"
@@ -47,13 +96,9 @@ export default function FaqSection({
     <section>
       {withSchema && <JsonLd data={faq(faqs)} />}
       <div className={compact ? "border-t border-line-dark" : grid}>
-        {/* Each question reveals on its own rather than as one staggered
-            block: an FAQ runs well past the fold, and a cascade started at
-            its top would finish before anyone scrolled to the bottom. */}
         {faqs.map((f) => (
           <div
             key={f.question}
-            data-reveal
             className={compact ? "border-b border-line-dark py-6" : item}
           >
             <h2

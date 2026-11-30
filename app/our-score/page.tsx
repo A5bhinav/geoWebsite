@@ -4,7 +4,6 @@ import Cta from "@/components/Cta";
 import PageSchema from "@/components/PageSchema";
 import { AI_BOTS } from "@/lib/crawlers";
 import { HEAD_SPLIT, SECTION } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
 import { crumb } from "@/lib/schema";
 import { BRAND } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -12,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Our score: we audited our own website",
   description:
-    "The exact Cat 1–6 audit we sell, run against this site, published and dated. No competitor publishes their own audit of themselves.",
+    "The Cat 1–6 audit we sell, run against this site, published and dated.",
   path: "/our-score/",
 });
 
@@ -20,8 +19,13 @@ export const metadata: Metadata = pageMeta({
  * Hand-authored audit results (scaffold §3) — replace with the output of a
  * real audit run against the deployed site at launch (build step 7), then
  * update `AUDIT_DATE` on every re-run.
+ *
+ * NULL UNTIL THAT RUN EXISTS, and a null date prints nothing. The page said
+ * "Last audit: Pending first deploy" until 2026-11-30, under a home-page
+ * button that says we ran this audit on ourselves: a placeholder on a live
+ * page, the loudest tell a site can ship (the 2026-11-30 audit).
  */
-const AUDIT_DATE = "Pending first deploy";
+const AUDIT_DATE: string | null = null;
 
 const RESULTS = [
   {
@@ -77,28 +81,27 @@ export default function OurScore() {
       <div className={SECTION}>
         <div className={HEAD_SPLIT}>
           <h1
-            data-reveal
             className="display max-w-[20ch] text-[clamp(34px,3.6vw,80px)] leading-[1.08] text-ink text-pretty"
           >
-            We ran our own audit on this website. Here&rsquo;s the report.
+            We ran our own audit on this website.
           </h1>
-          <div data-reveal style={delay(100)} className="min-w-0">
+          <div className="min-w-0">
             <p className="max-w-[60ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
               A company selling AI visibility audits should pass its own. Below
               are the Cat 1–6 results for this site: same rubric, same checks,
               published and dated. Mention-rate tracking for {BRAND}{" "}queries
               starts at launch and gets published here too.
             </p>
-            <p className="mt-3 text-sm text-ink-faint">Last audit: {AUDIT_DATE}</p>
+            {AUDIT_DATE && (
+              <p className="mt-3 text-sm text-ink-faint">Last audit: {AUDIT_DATE}</p>
+            )}
           </div>
         </div>
 
-        {/* The table reveals whole. Row-by-row would ripple the shared
-            horizontal rules, and this is a data artifact, not marketing. */}
-        <div data-reveal style={delay(120)} className="mt-12 overflow-x-auto">
+        <div className="mt-12 overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left text-[clamp(14px,0.972vw,17px)]">
             <thead>
-              <tr className="border-b-2 border-ink text-[12.5px] uppercase tracking-[0.07em] text-ink-faint">
+              <tr className="border-b-2 border-ink text-[13px] font-semibold text-ink-faint">
                 <th className="py-3 pr-4 font-semibold">Category</th>
                 <th className="py-3 pr-4 font-semibold">What we check</th>
                 <th className="py-3 font-semibold">Result</th>
@@ -134,8 +137,8 @@ export default function OurScore() {
       </div>
 
       <Cta
-        heading="This is the exact report you'd get."
-        sub="See where your own site stands. Free, in your inbox within 1–2 business days."
+        heading="Run it on your site."
+        sub="The audit runs these checks on your site, and your customers' questions on five AI engines."
       />
     </>
   );

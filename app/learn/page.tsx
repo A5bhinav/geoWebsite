@@ -4,7 +4,6 @@ import Cta from "@/components/Cta";
 import PageSchema from "@/components/PageSchema";
 import { getAllArticles } from "@/lib/articles";
 import { HEAD_SPLIT, SECTION } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
 import { crumb } from "@/lib/schema";
 import { BRAND } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -43,14 +42,11 @@ export default function Learn() {
       <div className={SECTION}>
         <div className={HEAD_SPLIT}>
           <h1
-            data-reveal
             className="display text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink"
           >
             Learn
           </h1>
           <p
-            data-reveal
-            style={delay(100)}
             className="max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
           >
             Plain answers to the questions business owners ask about AI search.
@@ -59,11 +55,9 @@ export default function Learn() {
         </div>
 
         <ul className="mt-12 grid gap-x-10 md:grid-cols-2 wide:grid-cols-3 wide:gap-x-16">
-          {articles.map((article, i) => (
+          {articles.map((article) => (
             <li
               key={article.slug}
-              data-reveal
-              style={delay((i % 3) * 90)}
               className="border-t border-line-dark"
             >
               <Link href={`/learn/${article.slug}/`} className="group block py-7">

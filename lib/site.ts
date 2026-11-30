@@ -28,22 +28,69 @@ export const NAP = {
 export const FOUNDERS = [
   {
     name: "Abhi Jinka",
-    role: "Co-founder · built the measurement platform",
+    role: "Co-founder, built the measurement platform",
     linkedin: "https://www.linkedin.com/in/abhinavjinka/",
     bio: "Abhi built the measurement platform: the query runner, the sampling method, and the pipeline that grades every AI answer for presence, prominence, and accuracy. He started this because every 'AI rank tracker' he tested was measuring single-run noise and calling it data.",
   },
   {
     name: "Josh Noji",
-    role: "Co-founder · works directly with every client",
+    role: "Co-founder, works directly with every client",
     linkedin: "https://www.linkedin.com/in/joshuanoji/",
-    bio: "Josh works with every client, from the first free check through the audit walkthrough. He started this after watching small businesses pay for SEO reports that never mentioned the AI answers their customers were reading.",
+    bio: "Josh works with every client, from the first call through the audit walkthrough. He started this after watching small businesses pay for SEO reports that never mentioned the AI answers their customers were reading.",
   },
 ] as const;
 
+/**
+ * THE PAID OFFER, and the thing the home page sells (conversion redesign,
+ * 2026-11-29, Josh: "the flow should be centered around getting them to pay
+ * for an audit / book a call"). One name, like the free check's: every
+ * button, card and schema node reads it from here.
+ *
+ * The price is the standalone audit from the v1 price list
+ * (launch-checklist.md §2). Published as a number so the Service schema can
+ * carry a machine-readable Offer that matches the visible price exactly.
+ */
+export const AUDIT_TITLE = "Full AI Visibility Audit";
+export const AUDIT_PRICE_USD = 1197;
+
 export const PRICING = {
-  audit: "[$X]", // one-time Full AI Visibility Audit
-  retainer: "[$X]/mo", // Ongoing GEO (implementation + re-measurement)
+  audit: `$${AUDIT_PRICE_USD.toLocaleString("en-US")}`, // "$1,197", one-time
+  retainer: "[$X]/mo", // Ongoing GEO (implementation + re-measurement). Not public yet.
 } as const;
+
+/**
+ * What the site SHOWS for the retainer while its price is not public. The home
+ * has said this since 2026-11-29; /pricing printed the raw "[$X]/mo" until
+ * 2026-11-30, and a placeholder on a live page is the loudest tell a site can
+ * ship. When the retainer gets a public price, set PRICING.retainer and point
+ * this at it: one file, as the launch swap promises.
+ */
+export const RETAINER_PRICE_LABEL = "Scoped on your walkthrough call";
+
+/**
+ * Where the two conversion buttons go.
+ *
+ * AUDIT_CHECKOUT_URL is a Stripe Payment Link (https://buy.stripe.com/...)
+ * once one exists, and BOOKING_URL the Cal.com or Calendly page. Both are
+ * plain navigations, so neither needs a CSP change or a script. An EMBEDDED
+ * scheduler would: that means `frame-src` and `script-src` in vercel.json
+ * first (CLAUDE.md, "The CSP is two layers").
+ *
+ * EMPTY UNTIL THEY EXIST, and an empty one falls back to its block on
+ * /contact, which says plainly how to buy or book by email in the meantime.
+ * Filling either one is the whole launch swap: every button on the site reads
+ * AUDIT_HREF and CALL_HREF, never these.
+ */
+export const AUDIT_CHECKOUT_URL = "";
+export const BOOKING_URL = "";
+export const AUDIT_HREF = AUDIT_CHECKOUT_URL || "/contact/#audit";
+export const CALL_HREF = BOOKING_URL || "/contact/#call";
+
+/** The two button labels. Short enough for the header pill at 390px. */
+export const AUDIT_CTA = "Get your audit";
+export const CALL_CTA = "Book a call";
+/** The call is 20 minutes with Josh (the /contact copy since 2026-07-20). */
+export const CALL_LENGTH = "20-minute";
 
 /**
  * Manual-queue backend (scaffold §6, CLAUDE.md forms invariant): submissions
@@ -76,7 +123,13 @@ export const FORM_ENDPOINT = `${SUPABASE_URL}/rest/v1/leads`;
 export const LEAD_CANARY_SOURCE = "canary:leads-probe";
 
 /**
- * THE name of the primary offer. Six competing strings used to ship at once
+ * THE name of the FREE offer. It was the primary call to action until the
+ * conversion redesign (2026-11-29), which moved every primary button to the
+ * paid audit and a call. The free check still runs and still feeds the teaser
+ * pipeline; it is now the quiet fallback for a visitor who will not buy yet,
+ * linked from the footer, the pricing section and /contact.
+ *
+ * Six competing strings used to ship at once
  * ("Free check", "free AI check", "free visibility check", "Free AI Visibility
  * Check", "Get your free check", "Run my free check"), so a reader could not
  * tell whether the header button, the bottom bar and the closing CTA were the

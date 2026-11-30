@@ -22,7 +22,14 @@ no network fetch. Run `npm run build` first so out/ exists.
 
 Regenerated 2026-09-14 for the Sable system: Libre Franklin and JetBrains Mono
 (Cormorant is gone), the night ground, and the home hero headline, which is
-read out of lib/home.ts so the card cannot drift from the page.
+read out of lib/home.ts so the card cannot drift from the page. Regenerated
+2026-11-29 for the conversion redesign's headline and the audit's name, and
+again the same day for the Giga rework: the card is now a still of the new
+fold, the headline in Newsreader over the dusk scene. Regenerated 2026-11-30 for the
+sky rework: the headline in Manrope on white over the hero's sky panel
+(out/scenery/sky.svg, rasterised by the Playwright Chromium the test suite
+already installs, so it is the exact picture the site shows), the lockup in
+its own Libre Franklin, and the audit's name in a plume-heeled pill.
 Needs Pillow, fontTools and brotli, which the system Python does not have: make
 a venv (`python3 -m venv .venv && .venv/bin/pip install pillow fonttools brotli`).
 """
@@ -30,6 +37,7 @@ a venv (`python3 -m venv .venv && .venv/bin/pip install pillow fonttools brotli`
 import re
 import glob
 import pathlib
+import subprocess
 import tempfile
 
 from fontTools.ttLib import TTFont
@@ -37,16 +45,18 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-# The two families the site ships. Names must match the `font-family` in the
-# built CSS exactly — see face().
-SANS = "Libre Franklin"
-MONO = "JetBrains Mono"
+# The families the card uses. Names must match the `font-family` in the
+# built CSS exactly — see face(). Since the sky rework (2026-11-30) Manrope
+# carries everything a person reads and Libre Franklin only the wordmark.
+SANS = "Manrope"
+BRAND_FACE = "Libre Franklin"
 
-# Sable design tokens (CLAUDE.md "Design system", app/globals.css). Keep in step.
-INK = (14, 35, 64)            # #0e2340 — the icon square
-NIGHT = (4, 8, 15)            # #04080f — the dark bands, and the card's ground
-SKY = (127, 166, 217)         # #7fa6d9 — the bright note on dark
-COBALT = (47, 111, 208)       # #2f6fd0 — only as the glow's colour here
+# Design tokens (CLAUDE.md "Design system", app/globals.css). Keep in step.
+# The icon square stays the Sable navy: the favicon is the mark's own tile
+# (brand sheet §06), not a page surface.
+INK = (14, 35, 64)            # #0e2340 — the icon square, the plume's ink
+PAGE_INK = (13, 27, 46)       # #0d1b2e — --color-ink, headings on white
+SKY = (127, 166, 217)         # #7fa6d9 — the plume's tallest
 WHITE = (255, 255, 255)
 
 # Plume geometry, brand sheet §01. Heights are multiples of the plume width.
@@ -60,9 +70,12 @@ def brand() -> str:
     return re.search(r'export const BRAND = "([^"]+)"', src).group(1)
 
 
-def offer_title() -> str:
+def audit_title() -> str:
+    """The paid offer's one name (lib/site.ts), the card's foot label since the
+    conversion redesign of 2026-11-29. It was OFFER_TITLE, the free check,
+    while that was the primary call to action."""
     src = (ROOT / "lib" / "site.ts").read_text(encoding="utf-8")
-    return re.search(r'export const OFFER_TITLE = "([^"]+)"', src).group(1)
+    return re.search(r'export const AUDIT_TITLE = "([^"]+)"', src).group(1)
 
 
 def hero() -> tuple[str, str]:
@@ -91,14 +104,18 @@ def face(family: str, weight: int, italic: bool = False) -> pathlib.Path:
         if "Fallback" in block:
             continue
         fam = re.search(r"font-family:\s*'?\"?([^;}'\"]+)", block)
-        w = re.search(r"font-weight:(\d+)", block)
+        # A variable face declares a range ("200 800"); a static one a single
+        # weight. Either matches when the wanted weight falls inside it.
+        w = re.search(r"font-weight:(\d+)(?:\s+(\d+))?", block)
         style = re.search(r"font-style:\s*([^;}]+)", block)
         src = re.search(r"url\(([^)]+\.woff2)\)", block)
         rng = re.search(r"unicode-range:([^;}]*)", block)
         # "U+??" is the basic-latin subset; the others are latin-ext and friends.
         if not (fam and w and src and rng and rng.group(1).startswith("U+??")):
             continue
-        if fam.group(1).strip() != family or int(w.group(1)) != weight:
+        lo = int(w.group(1))
+        hi = int(w.group(2) or lo)
+        if fam.group(1).strip() != family or not lo <= weight <= hi:
             continue
         if (style.group(1).strip() if style else "normal") != want_style:
             continue
@@ -160,45 +177,107 @@ def plumes(d, x, baseline, u, tones):
         x += u * (1 + PLUME_GAP)
 
 
-def make_og(name: str) -> None:
-    W, H, PAD = 1200, 630, 84
-    img = Image.new("RGBA", (W, H), NIGHT + (255,))
+def scene_png(name: str, w: int, h: int) -> pathlib.Path:
+    """Rasterise out/scenery/<name>.svg at w x h, laid as the site lays it
+    (cover, centred), with the Playwright Chromium the test suite
+    installs. A browser, because the scene's blurred clouds and gradients are
+    SVG that Pillow cannot draw, and the card should be the site's picture."""
+    svg = ROOT / "out" / "scenery" / f"{name}.svg"
+    if not svg.exists():
+        raise SystemExit(f"{svg.relative_to(ROOT)} missing; run npm run build first")
+    png = pathlib.Path(tempfile.gettempdir()) / f"scene-{name}-{w}x{h}.png"
+    js = f"""
+      import {{ chromium }} from {str(ROOT / "node_modules/playwright/index.mjs")!r};
+      const b = await chromium.launch();
+      const p = await b.newPage({{ viewport: {{ width: {w}, height: {h} }} }});
+      // The scene's root <svg> has no size, so it fills the viewport, and its
+      // preserveAspectRatio (xMidYMid slice) is the site's cover.
+      await p.goto("file://{svg}");
+      await p.waitForTimeout(200);
+      await p.screenshot({{ path: {str(png)!r} }});
+      await b.close();
+    """
+    subprocess.run(["node", "--input-type=module", "-e", js], check=True, cwd=ROOT)
+    return png
 
-    # One soft glow on the right, standing in for the site's light beams: the
-    # card is a still of the hero, not a copy of its CSS.
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([700, 120, 1380, 800], fill=COBALT + (110,))
-    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(150)))
+
+def kerned(d, xy, text, font, fill, tracking):
+    """A line set glyph by glyph with letter-spacing, keeping the font's own
+    kerning: each advance is measured on the pair, not the lone glyph."""
+    x, y = xy
+    for i, ch in enumerate(text):
+        d.text((x, y), ch, font=font, fill=fill)
+        nxt = text[i + 1] if i + 1 < len(text) else ""
+        pair = d.textlength(ch + nxt, font=font) - (d.textlength(nxt, font=font) if nxt else 0)
+        x += pair + tracking
+    return x
+
+
+def make_og(name: str) -> None:
+    W, H, PAD = 1200, 630, 64
+    img = Image.new("RGBA", (W, H), WHITE + (255,))
+
+    # The fold's sky panel along the foot, inset and rounded as the page sets
+    # it, running off the bottom edge the way the product window does.
+    band_x, band_top = 28, 432
+    band_w, band_h = W - 2 * band_x, H - band_top + 40
+    sky = Image.open(scene_png("cloud", band_w, band_h)).convert("RGBA")
+    mask = Image.new("L", (band_w, band_h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, band_w - 1, band_h - 1], radius=30, fill=255)
+    img.paste(sky, (band_x, band_top), mask)
     d = ImageDraw.Draw(img)
 
-    # The wordmark and the headline wear Libre Franklin as they do on the site:
-    # 500 for the wordmark, the hero's one 300 for the headline. The label at
-    # the foot is JetBrains Mono, like every label on the site.
-    f_mark = ImageFont.truetype(str(face(SANS, 500)), 44)
-    f_sub = ImageFont.truetype(str(face(SANS, 500)), 17)
-    f_head = ImageFont.truetype(str(face(SANS, 300)), 68)
-    f_foot = ImageFont.truetype(str(face(MONO, 400)), 20)
+    # The wordmark in Libre Franklin 500 (the lockup's own face); the headline
+    # in Manrope at the hero's light weight; the pill in Manrope semibold.
+    f_mark = ImageFont.truetype(str(face(BRAND_FACE, 500)), 32)
+    f_sub = ImageFont.truetype(str(face(BRAND_FACE, 500)), 12)
+    # next/font may ship Libre Franklin as one variable file, whose default
+    # instance is its thinnest; pin the lockup's 500 when it is.
+    for f in (f_mark, f_sub):
+        try:
+            f.set_variation_by_axes([500])
+        except OSError:
+            pass
+    f_head = ImageFont.truetype(str(face(SANS, 400)), 86)
+    f_head.set_variation_by_axes([380])
+    f_pill = ImageFont.truetype(str(face(SANS, 400)), 20)
+    f_pill.set_variation_by_axes([600])
 
-    # On-night lockup: two whites and Sky, the wordmark 1.6u off the mark, the
-    # "AI SEO" subline on the wordmark's baseline as the header sets it.
-    u = 15
+    # The lockup on white, top left: the two short plumes in ink at two
+    # strengths and the tallest Sky, "AI SEO" on the wordmark's baseline.
+    u = 10
     mark_w = u * 3 + u * PLUME_GAP * 2
-    baseline = PAD + 40
-    plumes(d, PAD, baseline, u, (WHITE + (107,), WHITE + (199,), SKY + (255,)))
+    baseline = PAD + 24
+    # ImageDraw writes RGBA straight through rather than blending, so the
+    # plumes' two ink strengths (32% and 60%, Plume.tsx) are pre-mixed on white.
+    over_white = lambda c, a: tuple(round(255 - a * (255 - v)) for v in c)
+    plumes(d, PAD, baseline, u, (over_white(INK, 0.32), over_white(INK, 0.6), SKY))
     word_x = PAD + mark_w + 1.6 * u
-    d.text((word_x, baseline), name, font=f_mark, fill=WHITE, anchor="ls")
-    sub_x = word_x + d.textlength(name, font=f_mark) + 16
-    tracked(d, (sub_x, baseline - 15), "AI SEO", f_sub, WHITE + (184,), 5)
+    d.text((word_x, baseline), name, font=f_mark, fill=PAGE_INK, anchor="ls")
+    sub_x = word_x + d.textlength(name, font=f_mark) + 12
+    tracked(d, (sub_x, baseline - 11), "AI SEO", f_sub, over_white(PAGE_INK, 0.72), 4)
 
+    # The headline centred in two lines, tracked in as `.display-light` is.
     heading, accent = hero()
-    y = 212
-    for text, fill in ((heading, WHITE), (accent, SKY)):
-        for line in wrap(d, text, f_head, W - PAD * 2):
-            d.text((PAD, y), line, font=f_head, fill=fill)
-            y += 78
+    track = -0.042 * 86
+    y = 150
+    for text in (heading, accent):
+        probe = Image.new("RGBA", (1, 1))
+        width = kerned(ImageDraw.Draw(probe), (0, 0), text, f_head, PAGE_INK, track) - track
+        kerned(d, ((W - width) / 2, y), text, f_head, PAGE_INK, track)
+        y += 94
 
-    foot_y = H - PAD - 6
-    tracked(d, (PAD, foot_y), offer_title().upper(), f_foot, WHITE + (150,), 3)
+    # The audit's name in an ink pill with the plume's square heel, the site's
+    # primary button, on the sky's cloud.
+    label = audit_title()
+    # Whole pixels, and a radius a hair under half the height: Pillow rejects
+    # a radius of exactly half with float coordinates.
+    pw, ph = round(d.textlength(label, font=f_pill)) + 48, 48
+    px, py = (W - pw) // 2, band_top + 70
+    d.rounded_rectangle(
+        [px, py, px + pw, py + ph], radius=ph // 2 - 1, corners=(True, True, True, False), fill=PAGE_INK
+    )
+    d.text((W / 2, py + ph / 2 + 1), label, font=f_pill, fill=WHITE, anchor="mm")
 
     out = ROOT / "app" / "opengraph-image.png"
     img.convert("RGB").save(out, "PNG", optimize=True)

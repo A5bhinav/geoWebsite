@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ArtifactCard from "@/components/ArtifactCard";
-import Beams from "@/components/Beams";
+import Scenery from "@/components/Scenery";
 import Chip from "@/components/Chip";
 import Cta from "@/components/Cta";
 import Eyebrow from "@/components/Eyebrow";
@@ -10,8 +10,7 @@ import PageSchema from "@/components/PageSchema";
 import { SamplingRows } from "@/components/SamplingCard";
 import { FindingsCard, FixesCard, QuestionsCard, RerunCard } from "@/components/ConsoleCards";
 import StageTabs, { type Stage } from "@/components/StageTabs";
-import { HEAD_SPLIT, SECTION_X } from "@/lib/layout";
-import { delay } from "@/lib/reveal";
+import { EYEBROW_GAP, HEAD_SPLIT, SECTION_X } from "@/lib/layout";
 import { crumb, faq } from "@/lib/schema";
 import {
   SAMPLE_ACCURACY_ERROR,
@@ -58,7 +57,7 @@ const STAGES: readonly Stage[] = [
   {
     label: "Improve",
     title: "We work the roadmap.",
-    body: "Fixes on your site and off it, in the order that moves the needle fastest. You can take the roadmap and run it yourself, or we implement it.",
+    body: "Fixes on your site and off it, in the order the evidence ranks them. You can take the roadmap and run it yourself, or we implement it.",
     card: <FixesCard />,
   },
   {
@@ -78,35 +77,35 @@ const STAGES: readonly Stage[] = [
 const SECTIONS = [
   {
     id: "s1",
-    label: "01 · The query set",
-    heading: "The questions your customers actually ask",
+    label: "1. The query set",
+    heading: "The questions your customers ask",
     body: 'Real phrasings from across the funnel: cost, comparison, "is this agency worth it." Locked per cycle, so every before and after is apples to apples.',
     bolds: ['"is this agency worth it."', "apples to apples"],
   },
   {
     id: "s2",
-    label: "02 · Sampling",
+    label: "2. Sampling",
     heading: "Five runs, not one screenshot",
     body: 'AI answers change between runs, so a single fetch is a coin flip. We run every query 5× per engine and report the rate. A single-run "AI rank" is noise.',
     bolds: ["a single fetch is a coin flip", "5× per engine"],
   },
   {
     id: "s3",
-    label: "03 · Judging",
+    label: "3. Judging",
     heading: "Every answer graded against ground truth",
     body: `A mention isn't enough. Each answer is judged against a fact sheet you approve: present? prominent? accurate? If AI says you only run paid ads when you run full-funnel, that's a finding, not a blind spot.`,
     bolds: ["a fact sheet you approve", "accurate?"],
   },
   {
     id: "s4",
-    label: "04 · The report and the work",
+    label: "4. The report and the work",
     heading: "Numbers first, then the roadmap, then the work",
     body: "Rates by engine and question type, the queries you're losing, who's named instead, and a fix list ranked by what the evidence says moves answers. On the ongoing tier we implement that list and run the whole protocol again, so every change is measured rather than assumed.",
     bolds: ["the queries you're losing", "we implement that list"],
   },
   {
     id: "s5",
-    label: "05 · The fine print, up front",
+    label: "5. The fine print, up front",
     heading: HONESTY_COPY.heading,
     body: HONESTY_COPY.body,
     bolds: [],
@@ -129,7 +128,7 @@ const VERDICT_ROWS = [
 ] as const;
 
 const DELIVERABLES = [
-  { title: "Mention rates", desc: "per engine · per question type" },
+  { title: "Mention rates", desc: "per engine and per question type" },
   { title: "Losing queries", desc: "where a rival is named, not you" },
   { title: "Source map", desc: "the sites AI cites, and where you're missing" },
   { title: "Roadmap", desc: "prioritized, evidence-ranked fixes" },
@@ -161,7 +160,7 @@ function BodyWithBolds({ body, bolds }: { body: string; bolds: readonly string[]
 function Artifact({ id }: { id: string }) {
   if (id === "s1") {
     return (
-      <ArtifactCard title="query set · b2b marketing agency" meta="v1 · locked">
+      <ArtifactCard title="query set: b2b marketing agency" meta="v1, locked">
         <div className="px-5 py-2">
           {QUERY_ROWS.map((row) => (
             <div
@@ -191,14 +190,14 @@ function Artifact({ id }: { id: string }) {
   }
   if (id === "s3") {
     return (
-      <ArtifactCard title="judge verdict · run 4/5 · chatgpt" meta="fact sheet v3">
+      <ArtifactCard title="judge verdict: run 4/5, chatgpt" meta="fact sheet v3">
         <div className="px-5 py-2">
           {VERDICT_ROWS.map((row) => (
             <div
               key={row.k}
               className="grid grid-cols-[104px_minmax(0,1fr)] gap-3 border-b border-dashed border-line py-3 text-[14px] last:border-b-0"
             >
-              <span className="pt-0.5 font-mono text-[11px] uppercase text-ink-faint">
+              <span className="pt-0.5 font-mono text-[11.5px] text-ink-faint">
                 {row.k}
               </span>
               <span className="text-ink-soft">
@@ -210,7 +209,7 @@ function Artifact({ id }: { id: string }) {
                         snake_case identifier with no break opportunity in it,
                         and it once pushed a 768px page 46px sideways. */}
                     <span className="inline-block max-w-full rounded-full bg-risk-bg px-2.5 py-1 font-mono text-[11px] font-medium text-risk [overflow-wrap:anywhere]">
-                      missing_or_invented_feature · HIGH
+                      missing_or_invented_feature: HIGH
                     </span>
                   </span>
                 )}
@@ -225,7 +224,7 @@ function Artifact({ id }: { id: string }) {
     return (
       <div className="grid gap-3 sm:grid-cols-2">
         {DELIVERABLES.map((d) => (
-          <div key={d.title} className="rounded-xl bg-white px-5 py-4">
+          <div key={d.title} className="rounded-[16px] bg-paper-dim px-5 py-4">
             <b className="block text-[15px] font-semibold text-ink">{d.title}</b>
             <span className="mt-1 block text-[13px] text-ink-soft">{d.desc}</span>
           </div>
@@ -248,41 +247,39 @@ export default function HowItWorks() {
         data={faq(SECTIONS.map((s) => ({ question: s.heading, answer: s.body })))}
       />
 
-      {/* ---- HERO + CONSOLE ------------------------------------------------ */}
-      <section data-hero="dark" className="relative overflow-hidden bg-night text-white">
-        <Beams variant="page" />
+      {/* ---- HERO + CONSOLE ------------------------------------------------
+          The reference's hero, set as the home sets it (the sky rework,
+          2026-11-30): the page's name in the pill, the headline centred, and
+          the product on a sky panel under it. Here the product is the
+          console, which tells the method one stage at a time. */}
+      <section>
         <div
-          className={`hero-copy relative ${SECTION_X} pb-12 pt-32 md:pb-[70px] md:pt-[150px]`}
+          className={`${SECTION_X} flex flex-col items-center pb-[clamp(40px,4.4vw,72px)] pt-[clamp(36px,4.4vw,84px)] text-center`}
         >
-          <div data-reveal>
-            <Eyebrow onDark>{`How ${BRAND} works`}</Eyebrow>
-            <h1 className="display mt-6 max-w-[15ch] text-[clamp(42px,5.6vw,120px)] leading-[1.02] text-white text-pretty">
-              {"One system, running on "}
-              <span className="text-sky">a schedule</span>
-            </h1>
-          </div>
+          <Eyebrow>{`How ${BRAND} works`}</Eyebrow>
+          <h1 className={`display display-light ${EYEBROW_GAP} max-w-[16ch] text-[clamp(40px,5.2vw,108px)] leading-[1.03] text-ink text-balance`}>
+            One system, running on a schedule
+          </h1>
         </div>
-        {/* The console reveals itself (see StageTabs): a wrapper's opacity
-            would flatten its glass. */}
-        <div className={`relative ${SECTION_X} pb-16 md:pb-[100px]`}>
-          <StageTabs stages={STAGES} />
+        <div className="px-[clamp(8px,1.1vw,18px)]">
+          <div className="sky-panel rounded-[clamp(20px,2vw,34px)] px-[clamp(10px,3vw,56px)] py-[clamp(20px,4vw,72px)]">
+            <Scenery scene="sky" priority position="center 30%" />
+            <StageTabs stages={STAGES} />
+          </div>
         </div>
       </section>
 
       {/* ---- THE PROTOCOL ---------------------------------------------------
           Kept from the previous page: the FAQPage JSON-LD above is built from
           these five, so the headings and bodies here ARE the schema. */}
-      <section className="bg-paper-dim">
+      <section>
         <div className={`${SECTION_X} ${HEAD_SPLIT} pt-16 md:pt-[100px]`}>
-          <div data-reveal className="min-w-0">
-            <Eyebrow>The protocol</Eyebrow>
-            <h2 className="display mt-6 max-w-[18ch] text-[clamp(32px,3.8vw,80px)] leading-[1.06] text-ink text-pretty">
+          <div className="min-w-0">
+            <h2 className={`display max-w-[18ch] text-[clamp(32px,3.8vw,80px)] leading-[1.06] text-ink text-pretty`}>
               Measurement you can inspect.
             </h2>
           </div>
           <p
-            data-reveal
-            style={delay(100)}
             className="max-w-[56ch] text-[clamp(16.5px,1.146vw,20.5px)] leading-[1.7] text-ink-soft"
           >
             What we run, how often, and how every answer is judged. Public,
@@ -295,7 +292,6 @@ export default function HowItWorks() {
             <section
               key={section.id}
               id={section.id}
-              data-reveal
               className="grid items-start gap-8 border-t border-line-dark py-12 first:border-t-0 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14 wide:gap-24 wide:py-16"
             >
               <div className="min-w-0">
@@ -326,7 +322,7 @@ export default function HowItWorks() {
 
       <Cta
         heading="See the protocol run on your business."
-        sub="The free AI visibility check is a smaller version of it, run on your category."
+        sub="The audit is this protocol, run on your category. It ends with a ranked fix list and a walkthrough call."
       />
     </>
   );

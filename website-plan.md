@@ -1,8 +1,11 @@
 # Marketing Website — Sitemap & Copy Draft
 
 Status: draft v1 (2026-07-20). Audience: general ("your business") — flexes between
-local SMBs and startups via examples, per founder decision. Primary CTA: **Free AI
-Visibility Check** (feeds the teaser pipeline). Secondary CTA: **Book a call**.
+local SMBs and startups via examples, per founder decision. **Conversion
+(revised 2026-11-29, Josh): pay for the Full AI Visibility Audit, or book a
+call.** The Free AI Visibility Check still runs and feeds the teaser pipeline,
+but it is the quiet fallback now, not the primary CTA (§6, "Conversion
+redesign").
 
 Copy rules baked in throughout (from gtm-legal-readiness.md + smb-pivot-plan.md):
 never guarantee placement or rankings; report sampled rates, not point-in-time ranks;
@@ -41,7 +44,10 @@ persistent bottom CTA bar is gone; the fixed header carries the CTA on every
 page, which is what the rule below asks for.
 
 Rule: every page has the primary CTA visible without scrolling back up (sticky
-header button), and no page is more than one click from /free-check or /contact.
+header button), and no page is more than one click from the sale. Since
+2026-11-29 the sale is the audit or a call: the header carries "Book a call"
+and "Get your audit" on every page, and `funnel.spec.ts` asserts a visible link
+to `AUDIT_HREF` or `CALL_HREF` from every route.
 
 ---
 
@@ -49,167 +55,107 @@ header button), and no page is more than one click from /free-check or /contact.
 
 ### Home (/)
 
-**Hero**
+**Rebuilt 2026-11-29 to sell the audit** (Josh: "reimagine the entire landing
+page ... the flow should be centered around getting them to pay for an audit /
+book a call"), re-laid out the same day in giga.ai's composition, and **re-laid
+out again 2026-11-30 in the sky rework** (Josh: "Overhaul the current design,
+imitating the site of the screenshots attached and when rebuilding use the
+principles you just established"; §6, Sky rework). Copy lives in
+`lib/home.ts`. The Giga home is in git at the commit before the sky rework; the
+home before that at `ca08027`, and the long-form copy at `5ad0939`.
 
-> ## When someone asks AI for a recommendation, does it say your name?
->
-> ChatGPT, Google AI, Gemini, and Perplexity answer your customers directly, and
-> each answer names only a few businesses. [Brand] measures whether you're one of
-> them and who gets named instead.
->
-> [ yourbusiness.com ] [ Run my free AI check ]
->
-> Verbatim answers, mention rates per engine, and who gets named instead. See a
-> sample report.
+The order is the reference's, with Sable's own content in every slot. Every
+section that ends in a decision ends in the same pair: **Get your audit**
+(filled) and **Book a call**.
 
-**Hero capture** (added 2026-08-03, Josh) — the fold takes a domain instead of
-linking to the page that takes a domain. Every established site in this category
-opens this way (Cognizo, Profound, AirOps, SE Ranking), and it costs us none of
-our rules: a plain GET form to `/free-check/` is not an interactivity island, so
-the fold still works with JavaScript off, and `form-action 'self'` already
-allows it. `/free-check` prefills its website field from the `site` param, after
-mount and only when the value looks like a domain.
+1. **Fold**, white and centred, five things and about 45 words, then the
+   product:
 
-The pill above the headline reads **"We ran this audit on our own site"** and
-links to `/our-score/`. That slot is where all four competitors run a customer
-logo wall. We cannot until a real client result is cleared, and the dogfood page
-is the stronger credential anyway: none of them publishes an audit of itself.
-Do not swap this for borrowed logos or unnamed "trusted by" copy.
+   > [ $1,197 one-time, walkthrough call included ]  (links to #pricing)
+   >
+   > ## Is AI recommending
+   > ## your competitors?
+   >
+   > Sable shows you what AI tells your customers about you, and what to fix
+   > first.
+   >
+   > [ Get your audit ] [ Book a call ]
+   >
+   > (five filled run marks) Every question runs five times on each engine
 
-**The shift, in two lines** (added 2026-08-03, Josh) — the second screen, between
-the fold and the answer card. A line chart with two measured series and a
-labelled projection: purchases an AI agent influenced rising (Forrester)
-against Google searches that end in a click falling (SparkToro/Similarweb), a
-dashed present line at 2026, and a tinted projection zone past it.
+   Under it a sky panel with the **product window** rising out of it: the
+   report's Questions screen for the illustrative client, six questions with a
+   five-run strip per engine and a total per question, the founders' cursors
+   (Abhi on the measurement, Josh on the walkthrough) where the reference
+   floats feature labels. The proof line stands where the reference runs a
+   star rating: we have no ratings, so it carries the method.
 
-The rising series was Pew's ChatGPT-adoption line until 2026-08-03. Josh
-replaced it because adoption answers "do people use it", which is settled, and
-the section needs to answer "does it decide the purchase". The trade is that
-Pew was four waves read off the primary page and Forrester is two points via
-trade coverage of a paywalled report. It is [sourced, secondary] in
-research-validation.md §5 and must be read against the primary report before
-launch.
+2. **Coverage** ("Measured on" / "Five engines, five runs each"): the five
+   engines in grey tiles where the reference runs client logos, each with its
+   maker and the crawler tokens behind it (from lib/crawlers.ts). Words, never
+   logos.
 
-> ## Agentic search is not coming. It is already here.
->
-> One line is your customers moving to AI answers. The other is the click that
-> used to reach you, and both bend faster every year.
->
-> This is where your category gets decided now. Every answer that leaves your
-> name out is a customer you never hear from.
+3. **The problem**: "Two or three names per answer. Is yours one of them?"
+   centred among six question bubbles (kinds of question real customers ask,
+   across mixed businesses, no business named), where the reference floats
+   portraits. "Read a full sample report" under it.
 
-The claim is deliberately narrower than "search is dying": search VOLUME is not
-falling and this section must never imply it is. What is falling is the share of
-searches that send a click, which is the half a business feels. Sources and the
-open verification items are in research-validation.md §5.
+4. **The evidence**: the sentence "When a customer asks AI who to hire, it
+   answers with a short list. If you're not on it, you never hear about that
+   customer." as the big statement, over the three cited figures
+   (`PROBLEM_STATS`) in grey stat tiles: BrightLocal's 45%, Sterling Sky's 3×
+   fewer, McKinsey's $750B.
 
-Sharpened 2026-08-03 (Josh): the previous copy ("Neither line is about you yet")
-held the reader at arm's length from the one thing the section is for. The new
-wording states the stakes and names agentic search as the present tense. The
-narrowness above is unchanged and still binding. In the same pass the chart lost
-its white card and now sits on the paper ground at roughly half the section
-width, the lines are smoothed between measured points, and the projection past
-2026 bends instead of running straight off the last slope. It is still dashed,
-still inside the tinted zone, and still carries the "not a forecast we stand
-behind" note.
+5. **What the audit tells you**, the navy list: the six findings as rows, each
+   with its line and one mono sample line from the illustrative report.
 
-**Stat bar** (3 tiles, each with source line)
+6. **Two showcase cards** on skies: "The visibility report" (the report's
+   headline, 25% and a bar per engine) and "A ranked fix list, walked through
+   on a call" (the three fixes and where each lives).
 
-- "45% of U.S. consumers used AI tools to find local businesses last year — up from
-  6% the year before." — BrightLocal, 2026
-- "AI answers surface ~3× fewer businesses than traditional search results." —
-  Sterling Sky / Places Scout, 322-market study
-- "Google shows an AI-generated answer on roughly 2 of 3 informational searches." —
-  Whitespark, 2025
+7. **How it works**: "Four steps from kickoff to fix list." Start · Approve the
+   facts · We run it · Walk through it, as four tilted sticky notes on a
+   dashed path (they are a sequence, so they are numbered).
 
-**Problem section — "The shortlist got smaller"**
+8. **Pricing**, on the page: "One price. No retainer." The audit's navy card at
+   $1,197 one-time with its six inclusions and the pair; the Ongoing GEO card
+   "Scoped on your walkthrough call" with its three inclusions and "Now
+   booking our first implementation clients". Under them the no-rankings line
+   and the quiet fallback to the free check.
 
-Ask Google or ChatGPT "which {your category} should I hire" and you don't get ten
-blue links. You get a paragraph that names two or three options. If you're not in
-it, you're not in the conversation. And you never find out, because everyone's
-answer is different and nobody screenshots the AI that *didn't* mention them.
+9. **Who you work with**: "The founders, not an account team." Two founder
+   cards with each founder's own reason for building this (a photo on each the
+   day one is in `public/team/`), and the bar "We ran this audit on our own
+   site" / "See our score".
 
-**What the shift is worth** (added 2026-08-03, Josh) — directly under the chart,
-because those two lines produce exactly one next question and it is this one.
-Three McKinsey figures beside an artifact showing why the loss never appears in
-the reader's own reporting. It shipped after the shortlist section and moved up
-the same day (Josh); either position keeps it ahead of every method section,
-which is the part that matters.
+10. **Before you buy**: the eight buying questions as an accordion with its own
+    FAQPage schema. Four answers are shared verbatim with /faq.
 
-> ## The money moves. The invoice never arrives.
->
-> Buying decisions are being made inside answers now, and the spending is
-> following them there. What does not follow is any record of the ones you lost.
->
-> We will not quote you a dollar figure for what absence has cost you. It cannot
-> be computed honestly, and the vendors publishing one are estimating your
-> revenue and calling it research.
+11. **The close**, on a sky: "See what AI tells your customers about you." /
+    "One audit, five engines, and a fix list you keep. $1,197, one-time." and
+    the pair, then the footer card.
 
-The refusal is the section, not a disclaimer on it. A per-business loss figure
-cannot be computed from outside the business, and the "$680,000 at risk for a
-mid-market company" numbers circulating in this market are published by GEO
-tools on their own marketing sites with no method attached. If a later edit
-turns this section into "you are losing $X a month", it has become the thing
-the honesty block on this same page says nobody should sell. Sources in
-research-validation.md §6.
-
-**What we do — "We measure it. Properly."**
-
-We run your customers' real questions across ChatGPT, Google's AI answers, Gemini,
-and Perplexity, multiple times each, because the answers change run to run. Then we
-grade every one. You get numbers, not vibes.
-
-Metrics list: mention rate ("named in 7 of 10 runs"), share of voice against named
-competitors, accuracy against the facts, and the sources behind the answers.
-
-**How it works (3 steps)** — condensed from /how-it-works, with link
-
-1. **We ask** — real customer questions, run across every major AI engine,
-   multiple times each.
-2. **We judge** — every answer graded for presence, prominence, and accuracy
-   against a fact sheet you approve.
-3. **You get a roadmap** — your numbers, your gaps, and a fix list ordered by what
-   moves AI answers.
-
-**Honesty block — "What we won't promise"**
-
-Nobody controls what ChatGPT says. Anyone who guarantees you a #1 spot in AI
-answers is selling something they can't deliver. What we deliver is the work, and
-honest measurement of what it changed: where you stand, which fixes the evidence
-supports, and what moved after we made them. Our reports show sampled rates,
-because that's the only claim we can stand behind.
-
-Updated 2026-07-25 alongside the Ongoing GEO reframe: the previous wording ("what
-we deliver is measurement") understated the offering once implementation became
-the product. The no-guaranteed-placement posture is unchanged and non-negotiable.
-
-**Sample report strip** — 2–3 report screenshots, link to /sample-report.
-
-**Final CTA**
-
-> ## Find out what AI says about you. Free.
-> Takes one minute. We'll email your report within 1–2 business days.
-> [ Get your free AI visibility check ]
+No turnaround time is stated anywhere on the page: none has been decided, and
+the site does not invent operational promises.
 
 ---
 
-### Free AI Visibility Check (/free-check) — THE conversion page
+### Free AI Visibility Check (/free-check) — the free fallback (THE conversion page until 2026-11-29)
 
 This is where cold-email links land. Minimal nav, zero distractions.
 
 > ## What does AI say when customers ask about businesses like yours?
 >
-> Tell us who you are. We'll run real customer questions through ChatGPT, Google's
-> AI answers, and Perplexity, then email you a short report: whether you're
-> mentioned, who's named instead, and which sources shaped the answer. Free, no
-> call required.
+> We'll run real customer questions through ChatGPT, Claude, Gemini, Perplexity
+> and Google AI Overviews, then email you a short report. Free, no call
+> required.
 
 **Form fields:** Business name · Website · City / service area · What do you do?
 (short free text) · Email. One button: **Run my free check**.
 
 **Under the form ("What you'll get"):** what the AI engines said, word for word ·
-the competitors named instead of you · the sources the AI cited · whether AI bots
-can even read your website.
+the competitors named instead of you · the sources the AI cited · whether AI
+crawlers can read your website.
 
 **Confirmation state:** "Got it. We're running your check. Your report will land
 in your inbox within 1–2 business days." (Buys time for the teaser pipeline +
@@ -316,11 +262,11 @@ NAP in the footer.
 
 ### Our Score (/our-score) — the dogfood page
 
-> ## We ran our own audit on this website. Here's the report.
+> ## We ran our own audit on this website.
 
 Publish the actual Cat 1–6 results for the marketing site itself, and the mention
-rates for "[Brand]"-related queries, updated on a cadence, dated. Close: "This is
-the exact report you'd get. → Free visibility check."
+rates for "[Brand]"-related queries, updated on a cadence, dated. Close: "Run it
+on your site.", with the conversion pair.
 
 This page is the single most differentiating thing on the site — no competitor
 publishes their own audit of themselves.
@@ -329,8 +275,12 @@ publishes their own audit of themselves.
 
 ### Contact (/contact)
 
-Short. Email, scheduling embed for a 20-minute call with Josh, and the form as a
-fallback. "Prefer to see your numbers first? → Free visibility check."
+Short. Since 2026-11-29 it is where both conversion buttons land until their
+real destinations exist: a `#call` block (the 20-minute call with Josh; the
+booking link once `BOOKING_URL` is set, email for times until then) and an
+`#audit` block (the audit and its price; the checkout once `AUDIT_CHECKOUT_URL`
+is set, email for an invoice until then). Then email, and "Prefer a first look
+before you buy? → Run the free AI visibility check."
 
 ---
 
@@ -407,14 +357,22 @@ fallback. "Prefer to see your numbers first? → Free visibility check."
 
 ## 5. Conversion flow map
 
+Revised 2026-11-29 (conversion redesign, §6). The audit is sold directly; the
+free check is the fallback for a visitor who will not buy yet.
+
 ```
 Cold email / LinkedIn / AI citation / word of mouth
-        → /free-check  (or Home → /free-check)
-        → email report (1–2 days; teaser pipeline + manual vet)
-        → Josh follow-up: "want the full picture?" → /pricing or call
-        → Full Audit [$X]
+        → Home (or any page; the header carries the pair)
+        → "Get your audit"  → checkout (AUDIT_HREF)  → Full Audit $1,197
+          "Book a call"     → booking (CALL_HREF)    → 20 min with Josh → audit
         → walkthrough call → Ongoing GEO [$X]/mo
+
+Not ready to buy → /free-check → email report (1–2 days) → Josh follow-up
 ```
+
+`AUDIT_HREF` and `CALL_HREF` point at the two blocks on /contact until a Stripe
+Payment Link and a booking page exist (`AUDIT_CHECKOUT_URL`, `BOOKING_URL` in
+lib/site.ts). Until then a purchase is an email and an invoice.
 
 Instrument each step (simple analytics: form submits, report-email link clicks,
 call bookings) so you know where the funnel leaks.
@@ -696,14 +654,225 @@ call bookings) so you know where the funnel leaks.
       card. The "Nine pages" claim went with the rewrite, so that sign-off line
       is closed and "The whole report" is now literally what the page shows.
 
-  **Open for Josh:** two lines still sit near the no-guarantee rule and shipped
-  as designed: the hero lede ("so your company appears more often") and Grow's
-  "We get you into the ones that matter". /sample-report's "Nine pages" went
+  **Open for Josh:** two lines that sat near the no-guarantee rule, the old hero
+  lede ("so your company appears more often") and Grow's "We get you into the
+  ones that matter", left the site with the old home on 2026-11-29. /sample-report's "Nine pages" went
   with the walkthrough rewrite (item 15), and "The whole report" now describes
   what the page actually renders, so neither needs a decision any more. The console's Track
   card shows a second illustrative run (15% to 25% named, Google AI flat).
   Those are the only new sample figures, modest and mixed on purpose; confirm
   them too.
+
+- **Conversion redesign (2026-11-29, Josh).** "Reimagine the entire landing
+  page. Essentially scrap everything we have right now. Going forward the goal
+  is not necessarily to inform about every bit of AI seo and why it's
+  importnat, but the flow should be centered around getting them to pay for an
+  audit / book a call. draw inspiration from dovetail, acctual, claude." The
+  home is rebuilt (§2, Home); decisions made while building it:
+  1. **The sale is the audit, with a call as the alternative, on every page.**
+     The header pair, the inner pages' closing band (`Cta`) and the 404 all
+     moved from the free check to `ActionPair`. The rule in §1 and
+     `funnel.spec.ts` moved with them.
+  2. **The audit's price is published: $1,197 one-time**, the standalone
+     figure from the v1 price list (launch-checklist §2), set once as
+     `AUDIT_PRICE_USD` in lib/site.ts. It also fills /pricing's `[$X]` for the
+     audit, and both pages carry it as a schema Offer. The retainer stays
+     unpriced on the site; the home says "Scoped on your walkthrough call".
+     **Josh to confirm the price should be public.**
+  3. **No checkout or booking page exists yet**, so the buttons land on two
+     blocks on /contact that say plainly how to buy or book by email. Filling
+     `AUDIT_CHECKOUT_URL` (a Stripe Payment Link) and `BOOKING_URL` (Cal.com or
+     Calendly) in lib/site.ts repoints every button on the site; both are
+     plain links, so no CSP change.
+  4. **The free check is the quiet fallback.** It still runs, the canary still
+     watches it, and it is linked from the footer, under the home's pricing and
+     from /contact. It is no longer a primary button anywhere.
+  5. **Removed from the home:** the live customer questions, the shift chart
+     (rules kept in CLAUDE.md, code in git at `ca08027`), the capability rows,
+     the comparison table and the beams fold. The education they carried lives
+     on /how-it-works and /learn.
+  6. **Visual direction:** the Sable tokens, type and mark are unchanged; the
+     composition is new. Light and centred at the fold (Acctual), the product
+     as the hero image, pricing and an FAQ accordion on the page (Claude), one
+     night band with numbered steps and the pair repeated after each decision
+     point (Dovetail). Rules in CLAUDE.md, "Width and alignment" and "Section
+     variation".
+  7. **New copy needs Josh's sign-off** (CLAUDE.md copy rule): the headline,
+     "One price. No retainer.", the six deliverables, the four steps, the
+     "Start here" badge, and the buying FAQ. All of it is in lib/home.ts.
+  8. **Inner pages:** only their closing bands, the /about booking panel and
+     the /pricing tier buttons changed. /pricing's head still reads "Start
+     free. Pay when you want the whole picture.", which no longer matches the
+     funnel. It is the next page to align.
+  9. **The fold was cut to the references' weight the same day** (Josh:
+     "still too much information on the initial screen"): 127 words to about
+     60, an 8-word headline to 5, a dashboard to a cover page, and the
+     header's "Book a call" from an outlined pill to a text action. §2, Home,
+     item 1 has the before and after.
+
+- **Giga rework (2026-11-29, Josh).** "I don't like the existing, just rework
+  and imitate giga", with screenshots of giga.ai's whole home page. The
+  conversion redesign's copy and order stayed; the look and the composition
+  changed, site-wide. Rules in CLAUDE.md, "Design system". Decisions made while
+  building it:
+  1. **Imitate the design, never the brand.** Giga's composition, serif
+     headlines, dark bands, pills, ruled columns, showcase cards and footer;
+     none of its copy, marks, photographs or customer logos. Where Giga shows
+     something we do not have, the slot carries something true of ours: the
+     five engines for its logo wall, our own audit and the founders for its
+     customer story, the audit's terms for its funding pill.
+  2. **Landscapes are generated, not photographed.** We have no photographs
+     and ship no stock images, so `lib/scenery.ts` draws four scenes (dusk,
+     lake, canyon, morning) from a seeded generator, served as static .svg
+     files. They replace the Sable beams on /how-it-works and /about too.
+     **Open: real photography** (licensed or generated) would bring the look
+     closer to Giga's; the scenes are one file to swap.
+  3. **Type:** Newsreader (variable, with optical sizes) for display
+     headings; Libre Franklin stays for body, UI and the wordmark; JetBrains
+     Mono for labels. **Palette:** neutral near-black ink over a warm
+     off-white ground, near-black bands; Sky and cobalt stay as the bright
+     notes. Primary buttons are white on dark and ink on light, all pills.
+  4. **Kept from Sable:** the name, the plume mark and its colours, Sky, the
+     copy rules, the motion rules, the console, the artifact cards and every
+     honesty rule. Giga's orange eyebrow dot became Sky on dark and cobalt on
+     light, so the dots and the mark are one blue.
+  5. **The fold's terms moved into the pill** (measured 2.1:1 on the horizon
+     under the buttons). Every dark hero was re-measured from rendered pixels
+     at 360 to 2560 wide and passes AA.
+  6. **The 2026-09-14 "Section variation" rule is retired** in favour of
+     Giga's rhythm: heads left and facts right on every dark section, the
+     variation carried by showcase cards that alternate sides.
+  7. **New copy needs Josh's sign-off** (CLAUDE.md copy rule), all of it in
+     lib/home.ts and marked NEW there: "The visibility report", "See our
+     score", "Based in" and the closing eyebrow "Your audit" (also on every
+     inner page's closing band, from components/Cta.tsx). Everything else on
+     the page is the conversion redesign's copy, moved, not rewritten.
+  8. **Removed:** ReportCard (the light home's report cover) and Beams. The
+     report cover's figures live on in the first showcase's glass panel.
+
+- **Copy tightening (2026-11-29, Josh).** An audit for filler, restated
+  labels and stock phrasing, applied with Josh's approval. Nineteen edits, no
+  layout or behaviour change:
+  1. **Labels no longer restate the heading under them:** the home FAQ head is
+     "Before you buy" under its "Questions" eyebrow; /faq's eyebrow is "FAQ".
+  2. **Filler cut:** the report card's "One report," opener; /about's "The
+     fastest route is" and "Then doing something about it."; /our-score's
+     "Here's the report."; /faq's "We would rather you know now."; the 404's
+     "Everything on the site is one click away below."; the /contact line
+     that repeated its own "Email us for times" button.
+  3. **The voice rule's banned intensifiers are gone from shipped copy:**
+     "actually" (/how-it-works, /sample-report, the crawler log), "exact"
+     (/our-score) and "really", "even".
+  4. **Claims:** /our-score no longer says "No competitor publishes their own
+     audit of themselves" (unverifiable), and its close no longer says "the
+     exact report you'd get" (a client audit also runs the engines). "Moves
+     the needle fastest" on /how-it-works became "the order the evidence ranks
+     them", which promises no speed.
+  5. **Facts:** /free-check's intro named four engines and left out Claude; it
+     now names all five, and leaves the contents to the list under the form.
+  6. **The inner pages' closing band** states the price once, in its fine
+     print, instead of in the line above it too.
+  7. **The form's send error gives the address** instead of "Email us".
+  Comments that only narrated the next line were cut; the rationale comments
+  stay. Not touched: legal and privacy copy, the honesty and illustrative
+  labels, aria-labels, the /learn articles, and /pricing's head, which needs a
+  rewrite rather than a trim (§6, Conversion redesign, item 8).
+
+- **Daydream spacing and scroll motion (2026-11-29, Josh).** "analyze
+  https://www.withdaydream.com to see how they do spacing and scroll animations
+  and the such and then implement". Analysed live: rendered at 1440 and 390,
+  every element's motion recorded while scrolling, its stylesheets and bundles
+  read. Daydream runs Framer Motion, yet its home and /method fade nothing in.
+  Its motion is structural: a sticky hero that the next section rides up over,
+  and /method's principles as sticky cards stacking a tab apart. The rest is a
+  drifting logo wall, self-animating illustrations and small hover moves. Its
+  spacing: a 1280px container with 40px padding (a 1200px column at 1440),
+  sections about 96 to 112px above and 80px below with 70px wave dividers
+  between them, a tight head stack (eyebrow 14px over the heading, the lede
+  18px under it), and 40 to 48px from head to content. Decisions:
+  1. **The scaled column** (Josh chose it over keeping full width and over
+     Daydream's fixed box): Daydream's margins at 1440, growing in step with
+     the screen above it. Supersedes the 2026-09-14 full-bleed gutters, and
+     keeps that rule's point: no fixed box with empty sides on a big screen.
+  2. **No fade-ins** (Josh: match Daydream). The reveal is retired site-wide.
+     The rate bars still fill as their panel arrives; the console autoplay and
+     the scenery drift stay.
+  3. **The home fold pins by its foot and the page rides over it as one
+     sheet; the four steps stack as sticky cards.** Both are `position:
+     sticky`. The fold's pin offset is measured by a small island (FoldPin),
+     as Daydream measures its own, because the fold's copy runs past its 720px
+     floor on small phones and short laptops.
+  4. **Daydream's vertical rhythm:** 112 / 96px at 1440 (64 / 56 on phones),
+     the eyebrow 16px over its heading.
+  5. **Knock-ons, measured:** the problem row's stat figures went from 3.9vw
+     to 3.5vw (the column is 13% narrower, and "3× fewer" wrapped at 1024 and
+     1600); the left scene shade now follows the gutter (without it, /about's
+     Sky accent fell to 2.87:1 at 2560). Every dark-hero run was re-measured
+     from pixels, 360 to 2560: all pass AA, the tightest at 4.64:1.
+  6. **A bug fixed on the way:** the dark heroes' view timelines inherited the
+     page's 96px scroll-padding, so /about's hero copy had been loading at 88
+     to 95% strength on desktop since 2026-09-14.
+  7. **Not taken:** Daydream's palette, wave dividers, illustrations, logo
+     marquee, centred heads and hover text roll. The Giga look is unchanged.
+  8. **Open:** each step card carries only its existing copy and a large CSS
+     numeral where Daydream draws an illustration. A small artifact per step
+     (say, the five-by-five run grid on "We run it") would follow the claim +
+     artifact rule, and is new content for Josh's sign-off.
+
+- **Sky rework (2026-11-30, Josh).** First: "The current site feels very boring
+  and definitely vibe coded. research what makes a UI feel vibe coded ... and
+  then go over the current site and figure out how to improve." The audit
+  (sources: Anthropic's frontend-design guidance and 2026 design press on
+  AI-default looks) found the Giga rework matched the 2026 defaults almost item
+  for item (cream ground and serif display, near-black with one accent, mono
+  caps eyebrows over every heading, `·` strings, arrows on buttons, a coloured
+  headline phrase, glass, a gradient haze, a giant faint wordmark) and that
+  nothing on it was real (zero photographs, generated landscapes, every panel
+  a fictional client, founders as initials, the engines posing as logos, and
+  three visible placeholders). Then: "Overhaul the current design, imitating
+  the site of the screenshots attached and when rebuilding use the principles
+  you just established", with four screenshots of a light fintech landing page.
+  Decisions made while building it:
+  1. **Imitate the design, never the brand.** The reference's frame, floating
+     nav, centred hero over a sky panel, grey tiles, navy list, captioned
+     cards and sticky notes; none of its copy, name, marks, photos or logos.
+     Its stock portraits became question bubbles, its logos the coverage grid,
+     its stars the five-run strip, its photos pages of the report.
+  2. **The principles bind the build** (CLAUDE.md, "Design system"): mono only
+     for machine output, no restating labels, no `·` strings, no button
+     arrows, no coloured headline phrase, no glass, no haze, no giant wordmark,
+     and the plume's square heel as the shape of everything that speaks.
+     Where the reference itself uses one of those (its caps badge, its
+     arrow-in-a-circle button, its two-tone heading, its marquee), we kept its
+     composition and dropped the tell.
+  3. **Type and palette:** Manrope for everything a person reads (Newsreader
+     is gone), Libre Franklin for the wordmark only, JetBrains Mono for
+     machine output only. Navy ink on white in a sky frame; Sky and cobalt
+     stay.
+  4. **Placeholders fixed:** /pricing rendered `[$X]/mo` for the retainer and
+     now shows "Scoped on your walkthrough call" (`RETAINER_PRICE_LABEL`,
+     lib/site.ts); the sample question "is [agency] worth it" names the sample
+     client; /our-score no longer prints "Last audit: Pending first deploy".
+  5. **Removed:** the four generated landscapes (one was captioned "Berkeley,
+     CA" and was not Berkeley), the dark heroes and `data-hero`, the glass
+     panels, the stacking steps (StepStack: the reference's notes replace
+     them, so motion.spec.ts lost its stack test), FeatureColumns, FoldList,
+     Showcase, the footer haze and wordmark.
+  6. **Kept:** the copy and its order, the Daydream spacing and the pinned
+     fold, the console, every honesty rule, the plume, Sky.
+  7. **New copy needs Josh's sign-off**, all marked NEW (sky rework) in
+     lib/home.ts: the proof line, the coverage labels, the six example
+     questions and their business labels, the steps' lede, "See how the work
+     runs". Also changed: one deliverable line ("You get a rate per engine,
+     and the count behind it", was "..., not a screenshot"), the honesty
+     block's "Sampled rates. No theater." (was "·"), the footer's rights line
+     (dropped "We report measurements, not promises").
+  8. **Open, needs assets:** real photos of Abhi and Josh (`public/team/
+     abhi-jinka.jpg`, `josh-noji.jpg`, 4:3; FounderCards shows them the day
+     they exist), and a real run of the audit on Sable to replace Bluequarry
+     in the hero window and give /our-score a date.
+  9. **Open, copy:** nine "X, not Y" sentences remain site-wide; trim most of
+     them with Josh.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 
@@ -749,7 +918,9 @@ the history of the decisions behind it.
 - ~~Brand name~~ — **decided 2026-08-02: Sable.** Domain is still open and
   still blocks NAP, the sending-domain setup from the GTM doc, and `DOMAIN` in
   `lib/site.ts` (an interim Vercel URL today). `EMAIL` is still a placeholder.
-- Pricing numbers for tiers 2 and 3. Build /pricing with `[$X]` placeholders.
+- Pricing numbers for tiers 2 and 3. The audit's ($1,197) went public
+  2026-11-29 (§6, Conversion redesign); the retainer is still `[$X]/mo` in
+  lib/site.ts and shows as "Scoped on your walkthrough call" everywhere.
 - Which past run becomes the /sample-report content — pick the stored audit/teaser
   with the most vivid story (client absent, competitors named, clear fix list),
   anonymize it; or run the teaser on a real local business and anonymize that.

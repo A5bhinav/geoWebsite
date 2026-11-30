@@ -4,18 +4,23 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 /**
- * Presentation-only island: reveals `[data-reveal]` elements as they scroll
- * into view. Like NavHighlighter, it renders nothing and owns no copy — the
- * sections stay server components, and this only toggles a class on them.
+ * Presentation-only island: fills the rate bars in a `[data-fill]` panel once
+ * the panel scrolls into view. Like NavHighlighter, it renders nothing and
+ * owns no copy. The panels stay server components, and this only puts `.is-in`
+ * on them; globals.css ("Data fills") does the rest.
  *
- * The hidden state lives behind `html.js-reveal`, which the inline script in
- * app/layout.tsx adds before first paint. With JavaScript off — how AI crawlers
- * read the site — that class never lands and nothing is ever hidden.
+ * It was ScrollReveal until 2026-11-29, when Josh matched withdaydream.com and
+ * copy stopped fading in. The bars are what is left of the reveal: data that
+ * lands as it arrives.
  *
- * One-shot: each element is unobserved once it has revealed, so scrolling back
- * up never re-hides or re-animates anything.
+ * The empty state lives behind `html.js-reveal`, which the inline script in
+ * app/layout.tsx adds before first paint. With JavaScript off (how AI crawlers
+ * read the site) that class never lands and every bar is full.
+ *
+ * One-shot: each panel is unobserved once it has filled, so scrolling back up
+ * never empties a bar again.
  */
-export default function ScrollReveal() {
+export default function BarFill() {
   const pathname = usePathname();
 
   useEffect(() => {
@@ -24,17 +29,17 @@ export default function ScrollReveal() {
     const w = window as Window & { __revealFailsafe?: ReturnType<typeof setTimeout> };
     clearTimeout(w.__revealFailsafe);
 
-    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    if (targets.length === 0) return;
+    const panels = document.querySelectorAll<HTMLElement>("[data-fill]");
+    if (panels.length === 0) return;
 
-    const reveal = (el: Element) => el.classList.add("is-in");
+    const fill = (el: Element) => el.classList.add("is-in");
 
-    // Reduced motion and no-IntersectionObserver both mean: just show it.
+    // Reduced motion and no-IntersectionObserver both mean: just fill them.
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     ) {
-      targets.forEach(reveal);
+      panels.forEach(fill);
       return;
     }
 
@@ -42,17 +47,17 @@ export default function ScrollReveal() {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          reveal(entry.target);
+          fill(entry.target);
           observer.unobserve(entry.target);
         }
       },
-      // Hold the reveal until the element is a little way up from the bottom
-      // edge, so it animates into a comfortable reading position rather than
-      // firing the instant one pixel clears the fold.
+      // Wait until the panel is a little way up from the bottom edge, so the
+      // bars fill where someone is reading rather than the instant one pixel
+      // of the panel clears the fold.
       { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
     );
 
-    targets.forEach((el) => observer.observe(el));
+    panels.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [pathname]);
 

@@ -2,7 +2,7 @@ import { test, expect, type APIRequestContext } from "@playwright/test";
 import { AI_USER_AGENTS, PAGES, SITE_WIDE_SCHEMA } from "./pages";
 import { AI_BOT_TOKENS } from "../lib/crawlers";
 import { ORG_ID, SERVICE_ID, SITE_ID } from "../lib/schema";
-import { DOMAIN } from "../lib/site";
+import { AUDIT_HREF, DOMAIN } from "../lib/site";
 
 /**
  * The dogfood mini-audit (scaffold §5). All checks run against the RAW HTML
@@ -458,7 +458,7 @@ test("rendered articles carry no raw HTML from markdown", async ({ request }) =>
   }
 });
 
-test("404 is custom, noindex, and still one click from /free-check", async ({ request }) => {
+test("404 is custom, noindex, and still one click from the audit", async ({ request }) => {
   const res = await request.get("/404.html");
   expect(res.status()).toBe(200);
   const html = await res.text();
@@ -470,8 +470,11 @@ test("404 is custom, noindex, and still one click from /free-check", async ({ re
   expect(html).toContain("That page isn’t here.");
   // A dead URL must not compete in search or surface in an AI answer.
   expect(html).toMatch(/<meta name="robots" content="[^"]*noindex/);
-  // The funnel rule applies here too: a mistyped URL is a real visitor.
-  expect(html).toContain('href="/free-check/"');
+  // The funnel rule applies here too: a mistyped URL is a real visitor. The
+  // header offers the audit on every page, so this reads from <main> on: the
+  // 404's own content has to offer it too.
+  const main = html.slice(html.indexOf("<main"));
+  expect(main).toContain(`href="${AUDIT_HREF}"`);
 });
 
 test("404 is absent from the sitemap", async ({ request }) => {
