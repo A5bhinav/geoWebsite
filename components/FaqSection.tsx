@@ -26,7 +26,9 @@ export default function FaqSection({
    * closes them, and every answer is in the raw HTML whether open or not, so
    * a crawler and the FAQPage JSON-LD read the same words. The first one
    * starts open so the pattern is visible. Questions are h3s here, under the
-   * section's own h2.
+   * section's own h2. Each answer unrolls as it opens and rolls up as it
+   * closes (Josh, 2026-11-30), in CSS on `::details-content`, so the browser
+   * still does the opening.
    */
   accordion?: boolean;
   /**
@@ -71,9 +73,14 @@ export default function FaqSection({
                   </svg>
                 </span>
               </summary>
-              <p className="max-w-[66ch] pb-7 pr-12 text-[clamp(16px,1.111vw,19.5px)] leading-[1.7] text-ink-soft">
-                {f.answer}
-              </p>
+              {/* The clip the answer unrolls through (globals.css, "The FAQ
+                  accordion"). The padding lives on the <p> inside it, so a
+                  closed item keeps none of it. */}
+              <div className="faq-body">
+                <p className="max-w-[66ch] pb-7 pr-12 text-[clamp(16px,1.111vw,19.5px)] leading-[1.7] text-ink-soft">
+                  {f.answer}
+                </p>
+              </div>
             </details>
           ))}
         </div>

@@ -70,7 +70,7 @@ geoWebsite/
 │   └── robots.ts               # generates robots.txt (AI-bot allowlist, §4)
 ├── components/
 │   ├── Header.tsx              # fixed header, dressed by the page (data-hero), nav beside the mark, CTA pill
-│   ├── Footer.tsx              # light, under the giant wordmark: full page list, NAP, the inbox
+│   ├── Footer.tsx              # full-width band under Giga's giant faint wordmark and haze (restored 2026-11-30): full page list, NAP, the inbox
 │   ├── Cta.tsx                 # closing CTA band on every page but home
 │   ├── ActionPair.tsx          # THE conversion pair: Get your audit + Book a call
 │   ├── ActionLink.tsx          # a link that may leave the site (checkout, booking)
@@ -87,7 +87,7 @@ geoWebsite/
 │   ├── StageTabs.tsx           # /how-it-works console: CSS-only radio tabs, works with JS off
 │   ├── StageAutoplay.tsx       # 'use client' behavior-only island: console autoplay, renders nothing
 │   ├── HonestyBlock.tsx        # the no-guarantees block (reused verbatim)
-│   ├── FaqSection.tsx          # renders Q&A pairs + emits FAQPage JSON-LD from same data
+│   ├── FaqSection.tsx          # renders Q&A pairs + emits FAQPage JSON-LD from same data; `accordion` unrolls each answer (CSS)
 │   ├── ReportPreview.tsx       # sample-report artifacts
 │   ├── FreeCheckForm.tsx       # 'use client' island: the form's submit state
 │   └── ContactForm.tsx         # 'use client' island: /contact's form (2026-11-30, §6e)

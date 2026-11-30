@@ -291,7 +291,10 @@ out of it, grey tiles, captioned cards, a navy list panel and tilted sticky
 notes on a dashed path. It keeps the Sable name, the plume mark, Sky, the copy
 and every rule below that is not a colour or a font. It replaces the Giga
 rework (2026-11-29: dark bands over generated landscapes, Newsreader, mono
-eyebrows behind a dot), which is in git at the commit before this one. Before
+eyebrows behind a dot). Giga was never committed on its own: `33359c4` holds
+it and the sky rework together, so its code survives only in the 2026-11-29
+Claude Code session transcripts (that is where the footer below came back
+from). Before
 that came the 2026-09-14 "Sable" look, the "Berkeley" system and the "weir"
 system. What each page shows is a product decision, recorded in
 website-plan.md §2 and §6.
@@ -310,8 +313,10 @@ look". It matched them almost item for item, and nothing on it was real. So:
   no near-black page with one bright accent; no tracked all-caps mono label
   over every heading; no `·` meta strings in visible copy; no arrow appended
   to a button or link label; no single phrase of a headline in another colour;
-  no frosted glass; no gradient haze as decoration; no giant faint wordmark;
-  no icon over every feature; no numbers on content that is not a sequence.
+  no frosted glass; no gradient haze as decoration; no giant faint wordmark
+  (the footer's haze and wordmark are the one exception, restored by Josh:
+  see "Footer"); no icon over every feature; no numbers on content that is
+  not a sequence.
   Before shipping a section, count them from the computed styles (mono plus
   uppercase, `·`, `→`, `backdrop-filter`, a coloured `<span>` in an `h1` or
   `h2`).
@@ -393,7 +398,9 @@ on its own tint, chips only) · shadows `card`, `float` and `pill`, and no
 fourth.
 - **The contrast ratios are the invariant, not the hex values.** On white,
   ink-soft is 7.5:1 and ink-faint 5.2:1. On paper-dim, the harder light
-  surface, ink-faint is 4.77:1 and is the floor for any text on light. On the
+  surface, ink-faint is 4.77:1 and is the floor for any text on light. The
+  footer's haze is harder still: ink-faint falls to 4.14:1 on it, so text on
+  the footer is ink-soft or ink (5.92:1 at worst). On the
   navy panels white at 60% is the floor for small text (4.8:1 at the
   gradient's lightest corner). Each status pair is at least 5.5:1, and ink-soft
   on every note pastel is above 5.9:1. Re-measure before changing any of them.
@@ -447,12 +454,29 @@ moved into the MobileNav card (`.nav-panel`). The current page's link is
 filled grey (`.nav-on`, set by NavHighlighter). There is no bottom CTA bar
 (removed 2026-09-14).
 
-**Footer.** A paper-dim card inside the frame: the lockup and one line, NAP
-and the inbox, the links in three columns, then the rights line. No LinkedIn
-links, here or anywhere (Josh, 2026-11-30). The columns are built from `ALL_PAGES`, and the build
+**Footer.** A band across the whole frame, under "Sable" set enormous and
+faint over a pastel haze: the lockup and one line, NAP and the inbox, the
+links in three columns, then the rights line. No LinkedIn links, here or
+anywhere (Josh, 2026-11-30). The columns are built from `ALL_PAGES`, and the build
 fails if a page in `ALL_PAGES` lands in no column: every page stays one link
-from every other (website-plan §1). The Giga rework's pastel haze and giant
-faint wordmark were removed: both were on the audit's list.
+from every other (website-plan §1).
+- **The wordmark and the haze are Giga's**, and the one exception to the
+  principles' ban on both. The sky rework removed them as audit tells; Josh
+  asked for them back the same day (2026-11-30: "restore the SABLE footing
+  design from the previous UI design"). They stay in the footer and appear
+  nowhere else. The word is CSS content from `data-mark` (BRAND), so it is
+  never page text. Its sizes are Giga's last, capped at `38cqi` of the band
+  (`.footer-band` is the size container) so it keeps both edges on the
+  narrowest phones. Text on the haze is ink-soft or ink ("Tokens"). What came
+  back is the look; Giga's footer words (`·`, LinkedIn, "We report
+  measurements, not promises") did not.
+- **The glow runs the full width** (Josh, the same day: "extend the pastel
+  glow to the entire width of the footer rather than contained as a rounded
+  rectangle"). So the footer is the site's one band: its ground and haze run
+  edge to edge of the white sheet, and the frame's own corners round its
+  foot. The ground turns from the page's white to paper-dim over the
+  wordmark's top room, so the band has no top edge and the white letters
+  start on grey. The copy keeps the page's column (`SECTION_X`).
 
 **Shapes and buttons.** **The plume's heel:** everything that speaks
 (buttons, label capsules, chips, the question bubbles, the note and cursor
@@ -499,8 +523,15 @@ seventh needs a reason, not a preference:
   `.site-main` with `timeline-scope`), and `.depth-in` objects (the console)
   settle from 94%. View timelines here set `view-timeline-inset: 0`: the
   default takes the page's 96px scroll-padding.
-- **The accordion icons**: the FAQ's plus turns to a cross as a `<details>`
-  opens. The browser does the opening; CSS only turns the icon.
+- **The accordion**: the FAQ's answer unrolls as its `<details>` opens and
+  rolls up as it closes (Josh, 2026-11-30: "a smooth opening dropdown
+  animation"), and the plus turns to a cross. CSS only: `::details-content`
+  is a one-row grid whose row runs 0fr to 1fr (WebKit has no
+  `interpolate-size`, so `height: auto` cannot be animated there), and
+  `.faq-body` clips the answer. The browser still does the opening and the
+  answer never fades. WebKit cannot keep a closing `<details>` on screen
+  (no discrete `content-visibility` transition), so Safari opens smoothly
+  and shuts at once.
 - **The step notes straighten when pointed at** (`.step-note:hover`): motion
   that answers the hand, and only that.
 - **The console's stage bar** on /how-it-works: the checked tab's bar fills and
@@ -509,8 +540,9 @@ seventh needs a reason, not a preference:
   on ("Interactive without JavaScript" below).
 Everything animates opacity, translate, scale or rotate, never a layout
 property, using the individual `translate` / `scale` / `rotate` properties so
-they compose. The only pin is the fold; nothing snaps, hijacks or smooths the
-scroll.
+they compose. The one exception is the accordion's answer row, because a
+disclosure is a change of height. The only pin is the fold; nothing snaps,
+hijacks or smooths the scroll.
 
 **Interactive without JavaScript.** The /how-it-works console (`StageTabs`) is
 four visually hidden radio inputs and `:has()` selectors: every stage's copy is
@@ -701,7 +733,8 @@ pricing · the buying questions · the close on a sky.
   centres its portraits' headline and its protocols.
 - **Grounds alternate by object, not by band:** white sections carry grey
   tiles, sky panels and navy panels as cards inside the column. There is no
-  full-bleed dark band any more.
+  full-bleed dark band any more. The footer is the one band of any kind, at
+  Josh's ask ("Footer").
 - Positioning is CSS only (the bubbles and the notes take fixed spots from xl
   and run as lists below it). The markup order never changes, so the copy
   comes first for phones, screen readers and crawlers.

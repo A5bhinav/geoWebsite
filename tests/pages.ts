@@ -21,8 +21,10 @@ export const PAGES: PageSpec[] = [
        The live customer questions, the shift chart, the capabilities and the
        comparison left the page; these pin what replaced them, one string per
        section that carries the sale: the headline, the definition, the
-       report card, what the audit tells you, the steps, the cited stats, and
-       an FAQ answer (proof that a closed accordion still ships its text). */
+       report card, what our audit tells you, the steps, the problem, the
+       cited stats, and an FAQ answer (proof that a closed accordion still
+       ships its text). The three section heads were reworded 2026-11-30
+       (Josh, website-plan §6). */
     /* mustContain[0] is load-bearing beyond this file: geo.spec and
        security.spec both use it as the "did a crawler get real content"
        probe, so it has to be the page's headline proposition. */
@@ -32,8 +34,9 @@ export const PAGES: PageSpec[] = [
       /* The report cover's title, and the price card's: the product. */
       "AI visibility audit",
       "Full AI Visibility Audit",
-      "What the audit tells you",
-      "Four steps from kickoff to fix list",
+      "What our audit tells you",
+      "How the audit works",
+      "Your customers are asking AI for recommendations.",
       "of U.S. consumers used AI tools to find local businesses",
       "BrightLocal, 2026",
       "Can you guarantee ChatGPT will recommend me?",

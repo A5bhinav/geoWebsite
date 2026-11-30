@@ -96,7 +96,7 @@ section that ends in a decision ends in the same pair: **Get your audit**
    maker and the crawler tokens behind it (from lib/crawlers.ts). Words, never
    logos.
 
-3. **The problem**: "Two or three names per answer. Is yours one of them?"
+3. **The problem**: "Your customers are asking AI for recommendations."
    centred among six question bubbles (kinds of question real customers ask,
    across mixed businesses, no business named), where the reference floats
    portraits. "Read a full sample report" under it.
@@ -107,16 +107,17 @@ section that ends in a decision ends in the same pair: **Get your audit**
    (`PROBLEM_STATS`) in grey stat tiles: BrightLocal's 45%, Sterling Sky's 3×
    fewer, McKinsey's $750B.
 
-5. **What the audit tells you**, the navy list: the six findings as rows, each
+5. **What our audit tells you**, the navy list: the six findings as rows, each
    with its line and one mono sample line from the illustrative report.
 
 6. **Two showcase cards** on skies: "The visibility report" (the report's
    headline, 25% and a bar per engine) and "A ranked fix list, walked through
    on a call" (the three fixes and where each lives).
 
-7. **How it works**: "Four steps from kickoff to fix list." Start · Approve the
-   facts · We run it · Walk through it, as four tilted sticky notes on a
-   dashed path (they are a sequence, so they are numbered).
+7. **How it works**: "How the audit works" / "What happens after you pay, and
+   how much of your time it takes." Start · Approve the facts · We run it ·
+   Walk through it, as four tilted sticky notes on a dashed path (they are a
+   sequence, so they are numbered).
 
 8. **Pricing**, on the page: "Start with the audit" / "Pay once and keep the
    report and the fix list, whether or not you work with us after." The
@@ -129,11 +130,13 @@ section that ends in a decision ends in the same pair: **Get your audit**
    no-rankings line and the quiet fallback to the free check.
 
 9. **Before you buy**: the eight buying questions as an accordion with its own
-   FAQPage schema. Four answers are shared verbatim with /faq.
+   FAQPage schema. Four answers are shared verbatim with /faq. Each answer
+   unrolls as it opens.
 
 10. **The close**, on a sky: "See what AI tells your customers about you." /
     "One audit, five engines, and a fix list you keep. $1,197, one-time." and
-    the pair, then the footer card.
+    the pair, then the footer: a band across the whole frame, under the
+    "Sable" wordmark and the pastel glow.
 
 No turnaround time is stated anywhere on the page: none has been decided, and
 the site does not invent operational promises.
@@ -1033,6 +1036,48 @@ call bookings) so you know where the funnel leaks.
      changed.
   5. **The social card was regenerated** with the new headline
      (`scripts/make-brand-assets.py`).
+
+- **Plainer heads, a smooth FAQ, the wordmark footer back (2026-11-30, Josh,
+  later the same day).** "two or three names per answer, yours one of them?
+  Doesn't make the most sense, it's best to be more straightforward"; "'What
+  the audit tells you' -> 'What our audit tells you'"; "Four steps from
+  kickoff to fix list doesn't make sense and screams. Again rework to make
+  straightforward"; "Have the before you buy faqs have an smooth opening
+  dropdown animation"; "restore the SABLE footing design from the previous UI
+  design". Decisions:
+  1. **The problem heading says what the bubbles around it show:** "Your
+     customers are asking AI for recommendations." (was "Two or three names
+     per answer. Is yours one of them?"). The short list and what it costs
+     stay in the statement under it, unchanged.
+  2. **"What our audit tells you"** (was "What the audit tells you").
+  3. **The steps heading names the section:** "How the audit works" (was
+     "Four steps from kickoff to fix list"). The numbered notes count the
+     steps; the lede is unchanged.
+  4. **The buying questions unroll.** Each answer's height animates as it
+     opens and closes, in CSS on `::details-content`: no script, and every
+     answer stays in the raw HTML and the FAQPage schema. Reduced motion gets
+     no animation. It is the one layout property on the site that animates
+     (CLAUDE.md, "Motion"). Safari opens smoothly and shuts at once, because
+     WebKit cannot yet keep a closing `<details>` on screen. A smooth close
+     there would take a script; left out until asked for.
+  5. **The Giga footer's look is back**: "Sable" set enormous and faint at
+     Giga's last sizes over its pastel haze, then the lockup, the columns
+     and the rights line. This reverses sky rework item 5 for the footer
+     only; the ban on a gradient haze and a giant faint wordmark still holds
+     everywhere else (CLAUDE.md, "Design system"). The words did not come
+     back: no LinkedIn, no `·`, no "We report measurements, not promises".
+     The haze takes ink-faint, the usual label tone, down to 4.14:1, so the
+     footer's small text is ink-soft (5.92:1 at worst, measured from the
+     pixels at 320–2560px in Chromium and WebKit).
+  6. **New copy for Josh's sign-off:** the problem heading and the steps
+     heading.
+  7. **The glow runs the full width** (Josh, next: "extend the pastel glow to
+     the entire width of the footer rather than contained as a rounded
+     rectangle"). It first came back inside the sky rework's grey card; the
+     card went. The footer is a band across the whole frame again, as Giga's
+     was, and the site's one band. Its ground turns from the page's white to
+     paper-dim over the wordmark's top room, so there is no top edge, and
+     the frame's corners round its foot. The copy keeps the page's column.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

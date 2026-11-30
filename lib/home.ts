@@ -124,9 +124,14 @@ export const COVERAGE = {
  * The problem: the heading among the questions customers ask (the reference's
  * portraits around a headline), then the sentence as the big statement over
  * the three cited figures (PROBLEM_STATS in lib/stats.ts).
+ *
+ * The heading says plainly what the bubbles around it show (Josh, 2026-11-30:
+ * "it's best to be more straightforward"). It was "Two or three names per
+ * answer. Is yours one of them?". The short list and what it costs are the
+ * statement's job, one block down.
  */
 export const PROBLEM = {
-  heading: "Two or three names per answer. Is yours one of them?",
+  heading: "Your customers are asking AI for recommendations.",
   body: "When a customer asks AI who to hire, it answers with a short list. If you're not on it, you never hear about that customer.",
   /* NEW (sky rework): the questions floating around the heading, where the
      reference floats portraits. Kinds of question real customers ask, across
@@ -156,14 +161,15 @@ const FIRST_EXCERPT = SAMPLE_EXCERPTS[0];
 const FIRST_FINDING = SAMPLE_FACT_FINDINGS[0];
 
 /**
- * What the audit tells you. Six findings and the payoff. The sample lines are
+ * What our audit tells you. Six findings and the payoff. The sample lines are
  * computed from lib/sample.ts, never retyped, so they cannot disagree with the
  * product panels or with /sample-report. Since the sky rework they are the
  * rows of the navy panel, the reference's service list, each with its sample
- * line where the reference puts a tag.
+ * line where the reference puts a tag. The heading said "the audit" until
+ * Josh made it "our audit" (2026-11-30).
  */
 export const DELIVERABLES = {
-  heading: "What the audit tells you",
+  heading: "What our audit tells you",
   body: "Built from the questions your customers ask. Every number is a rate from repeated runs, with the count beside it.",
   items: [
     {
@@ -218,9 +224,13 @@ export const DELIVERABLES = {
  * (CLAUDE.md, "Design system": numbers only on a real sequence). No turnaround
  * time is stated: none has been decided, and the site does not invent
  * operational promises (launch-checklist §2).
+ *
+ * The heading names the section and nothing more (Josh, 2026-11-30, of the
+ * old "Four steps from kickoff to fix list": it "doesn't make sense", so make
+ * it straightforward). The numbered notes already count the steps.
  */
 export const STEPS = {
-  heading: "Four steps from kickoff to fix list",
+  heading: "How the audit works",
   /* NEW (sky rework): the line under the centred head. */
   body: "What happens after you pay, and how much of your time it takes.",
   steps: [

@@ -17,7 +17,9 @@
    matched the 2026 AI-default look item for item. So, on purpose: no warm
    cream ground and no serif display, no mono all-caps eyebrow over every
    heading, no `·` meta strings, no arrows on buttons, no coloured phrase in a
-   headline, no frosted glass, no gradient haze, no giant faint wordmark. Mono
+   headline, no frosted glass, no gradient haze, no giant faint wordmark (the
+   footer's haze and wordmark are the one exception: Josh restored them, see
+   "The footer's wordmark and haze" below). Mono
    means "a machine produced this", and the one shape the brand owns, the
    plume's teardrop (three round corners, one square heel), is the shape of
    everything that speaks: buttons, labels, the question bubbles, the run
@@ -700,7 +702,41 @@ body {
 
 /* ---- The FAQ accordion (FaqSection `accordion`) --------------------------
    Native <details>, so it opens and closes with no script. The marker is
-   replaced by the plus, which turns to a cross when the item is open. */
+   replaced by the plus, which turns to a cross when the item is open.
+
+   The answer unrolls as it opens and rolls up as it closes (Josh, 2026-11-30:
+   "a smooth opening dropdown animation"). `::details-content` is the box the
+   browser shows and hides. Here it is a one-row grid whose row runs 0fr to
+   1fr: the way to animate to a height nobody wrote down without
+   `interpolate-size`, which WebKit lacks. `.faq-body` clips the answer while
+   the row is short. That row is the one layout property on the site that
+   animates (CLAUDE.md, "Motion"), because a disclosure is a change of height.
+
+   The answer never fades: it is at full strength as it is uncovered. On
+   closing it stays shown until the row has shut, because `content-visibility`
+   is transitioned as a discrete property. Chromium honours that; WebKit hides
+   the answer at once, so in Safari the item opens smoothly and shuts at once.
+   A browser without `::details-content` drops these rules and opens the item
+   the way it always did. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition:
+      grid-template-rows 520ms var(--ease-out-expo),
+      content-visibility 520ms allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+
+  .faq-body {
+    min-height: 0;
+    overflow: clip;
+  }
+}
+
 .faq-item > summary {
   list-style: none;
 }
@@ -727,6 +763,67 @@ body {
   outline: 2px solid var(--color-cobalt);
   outline-offset: 4px;
   border-radius: 6px;
+}
+
+/* ---- The footer's wordmark and haze (Footer.tsx) -------------------------
+   The Giga rework's footer (2026-11-29), back at Josh's ask the day the sky
+   rework took it out (2026-11-30: "restore the SABLE footing design from the
+   previous UI design"). The 2026-11-30 audit lists a gradient haze and a
+   giant faint wordmark among the template tells, so these two belong to the
+   footer and appear nowhere else. Decoration only: both are aria-hidden and
+   neither carries text. */
+
+/* The footer is a band across the whole frame, as Giga's was (Josh, the same
+   day: "extend the pastel glow to the entire width of the footer rather than
+   contained as a rounded rectangle"). Its ground turns from the page's white
+   to paper-dim over the wordmark's top room, so the band has no top edge and
+   the letters start on grey, where white can show; the frame's own corners
+   round its foot. It is also the container the wordmark is sized against. */
+.footer-band {
+  container-type: inline-size;
+  background: linear-gradient(
+    180deg,
+    var(--color-paper) 0,
+    var(--color-paper-dim) clamp(40px, 5vw, 100px)
+  );
+}
+
+/* Giga's pastel haze, warm on the left and cool on the right, rising from
+   the foot of the page. */
+.footer-haze {
+  background:
+    radial-gradient(38% 55% at 18% 62%, rgba(244, 205, 186, 0.42), transparent 72%),
+    radial-gradient(40% 58% at 52% 72%, rgba(222, 211, 240, 0.4), transparent 72%),
+    radial-gradient(42% 60% at 84% 58%, rgba(194, 213, 240, 0.48), transparent 72%);
+}
+
+/* The wordmark, enormous and faint, over the footer's columns. Its letters
+   are CSS content from `data-mark` (BRAND), so they are never page text.
+   Every value is Giga's last (the build of 2026-11-29 evening) but one: on a
+   phone too narrow for Giga's 130px floor (under about 355px, where the
+   frame's inset is the difference) it shrinks to 38cqi of the band, where
+   "Sable" fills about 90% of the width and keeps both edges.
+
+   The haze darkens the ground, so text on it is ink-soft or ink. Ink-faint
+   measured 4.14:1 at the haze's bluest (1920px), under the 4.5:1 floor. */
+.footer-mark {
+  display: flex;
+  justify-content: center;
+  height: clamp(130px, 22vw, 500px);
+  overflow: hidden;
+  padding-top: clamp(40px, 5vw, 100px);
+}
+
+.footer-mark::before {
+  content: attr(data-mark);
+  font-family: var(--font-franklin), system-ui, sans-serif;
+  font-size: min(clamp(130px, 23vw, 560px), 38cqi);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: rgba(255, 255, 255, 0.78);
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
 }
 
 /* ---- Markdown article body (/learn/[slug]) -------------------------------

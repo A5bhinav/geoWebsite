@@ -178,14 +178,7 @@ export default function Home() {
         <section className={SECTION}>
           <div className="relative xl:min-h-[clamp(600px,48vw,760px)]">
             <div className="relative z-10 mx-auto flex max-w-[620px] flex-col items-center text-center xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2">
-              <h2 className={`${H2} max-w-[17ch]`}>
-                {/* One sentence a line from sm, so neither breaks mid-thought. */}
-                {PROBLEM.heading.split(/(?<=\.) /).map((sentence) => (
-                  <span key={sentence} className="sm:block">
-                    {`${sentence} `}
-                  </span>
-                ))}
-              </h2>
+              <h2 className={`${H2} max-w-[17ch]`}>{PROBLEM.heading}</h2>
               <Link
                 href={PROBLEM.link.href}
                 className="btn btn-ink mt-8 px-6 py-3 text-[15px] wide:text-[16px]"
@@ -211,7 +204,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---- WHAT THE AUDIT TELLS YOU (the reference's navy list) --------
+        {/* ---- WHAT OUR AUDIT TELLS YOU (the reference's navy list) --------
             All six findings, each with one line of the illustrative report in
             mono where the reference puts a tag, so every claim shows its
             artifact in miniature. */}
@@ -266,7 +259,7 @@ export default function Home() {
             them in order. */}
         <section className={SECTION}>
           <div className="mx-auto max-w-[760px] text-center">
-            <h2 className={`${H2} mx-auto max-w-[16ch]`}>{STEPS.heading}</h2>
+            <h2 className={`${H2} mx-auto max-w-[20ch]`}>{STEPS.heading}</h2>
             <p className={`${LEDE} mx-auto mt-5`}>{STEPS.body}</p>
           </div>
           <div className="mt-16 md:mt-20">
@@ -370,7 +363,9 @@ export default function Home() {
         {/* ---- BEFORE YOU BUY ------------------------------------------------
             The objections a buyer raises before paying, as an accordion with
             its own FAQPage JSON-LD (FaqSection). Native <details>: no script,
-            and every answer is in the raw HTML whether it is open or not. */}
+            and every answer is in the raw HTML whether it is open or not. The
+            answers unroll as they open (CSS only, globals.css "The FAQ
+            accordion"). */}
         <section className={SECTION}>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 wide:gap-24">
             <div className="min-w-0">
