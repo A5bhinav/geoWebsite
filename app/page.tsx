@@ -364,8 +364,8 @@ export default function Home() {
             The objections a buyer raises before paying, as an accordion with
             its own FAQPage JSON-LD (FaqSection). Native <details>: no script,
             and every answer is in the raw HTML whether it is open or not. The
-            answers unroll as they open (CSS only, globals.css "The FAQ
-            accordion"). */}
+            answers unroll as they open and roll up as they close (globals.css
+            "The FAQ accordion", with the AccordionClose island). */}
         <section className={SECTION}>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 wide:gap-24">
             <div className="min-w-0">

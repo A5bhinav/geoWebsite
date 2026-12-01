@@ -1059,7 +1059,8 @@ call bookings) so you know where the funnel leaks.
      no animation. It is the one layout property on the site that animates
      (CLAUDE.md, "Motion"). Safari opens smoothly and shuts at once, because
      WebKit cannot yet keep a closing `<details>` on screen. A smooth close
-     there would take a script; left out until asked for.
+     there would take a script; left out until asked for (asked for: item
+     8).
   5. **The Giga footer's look is back**: "Sable" set enormous and faint at
      Giga's last sizes over its pastel haze, then the lockup, the columns
      and the rights line. This reverses sky rework item 5 for the footer
@@ -1078,6 +1079,18 @@ call bookings) so you know where the funnel leaks.
      was, and the site's one band. Its ground turns from the page's white to
      paper-dim over the wordmark's top room, so there is no top edge, and
      the frame's corners round its foot. The copy keeps the page's column.
+  8. **The FAQ closes smoothly too, and calmer both ways** (Josh, next:
+     "Have the before you buy faqs have an smooth closing dropdown animation
+     / currently it all feels very violent"). The curve was expo-out over
+     520ms, which does three quarters of the move in the first 100ms; it is
+     now the standard curve, `cubic-bezier(0.4, 0, 0.2, 1)`, over 440ms in
+     both directions, with the icon on the same clock. Closing rolls the
+     answer up in every browser: the behavior-only `AccordionClose` island
+     holds the click until the row has shut, which Safari needs. Reduced
+     motion still opens and closes at once, and with JavaScript off the items
+     still open and close. motion.spec.ts proves both directions in
+     Chromium, WebKit and mobile Safari, and fails in all three without the
+     island.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

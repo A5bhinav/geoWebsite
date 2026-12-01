@@ -9,7 +9,9 @@ import { PAGES } from "./pages";
  *   - the home fold pins by its foot and the rest of the page rides up over
  *     it as one opaque sheet (FoldPin.tsx measures the pin);
  *   - rate bars fill once their panel is in view, and are simply full with
- *     reduced motion or with JavaScript off.
+ *     reduced motion or with JavaScript off;
+ *   - a buying question's answer unrolls as it opens and rolls back up
+ *     before it closes (2026-11-30), and does neither with reduced motion.
  *
  * The four steps stacked as sticky cards until the sky rework (2026-11-30),
  * which set them as the reference's sticky notes on a dashed path instead
@@ -23,6 +25,27 @@ import { PAGES } from "./pages";
 const settle = (page: Page) =>
   page.evaluate(
     () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+  );
+
+/** Clicks the question of FAQ item `index` and records the item, frame by
+    frame, for twice the length of its roll (globals.css, "The FAQ
+    accordion"). */
+const toggleFaq = (page: Page, index: number) =>
+  page.evaluate(
+    (i) =>
+      new Promise<{ h: number; open: boolean }[]>((resolve) => {
+        const item = document.querySelectorAll<HTMLDetailsElement>("details.faq-item")[i];
+        const frames: { h: number; open: boolean }[] = [];
+        const start = performance.now();
+        const tick = () => {
+          frames.push({ h: item.getBoundingClientRect().height, open: item.open });
+          if (performance.now() - start < 900) requestAnimationFrame(tick);
+          else resolve(frames);
+        };
+        item.querySelector("summary")!.click();
+        requestAnimationFrame(tick);
+      }),
+    index,
   );
 
 test("no page ships the retired fade-in hooks", async ({ request }) => {
@@ -124,6 +147,30 @@ test.describe("with motion allowed", () => {
     await expect(panel).toHaveClass(/\bis-in\b/);
     await expect.poll(scale, { timeout: 6000 }).toMatch(/^1( 1)?$/);
   });
+
+  test("a buying question unrolls, and rolls back up before it closes", async ({ page }) => {
+    await page.goto("/");
+    // The roll-up needs AccordionClose. FoldPin marks the fold in the same
+    // hydration pass, so once the fold is pinned the island is listening.
+    await expect(page.locator(".fold-pin")).toHaveAttribute("data-pinned", "");
+    const item = page.locator("details.faq-item").nth(1);
+    await item.scrollIntoViewIfNeeded();
+    const height = () => item.evaluate((el) => el.getBoundingClientRect().height);
+    const shut = await height();
+
+    const opening = await toggleFaq(page, 1);
+    const full = await height();
+    expect(full).toBeGreaterThan(shut + 40);
+    // Part-open on the way: it unrolled, it did not jump.
+    expect(opening.some((f) => f.h > shut + 4 && f.h < full - 4)).toBe(true);
+
+    const closing = await toggleFaq(page, 1);
+    await expect.poll(() => item.evaluate((el: HTMLDetailsElement) => el.open)).toBe(false);
+    expect(Math.abs((await height()) - shut)).toBeLessThan(1);
+    // Part-shut while still open: it rolled up before it closed. WebKit
+    // hides a closed answer at once, so these are the frames the island buys.
+    expect(closing.some((f) => f.open && f.h > shut + 4 && f.h < full - 4)).toBe(true);
+  });
 });
 
 test.describe("with reduced motion (the suite's default)", () => {
@@ -140,6 +187,21 @@ test.describe("with reduced motion (the suite's default)", () => {
     expect(state.bars.length).toBeGreaterThan(0);
     // Full either way: no empty state ("none"), or filled at once ("1").
     expect(state.bars.every((s) => /^(none|1( 1)?)$/.test(s))).toBe(true);
+  });
+
+  test("a buying question opens and closes at once", async ({ page }) => {
+    await page.goto("/");
+    // Under reduced motion BarFill fills every panel the moment it mounts, in
+    // the same hydration pass as AccordionClose: the island is listening.
+    await expect(page.locator("figure[data-fill]").first()).toHaveClass(/\bis-in\b/);
+    const flip = () =>
+      page.locator("details.faq-item").nth(1).evaluate((el: HTMLDetailsElement) => {
+        el.querySelector("summary")!.click();
+        return el.open;
+      });
+    expect(await flip()).toBe(true);
+    // The island stands aside: the click closes it on the spot.
+    expect(await flip()).toBe(false);
   });
 });
 

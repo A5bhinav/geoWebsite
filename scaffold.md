@@ -80,6 +80,7 @@ geoWebsite/
 │   ├── StepStack.tsx           # home's four steps as sticky cards that stack a title bar apart (CSS only)
 │   ├── FoldPin.tsx             # 'use client' behavior-only island: measures where the home fold pins
 │   ├── BarFill.tsx             # 'use client' behavior-only island: fills rate bars in [data-fill] panels
+│   ├── AccordionClose.tsx      # 'use client' behavior-only island: holds a FAQ close until the answer has rolled up
 │   ├── FoldList.tsx            # one-open-at-a-time list in a showcase card (<details name>)
 │   ├── GlassPanels.tsx         # home only: the product panels floating on the scenes
 │   ├── Icon.tsx                # the ten line icons (no icon library)
@@ -87,7 +88,7 @@ geoWebsite/
 │   ├── StageTabs.tsx           # /how-it-works console: CSS-only radio tabs, works with JS off
 │   ├── StageAutoplay.tsx       # 'use client' behavior-only island: console autoplay, renders nothing
 │   ├── HonestyBlock.tsx        # the no-guarantees block (reused verbatim)
-│   ├── FaqSection.tsx          # renders Q&A pairs + emits FAQPage JSON-LD from same data; `accordion` unrolls each answer (CSS)
+│   ├── FaqSection.tsx          # renders Q&A pairs + emits FAQPage JSON-LD from same data; `accordion` unrolls each answer (CSS) and AccordionClose rolls it back up
 │   ├── ReportPreview.tsx       # sample-report artifacts
 │   ├── FreeCheckForm.tsx       # 'use client' island: the form's submit state
 │   └── ContactForm.tsx         # 'use client' island: /contact's form (2026-11-30, §6e)

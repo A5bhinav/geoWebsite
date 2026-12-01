@@ -705,35 +705,56 @@ body {
    replaced by the plus, which turns to a cross when the item is open.
 
    The answer unrolls as it opens and rolls up as it closes (Josh, 2026-11-30:
-   "a smooth opening dropdown animation"). `::details-content` is the box the
-   browser shows and hides. Here it is a one-row grid whose row runs 0fr to
-   1fr: the way to animate to a height nobody wrote down without
+   "a smooth opening dropdown animation", then "a smooth closing dropdown
+   animation ... currently it all feels very violent"). `::details-content` is
+   the box the browser shows and hides. Here it is a one-row grid whose row
+   runs 0fr to 1fr: the way to animate to a height nobody wrote down without
    `interpolate-size`, which WebKit lacks. `.faq-body` clips the answer while
    the row is short. That row is the one layout property on the site that
    animates (CLAUDE.md, "Motion"), because a disclosure is a change of height.
 
-   The answer never fades: it is at full strength as it is uncovered. On
-   closing it stays shown until the row has shut, because `content-visibility`
-   is transitioned as a discrete property. Chromium honours that; WebKit hides
-   the answer at once, so in Safari the item opens smoothly and shuts at once.
-   A browser without `::details-content` drops these rules and opens the item
+   The pace is the standard curve over 440ms, both ways, with the icon on the
+   same clock. It was expo-out over 520ms, which does three quarters of the
+   move in the first 100ms: that was the violence. This curve starts gently,
+   is halfway at about 150ms and settles over the rest.
+
+   The answer never fades: it is at full strength as it is uncovered. Closing
+   takes AccordionClose.tsx. The moment `open` goes, WebKit hides the answer
+   and leaves nothing to roll up, so the island holds the click and sets
+   `data-closing`, which runs the row back to 0fr while the item is still
+   open; `open` goes once the row has shut. Without the island, Chromium still
+   rolls the answer up (it holds `content-visibility` through the transition)
+   and WebKit shuts it at once. A browser without `::details-content` drops
+   these rules, the island stands aside there, and the item opens and closes
    the way it always did. */
+/* AccordionClose.tsx reads --faq-dur to know when a roll-up has finished. */
+.faq-item {
+  --faq-dur: 440ms;
+  --faq-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .faq-item::details-content {
     display: grid;
     grid-template-rows: 0fr;
     transition:
-      grid-template-rows 520ms var(--ease-out-expo),
-      content-visibility 520ms allow-discrete;
+      grid-template-rows var(--faq-dur) var(--faq-ease),
+      content-visibility var(--faq-dur) allow-discrete;
   }
 
-  .faq-item[open]::details-content {
+  .faq-item[open]:not([data-closing])::details-content {
     grid-template-rows: 1fr;
   }
 
   .faq-body {
     min-height: 0;
     overflow: clip;
+  }
+
+  .faq-item .faq-icon {
+    transition:
+      rotate var(--faq-dur) var(--faq-ease),
+      background-color 150ms;
   }
 }
 
@@ -745,13 +766,8 @@ body {
   display: none;
 }
 
-.faq-item .faq-icon {
-  transition:
-    rotate 220ms var(--ease-out-expo),
-    background-color 150ms;
-}
-
-.faq-item[open] .faq-icon {
+/* The cross turns back to a plus as the answer starts to roll up. */
+.faq-item[open]:not([data-closing]) .faq-icon {
   rotate: 45deg;
 }
 

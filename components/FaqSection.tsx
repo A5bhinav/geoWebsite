@@ -1,3 +1,4 @@
+import AccordionClose from "./AccordionClose";
 import JsonLd from "./JsonLd";
 import { faq, type Faq } from "@/lib/schema";
 
@@ -28,7 +29,8 @@ export default function FaqSection({
    * starts open so the pattern is visible. Questions are h3s here, under the
    * section's own h2. Each answer unrolls as it opens and rolls up as it
    * closes (Josh, 2026-11-30), in CSS on `::details-content`, so the browser
-   * still does the opening.
+   * still does the opening. The behavior-only AccordionClose island holds a
+   * close until the answer has rolled up, which WebKit needs.
    */
   accordion?: boolean;
   /**
@@ -84,6 +86,7 @@ export default function FaqSection({
             </details>
           ))}
         </div>
+        <AccordionClose />
       </section>
     );
   }

@@ -90,7 +90,7 @@ that fails its own audit.
 ProductWindow, RunStrip, CoverageGrid, QuestionBubbles, StepNotes, ReportPanels,
 ShowcaseCard, FounderCards, Icon, Eyebrow, StatTile, FindingsPanel, StageTabs,
 HonestyBlock, FaqSection, ReportPreview, FreeCheckForm, ContactForm, and the
-render-nothing islands FoldPin, BarFill, StageAutoplay)
+render-nothing islands FoldPin, BarFill, StageAutoplay, AccordionClose)
 · `lib/`
 (`site.ts` brand/NAP/pricing constants, `home.ts` home copy, `offers.ts`
 tiers, `contact.ts` /contact's choices and its row in the queue, `leads.ts`
@@ -524,14 +524,22 @@ seventh needs a reason, not a preference:
   settle from 94%. View timelines here set `view-timeline-inset: 0`: the
   default takes the page's 96px scroll-padding.
 - **The accordion**: the FAQ's answer unrolls as its `<details>` opens and
-  rolls up as it closes (Josh, 2026-11-30: "a smooth opening dropdown
-  animation"), and the plus turns to a cross. CSS only: `::details-content`
-  is a one-row grid whose row runs 0fr to 1fr (WebKit has no
-  `interpolate-size`, so `height: auto` cannot be animated there), and
-  `.faq-body` clips the answer. The browser still does the opening and the
-  answer never fades. WebKit cannot keep a closing `<details>` on screen
-  (no discrete `content-visibility` transition), so Safari opens smoothly
-  and shuts at once.
+  rolls up as it closes, and the plus turns to a cross on the same clock
+  (Josh, 2026-11-30: "a smooth opening dropdown animation", then "a smooth
+  closing dropdown animation ... currently it all feels very violent").
+  `::details-content` is a one-row grid whose row runs 0fr to 1fr (WebKit has
+  no `interpolate-size`, so `height: auto` cannot be animated there), and
+  `.faq-body` clips the answer. The pace is `--faq-dur` (440ms) on the
+  standard curve, `cubic-bezier(0.4, 0, 0.2, 1)`: gentle out, gentle in.
+  Never expo-out here; it does three quarters of the move in the first 100ms,
+  which is what read as violent. The browser still does the opening, and the
+  answer never fades. Closing takes the behavior-only `AccordionClose` island,
+  because WebKit hides a `<details>` the moment `open` goes: it holds the
+  click, sets `data-closing` (the row runs back to 0fr while the item is still
+  open) and lets `open` go on the clock, since neither engine sends
+  transition events from `::details-content`. It stands aside for reduced
+  motion and where `::details-content` is unknown. motion.spec.ts proves both
+  directions in all three engines.
 - **The step notes straighten when pointed at** (`.step-note:hover`): motion
   that answers the hand, and only that.
 - **The console's stage bar** on /how-it-works: the checked tab's bar fills and
@@ -635,7 +643,8 @@ hero's Questions screen, a real `<table>` of the sample grid, with two
 floating labels, "Fix list" and "Walkthrough"), CoverageGrid (the engines and the crawlers behind them),
 QuestionBubbles, StepNotes, ReportPanels (`VisibilityPanel`, `FixListPanel`),
 ShowcaseCard and FoldPin. BarFill (fills the bars in any `data-fill` panel) is
-site-wide, in the layout. Deleted in the sky rework and in git at the commit
+site-wide, in the layout. AccordionClose (holds a FAQ close until the answer
+has rolled up) mounts with FaqSection's accordion. Deleted in the sky rework and in git at the commit
 before it: GlassPanels, Showcase, FeatureColumns, FoldList, StepStack and the
 four landscapes. /sample-report only: `ReportSections` (one artifact per
 section of the report, all reading the illustrative cycle in `lib/sample.ts`)
