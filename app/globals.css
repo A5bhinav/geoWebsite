@@ -69,6 +69,10 @@
   --color-sky: #7fa6d9;
   --color-sky-soft: #a6c3e6;
   --color-sky-pale: #e4f0fb;
+  /* The sky panels' middle stop, flat: the /sample-report page's ground
+     (2026-12-01). Ink 12.3:1, ink-soft 5.4:1, ink-faint only 3.7:1, so
+     ink-faint never sits on it. */
+  --color-sky-mid: #bfdef6;
   --color-cobalt: #2f6fd0;
 
   /* ---- Rules and tracks ---- */
@@ -559,6 +563,271 @@ body {
 
   .step-note:hover {
     rotate: 0deg;
+  }
+}
+
+/* ---- The sample report, as the PDF (ReportTour.tsx) ----------------------
+   Josh, 2026-12-01: "have the visual be a persistent graphic of the sample
+   report ... with it being annotated / notes on the sides of the graphic",
+   then the same day: "make the page the blue, and have the graphic white /
+   make the sample audit look like an actual pdf and actual areport though.
+   Remove scroll snapping", and then "remove the persistent pdf name bar at
+   the top", which took the viewer's toolbar and its page counter.
+
+   The page is one flat sky (`.report-blue`, sky-mid) from under the header
+   to the end of the report, and the report on it is white: US Letter pages,
+   each with its notes in the margins on dashed leaders.
+
+   THE SCROLL IS NATIVE. Nothing pins, nothing is moved by script and no
+   script runs; the hold-and-glide that came first read as scroll snapping
+   and is gone. From 1280px the notes are `position: sticky`: a note holds
+   beside its page while the page scrolls past, then the end of its row
+   carries it off and the next page's notes come up. That is layout, not
+   motion, so it is the same with reduced motion and with JavaScript off.
+
+   A PAGE IS A FIXED SHEET from 768px: 680 by 880 px (US Letter, 8.5 by 11),
+   laid out once and scaled whole by `zoom` to its column, the way a PDF
+   viewer scales a page; `--tour-page` is that column. Below 768px a sheet
+   would be too small to read, so it reflows to the phone instead.
+
+   On the blue, text is ink or ink-soft (5.4:1 on sky-mid); ink-faint
+   measures 3.7:1 there, so it is used only on the white pages and notes. */
+.report-blue {
+  --tour-top: 84px; /* .site-main's clearance under the floating header */
+  --tour-x: clamp(20px, 3vw, 64px); /* the report's side margin */
+  /* Where a page's top lines up when its notes start to hold: under the
+     floating header, with room to breathe. */
+  --tour-stick: calc(var(--tour-top) + 24px);
+  --tour-colgap: clamp(36px, 3vw, 64px); /* note to page */
+  --tour-zoom: 1;
+  --tour-page: calc(680px * var(--tour-zoom));
+
+  /* Under the header too: the page is blue from the frame's top edge. */
+  margin-top: calc(-1 * var(--tour-top));
+  padding-top: var(--tour-top);
+  padding-bottom: clamp(56px, 6vw, 120px);
+  border-radius: 0 0 clamp(20px, 2vw, 34px) clamp(20px, 2vw, 34px);
+  background: var(--color-sky-mid);
+}
+
+/* The sheet's scale, stepped so the page and two notes fill each range. */
+@media (min-width: 64rem) {
+  .report-blue {
+    --tour-zoom: 0.92;
+  }
+}
+
+@media (min-width: 80rem) {
+  .report-blue {
+    --tour-zoom: 0.86;
+  }
+}
+
+@media (min-width: 90rem) {
+  .report-blue {
+    --tour-zoom: 0.96;
+  }
+}
+
+@media (min-width: 100rem) {
+  .report-blue {
+    --tour-zoom: 1.06;
+  }
+}
+
+@media (min-width: 112.5rem) {
+  .report-blue {
+    --tour-zoom: 1.2;
+  }
+}
+
+@media (min-width: 137.5rem) {
+  .report-blue {
+    --tour-zoom: 1.42;
+  }
+}
+
+.tour-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  padding-inline: var(--tour-x);
+}
+
+.tour-step {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* A note speaks, so it wears the plume's heel. */
+.tour-note {
+  position: relative;
+  border-radius: 20px 20px 20px 0;
+  background: #fff;
+  padding: clamp(18px, 1.6vw, 28px);
+  box-shadow: var(--shadow-card);
+}
+
+/* The page: paper, square-cornered, a hairline round its edge. */
+.rp {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px 16px;
+  border: 1px solid rgba(13, 27, 46, 0.06);
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: var(--color-ink);
+}
+
+.rp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 10.5px;
+  color: var(--color-ink-faint);
+}
+
+.rp-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: 26px;
+}
+
+.rp-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-line);
+  font-size: 10px;
+  color: var(--color-ink-faint);
+}
+
+@media (min-width: 48rem) {
+  .tour-step {
+    width: var(--tour-page);
+    margin-inline: auto;
+  }
+
+  .rp {
+    width: 680px;
+    min-height: 880px;
+    padding: 44px 56px 30px;
+    zoom: var(--tour-zoom);
+  }
+}
+
+/* From 1024px the notes go to the margin, both on the left of the page up
+   to 1280, then one either side. */
+@media (min-width: 64rem) {
+  /* A viewer's gap between pages, once the notes are in the margin. */
+  .tour-sheet {
+    gap: 28px;
+  }
+
+  .tour-step {
+    display: grid;
+    grid-template-columns: 260px var(--tour-page);
+    grid-template-rows: auto 1fr;
+    justify-content: center;
+    align-items: start;
+    column-gap: var(--tour-colgap);
+    row-gap: 16px;
+    width: auto;
+  }
+
+  .tour-note-a {
+    grid-area: 1 / 1;
+    margin-top: 64px;
+  }
+
+  .tour-note-b {
+    grid-area: 2 / 1;
+  }
+
+  .rp {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  /* The leader: a dashed line from the note to the page's edge, the
+     reference's dashed path, and a dot where it lands. */
+  .tour-note::before,
+  .tour-note::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .tour-note::before {
+    top: 31px;
+    left: 100%;
+    width: calc(var(--tour-colgap) - 3px);
+    height: 1.5px;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(13, 27, 46, 0.32) 0 5px,
+      transparent 5px 10px
+    );
+  }
+
+  .tour-note::after {
+    top: 28px;
+    left: calc(100% + var(--tour-colgap) - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-cobalt);
+    box-shadow: 0 0 0 2px #fff;
+  }
+}
+
+/* From 1280px a note either side, and each holds beside its page while the
+   page scrolls past: sticky within its step, which is the page's height. */
+@media (min-width: 80rem) {
+  .tour-step {
+    grid-template-columns: minmax(0, 1fr) var(--tour-page) minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .tour-note {
+    width: 100%;
+    max-width: clamp(240px, 22vw, 420px);
+  }
+
+  .tour-note-a {
+    grid-area: 1 / 1;
+    justify-self: end;
+    position: sticky;
+    top: calc(var(--tour-stick) + 64px);
+  }
+
+  .rp {
+    grid-area: 1 / 2;
+  }
+
+  .tour-note-b {
+    grid-area: 1 / 3;
+    justify-self: start;
+    position: sticky;
+    top: calc(var(--tour-stick) + 240px);
+    margin-top: 240px;
+  }
+
+  .tour-note-b::before {
+    left: auto;
+    right: 100%;
+  }
+
+  .tour-note-b::after {
+    left: auto;
+    right: calc(100% + var(--tour-colgap) - 4px);
   }
 }
 

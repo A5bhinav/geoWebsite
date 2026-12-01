@@ -1,0 +1,109 @@
+import Plume from "./Plume";
+import { SAMPLE_CLIENT, SAMPLE_LABEL } from "@/lib/sample";
+
+/**
+ * THE SAMPLE REPORT, AS THE PDF (Josh, 2026-12-01). First: "have the visual
+ * be a persistent graphic of the sample report starting with the top of the
+ * first page, with it being annotated / notes on the sides of the graphic
+ * talking about each section ... with the information on the sides changing
+ * as well". Then, the same day: "make the page the blue, and have the graphic
+ * white / make the sample audit look like an actual pdf and actual areport
+ * though. Remove scroll snapping". Then: "remove the persistent pdf name bar
+ * at the top", so the viewer's toolbar (the file name and a page counter) and
+ * the PageCounter island behind it are gone.
+ *
+ * So the page is blue and the report is white: the report's pages, US Letter
+ * sheets with a running head, a numbered heading, captioned figures and a
+ * folio. Every page carries its notes in the margins on dashed leaders: what
+ * the page answers on the left, how to read it on the right. From 1280px the
+ * notes hold beside their page while it scrolls past (`position: sticky`), so
+ * the side changes when the page does. Below 1024px they run above and below
+ * their page.
+ *
+ * The scroll is the reader's. Nothing is pinned, mapped, held or eased, and
+ * no script runs: the notes are sticky, which the browser does on its own.
+ * Every page and every note is server-rendered text at full strength, so a
+ * crawler and a buyer read the same report, with JavaScript or without it.
+ *
+ * Each page carries the illustrative label in its folio line (CLAUDE.md,
+ * "Sample data honesty"). The page bodies are components/ReportSections.tsx.
+ */
+
+export type TourStep = {
+  /** The step's anchor. */
+  id: string;
+  /** The first note, in the site's voice: what this page answers. */
+  title: string;
+  body: string;
+  /** The second note: how to read the page, or what it cannot say. */
+  aside?: string | null;
+  /** The page as the report prints it: its section, heading and lede. */
+  label?: string;
+  heading?: string;
+  lede?: string;
+  /** The page's body (components/ReportSections.tsx). */
+  page: React.ReactNode;
+  /** The cover sets its own title block and has no running head. */
+  cover?: boolean;
+};
+
+function Page({ step, number }: { step: TourStep; number: number }) {
+  return (
+    <article data-fill data-tour-page className="rp @container text-left">
+      {!step.cover && (
+        <div className="rp-head">
+          <span className="flex min-w-0 items-center gap-2">
+            <Plume u={3.6} />
+            <span className="truncate">AI Visibility Audit</span>
+          </span>
+          <span className="truncate">{SAMPLE_CLIENT}</span>
+        </div>
+      )}
+      <div className="rp-body">
+        {!step.cover && (
+          <>
+            {step.label && <p className="text-[11px] font-semibold text-cobalt">{step.label}</p>}
+            <h3 className="display mt-1.5 text-[27px] leading-[1.1] text-ink">{step.heading}</h3>
+            {step.lede && (
+              <p className="mt-3 max-w-[64ch] text-[13px] leading-[1.65] text-ink-soft">{step.lede}</p>
+            )}
+          </>
+        )}
+        <div className={step.cover ? "flex flex-1 flex-col" : "mt-7"}>{step.page}</div>
+      </div>
+      <div className="rp-foot">
+        <span>{SAMPLE_LABEL}</span>
+        <span className="tabular-nums">{number}</span>
+      </div>
+    </article>
+  );
+}
+
+export default function ReportTour({ steps }: { steps: readonly TourStep[] }) {
+  return (
+    <section data-tour className="tour">
+      <ol className="tour-sheet">
+        {steps.map((step, i) => (
+          <li key={step.id} id={step.id} className="tour-step">
+            <div className="tour-note tour-note-a">
+              <h2 className="text-[clamp(18px,1.39vw,26px)] font-semibold leading-[1.25] tracking-[-0.02em] text-ink text-pretty">
+                {step.title}
+              </h2>
+              <p className="mt-2.5 text-[clamp(15px,1.11vw,19px)] leading-[1.6] text-ink-soft text-pretty">
+                {step.body}
+              </p>
+            </div>
+            <Page step={step} number={i + 1} />
+            {step.aside && (
+              <div className="tour-note tour-note-b">
+                <p className="text-[clamp(14.5px,1.04vw,18px)] leading-[1.6] text-ink-soft text-pretty">
+                  {step.aside}
+                </p>
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

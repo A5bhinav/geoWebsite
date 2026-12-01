@@ -1,23 +1,35 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Cta from "@/components/Cta";
 import Eyebrow from "@/components/Eyebrow";
 import PageSchema from "@/components/PageSchema";
-import { SourcesCard } from "@/components/ReportPreview";
+import ReportTour, { type TourStep } from "@/components/ReportTour";
 import {
-  CitationsCard,
-  CycleTopLine,
-  ExcerptsCard,
-  FactSheetCard,
-  JourneyCard,
-  LedgerCard,
-  MatrixCard,
-  MethodCard,
-  ShareCard,
-  VisibilityCard,
+  CitationsBody,
+  CoverBody,
+  ExcerptsBody,
+  FactSheetBody,
+  FixListBody,
+  JourneyBody,
+  LedgerBody,
+  MatrixBody,
+  MethodBody,
+  RetrievalBody,
+  ShareBody,
+  VisibilityBody,
+  engineProse,
 } from "@/components/ReportSections";
-import { EYEBROW_GAP, HEAD_SPLIT, SECTION, SECTION_X } from "@/lib/layout";
-import { SAMPLE_CLIENT, SAMPLE_CYCLE, SAMPLE_FIXES } from "@/lib/sample";
+import { EYEBROW_GAP, HEAD_SPLIT, SECTION_X } from "@/lib/layout";
+import {
+  SAMPLE_BY_ENGINE,
+  SAMPLE_BY_TYPE,
+  SAMPLE_CITATIONS,
+  SAMPLE_CLIENT,
+  SAMPLE_CYCLE,
+  SAMPLE_FACT_FINDINGS,
+  SAMPLE_FIXES,
+  SAMPLE_MATRIX,
+  SAMPLE_SHARE,
+} from "@/lib/sample";
 import { crumb } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
@@ -29,101 +41,201 @@ export const metadata: Metadata = pageMeta({
 });
 
 /**
- * THE REPORT, SECTION BY SECTION (Josh, 2026-09-16: "show the reader the
- * page"). The page used to list what the report contains and show three
- * artifacts. It now walks every section in the order the report prints it,
- * with that section's own artifact rendered beside the explanation, so a
- * reader can see what they get rather than read a description of it.
+ * THE REPORT, AS THE PDF (Josh, 2026-12-01: "have the visual be a persistent
+ * graphic of the sample report starting with the top of the first page, with
+ * it being annotated / notes on the sides of the graphic talking about each
+ * section", then "make the page the blue, and have the graphic white / make
+ * the sample audit look like an actual pdf and actual areport though. Remove
+ * scroll snapping"). The page is blue; on it, the report is a white PDF from
+ * the top of its cover to its fix list, and the notes beside each page say
+ * what it answers and how to read it (components/ReportTour.tsx).
+ *
+ * Before that (2026-09-16, "show the reader the page") the page walked the
+ * sections as separate blocks, copy on the left and the section's card on
+ * the right. The notes keep that walkthrough's approved copy. New, for Josh's
+ * sign-off (website-plan §6): the cover's two notes, the ledger's and the fix
+ * list's right-hand notes, and everything printed on the pages themselves
+ * that the cards did not carry (headings, ledes, captions, figure notes).
  *
  * The figures are the illustrative cycle in lib/sample.ts: 100 questions on
  * five engines at five runs, 2,500 answers, one business that is named when a
  * buyer already knows it and almost never when the buyer describes a problem.
- * Every card carries the illustrative label; nothing here is a real client.
+ * Every sentence on a page that carries a number computes it from there, and
+ * every page carries the illustrative label; nothing here is a real client.
  *
- * Sections 01 to 07 and the two appendices are the measurement report. 08 and
- * the fix list are what the audit adds on top, which is why they sit between
- * the report's own sections and the close.
+ * Sections 1 to 7 and the two appendices are the measurement report. The
+ * retrieval checks and the fix list are what the audit adds on top.
  */
 
-const SECTIONS = [
+const n = (value: number) => value.toLocaleString("en-US");
+const pct = (part: number, whole: number) => Math.round((part / whole) * 100);
+/** A count that opens a sentence is spelled out, the way a report sets it. */
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+const opening = (value: number) => WORDS[value] ?? n(value);
+
+const RATE = pct(SAMPLE_CYCLE.named, SAMPLE_CYCLE.answers);
+const URGENT = SAMPLE_FACT_FINDINGS.filter((f) => f.severity === "Urgent").length;
+
+/* The facts the ledes cite, each read off the dataset rather than typed. */
+const byNamed = [...SAMPLE_BY_ENGINE].sort((a, b) => b.named - a.named);
+const MOST = byNamed[0].engine;
+const LEAST = byNamed[byNamed.length - 1].engine;
+
+const YOU_SHARE = SAMPLE_SHARE.find((row) => row.you)!;
+const TOP_SHARE = SAMPLE_SHARE[0];
+
+const typeRate = (type: string) => {
+  const row = SAMPLE_BY_TYPE.find((r) => r.type === type)!;
+  return pct(row.named, row.answers);
+};
+
+const YOU_ROW = SAMPLE_MATRIX.find((row) => row.you)!;
+const RIVAL_ROW = SAMPLE_MATRIX.find((row) => row.name === TOP_SHARE.name)!;
+const GAPS = SAMPLE_BY_ENGINE.map((engine, i) => ({
+  engine: engine.engine,
+  rival: RIVAL_ROW.byEngine[i],
+  you: YOU_ROW.byEngine[i],
+}));
+const AHEAD_EVERYWHERE = GAPS.every((gap) => gap.rival > gap.you);
+const WIDEST = [...GAPS].sort((a, b) => b.rival - b.you - (a.rival - a.you))[0];
+
+const shareOf = (...types: string[]) =>
+  Math.round(
+    SAMPLE_CITATIONS.byType
+      .filter((row) => types.some((type) => row.type.startsWith(type)))
+      .reduce((sum, row) => sum + row.share, 0) * 100,
+  );
+const OWNED = SAMPLE_CITATIONS.top.find((row) => row.you)!;
+
+const TOP_FINDING = SAMPLE_FACT_FINDINGS[0];
+
+const STEPS: readonly TourStep[] = [
   {
-    page: "01",
+    id: "cover",
+    title: "How much was measured",
+    body: `Before any rate, the cover counts what was measured: ${n(SAMPLE_CYCLE.questions)} questions on ${SAMPLE_CYCLE.engines} engines, ${SAMPLE_CYCLE.runs} runs each, ${n(SAMPLE_CYCLE.answers)} answers read.`,
+    aside: `Every figure in the report counts answers. ${RATE}% means ${n(SAMPLE_CYCLE.named)} of the ${n(SAMPLE_CYCLE.answers)} answers named the business.`,
+    cover: true,
+    page: <CoverBody />,
+  },
+  {
+    id: "visibility",
     title: "How often you come up",
     body: "The headline rate, and the same rate split by engine. It counts answers. People, searches and traffic are outside it.",
     aside:
       "A rise means the engines named you more often than last cycle. It does not claim that caused visits or sales.",
-    artifact: <VisibilityCard />,
+    label: "Section 1",
+    heading: "AI visibility",
+    lede: `${SAMPLE_CLIENT} was named in ${n(SAMPLE_CYCLE.named)} of the ${n(SAMPLE_CYCLE.answers)} answers this cycle, a mention rate of ${RATE}%. ${engineProse(MOST)} named it most often and ${engineProse(LEAST)} least.`,
+    page: <VisibilityBody />,
   },
   {
-    page: "02",
+    id: "share",
     title: "Your share of the conversation",
     body: "Of every brand mention in your category, how many were you. Visibility measures whether you appear. Share measures how crowded the answers are.",
     aside:
       "The two can move in opposite directions: an engine that goes from naming three businesses to six leaves your presence intact and your share smaller.",
-    artifact: <ShareCard />,
+    label: "Section 2",
+    heading: "Share of model",
+    lede: `The answers named a business ${n(SAMPLE_CYCLE.mentions)} times in all. ${SAMPLE_CLIENT} holds ${pct(YOU_SHARE.mentions, SAMPLE_CYCLE.mentions)}% of those mentions and ${TOP_SHARE.name} holds ${pct(TOP_SHARE.mentions, SAMPLE_CYCLE.mentions)}%.`,
+    page: <ShareBody />,
   },
   {
-    page: "03",
+    id: "journey",
     title: "Where in the buying journey you appear",
     body: "The same answers, tagged by what the buyer was doing. This is usually the section that changes what a business does next.",
     aside:
       "A single blended number hides this: a business can look moderately present everywhere when it is near-universal at one end of the journey and absent at the other.",
-    artifact: <JourneyCard />,
+    label: "Section 3",
+    heading: "Visibility by question type",
+    lede: `The rate depends on what the buyer asks. ${SAMPLE_CLIENT} is named in ${typeRate("Brand")}% of answers to brand questions and ${typeRate("Problem-aware")}% of answers to problem-aware questions.`,
+    page: <JourneyBody />,
   },
   {
-    page: "04",
+    id: "engines",
     title: "Which engines name which brands",
     body: "Every tracked brand against every engine, on identical questions. When engines disagree, they are reading different sources.",
     aside:
       "Competitors are measured by the same method in the same cycle, so the columns are directly comparable. Naming a brand is not an endorsement by the engine or by us.",
-    artifact: <MatrixCard />,
+    label: "Section 4",
+    heading: "Brands by engine",
+    lede: `${TOP_SHARE.name} is named more often than ${SAMPLE_CLIENT} on ${AHEAD_EVERYWHERE ? `all ${SAMPLE_CYCLE.engines} engines` : "most engines"}. The widest gap is on ${engineProse(WIDEST.engine)}: ${WIDEST.rival} mentions to ${WIDEST.you}.`,
+    page: <MatrixBody />,
   },
   {
-    page: "05",
+    id: "sources",
     title: "Where the engines got their information",
     body: "The domains cited across the cycle, and how much of it was your own site. For most businesses the answer is: almost none of it.",
     aside:
       "This reports which sources were cited and how often. A citation says nothing about a source's quality or accuracy.",
-    artifact: <CitationsCard />,
+    label: "Section 5",
+    heading: "Cited sources",
+    lede: `The engines cited ${SAMPLE_CITATIONS.domains} domains ${n(SAMPLE_CITATIONS.total)} times. Editorial and directory sites carry ${shareOf("Editorial", "Directory")}% of all citations, and ${SAMPLE_CLIENT}'s own site carries ${pct(OWNED.citations, SAMPLE_CITATIONS.total)}%.`,
+    page: <CitationsBody />,
   },
   {
-    page: "06",
+    id: "fact-sheet",
     title: "Statements that contradict the fact sheet",
     body: "You sign a fact sheet before the cycle runs. Every answer is read against it, and a finding is a checkable fact stated differently.",
     aside:
       "Severity ranks each error by what it would cost a buyer who believed it. The five marks show which engines carried it.",
-    artifact: <FactSheetCard />,
+    label: "Section 6",
+    heading: "Fact-sheet contradictions",
+    lede: `The answers contain ${SAMPLE_FACT_FINDINGS.length} statements that contradict the fact sheet ${SAMPLE_CLIENT} signed, ${URGENT} of them urgent. The most common appeared in ${n(TOP_FINDING.answers)} answers on ${TOP_FINDING.engines.filter(Boolean).length} of the ${SAMPLE_CYCLE.engines} engines.`,
+    page: <FactSheetBody />,
   },
   {
-    page: "07",
+    id: "excerpts",
     title: "What the engines said",
     body: "Verbatim excerpts, chosen by a fixed rule so the examples stay comparable from cycle to cycle. Every answer is in the export.",
     aside:
       "The rule is printed in the appendix: earliest mention, latest mention, first answer naming nobody. Nothing here was picked to flatter or alarm.",
-    artifact: <ExcerptsCard />,
+    label: "Section 7",
+    heading: "Verbatim excerpts",
+    lede: "Three answers from the cycle, selected by the rule in Appendix B and quoted as the engines wrote them.",
+    page: <ExcerptsBody />,
   },
   {
-    page: "08",
+    id: "retrieval",
     title: "What blocks retrieval on your own site",
     body: "The audit adds the part you control: whether the engines can reach your pages, read them without JavaScript, and find you on the sources they cite.",
     aside:
       "A crawler blocked at the firewall caps every number above it, which is why this is checked first and fixed first.",
-    artifact: <SourcesCard />,
+    label: "Section 8",
+    heading: "Retrieval checks",
+    lede: "Whether the engines can reach and read the site, and whether the business appears on the sources they cite. One check fails: the firewall serves GPTBot and PerplexityBot a challenge page.",
+    page: <RetrievalBody />,
   },
   {
-    page: "09",
+    id: "ledger",
     title: "The citation ledger",
     body: "Every domain the engines cited, ranked, with the answer each citation came from in the export. So you can check any claim about sources yourself.",
-    aside: null,
-    artifact: <LedgerCard />,
+    aside: `A domain's share is its citations out of all ${n(SAMPLE_CITATIONS.total)} the engines made this cycle.`,
+    label: "Appendix A",
+    heading: "Citation ledger",
+    lede: `The ${SAMPLE_CITATIONS.top.length} most-cited of the ${SAMPLE_CITATIONS.domains} domains. The full ledger, with the answer behind every citation, is in the export.`,
+    page: <LedgerBody />,
   },
   {
-    page: "10",
+    id: "method",
     title: "How this was measured",
     body: "The window, the geography, the question set, and what each term means. The appendix exists so the rest of the report can be argued with.",
     aside:
       "These systems are non-deterministic, so the same question can return a different answer tomorrow. That is why every question runs five times and every figure counts the answers read.",
-    artifact: <MethodCard />,
+    label: "Appendix B",
+    heading: "Method",
+    lede: "How the cycle was run, and what each term in this report means.",
+    page: <MethodBody />,
+  },
+  {
+    id: "fix-list",
+    title: "The prioritized fix list",
+    body: "The full audit closes with fixes ordered by what moves AI answers. Each one ties back to a finding in the data.",
+    aside: "Each fix says where the work happens: on your site, off it, or in your content.",
+    label: "Recommendations",
+    heading: "Fix list",
+    lede: `${opening(SAMPLE_FIXES.length)} fixes, in the order the evidence ranks them. Each one ties back to a finding in this report.`,
+    page: <FixListBody />,
   },
 ];
 
@@ -136,110 +248,26 @@ export default function SampleReport() {
         trail={[crumb("/sample-report/")]}
       />
 
-      <section
-        className={`${SECTION_X} ${HEAD_SPLIT} pb-12 pt-14 md:pb-[60px] md:pt-[68px]`}
-      >
-        <div className="min-w-0">
-          <Eyebrow>Sample report</Eyebrow>
-          <h1 className={`display ${EYEBROW_GAP} max-w-[17ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty`}>
-            The whole report, before you pay for one
-          </h1>
-        </div>
-        <p
-          className="max-w-[54ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
-        >
-          {`Every section, built from the same query set we would run for you. The
-          figures below are one illustrative cycle for ${SAMPLE_CLIENT}, a
-          fictional client.`}
-        </p>
-      </section>
-
-      {/* The cycle in four numbers, before any section: a reader should know
-          the size of the thing before reading a rate out of it. */}
-      <section className="border-y border-line-dark bg-white">
-        <div className={`${SECTION_X} py-12 md:py-16`}>
-          <CycleTopLine />
-        </div>
-      </section>
-
-      {/* One block per section of the report: the page number and what the
-          section answers on the left, that section's artifact on the right. */}
-      {SECTIONS.map((section, i) => (
-        <section
-          key={section.page}
-          className={i % 2 === 1 ? "bg-white" : undefined}
-        >
-          <div
-            className={`${SECTION_X} grid items-start gap-8 py-12 md:py-[68px] lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] lg:gap-16 wide:gap-24`}
-          >
-            <div className="min-w-0 lg:sticky lg:top-[104px]">
-              <p className="text-[13.5px] font-semibold text-ink-faint">
-                {`Page ${section.page}`}
-              </p>
-              <h2 className="display mt-4 max-w-[18ch] text-[clamp(26px,2.6vw,50px)] leading-[1.1] text-ink text-pretty">
-                {section.title}
-              </h2>
-              <p className="mt-4 max-w-[46ch] text-[clamp(15.5px,1.076vw,19px)] leading-[1.65] text-ink-soft">
-                {section.body}
-              </p>
-              {section.aside && (
-                <p className="mt-4 max-w-[46ch] border-l-2 border-line-dark pl-4 text-[clamp(14px,0.972vw,17px)] leading-[1.6] text-ink-faint">
-                  {section.aside}
-                </p>
-              )}
-            </div>
-            <div data-fill className="min-w-0">
-              {section.artifact}
-            </div>
-          </div>
-        </section>
-      ))}
-
-      <section className="border-t border-line-dark">
-        {/* Stacked below 1600px; from there the head sits beside the list so
-            the section spans the page. */}
-        <div
-          className={`${SECTION} grid gap-10 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:gap-24`}
-        >
+      {/* The page is blue to the end of the report (globals.css, "The sample
+          report, as the PDF"); the close and the footer are the site's. */}
+      <div className="report-blue">
+        <section className={`${SECTION_X} ${HEAD_SPLIT} pb-12 pt-14 md:pb-[60px] md:pt-[68px]`}>
           <div className="min-w-0">
-            <h2 className="display max-w-[20ch] text-[clamp(30px,3.4vw,72px)] leading-[1.08] text-ink text-pretty">
-              The prioritized fix list
-            </h2>
-            <p className="mt-4 max-w-[56ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
-              The full audit closes with fixes ordered by what moves AI answers.
-              Each one ties back to a finding in the data.
-            </p>
-            <Link
-              href="/free-check/"
-              className="btn btn-ink mt-8 px-6 py-[14px] text-[15px]"
-            >
-              Run my free check
-            </Link>
+            <Eyebrow>Sample report</Eyebrow>
+            <h1 className={`display ${EYEBROW_GAP} max-w-[17ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty`}>
+              The whole report, before you pay for one
+            </h1>
           </div>
-          <ol
-            className="min-w-0 max-w-3xl wide:max-w-none"
-          >
-            {SAMPLE_FIXES.map((item, i) => (
-              <li
-                key={item.fix}
-                className="grid gap-1 border-t border-line-dark py-5 md:grid-cols-[48px_minmax(0,1fr)] md:gap-4"
-              >
-                <span className="font-mono text-[12px] text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <p className="text-[clamp(17px,1.181vw,21px)] font-semibold text-ink">
-                    {item.fix}
-                  </p>
-                  <p className="mt-1.5 max-w-[64ch] text-[clamp(14.5px,1.007vw,18px)] leading-[1.6] text-ink-soft">
-                    {item.why}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+          {/* Ink-soft holds 5.4:1 on the blue; ink-faint would not. */}
+          <p className="max-w-[54ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+            {`Every section, built from the same query set we would run for you. The
+            figures below are one illustrative cycle for ${SAMPLE_CLIENT}, a
+            fictional client.`}
+          </p>
+        </section>
+
+        <ReportTour steps={STEPS} />
+      </div>
 
       <Cta
         heading="Want yours?"

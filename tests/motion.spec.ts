@@ -11,7 +11,10 @@ import { PAGES } from "./pages";
  *   - rate bars fill once their panel is in view, and are simply full with
  *     reduced motion or with JavaScript off;
  *   - a buying question's answer unrolls as it opens and rolls back up
- *     before it closes (2026-11-30), and does neither with reduced motion.
+ *     before it closes (2026-11-30), and does neither with reduced motion;
+ *   - the sample report scrolls natively (2026-12-01): its pages move one
+ *     for one with the scroll, with nothing held, glided or snapped, while
+ *     its margin notes are sticky.
  *
  * The four steps stacked as sticky cards until the sky rework (2026-11-30),
  * which set them as the reference's sticky notes on a dashed path instead
@@ -148,6 +151,27 @@ test.describe("with motion allowed", () => {
     await expect.poll(scale, { timeout: 6000 }).toMatch(/^1( 1)?$/);
   });
 
+  test("the sample report scrolls natively: its pages move one for one", async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name === "mobile-safari", "the notes run in flow on a phone");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/sample-report/");
+    const start = await page.evaluate(
+      () => document.querySelector("[data-tour]")!.getBoundingClientRect().top + window.scrollY,
+    );
+    // Every 40px of scroll moves a page 40px, the whole way through: nothing
+    // holds, glides or snaps (Josh, 2026-12-01: "Remove scroll snapping").
+    const tops: number[] = [];
+    for (let i = 0; i < 40; i++) {
+      await page.evaluate((y) => window.scrollTo(0, y), start + 1200 + i * 40);
+      await settle(page);
+      tops.push(await page.evaluate(() => document.querySelectorAll(".rp")[3].getBoundingClientRect().top));
+    }
+    const steps = tops.slice(1).map((top, i) => tops[i] - top);
+    expect(steps.every((step) => Math.abs(step - 40) <= 1)).toBe(true);
+  });
+
   test("a buying question unrolls, and rolls back up before it closes", async ({ page }) => {
     await page.goto("/");
     // The roll-up needs AccordionClose. FoldPin marks the fold in the same
@@ -219,4 +243,84 @@ test.describe("with JavaScript off", () => {
     // Bars are data: without the script's empty state they are drawn full.
     expect(state.bars.every((s) => s === "none")).toBe(true);
   });
+
+  test("the sample report reads whole, its notes held by CSS alone", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/sample-report/");
+    const state = await page.evaluate(() => ({
+      note: getComputedStyle(document.querySelector(".tour-note-a")!).position,
+      pages: document.querySelectorAll(".rp").length,
+      notes: document.querySelectorAll(".tour-note").length,
+    }));
+    // Sticky is CSS, so the notes hold beside their pages with no script.
+    expect(state.note).toBe("sticky");
+    expect(state.pages).toBeGreaterThan(10);
+    expect(state.notes).toBeGreaterThan(state.pages);
+  });
+});
+
+/* The sample report's margin notes (2026-12-01). Sticky is layout, not
+   motion, so these run on the suite's default, reduced motion: the report
+   is the same for everyone. From 1280px each note holds beside its page
+   while the page scrolls past. The viewer's toolbar went the same day
+   (Josh: "remove the persistent pdf name bar at the top"). */
+test.describe("the sample report's margin notes", () => {
+  test.skip(({ isMobile }) => isMobile, "a phone reads the notes and pages in turn");
+
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/sample-report/");
+  });
+
+  const docTop = (page: Page, selector: string, index = 0) =>
+    page.evaluate(
+      ([s, i]) =>
+        document.querySelectorAll(s as string)[i as number].getBoundingClientRect().top + window.scrollY,
+      [selector, index],
+    );
+
+  test("a note holds beside its page while the page scrolls past", async ({ page }) => {
+    const stepTop = await docTop(page, ".tour-step", 4);
+    const where = async (y: number) => {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+      await settle(page);
+      return page.evaluate(() => {
+        const step = document.querySelectorAll(".tour-step")[4];
+        const note = step.querySelector(".tour-note-a")!;
+        return {
+          note: note.getBoundingClientRect().top,
+          stick: parseFloat(getComputedStyle(note).top),
+          stepBottom: step.getBoundingClientRect().bottom,
+          noteBottom: note.getBoundingClientRect().bottom,
+        };
+      });
+    };
+    // Its page a quarter of the way past, then half: the note stays put.
+    const a = await where(stepTop + 200);
+    const b = await where(stepTop + 400);
+    expect(Math.abs(a.note - a.stick)).toBeLessThanOrEqual(1);
+    expect(Math.abs(b.note - b.stick)).toBeLessThanOrEqual(1);
+    // Past its page, the end of the page carries it off: never beyond it.
+    const c = await where(stepTop + 2000);
+    expect(c.noteBottom).toBeLessThanOrEqual(c.stepBottom + 1);
+  });
+});
+
+test("a phone reads the sample report's notes and pages in turn", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/sample-report/");
+  const layout = await page.evaluate(() => {
+    const step = document.querySelectorAll(".tour-step")[2];
+    const rect = (s: string) => step.querySelector(s)!.getBoundingClientRect();
+    return {
+      sticky: getComputedStyle(step.querySelector(".tour-note-a")!).position,
+      a: rect(".tour-note-a"),
+      page: rect(".rp"),
+      b: rect(".tour-note-b"),
+    };
+  });
+  expect(layout.sticky).not.toBe("sticky");
+  // Note, page, note, down the screen.
+  expect(layout.a.bottom).toBeLessThanOrEqual(layout.page.top);
+  expect(layout.b.top).toBeGreaterThanOrEqual(layout.page.bottom);
 });

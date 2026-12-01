@@ -65,11 +65,13 @@ export const PAGES: PageSpec[] = [
     mustContain: [
       "The whole report", // the Sable head (2026-09-14)
       "The prioritized fix list",
-      "mention rate", // ArtifactCard header bars are lowercase mono
-      /* Deep in the walkthrough: proves the whole report ships as text, not
-         as a picture of a report (2026-09-16). */
+      "mention rate", // a page's machine line is lowercase mono
+      /* Deep in the report: proves the whole report ships as text, not as a
+         picture of a report (2026-09-16), every page and every note of it,
+         though only one page shows at a time once the tour pins
+         (2026-12-01). A note's heading, then a page's own heading. */
       "Statements that contradict the fact sheet",
-      "what the engines said",
+      "Verbatim excerpts",
     ],
     schemaTypes: ["WebPage", "BreadcrumbList"],
   },

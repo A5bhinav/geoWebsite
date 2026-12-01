@@ -89,8 +89,9 @@ that fails its own audit.
 `components/` (Header, Footer, Cta, ActionPair, ActionLink, Scenery,
 ProductWindow, RunStrip, CoverageGrid, QuestionBubbles, StepNotes, ReportPanels,
 ShowcaseCard, FounderCards, Icon, Eyebrow, StatTile, FindingsPanel, StageTabs,
-HonestyBlock, FaqSection, ReportPreview, FreeCheckForm, ContactForm, and the
-render-nothing islands FoldPin, BarFill, StageAutoplay, AccordionClose)
+HonestyBlock, FaqSection, ReportTour, ReportSections, FreeCheckForm,
+ContactForm, and the render-nothing islands FoldPin, BarFill, StageAutoplay,
+AccordionClose)
 · `lib/`
 (`site.ts` brand/NAP/pricing constants, `home.ts` home copy, `offers.ts`
 tiers, `contact.ts` /contact's choices and its row in the queue, `leads.ts`
@@ -392,7 +393,8 @@ grey, never cream) · inset `#f7f9fb` · frost / frost-dim (light panels on
 navy) · night `#0b1628` (the navy panels, the product's sidebar, the console)
 · night-raised `#13223a` · frame `#d5e6f5` (the sky around the page) · the
 note pastels paper-sky, paper-lilac, paper-peach and paper-mint (fills only)
-· sky `#7fa6d9` · sky-soft · sky-pale `#e4f0fb` · cobalt `#2f6fd0` · line /
+· sky `#7fa6d9` · sky-soft · sky-pale `#e4f0fb` · sky-mid `#bfdef6` (the
+sky panels' middle stop, flat: /sample-report's ground) · cobalt `#2f6fd0` · line /
 line-dark · track · field · the status pairs risk, caution, ok and note (text
 on its own tint, chips only) · shadows `card`, `float` and `pill`, and no
 fourth.
@@ -407,7 +409,9 @@ fourth.
 - **Text on a sky panel is ink, never ink-soft.** The sky's darkest stop,
   `#9cc9ee` at the top, takes ink at 9.9:1 and ink-soft at only 4.3:1. The
   skies (lib/scenery.ts) stay at or lighter than that stop wherever copy
-  lands; re-measure from the pixels if a sky or the copy on one moves.
+  lands; re-measure from the pixels if a sky or the copy on one moves. The
+  flat sky-mid ground of /sample-report is lighter: ink 12.3:1, ink-soft
+  5.4:1, but ink-faint only 3.7:1, so nothing in ink-faint sits on it.
 
 **The bright notes.** **Sky** is the brand's own (the plume's tallest): the
 sky panels, the run marks and checks on navy, the selection. **Cobalt** is
@@ -422,7 +426,12 @@ the pale sky: the reference's signature. Inside it, four grounds and no
 fifth: white (the page), paper-dim tiles and cards, **sky panels** and **navy
 panels**. A sky panel (`.sky-panel` plus a generated sky laid by `Scenery`)
 holds a product artifact: the hero's product window, the showcase cards, the
-closing band and the /how-it-works console. A navy panel (`.navy-panel`) is
+closing band and the /how-it-works console. /sample-report is the one page
+whose ground is the sky itself (2026-12-01, Josh: "make the page the blue,
+and have the graphic white"): from under the header to the end of the
+report it is one flat sky, `sky-mid` (`.report-blue`), with the white report
+on it; its close and footer are the site's. A navy
+panel (`.navy-panel`) is
 the reference's dark list: the deliverables, and the audit's price card. The
 skies come from `lib/scenery.ts` and are served as .svg files by
 `app/scenery/[name]/route.ts`. Each is a gradient, faint streaks and one
@@ -551,6 +560,17 @@ property, using the individual `translate` / `scale` / `rotate` properties so
 they compose. The one exception is the accordion's answer row, because a
 disclosure is a change of height. The only pin is the fold; nothing snaps,
 hijacks or smooths the scroll.
+- **Not motion: the sample report's margin notes** (2026-12-01).
+  /sample-report's notes are `position: sticky`, which is layout: the page
+  scrolls natively and the pages move one for one with it, with reduced
+  motion and without JavaScript alike, and no script runs there. A pinned
+  viewer that HELD each page for a stretch of scroll and then GLIDED the next
+  into place was built and removed the same day: Josh read it as scroll
+  snapping ("Remove scroll snapping"). Never map the scroll onto content
+  again, eased or not, without asking; motion.spec.ts checks the pages move
+  exactly 40px for every 40px of scroll. A sticky PDF toolbar over the pages
+  (the file name and a page counter) went the same day too ("remove the
+  persistent pdf name bar at the top").
 
 **Interactive without JavaScript.** The /how-it-works console (`StageTabs`) is
 four visually hidden radio inputs and `:has()` selectors: every stage's copy is
@@ -615,7 +635,7 @@ Methodology caveats ship next to the chart, not behind a link.
 - **Flagged finding** (a blocked crawler, absence from a cited source, a
   failing check): a **status chip** in the design's hues, `risk`, `caution`,
   `ok` or the neutral `note`, text on its own tint. See `FindingsPanel` and
-  `ReportPreview`. The hues are chips only: never a text colour on their own,
+  `RetrievalBody` in `ReportSections`. The hues are chips only: never a text colour on their own,
   never a section fill. (The Berkeley "never red" rule went with that system,
   by design.)
 
@@ -646,9 +666,19 @@ ShowcaseCard and FoldPin. BarFill (fills the bars in any `data-fill` panel) is
 site-wide, in the layout. AccordionClose (holds a FAQ close until the answer
 has rolled up) mounts with FaqSection's accordion. Deleted in the sky rework and in git at the commit
 before it: GlassPanels, Showcase, FeatureColumns, FoldList, StepStack and the
-four landscapes. /sample-report only: `ReportSections` (one artifact per
-section of the report, all reading the illustrative cycle in `lib/sample.ts`)
-and `ReportPreview` (the retrieval checklist). /contact only: `ContactForm`
+four landscapes. /sample-report only (2026-12-01): `ReportTour` (the report
+as the PDF on a blue page: US Letter pages, 680 by 880 px scaled whole by
+`--tour-zoom`, each with its notes in the margins on dashed leaders, sticky
+beside the page from 1280px; the notes are the site's voice, the pages the
+report's; no toolbar and no script) and
+`ReportSections` (the page bodies: the cover, eight sections, two appendices
+and the fix list, with numbered figures and tables, all reading the
+illustrative cycle in `lib/sample.ts`). `ReportPreview` folded into
+`ReportSections` the same day. A report page is a fixed sheet from 768px, so
+its content must fit 880 px; a page that runs long grows instead of
+clipping, which reads as a broken PDF, so measure all twelve after any change
+to a page.
+/contact only: `ContactForm`
 (2026-11-30: three choices as heel-shaped radios, three fields and a note,
 the choice read from `#audit` / `#call` after hydration and from same-page
 link clicks, since Next moves the hash with pushState). Home copy lives in
@@ -752,7 +782,7 @@ pricing · the buying questions · the close on a sky.
 with a concrete artifact (the product window, the report panels, the stat
 tiles, the console's stage cards, the query set card, the judge verdict).
 Every page gets one signature element (home: the product window on its sky;
-/how-it-works: the console). On the home every one of the six deliverables also
+/how-it-works: the console; /sample-report: the report viewer). On the home every one of the six deliverables also
 carries one mono line from the illustrative report, computed from
 lib/sample.ts, in the navy list, so each claim shows its artifact in
 miniature.
@@ -762,15 +792,16 @@ miniature.
 (`SAMPLE_LABEL`, "Illustrative example, not a real client"). The Bluequarry
 dataset is ONE canonical set, and every panel that shows it computes from it
 rather than retyping it (the product window, the report panels, the navy
-list's sample lines, the /how-it-works console's stage cards). The hero's
+list's sample lines, the /how-it-works console's stage cards, the
+/sample-report pages). The hero's
 question grid (`SAMPLE_GRID`) is part of that set: its category row IS
 `SAMPLE_ROWS`, and every row sits where its question type lands in
 `SAMPLE_BY_TYPE`. The Track card's second run (`SAMPLE_RERUN_ROWS`) is the only
 figure set not derived from `SAMPLE_ROWS`: modest and mixed on purpose, with
 Google AI flat, so it cannot read as a promised result. The product window
 carries `SAMPLE_LABEL` under the client's name in its sidebar (in its header
-below md), each report panel in its own header, and the navy list's sample
-lines in a caption. The competitors are the fictional cast already verified for
+below md), each report panel in its own header, each /sample-report page in
+its footer, and the navy list's sample lines in a caption. The competitors are the fictional cast already verified for
 /sample-report, never a real business. Never label invented data as a real or
 anonymized client — swap in a real run via lib/sample.ts when one is cleared
 (website-plan §6).

@@ -8,7 +8,8 @@ import ArtifactCard from "./ArtifactCard";
  *
  * This is the COMPARISON case of absence: a quantity shown as less, so the
  * competitor half steps DOWN a tone rather than lighting up. A flagged
- * failure is the other case and goes the other way — see ReportPreview.
+ * failure is the other case and goes the other way: see RetrievalBody in
+ * ReportSections.
  */
 
 export type SamplingRow = {

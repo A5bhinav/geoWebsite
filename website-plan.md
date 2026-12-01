@@ -184,6 +184,13 @@ startup client), shown as rendered pages, annotated with margin notes:
 
 Close with: "Want yours? → Free visibility check."
 
+**As built (2026-12-01):** "rendered pages, annotated with margin notes" is
+now literally the page. On a blue page, the illustrative cycle's report is a
+white PDF, cover to fix list, twelve US Letter pages, each with its notes in
+the margins. The scroll is native. The close became
+the audit-or-call band with the conversion redesign. Decisions in §6, "The
+sample report as one annotated document".
+
 ---
 
 ### How It Works (/how-it-works)
@@ -1091,6 +1098,75 @@ call bookings) so you know where the funnel leaks.
      still open and close. motion.spec.ts proves both directions in
      Chromium, WebKit and mobile Safari, and fails in all three without the
      island.
+
+- **The sample report as one annotated document (2026-12-01, Josh).** First:
+  "for the sample report, have the visual be a persistent graphic of the
+  sample report starting with the top of the first page, with it being
+  annotated / notes on the sides of the graphic talking about each section,
+  then as user scrolls down, page remains persistent on the screen but also
+  scrolls down to the next sections, with the information on the sides
+  changing as well to annotate / describe the new information". Then, on the
+  first build: "make the page the blue, and have the graphic white / make the
+  sample audit look like an actual pdf and actual areport though. Remove
+  scroll snapping". Then: "remove the persistent pdf name bar at the top".
+  Decisions, as they stand after the third:
+  1. **The page is blue and the report is white.** From under the header to
+     the end of the report the page is one flat sky, `sky-mid` (#bfdef6, the
+     sky panels' middle stop): ink 12.3:1 on it, ink-soft 5.4:1, ink-faint
+     only 3.7:1, so ink-faint never sits on it. The close and the footer are
+     the site's, on white.
+  2. **The report is the PDF.** Twelve US Letter pages (680 by 880 px,
+     scaled whole by `zoom` to their column, the way a PDF viewer scales a
+     page): a cover with a title block
+     and the cycle at a glance, Sections 1 to 8, Appendices A and B, and the
+     recommendations. Each page has a running head, a section label, a
+     heading, an opening paragraph, numbered and captioned figures and
+     tables, figure notes saying what each counts, and a folio with the
+     illustrative label. Below 768px a page reflows to the phone.
+  3. **The notes are the margins.** Each page carries two notes on dashed
+     leaders: what it answers on the left (the walkthrough's approved titles
+     and copy, unchanged), how to read it on the right (the walkthrough's
+     asides). From 1280px each note is sticky beside its page while the page
+     scrolls past, so the side information changes when the page does. At
+     1024 to 1279 both notes sit left of the page; below 1024 they run above
+     and below it. Nothing is hidden, faded or swapped: every page and note is
+     in the raw HTML at full strength.
+  4. **No snapping.** The first build pinned the viewer and mapped the
+     scroll onto the pages, holding each page for a stretch and gliding to the
+     next; Josh read that as scroll snapping, so it is gone. The scroll is
+     native, the pages move one for one with it, and no script runs on the
+     report. Rule in CLAUDE.md, "Motion".
+  5. **No toolbar.** The second build had a sticky PDF viewer toolbar over
+     the pages, the file name (`bluequarry-growth-ai-visibility-audit.pdf`)
+     and a page counter kept by a small island (PageCounter). Both went at
+     Josh's ask; the pages scroll under the site's floating header like every
+     other page, and the notes hold just under it.
+  6. **Removed:** the separate cycle strip (now the cover), the separate
+     fix-list section (now the last page) and its "Run my free check"
+     button, the one primary free-check button left after the conversion
+     redesign made the free check a quiet fallback (§6, Conversion redesign,
+     item 4). The footer still links it. `ReportPreview` folded into
+     `ReportSections`.
+  7. **New copy for Josh's sign-off.** In the notes: the cover's two ("How
+     much was measured" / "Before any rate, the cover counts what was
+     measured: 100 questions on 5 engines, 5 runs each, 2,500 answers read."
+     and "Every figure in the report counts answers. 25% means 618 of the
+     2,500 answers named the business.") and two new right-hand notes (the
+     ledger's "A domain's share is its citations out of all 5,980 the engines
+     made this cycle." and the fix list's "Each fix says where the work
+     happens: on your site, off it, or in your content."). On the pages,
+     everything the old cards did not print: the cover's title block, the
+     section labels and headings, each section's opening paragraph, the
+     figure and table captions and notes, the retrieval checks' results and
+     statuses ("Fails", "Partial", "Passes"), the fix list's "Next step"
+     ("The walkthrough call takes these fixes in order, with the evidence for
+     each."). Every number in them is computed from lib/sample.ts.
+  8. **New figures, from the same data:** Figure 2 sets one question of each
+     type from the hero window's grid (SAMPLE_GRID) as five-run marks per
+     engine, and Figure 5 sets the client against the most-named competitor,
+     engine by engine, on each engine's full 500-answer track.
+  9. **Open:** a phone gets the notes and pages in turn; a phone version of
+     the sticky notes was not built.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 
