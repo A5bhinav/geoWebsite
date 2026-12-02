@@ -1175,12 +1175,16 @@ call bookings) so you know where the funnel leaks.
   settled it: "okay then we'll just call it an example report, but like
   invent the numbers and all that stuff". Decisions:
   1. **The report shown to prospects is an example.** It is the final audit
-     template, filled in for an invented Berkeley plumber, Foxglen Plumbing,
-     against four invented competitors: Tidemark, Stonefield, Wyndell and
-     Corvale Plumbing. Every figure is invented. It says "Example report" on
-     the cover, in every page's footer and in the fine print. No name in it
-     matched a business in web search on 2026-12-01, and none of the five
-     .com domains was registered. The PDF lives in the internal folder,
+     template, filled in for an invented plumbing business in Berkeley,
+     against four invented competitors. Every figure is invented. It says
+     "Example report" on the cover, in every page's footer and in the fine
+     print. **No business in it has a name** (2026-12-02, Josh: "don't call
+     it foxglen plumbing, just anonymize it, remove names and stuff"). The
+     text calls the client "you" and the rivals Competitor A to D. Inside a
+     question or a quoted answer, a name shows in brackets: "[Client]" or
+     "[Competitor A]". No domain or phone number appears; a number is given
+     by its last four digits. The city and its service area stay, because
+     every local question names one. The PDF lives in the internal folder,
      outside git.
   2. **It is never called a real or anonymized client** while its figures
      are invented. A real run, anonymized afterwards, could carry that label.
