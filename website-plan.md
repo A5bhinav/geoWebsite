@@ -1168,6 +1168,32 @@ call bookings) so you know where the funnel leaks.
   9. **Open:** a phone gets the notes and pages in turn; a phone version of
      the sticky notes was not built.
 
+- **An example report, and no self-audit claim (2026-12-01, Josh).** First:
+  "Actually just make it for a random anonymized site ... we don't want to
+  pay the upfront cost of running an audit." Invented figures can't be
+  called an anonymized client (CLAUDE.md, "Sample data honesty"), so Josh
+  settled it: "okay then we'll just call it an example report, but like
+  invent the numbers and all that stuff". Decisions:
+  1. **The report shown to prospects is an example.** It is the final audit
+     template, filled in for an invented Berkeley plumber, Foxglen Plumbing,
+     against four invented competitors: Tidemark, Stonefield, Wyndell and
+     Corvale Plumbing. Every figure is invented. It says "Example report" on
+     the cover, in every page's footer and in the fine print. No name in it
+     matched a business in web search on 2026-12-01, and none of the five
+     .com domains was registered. The PDF lives in the internal folder,
+     outside git.
+  2. **It is never called a real or anonymized client** while its figures
+     are invented. A real run, anonymized afterwards, could carry that label.
+  3. **/about no longer says "We ran the audit on our own site before we
+     sold it to anyone."** No full audit has been run on this site. The line
+     now points to the example report: "Before you buy, you can read an
+     example report, every page of it."
+  4. **Open: /our-score.** It still says "We ran our own audit on this
+     website." over results entered by hand. Retire it, or rebuild it from
+     the site checks run on 2026-12-01, which were real: every AI crawler got
+     a 200 on every live page, and every page read the same without
+     JavaScript. Josh's call.
+
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 
 - [ ] **Run `scripts/harden-leads-rls.sql`** in the Supabase SQL editor. Verify
@@ -1215,7 +1241,7 @@ the history of the decisions behind it.
 - Pricing numbers for tiers 2 and 3. The audit's ($1,197) went public
   2026-11-29 (§6, Conversion redesign); the retainer is still `[$X]/mo` in
   lib/site.ts and shows as "Scoped on your walkthrough call" everywhere.
-- Which past run becomes the /sample-report content — pick the stored audit/teaser
-  with the most vivid story (client absent, competitors named, clear fix list),
-  anonymize it; or run the teaser on a real local business and anonymize that.
-  Doesn't block building the rest of the site.
+- ~~Which past run becomes the /sample-report content~~: **decided
+  2026-12-01, none for now.** Prospects see an example report with invented
+  figures (§6, "An example report, and no self-audit claim"). Anonymizing a
+  real run stays open for later, at the cost of the run.

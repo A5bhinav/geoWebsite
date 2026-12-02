@@ -60,14 +60,14 @@ export default function About() {
               ourselves when you want us to.
             </p>
             <p className="mt-5 max-w-[54ch] text-[clamp(16px,1.15vw,20px)] leading-[1.7] text-ink-soft">
-              We ran the audit on{" "}
+              Before you buy, you can read an{" "}
               <Link
-                href="/our-score/"
+                href="/sample-report/"
                 className="border-b border-ink/30 font-semibold text-ink transition-colors hover:border-ink"
               >
-                our own site
-              </Link>{" "}
-              before we sold it to anyone.
+                example report
+              </Link>
+              , every page of it.
             </p>
             <div className="mt-8 flex flex-col items-start gap-2.5">
               <a
