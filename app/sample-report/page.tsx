@@ -49,10 +49,11 @@ export const metadata: Metadata = pageMeta({
  * scroll snapping"). The blue went on 2026-12-03 ("return the sample report
  * page to the same theme and colours as the other pages. The complete blue
  * feels weird"), so the page is white like every other, and the report sits
- * on a grey viewer panel inside it ("the white on white looks weird", the
- * same day). On the panel, the report is a white PDF from the top of its
- * cover to its fix list, and the notes beside each page say what it answers
- * and how to read it (components/ReportTour.tsx).
+ * on a viewer panel inside it ("the white on white looks weird", the same
+ * day), grey at first and then navy ("make the backgorudn around the sample
+ * report be ark blue"). On the panel, the report is a white PDF from the top
+ * of its cover to its fix list, and the notes beside each page say what it
+ * answers and how to read it (components/ReportTour.tsx).
  *
  * Before that (2026-09-16, "show the reader the page") the page walked the
  * sections as separate blocks, copy on the left and the section's card on

@@ -572,14 +572,17 @@ body {
    2026-12-03 the blue went: "return the sample report page to the same
    theme and colours as the other pages. The complete blue feels weird".
    White pages straight on the white page went the same day: "there isn't
-   enough contrast, and the white on white looks weird".
+   enough contrast, and the white on white looks weird". The grey panel that
+   followed went navy the same day as well: "make the backgorudn around the
+   sample report be ark blue".
 
-   So the page is white, as every page is, and the report sits on one grey
-   panel inside it (paper-dim, inset and rounded in ReportTour.tsx like the
-   site's other big panels), the way a PDF viewer sets its pages on grey.
-   On the grey, the pages are white US Letter sheets with a hairline and the
-   card shadow, and the notes are white cards in the margins on dashed
-   leaders. The panel carries no text of its own.
+   So the page is white, as every page is, and the report sits on one navy
+   panel inside it (.navy-panel, inset and rounded in ReportTour.tsx like the
+   site's other big panels), the way a dark PDF viewer sets its pages on a
+   dark ground. On the navy, the pages are white US Letter sheets with a
+   hairline and the card shadow, and the notes are white cards in the margins
+   on dashed sky leaders. The panel carries no text of its own, so nothing
+   on it has to meet the navy panel's contrast floor.
 
    THE SCROLL IS NATIVE. Nothing pins, nothing is moved by script and no
    script runs; the hold-and-glide that came first read as scroll snapping
@@ -594,7 +597,7 @@ body {
    would be too small to read, so it reflows to the phone instead. */
 .tour {
   --tour-top: 84px; /* .site-main's clearance under the floating header */
-  /* The report's side margin inside the grey panel. The panel's own inset
+  /* The report's side margin inside the navy panel. The panel's own inset
      comes first, so this stays small enough for the 1024px layout (260px
      of notes, the gap and the page) to fit inside it. */
   --tour-x: clamp(16px, 2.4vw, 56px);
@@ -664,7 +667,7 @@ body {
 }
 
 /* A note speaks, so it wears the plume's heel: a white card on the viewer's
-   grey. */
+   navy. */
 .tour-note {
   position: relative;
   border-radius: 20px 20px 20px 0;
@@ -674,7 +677,7 @@ body {
 }
 
 /* The page: paper, square-cornered, a hairline round its edge and the card
-   shadow under it, white on the viewer's grey. */
+   shadow under it, white on the viewer's navy. */
 .rp {
   display: flex;
   flex-direction: column;
@@ -762,7 +765,9 @@ body {
   }
 
   /* The leader: a dashed line from the note to the page's edge, the
-     reference's dashed path, and a dot where it lands. */
+     reference's dashed path, and a dot where it lands. It crosses the navy,
+     so it is Sky, the brand's bright note on navy; the dot sits on the
+     page's edge, cobalt in a white ring, so it reads on both. */
   .tour-note::before,
   .tour-note::after {
     content: "";
@@ -778,7 +783,7 @@ body {
     height: 1.5px;
     background: repeating-linear-gradient(
       90deg,
-      rgba(13, 27, 46, 0.32) 0 5px,
+      var(--color-sky) 0 5px,
       transparent 5px 10px
     );
   }

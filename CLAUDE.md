@@ -424,16 +424,18 @@ fifth: white (the page), paper-dim tiles and cards, **sky panels** and **navy
 panels**. A sky panel (`.sky-panel` plus a generated sky laid by `Scenery`)
 holds a product artifact: the hero's product window, the showcase cards, the
 closing band and the /how-it-works console. Every page's ground is the white
-sheet, /sample-report's included. Its report sits on one paper-dim panel
-inset and rounded like the console's, the way a PDF viewer sets pages on
-grey: white sheets with a hairline and the card shadow, and white notes
-beside them. That page was one flat sky from 2026-12-01 to 2026-12-03, at
-Josh's ask, until he saw it: "return the sample report page to the same
-theme and colours as the other pages. The complete blue feels weird". White
-sheets straight on the white page failed the same day: "there isn't enough
-contrast, and the white on white looks weird". A navy
-panel (`.navy-panel`) is
-the reference's dark list: the deliverables, and the audit's price card. The
+sheet, /sample-report's included. Its report sits on one navy panel inset
+and rounded like the console's, the way a dark PDF viewer sets pages on a
+dark ground: white sheets with a hairline, and white notes beside them on
+dashed Sky leaders. The panel carries no text of its own. That page was one
+flat sky from 2026-12-01 to 2026-12-03, at Josh's ask, until he saw it:
+"return the sample report page to the same theme and colours as the other
+pages. The complete blue feels weird". White sheets straight on the white
+page failed the same day: "there isn't enough contrast, and the white on
+white looks weird". A paper-dim panel came next and went the same day too:
+"make the backgorudn around the sample report be ark blue". A navy panel
+(`.navy-panel`) is the reference's dark list: the deliverables, the audit's
+price card and the sample report's viewer. The
 skies come from `lib/scenery.ts` and are served as .svg files by
 `app/scenery/[name]/route.ts`. Each is a gradient, faint streaks and one
 cumulus from a seeded generator: `sky` (the hero, its cloud high so it peeks
@@ -668,7 +670,7 @@ site-wide, in the layout. AccordionClose (holds a FAQ close until the answer
 has rolled up) mounts with FaqSection's accordion. Deleted in the sky rework and in git at the commit
 before it: GlassPanels, Showcase, FeatureColumns, FoldList, StepStack and the
 four landscapes. /sample-report only (2026-12-01): `ReportTour` (the report
-as the PDF on a grey viewer panel: US Letter pages, 680 by 880 px scaled
+as the PDF on a navy viewer panel: US Letter pages, 680 by 880 px scaled
 whole by `--tour-zoom`, each with its notes in the margins on dashed
 leaders, sticky beside the page from 1280px; the notes are the site's voice,
 the pages the report's; no toolbar and no script) and

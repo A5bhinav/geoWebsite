@@ -14,18 +14,19 @@ import { SAMPLE_CLIENT, SAMPLE_LABEL } from "@/lib/sample";
  * the PageCounter island behind it are gone. On 2026-12-03 the blue went too
  * ("The complete blue feels weird"): the page is white like every other. The
  * report then sat white on white, and that went the same day ("there isn't
- * enough contrast, and the white on white looks weird").
+ * enough contrast, and the white on white looks weird"). A grey panel came
+ * next, and it went navy the same day too ("make the backgorudn around the
+ * sample report be ark blue").
  *
- * So the report sits on one grey panel inside the white page, the way a PDF
- * viewer sets its pages on grey. It is inset a hair inside the frame and
- * rounded like the site's other big panels. On it, the pages are white US
- * Letter sheets with a running head, a numbered heading, captioned figures
- * and a folio. Every page carries its notes in the margins on dashed leaders,
- * white cards: what the page answers on the left, how to read it on the
- * right. From 1280px the
- * notes hold beside their page while it scrolls past (`position: sticky`), so
- * the side changes when the page does. Below 1024px they run above and below
- * their page.
+ * So the report sits on one navy panel inside the white page, the way a dark
+ * PDF viewer sets its pages on a dark ground. It is inset a hair inside the
+ * frame and rounded like the site's other big panels. On it, the pages are
+ * white US Letter sheets with a running head, a numbered heading, captioned
+ * figures and a folio. Every page carries its notes in the margins on dashed
+ * leaders, white cards: what the page answers on the left, how to read it on
+ * the right. From 1280px the notes hold beside their page while it scrolls
+ * past (`position: sticky`), so the side changes when the page does. Below
+ * 1024px they run above and below their page.
  *
  * The scroll is the reader's. Nothing is pinned, mapped, held or eased, and
  * no script runs: the notes are sticky, which the browser does on its own.
@@ -89,10 +90,11 @@ function Page({ step, number }: { step: TourStep; number: number }) {
 export default function ReportTour({ steps }: { steps: readonly TourStep[] }) {
   return (
     <section data-tour className={`tour ${SECTION_BOTTOM}`}>
-      {/* The viewer: a grey panel, inset and rounded like the /how-it-works
-          console's. No overflow rule on it, or the notes stop holding. */}
+      {/* The viewer: a navy panel (the site's dark ground, .navy-panel), inset
+          and rounded like the /how-it-works console's. No overflow rule on
+          it, or the notes stop holding. */}
       <div className="px-[clamp(8px,1.1vw,18px)]">
-        <div className="rounded-[clamp(20px,2vw,34px)] bg-paper-dim py-[clamp(28px,5vw,104px)]">
+        <div className="navy-panel rounded-[clamp(20px,2vw,34px)] py-[clamp(28px,5vw,104px)]">
           <ol className="tour-sheet">
             {steps.map((step, i) => (
               <li key={step.id} id={step.id} className="tour-step">

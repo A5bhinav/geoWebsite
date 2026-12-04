@@ -185,8 +185,9 @@ startup client), shown as rendered pages, annotated with margin notes:
 Close with: "Want yours? → Free visibility check."
 
 **As built (2026-12-01):** "rendered pages, annotated with margin notes" is
-now literally the page. On a grey viewer panel inside the site's white page
-(the whole page was blue from 2026-12-01 to 2026-12-03), the illustrative
+now literally the page. On a navy viewer panel inside the site's white page
+(the whole page was blue from 2026-12-01 to 2026-12-03, and the panel grey
+before it went navy the same day), the illustrative
 cycle's report is a white PDF, cover to fix list, twelve US Letter pages,
 each with its notes in the margins. The scroll is native. The close became
 the audit-or-call band with the conversion redesign. Decisions in §6, "The
@@ -1114,18 +1115,23 @@ call bookings) so you know where the funnel leaks.
   colours as the other pages. The complete blue feels weird". Then, on
   seeing white pages on the white page: "now need to make it some way for it
   to stand out a little more, there isn't enough contrast, and thew hite on
-  white looks weird". Decisions, as they stand after the fifth:
+  white looks weird". Then, on the grey panel that answered it: "make the
+  backgorudn around the sample report be ark blue". Decisions, as they stand
+  after the sixth:
   1. **The page is white, like every other page, and the report sits on a
-     grey viewer panel.** One paper-dim panel, inset a hair inside the frame
-     and rounded like the /how-it-works console's, holds the pages and their
-     notes, the way a PDF viewer sets pages on grey. On it, each page is a
-     white sheet with a hairline (`line`) and the card shadow, and the notes
-     are white cards with the plume's heel. The panel carries no text, so
-     nothing in ink-faint sits on grey outside a note. From 2026-12-01 to
-     2026-12-03 the whole page was one flat sky (`sky-mid`, #bfdef6) from
-     under the header to the end of the report; the blue and its token went
-     on the fourth ask. The fourth ask's white sheets straight on white, with
-     grey notes, lasted until the fifth.
+     navy viewer panel.** One navy panel (`.navy-panel`, the site's dark
+     ground), inset a hair inside the frame and rounded like the
+     /how-it-works console's, holds the pages and their notes, the way a
+     dark PDF viewer sets pages on a dark ground. On it, each page is a white
+     sheet with a hairline (`line`), and the notes are white cards with the
+     plume's heel, joined to their page by dashed leaders in Sky, the brand's
+     bright note on navy. The panel carries no text, so nothing has to meet
+     the navy panel's contrast floor outside a note or a page. From
+     2026-12-01 to 2026-12-03 the whole page was one flat sky (`sky-mid`,
+     #bfdef6) from under the header to the end of the report; the blue and
+     its token went on the fourth ask. The fourth ask's white sheets straight
+     on white, with grey notes, lasted until the fifth, and the fifth's
+     paper-dim panel until the sixth, the same day.
   2. **The report is the PDF.** Twelve US Letter pages (680 by 880 px,
      scaled whole by `zoom` to their column, the way a PDF viewer scales a
      page): a cover with a title block
