@@ -68,7 +68,7 @@ export default function HeroReport() {
           heading that sheet covers. Decoration, so aria-hidden. */}
       <div aria-hidden="true" className="hero-cursor pointer-events-none">
         <Cursor fill="#0d1b2e" />
-        <span className="heel mt-3.5 bg-ink px-3 py-1.5 text-[12.5px] font-semibold text-white shadow-[var(--shadow-pill)]">
+        <span className="heel mt-3.5 bg-navy px-3 py-1.5 text-[12.5px] font-semibold text-white shadow-[var(--shadow-pill)]">
           Fix list
         </span>
       </div>

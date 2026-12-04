@@ -1,8 +1,9 @@
 import type { Stat } from "@/lib/stats";
 
 /**
- * A cited statistic, as the reference's grey stat card (the sky rework,
- * 2026-11-30): the sentence and its named source at the top, the figure large
+ * A cited statistic, as the reference's stat card (the sky rework,
+ * 2026-11-30; a card on the night since 2026-12-03): the sentence and its
+ * named source at the top, the figure large
  * at the foot. Every number on this site has to be checkable, so the source
  * is linked wherever lib/stats.ts has a URL.
  *
@@ -12,7 +13,7 @@ import type { Stat } from "@/lib/stats";
  */
 export default function StatTile({ stat }: { stat: Stat }) {
   return (
-    <figure className="flex h-full min-h-[clamp(250px,21vw,380px)] flex-col rounded-[22px] bg-paper-dim p-[clamp(22px,2vw,36px)]">
+    <figure className="flex h-full min-h-[clamp(250px,21vw,380px)] flex-col rounded-[22px] border border-line bg-paper-dim p-[clamp(22px,2vw,36px)] shadow-[var(--shadow-card)]">
       <p className="order-3 mt-auto pt-10 text-[clamp(48px,4.6vw,100px)] font-normal leading-none tracking-[-0.05em] text-ink">
         {stat.value}
       </p>

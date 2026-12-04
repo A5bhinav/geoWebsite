@@ -69,7 +69,7 @@ geoWebsite/
 │   ├── sitemap.ts              # generates sitemap.xml at build
 │   └── robots.ts               # generates robots.txt (AI-bot allowlist, §4)
 ├── components/
-│   ├── Header.tsx              # fixed header, dressed by the page (data-hero), nav beside the mark, CTA pill
+│   ├── Header.tsx              # one fixed bar on the night: lockup, centred nav, the sale (night theme 2026-12-03)
 │   ├── Footer.tsx              # full-width band under Giga's giant faint wordmark and haze (restored 2026-11-30): full page list, NAP, the inbox
 │   ├── Cta.tsx                 # closing CTA band on every page but home
 │   ├── ActionPair.tsx          # THE conversion pair: Get your audit + Book a call
@@ -125,7 +125,7 @@ here — when the name and prices land, they change in ONE file.
 | Page | Composition | Schema (JSON-LD) |
 |---|---|---|
 | layout | Header, Footer | Organization + WebSite + ProfessionalService (site-wide) |
-| / | White fold (terms pill, headline, pair, RunStrip proof line) over a sky panel with HeroReport (three pages of the PDF from ReportPages), RunPanel, QuestionBubbles, statement + StatTile×3, the navy deliverables list, ShowcaseCard×2 (VisibilityPanel, FixListPanel), StepNotes, pricing (the audit card and the Ongoing GEO range), FaqSection (accordion), Cta; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30; report hero and run panel 2026-12-03) | WebPage + Service (audit Offer) + FAQPage |
+| / | Dawn-sky fold (terms pill, headline, pair, RunStrip proof line; night to dawn 2026-12-03, on the night theme the same evening) with HeroReport (three pages of the PDF from ReportPages), RunPanel, QuestionBubbles, statement + StatTile×3, the navy deliverables list, ShowcaseCard×2 (VisibilityPanel, FixListPanel), StepNotes, pricing (the audit card and the Ongoing GEO range), FaqSection (accordion), Cta; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30; report hero and run panel 2026-12-03) | WebPage + Service (audit Offer) + FAQPage |
 | /free-check | Slim header, FreeCheckForm, what-you'll-get list | WebPage + BreadcrumbList |
 | /sample-report | White page, like the rest: head, ReportTour on a navy viewer panel (twelve US Letter pages from ReportPages and ReportSections, two margin notes each, sticky beside the page from 1280px; no script), then Cta (2026-12-01; blue ground swapped for the panel 2026-12-03, the panel grey then navy the same day) | WebPage + BreadcrumbList |
 | /how-it-works | FaqSection (question-form H2s), HonestyBlock, Cta | WebPage + BreadcrumbList + FAQPage |

@@ -69,7 +69,7 @@ const LEDE = "max-w-[46ch] text-[clamp(16px,1.15vw,19.5px)] leading-[1.6] text-i
  *   runs        its client-logo row: one question run five times on each of
  *               the five engines, drawn large (RunPanel)
  *   problem     its portraits around a headline: the questions customers ask
- *   evidence    its big statement over three grey stat cards (cited figures)
+ *   evidence    its big statement over three stat cards (cited figures)
  *   the list    its navy service list: the six things the audit tells you
  *   artifacts   its captioned photo cards: two pages of the report on a sky
  *   steps       its sticky notes on a dashed path: the four real steps
@@ -112,22 +112,31 @@ export default function Home() {
           The reference's hero, five things and about 45 words: the terms in
           its pill, a six-word headline in two lines, one line, the pair, and
           the proof line where it runs five stars (ours is a full five-run
-          strip, the method, since we have no ratings to show). Then the sky
-          panel with the product rising out of it: the PDF, which is what an
-          audit buyer receives (2026-12-03).
+          strip, the method, since we have no ratings to show). Then the
+          product rising out of it: the PDF, which is what an audit buyer
+          receives (2026-12-03).
+
+          The night-to-dawn redesign (2026-12-03, after mercury.com, Josh's
+          pick): the fold is the dawn sky itself, edge to edge and up under
+          the header (lib/scenery.ts `dawn`). White copy in the night, the
+          report's paper in the dawn's first light, and under the horizon
+          the night's blue, which the sheet rises out of (the night theme,
+          the same evening). The copy arrives line by line and the report
+          rises after it (globals.css, "Arrival").
 
           `fold-pin` (after withdaydream.com, 2026-11-29): the fold holds by
           its foot while the sheet below rides up over the report, and
           its copy lifts away as it is covered. FoldPin measures where it pins.
           Never pinned for reduced motion or with JavaScript off. */}
       <FoldPin />
-      <section className="fold-pin relative bg-paper">
+      <section className="fold-pin relative isolate -mt-[84px] overflow-hidden pt-[84px] text-white">
+        <Scenery scene="dawn" priority position="center bottom" />
         <div
           className={`hero-copy ${SECTION_X} flex flex-col items-center pb-[clamp(36px,3vw,56px)] pt-[clamp(32px,3.4vw,72px)] text-center`}
         >
           <a
             href="#pricing"
-            className="heel bg-paper-dim px-4 py-2 text-[13.5px] font-semibold text-ink-soft transition-colors hover:bg-line-dark hover:text-ink wide:text-[14.5px]"
+            className="heel border border-white/15 bg-white/[0.08] px-4 py-2 text-[13.5px] font-semibold text-white/85 transition-colors hover:bg-white/[0.14] hover:text-white wide:text-[14.5px]"
           >
             {HERO.terms}
           </a>
@@ -141,34 +150,28 @@ export default function Home() {
               48–72px, and the size was what kept the product below the fold.
               Measured 2026-11-30, Chromium and WebKit. Re-measure if the
               words change. */}
-          <h1 className="display display-light mt-7 text-[clamp(30px,9.5vw,40px)] leading-[1.02] text-ink sm:text-[clamp(40px,4.45vw,96px)] wide:mt-9">
+          <h1 className="display mt-7 text-[clamp(30px,9.5vw,40px)] leading-[1.02] text-white sm:text-[clamp(40px,4.45vw,96px)] wide:mt-9">
             <span className="block">{HERO.heading}</span>
             <span className="block">{HERO.headingAccent}</span>
           </h1>
 
-          <p className="mt-6 max-w-[40ch] text-[clamp(16.5px,1.25vw,21px)] leading-[1.55] text-ink-soft text-pretty">
+          <p className="mt-6 max-w-[40ch] text-[clamp(16.5px,1.25vw,21px)] leading-[1.55] text-white/75 text-pretty">
             {HERO.lede}
           </p>
 
-          <ActionPair align="center" className="hero-actions mt-9 w-full max-w-[420px] sm:max-w-none" />
+          <ActionPair tone="dark" align="center" className="mt-9 w-full max-w-[420px] sm:max-w-none" />
 
-          <p className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[14.5px] font-medium text-ink-soft wide:text-[15.5px]">
-            <RunStrip named={5} tone="ink" size={9} label={false} />
+          <p className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[14.5px] font-medium text-white/75 wide:text-[15.5px]">
+            <RunStrip named={5} tone="dark" size={9} label={false} />
             {HERO.proof}
           </p>
         </div>
 
-        <div className="px-[clamp(8px,1.1vw,18px)]">
-          {/* The report hangs a short way under the panel's top and runs off
-              its foot, as the reference crops its screenshot: each sheet's
-              head is always on show, and the panel cuts the rest. The room
-              above it was 9vw for the cloud until the home benchmark
-              (2026-12-03), which put the product 790px down a 1440x900
-              screen. */}
-          <div className="sky-panel flex h-[clamp(440px,40vw,760px)] items-start justify-center rounded-[clamp(20px,2vw,34px)] px-3 pt-[clamp(20px,2.4vw,46px)] sm:px-8">
-            <Scenery scene="sky" priority position="center 30%" />
-            <HeroReport />
-          </div>
+        {/* The report hangs a short way under the copy and runs off the
+            fold's foot, as the reference crops its screenshot: each sheet's
+            head is always on show, and the foot cuts the rest. */}
+        <div className="flex h-[clamp(440px,40vw,760px)] items-start justify-center overflow-hidden px-3 pt-[clamp(20px,2.4vw,46px)] sm:px-8">
+          <HeroReport />
         </div>
       </section>
 
@@ -182,11 +185,11 @@ export default function Home() {
             (2026-12-03, the home benchmark). The engines and their crawlers,
             which the coverage grid carried here, ride along. */}
         <section className={SECTION}>
-          <div className={HEAD_SPLIT_ROW}>
+          <div className={`${HEAD_SPLIT_ROW} reveal`}>
             <h2 className={`${H2} max-w-[14ch]`}>{RUNS.heading}</h2>
             <p className={LEDE}>{RUNS.lede}</p>
           </div>
-          <div className="mt-12 md:mt-16">
+          <div className="reveal mt-12 md:mt-16">
             <RunPanel />
           </div>
         </section>
@@ -195,13 +198,17 @@ export default function Home() {
         <section className={SECTION}>
           <div className="relative xl:min-h-[clamp(600px,48vw,760px)]">
             <div className="relative z-10 mx-auto flex max-w-[620px] flex-col items-center text-center xl:absolute xl:inset-x-0 xl:top-1/2 xl:-translate-y-1/2">
-              <h2 className={`${H2} max-w-[17ch]`}>{PROBLEM.heading}</h2>
-              <Link
-                href={PROBLEM.link.href}
-                className="btn btn-ink mt-8 px-6 py-3 text-[15px] wide:text-[16px]"
-              >
-                {PROBLEM.link.label}
-              </Link>
+              {/* The reveal moves this inner block: the outer one centres
+                  itself with a translate the reveal would override. */}
+              <div className="reveal flex flex-col items-center">
+                <h2 className={`${H2} max-w-[17ch]`}>{PROBLEM.heading}</h2>
+                <Link
+                  href={PROBLEM.link.href}
+                  className="btn btn-ink mt-8 px-6 py-3 text-[15px] wide:text-[16px]"
+                >
+                  {PROBLEM.link.label}
+                </Link>
+              </div>
             </div>
             <div className="mt-16 xl:mt-0">
               <QuestionBubbles />
@@ -211,12 +218,14 @@ export default function Home() {
 
         {/* ---- THE EVIDENCE: the statement over three cited figures --------- */}
         <section className={`${SECTION_X} pb-[clamp(56px,6.67vw,170px)]`}>
-          <h2 className="max-w-[31ch] text-[clamp(26px,2.6vw,50px)] font-normal leading-[1.18] tracking-[-0.03em] text-ink text-pretty">
+          <h2 className="reveal max-w-[31ch] text-[clamp(26px,2.6vw,50px)] font-normal leading-[1.18] tracking-[-0.03em] text-ink text-pretty">
             {PROBLEM.body}
           </h2>
           <div className="mt-10 grid gap-3 sm:grid-cols-3 md:mt-14 wide:gap-4">
-            {PROBLEM_STATS.map((stat) => (
-              <StatTile key={stat.source + stat.value} stat={stat} />
+            {PROBLEM_STATS.map((stat, i) => (
+              <div key={stat.source + stat.value} className="reveal" style={{ "--i": i } as React.CSSProperties}>
+                <StatTile stat={stat} />
+              </div>
             ))}
           </div>
         </section>
@@ -224,19 +233,20 @@ export default function Home() {
         {/* ---- WHAT OUR AUDIT TELLS YOU (the reference's navy list) --------
             All six findings, each with one line of the illustrative report in
             mono where the reference puts a tag, so every claim shows its
-            artifact in miniature. */}
-        <section className={SECTION_X}>
-          <div className="navy-panel rounded-[clamp(22px,2vw,34px)] px-[clamp(24px,4.4vw,88px)] pb-[clamp(32px,3.6vw,64px)] pt-[clamp(48px,5.6vw,112px)] text-white">
-            <h2 className="display max-w-[13ch] text-[clamp(34px,3.8vw,72px)] leading-[1.04] text-white">
+            artifact in miniature. A night band across the whole window since
+            the redesign (2026-12-03); each row rises in as it arrives. */}
+        <section className={`band-navy ${SECTION}`}>
+          <div>
+            <h2 className="reveal display max-w-[13ch] text-[clamp(34px,3.8vw,72px)] leading-[1.04] text-white">
               {DELIVERABLES.heading}
             </h2>
             <ul className="mt-[clamp(40px,4.4vw,88px)] border-t border-white/[0.14]">
               {DELIVERABLES.items.map((item) => (
                 <li
                   key={item.title}
-                  className="grid gap-x-16 gap-y-3 border-b border-white/[0.14] py-[clamp(22px,2.2vw,38px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-x-[4.444vw]"
+                  className="reveal grid gap-x-16 gap-y-3 border-b border-white/[0.14] py-[clamp(22px,2.2vw,38px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-x-[4.444vw]"
                 >
-                  <h3 className="max-w-[22ch] text-[clamp(22px,2vw,38px)] font-light leading-[1.15] tracking-[-0.035em] text-white">
+                  <h3 className="max-w-[22ch] text-[clamp(22px,2vw,38px)] font-normal leading-[1.15] tracking-[-0.035em] text-white">
                     {item.title}
                   </h3>
                   <div className="min-w-0">
@@ -253,20 +263,24 @@ export default function Home() {
         </section>
 
         {/* ---- THE ARTIFACTS (the reference's captioned photo cards) ------- */}
-        <section className={`${SECTION_X} pt-4 md:pt-6`}>
+        <section className={SECTION}>
           <div className="grid gap-x-4 gap-y-12 lg:grid-cols-2 wide:gap-x-6">
-            <ShowcaseCard
-              title={DELIVERABLES.card.title}
-              body={DELIVERABLES.body}
-              link={DELIVERABLES.card.link}
-              art={<VisibilityPanel />}
-            />
-            <ShowcaseCard
-              title={DELIVERABLES.payoff.title}
-              body={DELIVERABLES.payoff.body}
-              link={DELIVERABLES.payoff.link}
-              art={<FixListPanel />}
-            />
+            <div className="reveal min-w-0">
+              <ShowcaseCard
+                title={DELIVERABLES.card.title}
+                body={DELIVERABLES.body}
+                link={DELIVERABLES.card.link}
+                art={<VisibilityPanel />}
+              />
+            </div>
+            <div className="reveal min-w-0" style={{ "--i": 1 } as React.CSSProperties}>
+              <ShowcaseCard
+                title={DELIVERABLES.payoff.title}
+                body={DELIVERABLES.payoff.body}
+                link={DELIVERABLES.payoff.link}
+                art={<FixListPanel />}
+              />
+            </div>
           </div>
         </section>
 
@@ -275,7 +289,7 @@ export default function Home() {
             A real sequence, so the notes are numbered and a dashed path joins
             them in order. */}
         <section className={SECTION}>
-          <div className="mx-auto max-w-[760px] text-center">
+          <div className="reveal mx-auto max-w-[760px] text-center">
             <h2 className={`${H2} mx-auto max-w-[20ch]`}>{STEPS.heading}</h2>
             <p className={`${LEDE} mx-auto mt-5`}>{STEPS.body}</p>
           </div>
@@ -292,13 +306,13 @@ export default function Home() {
             where the decision is made, and the free check is the quiet way out
             for anyone not ready. */}
         <section id="pricing" className={SECTION}>
-          <div className={HEAD_SPLIT_ROW}>
+          <div className={`${HEAD_SPLIT_ROW} reveal`}>
             <h2 className={`${H2} max-w-[12ch]`}>{PRICE.heading}</h2>
             <p className={LEDE}>{PRICE.body}</p>
           </div>
 
           <div className="mt-12 grid items-stretch gap-4 md:mt-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] wide:gap-6">
-            <article className="navy-panel flex min-w-0 flex-col rounded-[clamp(22px,2vw,34px)] p-7 text-white sm:p-10 wide:p-14">
+            <article className="reveal navy-panel flex min-w-0 flex-col rounded-[clamp(22px,2vw,34px)] p-7 text-white sm:p-10 wide:p-14">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-[clamp(18px,1.3vw,24px)] font-semibold tracking-[-0.02em] text-white">
                   {AUDIT_TITLE}
@@ -330,7 +344,10 @@ export default function Home() {
               <ActionPair tone="dark" size="md" className="mt-10" />
             </article>
 
-            <article className="flex min-w-0 flex-col rounded-[clamp(22px,2vw,34px)] bg-paper-dim p-7 sm:p-10 wide:p-14">
+            <article
+              className="reveal flex min-w-0 flex-col rounded-[clamp(22px,2vw,34px)] border border-line-dark p-7 sm:p-10 wide:p-14"
+              style={{ "--i": 1 } as React.CSSProperties}
+            >
               <h3 className="text-[clamp(18px,1.3vw,24px)] font-semibold tracking-[-0.02em] text-ink">
                 {PRICE.geo.name}
               </h3>
@@ -385,7 +402,7 @@ export default function Home() {
             "The FAQ accordion", with the AccordionClose island). */}
         <section className={SECTION}>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 wide:gap-24">
-            <div className="min-w-0">
+            <div className="reveal min-w-0">
               <h2 className={`${H2} max-w-[12ch]`}>Before you buy</h2>
               <p className={`${LEDE} mt-5`}>
                 {"Something else? Email "}
@@ -398,7 +415,7 @@ export default function Home() {
                 {". We reply within one business day."}
               </p>
             </div>
-            <div className="min-w-0">
+            <div className="reveal min-w-0" style={{ "--i": 1 } as React.CSSProperties}>
               <FaqSection faqs={AUDIT_FAQS} accordion />
             </div>
           </div>

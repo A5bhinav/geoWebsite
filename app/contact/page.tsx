@@ -91,7 +91,7 @@ export default function Contact() {
       </div>
 
       <div id="audit" className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-        <div id="call" className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
+        <div id="call" className="rounded-2xl border border-line bg-paper-dim p-6 shadow-card sm:p-8">
           <ContactForm />
           <noscript>
             <p className="mt-4 text-sm font-medium leading-6 text-ink">

@@ -60,7 +60,7 @@ export default function NotFound() {
 
       <nav
         aria-label="All pages"
-        className="mt-16 border-t-2 border-ink pt-5"
+        className="mt-16 border-t-2 border-field pt-5"
       >
         <h2 className="text-[14px] font-semibold text-ink-faint">
           Every page

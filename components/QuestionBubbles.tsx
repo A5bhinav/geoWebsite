@@ -30,15 +30,15 @@ export default function QuestionBubbles() {
         return (
           <li
             key={item.q}
-            className={`relative xl:absolute xl:w-[clamp(230px,19vw,300px)] ${spot.place}`}
-            style={{ rotate: spot.tilt }}
+            className={`reveal relative xl:absolute xl:w-[clamp(230px,19vw,300px)] ${spot.place}`}
+            style={{ rotate: spot.tilt, "--i": i % 2 } as React.CSSProperties}
           >
             <p
               className={`rounded-[22px_22px_22px_0] px-5 pb-7 pt-4 text-[clamp(15px,1.1vw,17.5px)] font-medium leading-[1.4] tracking-[-0.01em] text-ink ${spot.fill}`}
             >
               {item.q}
             </p>
-            <span className="heel absolute -bottom-3 left-5 bg-ink px-3 py-1.5 text-[12px] font-semibold text-white shadow-[var(--shadow-pill)]">
+            <span className="heel absolute -bottom-3 left-5 border border-line-dark bg-night px-3 py-1.5 text-[12px] font-semibold text-ink-soft shadow-[var(--shadow-pill)]">
               {item.who}
             </span>
           </li>

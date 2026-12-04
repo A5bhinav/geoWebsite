@@ -22,7 +22,7 @@ export default function ShowcaseCard({
   return (
     <article className="flex min-w-0 flex-col">
       <div className="sky-panel flex min-h-[clamp(380px,33vw,560px)] items-center justify-center rounded-[clamp(20px,1.8vw,30px)] p-[clamp(20px,3vw,56px)]">
-        <Scenery scene="haze" />
+        <Scenery scene="dusk" />
         {art}
       </div>
       <div className="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-4 px-1">
@@ -30,7 +30,7 @@ export default function ShowcaseCard({
           <h3 className="text-[clamp(18px,1.3vw,22px)] font-semibold tracking-[-0.02em] text-ink">{title}</h3>
           <p className="mt-1.5 text-[clamp(15px,1.04vw,17px)] leading-[1.6] text-ink-soft">{body}</p>
         </div>
-        <Link href={link.href} className="btn btn-soft shrink-0 px-4 py-2.5 text-[14px]">
+        <Link href={link.href} className="btn btn-outline shrink-0 px-4 py-2.5 text-[14px]">
           {link.label}
         </Link>
       </div>

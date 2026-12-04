@@ -6,19 +6,18 @@ import NavHighlighter from "./NavHighlighter";
 import { Lockup } from "./Plume";
 
 /**
- * The header, after the reference's floating nav (the sky rework,
- * 2026-11-30): nothing spans the window. Three white pills ride over the page
- * on the content's own edges: the lockup on the left, the nav centred, and
- * the actions on the right, "Book a call" as text beside the one filled
- * button. The reference sets its logo and nav as one centred group and carries
- * no action; ours keeps the "AI SEO" lockup (Josh, 2026-08-02) and the sale in
- * the bar (conversion redesign, 2026-11-29), so the three spread to the edges
- * with the nav still dead centre.
+ * The header: one bar across the window (the night theme, 2026-12-03, Josh:
+ * "the top bar feels disconnected and weird"). The lockup on the left, the
+ * nav dead centre and the actions on the right, "Book a call" as text beside
+ * the one filled button, all on the content's own edges. The bar is the
+ * night the page is: clear over the top of the page and solid once it has
+ * scrolled (globals.css, "Header"). It replaced the reference's three
+ * floating white pills (the sky rework, 2026-11-30), which read as stickers
+ * on the night.
  *
- * One dress on every page: each pill is white with a soft shadow, so it reads
- * over white, over the sky panels and over navy without the page having to
- * say what is under it. So this stays a server component with nothing to
- * decide at runtime.
+ * One dress on every page, so this stays a server component with nothing to
+ * decide at runtime. The "AI SEO" lockup is Josh's (2026-08-02) and the sale
+ * rides in the bar (conversion redesign, 2026-11-29).
  *
  * Below 1024px the nav is the MobileNav dropdown beside the button, which is
  * the wanted behaviour there, not a fallback (Josh, 2026-08-02).
@@ -27,18 +26,14 @@ export default function Header() {
   return (
     <header className="site-header">
       <NavHighlighter />
-      <div className="relative flex h-[52px] items-center justify-between gap-3">
-        <Link
-          href="/"
-          aria-label={`${BRAND}, home`}
-          className="hdr-pill flex h-full shrink-0 items-center px-5"
-        >
-          <Lockup u={6.5} size={20} tone="light" subline="AI SEO" />
+      <div className="relative flex h-full items-center justify-between gap-3">
+        <Link href="/" aria-label={`${BRAND}, home`} className="flex h-full shrink-0 items-center">
+          <Lockup u={6.5} size={20} tone="dark" subline="AI SEO" />
         </Link>
 
         <nav
           aria-label="Main"
-          className="hdr-pill absolute left-1/2 hidden h-full -translate-x-1/2 items-center gap-0.5 px-1.5 lg:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex"
         >
           {NAV_LINKS.filter((l) => l.href !== "/").map((link) => (
             <Link
@@ -52,7 +47,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="hdr-pill hidden h-full items-center gap-1 pl-4 pr-1.5 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <ActionLink
             href={CALL_HREF}
             className="nav-cta-text whitespace-nowrap px-3 py-2 text-[14.5px] font-medium tracking-[-0.01em] wide:text-[15.5px]"
@@ -61,16 +56,16 @@ export default function Header() {
           </ActionLink>
           <ActionLink
             href={AUDIT_HREF}
-            className="btn btn-ink whitespace-nowrap px-5 py-[9px] text-[14.5px] wide:text-[15.5px]"
+            className="btn btn-white whitespace-nowrap px-5 py-[10px] text-[14.5px] wide:text-[15.5px]"
           >
             {AUDIT_CTA}
           </ActionLink>
         </div>
 
-        <div className="flex h-full items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ActionLink
             href={AUDIT_HREF}
-            className="btn btn-ink hdr-pill h-[44px] whitespace-nowrap px-4 text-[13.5px]"
+            className="btn btn-white h-[42px] whitespace-nowrap px-4 text-[13.5px]"
           >
             {AUDIT_CTA}
           </ActionLink>

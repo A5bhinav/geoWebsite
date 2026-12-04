@@ -2,8 +2,9 @@ import { preload } from "react-dom";
 import { sceneUrl, type SceneName } from "@/lib/scenery";
 
 /**
- * A generated sky (lib/scenery.ts) laid behind a sky panel: the hero's
- * report pages, the showcase cards, the close.
+ * A generated sky (lib/scenery.ts) laid behind a panel or a band: the
+ * home's fold (`dawn`), the showcase cards and the /how-it-works console
+ * (`dusk`), the close (`night`).
  *
  * Decorative: aria-hidden, no pointer events, no words. The picture is a CSS
  * background on a plain <div>, so it never enters the accessibility tree or

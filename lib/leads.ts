@@ -88,8 +88,10 @@ export async function postLead(lead: Lead): Promise<void> {
   if (!res.ok) throw new Error(`Submit failed: ${res.status}`);
 }
 
-/** The field style both forms share. ink-faint placeholders are 5.2:1 on white. */
+/** The field style both forms share: a well of the night's ground in the
+ *  form's card (the night theme, 2026-12-03). ink-faint placeholders measure
+ *  6.4:1 on it. */
 export const INPUT_CLASS =
-  "mt-2 w-full rounded-[10px] border border-field bg-white px-[15px] py-[13px] text-[15px] text-ink placeholder:text-ink-faint focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/15";
+  "mt-2 w-full rounded-[10px] border border-field bg-paper px-[15px] py-[13px] text-[15px] text-ink placeholder:text-ink-faint focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/25";
 
 export const LABEL_CLASS = "block text-[13.5px] font-semibold text-ink";

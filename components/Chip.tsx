@@ -19,9 +19,9 @@ export default function Chip({
   className?: string;
 }) {
   const tones = {
-    solid: "bg-ink text-white",
-    outline: "border border-line-dark bg-white text-ink-soft",
-    sky: "bg-sky text-ink",
+    solid: "bg-ink text-paper",
+    outline: "border border-line-dark bg-paper-dim text-ink-soft",
+    sky: "bg-sky text-navy",
   } as const;
 
   return (

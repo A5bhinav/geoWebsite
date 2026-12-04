@@ -2,8 +2,10 @@ import { STEPS } from "@/lib/home";
 
 /**
  * The four steps as sticky notes on a dashed path (the sky rework,
- * 2026-11-30), the reference's "core protocols": pastel notes, each tilted and
- * clipped to the page, joined in order by a dashed line. They are a real
+ * 2026-11-30), the reference's "core protocols": notes in the dawn's hues
+ * (pastels on white until the night theme, 2026-12-03, faint tints on the
+ * night since), each tilted and clipped to the page, joined in order by a
+ * dashed line. They are a real
  * sequence (buy, approve, run, walk through), which is why they are numbered
  * (CLAUDE.md: numbers only on a real sequence), and the dashed line carries
  * that order, not decoration.
@@ -76,8 +78,8 @@ export default function StepNotes() {
           return (
             <li
               key={step.no}
-              className={`step-note relative flex min-h-[clamp(230px,19vw,290px)] flex-col p-6 xl:absolute xl:w-[clamp(250px,24vw,350px)] wide:p-8 ${note.fill} ${note.place} rounded-[6px]`}
-              style={{ "--tilt": note.tilt } as React.CSSProperties}
+              className={`step-note reveal relative flex min-h-[clamp(230px,19vw,290px)] flex-col border border-white/[0.06] p-6 xl:absolute xl:w-[clamp(250px,24vw,350px)] wide:p-8 ${note.fill} ${note.place} rounded-[6px]`}
+              style={{ "--tilt": note.tilt, "--i": i % 2 } as React.CSSProperties}
             >
               <Paperclip />
               <span className="text-[15px] font-semibold tabular-nums text-ink-soft">{step.no}</span>

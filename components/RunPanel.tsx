@@ -52,12 +52,14 @@ function Runs({
   named,
   runs,
   tone,
+  delay,
 }: {
   name: string;
   engine: string;
   named: number;
   runs: number;
   tone: "light" | "slate";
+  delay: number;
 }) {
   return (
     <div className="min-w-0">
@@ -70,6 +72,8 @@ function Runs({
           tone={tone}
           size={MARK}
           gap={GAP}
+          animate
+          delay={delay}
           label={`${engine} named ${name} in ${named} of ${runs} runs`}
         />
         <span className="whitespace-nowrap font-mono text-[12.5px] tabular-nums text-ink wide:text-[13.5px]">
@@ -91,7 +95,12 @@ function Key({ name, tone }: { name: string; tone: "light" | "slate" }) {
 
 export default function RunPanel() {
   return (
-    <figure className="rounded-[clamp(20px,2vw,34px)] bg-paper-dim px-[clamp(20px,3.6vw,64px)] pb-[clamp(24px,3vw,52px)] pt-[clamp(24px,3.2vw,56px)]">
+    /* A card on the night (2026-12-03); `data-fill` lets BarFill fill the
+       marks in turn as the panel comes into view. */
+    <figure
+      data-fill
+      className="rounded-[clamp(20px,2vw,34px)] border border-line bg-paper-dim px-[clamp(20px,3.6vw,64px)] pb-[clamp(24px,3vw,52px)] pt-[clamp(24px,3.2vw,56px)] shadow-[var(--shadow-card)]"
+    >
       <figcaption className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
         <span className="min-w-0">
           <span className="block text-[13.5px] font-semibold text-ink-faint wide:text-[14.5px]">
@@ -114,7 +123,7 @@ export default function RunPanel() {
       </div>
 
       <ul className="mt-6 border-t border-line-dark lg:mt-0">
-        {ROWS.map((row) => (
+        {ROWS.map((row, r) => (
           <li key={row.name} className={`${ROW_GRID} border-b border-line-dark py-[clamp(16px,1.6vw,26px)]`}>
             <div className="min-w-0">
               <p className="text-[clamp(17px,1.3vw,23px)] font-semibold leading-tight tracking-[-0.025em] text-ink">
@@ -133,8 +142,9 @@ export default function RunPanel() {
               </p>
             </div>
             <div className="grid grid-cols-2 gap-x-4 lg:contents">
-              <Runs name={SAMPLE_CLIENT} engine={row.name} named={row.you} runs={row.runs} tone="light" />
-              <Runs name={RIVAL} engine={row.name} named={row.rival} runs={row.runs} tone="slate" />
+              {/* Row by row, the client's marks a beat before the rival's. */}
+              <Runs name={SAMPLE_CLIENT} engine={row.name} named={row.you} runs={row.runs} tone="light" delay={r * 160} />
+              <Runs name={RIVAL} engine={row.name} named={row.rival} runs={row.runs} tone="slate" delay={r * 160 + 80} />
             </div>
           </li>
         ))}

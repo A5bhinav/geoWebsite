@@ -137,7 +137,7 @@ export default function Privacy() {
         <FaqSection faqs={POLICY} withSchema={false} columns={2} />
       </div>
 
-      <div className="mt-12 max-w-2xl border-t-2 border-ink pt-6">
+      <div className="mt-12 max-w-2xl border-t-2 border-field pt-6">
         <h2 className="display text-2xl font-bold tracking-tight text-ink">
           Questions, or a request?
         </h2>

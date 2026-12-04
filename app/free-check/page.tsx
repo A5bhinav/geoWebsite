@@ -52,7 +52,7 @@ export default function FreeCheck() {
       </div>
 
       <div
-        className="min-w-0 rounded-2xl bg-white p-6 shadow-card sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+        className="min-w-0 rounded-2xl border border-line bg-paper-dim p-6 shadow-card sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1"
       >
         <FreeCheckForm />
       </div>

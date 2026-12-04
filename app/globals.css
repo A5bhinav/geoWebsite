@@ -1,19 +1,27 @@
 @import "tailwindcss";
 
-/* Design tokens: the sky rework of the Sable system (2026-11-30, Josh:
-   "Overhaul the current design, imitating the site of the screenshots
-   attached and when rebuilding use the principles you just established").
-   Rules in CLAUDE.md, "Design system".
+/* Design tokens: the night theme of the Sable system (2026-12-03, Josh,
+   the evening after the night-to-dawn home went up: "all the white still
+   feels way too bright and harsh, and the top bar feels disconnected and
+   weird / need to pick a cohesive theme"). Rules in CLAUDE.md, "Design
+   system".
 
-   The reference is a light fintech page Josh supplied as screenshots: a
-   floating pill nav, a centred hero over a sky panel with the product rising
-   out of it, grey tiles, captioned cards, a navy list panel and tilted sticky
-   notes. It also sets the whole page in a white rounded frame on a pale sky;
-   the site wore that until 2026-12-03, when Josh asked for it to go (see
-   "The page" below). One sans
-   for everything a person reads (Manrope), the brand's Libre Franklin for the
-   wordmark only, JetBrains Mono for machine output only. Navy ink on white,
-   a cool grey for tiles, Sky as the bright note.
+   ONE THEME, EVERY PAGE. The ground is the brand's navy night from edge to
+   edge of the window, on every page; cards and panels lift off it a step
+   lighter, with a hairline, and text is a soft white in three tones. The one
+   light thing on the site is the report itself: its pages (`.rp`, the PDF a
+   buyer receives) are paper, and they set their own light values below
+   (".paper"), so every component inside a page reads ink on paper while the
+   same component outside one reads white on night. The dawn is the light:
+   its warm horizon behind the hero's report, its haze behind the footer's
+   wordmark. Never a near-black page with one neon accent (the AI default the
+   2026-11-30 audit bans): the ground is navy, and the light is the dawn's
+   own colours and Sky.
+
+   It keeps the sky rework's composition (2026-11-30, after the reference
+   Josh supplied as screenshots) and its principles. One sans for everything
+   a person reads (Manrope), the brand's Libre Franklin for the wordmark only,
+   JetBrains Mono for machine output only.
 
    The principles came from the 2026-11-30 audit of the Giga rework, which
    matched the 2026 AI-default look item for item. So, on purpose: no warm
@@ -25,65 +33,130 @@
    means "a machine produced this", and the one shape the brand owns, the
    plume's teardrop (three round corners, one square heel), is the shape of
    everything that speaks: buttons, labels, the question bubbles, the run
-   marks. Light-only at the root: the navy panels are sections, not a theme. */
+   marks. */
 @theme inline {
   --font-sans: var(--font-manrope);
   --font-mono: var(--font-jetbrains);
   --font-brand: var(--font-franklin);
+}
 
-  /* ---- Ink. Text on white steps down in three tones. ----
+/* The colours are NOT inline, so every colour utility reads a variable
+   (`color: var(--color-ink)`) and a report page can re-declare them (".paper"
+   below). Inline, a utility bakes the value in and no scope can change it. */
+@theme {
+  /* ---- Ink. Text on the night steps down in three tones. ----
 
-     THE CONTRAST RATIOS ARE THE INVARIANT, NOT THE HEX VALUES. On white:
-     ink 17:1, ink-soft 7.5:1, ink-faint 5.2:1. On paper-dim (the tiles), the
-     harder light surface: ink-faint 4.77:1, the floor for any text on light.
-     ink-dim is a non-text tone only. On the navy panels, white at 60% is the
-     floor for small text (4.8:1 at the panel's lightest corner). Re-measure
-     before touching any of these. */
-  --color-ink: #0d1b2e; /* headings, fills: a navy, chosen, never a #111 */
-  --color-accent: #24364f; /* hover on ink fills */
-  --color-ink-soft: #4a5568; /* body copy */
-  --color-ink-faint: #636d80; /* labels, meta, sources */
-  --color-ink-dim: #a3abb8; /* NON-TEXT ONLY */
-  --color-slate: #4a5b80; /* second chart series */
+     THE CONTRAST RATIOS ARE THE INVARIANT, NOT THE HEX VALUES. On the ground
+     (paper, #0b1628): ink 15:1, ink-soft 9.7:1, ink-faint 6.4:1. On a card
+     (paper-dim, #13223a), the harder dark surface: ink-faint 5.6:1, and the
+     floor for any small text is 4.5:1 on whatever it sits on. ink-dim is a
+     non-text tone only. Ink is a soft white, never #fff: pure white on navy
+     glares, and glare was the complaint. Re-measure before touching any of
+     these. */
+  --color-ink: #e8edf5; /* headings, the strongest text, light fills */
+  --color-accent: #ffffff; /* hover on ink fills */
+  --color-ink-soft: #b4bfcf; /* body copy */
+  --color-ink-faint: #8e9ab0; /* labels, meta, sources */
+  --color-ink-dim: #4d5c76; /* NON-TEXT ONLY */
+  --color-slate: #7d8daf; /* second chart series, the stepped-down side */
+  --color-navy: #0d1b2e; /* the brand's ink: text on a light fill, in any scope */
 
   /* ---- Surfaces ---- */
-  --color-paper: #ffffff; /* the page, edge to edge */
-  --color-paper-dim: #f3f5f8; /* tiles and cards: a cool grey, never cream */
-  --color-inset: #f7f9fb; /* rows inside a white panel */
-  --color-frost: #eef3f9; /* light panels on a navy band */
-  --color-frost-dim: #e2e9f2; /* their header strip */
-  --color-night: #0b1628; /* the navy panels and the product's sidebar */
-  --color-night-raised: #13223a; /* cards on navy */
+  --color-paper: #0b1628; /* the ground, edge to edge, on every page */
+  --color-paper-dim: #13223a; /* cards and tiles: a step lighter */
+  --color-inset: #0f1c31; /* rows inside a card */
+  --color-frost: #13223a; /* panels inside the console */
+  --color-frost-dim: #1a2b45; /* their header strip */
+  --color-night: #08111f; /* the deep night: the console, the close, the footer */
+  --color-night-raised: #13223a; /* cards on the deep night */
 
-  /* The step notes' pastels, after the reference's sticky notes. Fills only:
-     ink on each measures 13:1 or better. */
+  /* The step notes' and the question bubbles' fills: the dawn's hues, faint
+     on the night (sky, lilac, a warm plum for peach and a sea blue for mint,
+     since a true peach or mint turns brown or green this dark). Fills only:
+     ink-soft on each measures 7.4:1 or better. */
+  --color-paper-sky: #172d4b;
+  --color-paper-lilac: #221f44;
+  --color-paper-peach: #34233d;
+  --color-paper-mint: #142c40;
+
+  /* ---- The bright notes. ----
+     Sky is the brand's (the plume's tallest): the checks, the selection, the
+     sky panels' light. Cobalt is the bright note on the night: the client's
+     run marks and bars, links in long copy. It measures 8.5:1 on the ground
+     and 7.5:1 on a card. */
+  --color-sky: #7fa6d9;
+  --color-sky-soft: #a6c3e6;
+  --color-sky-pale: #1a2d4a; /* a sky-tinted fill */
+  --color-cobalt: #82b4f7;
+
+  /* ---- Rules and tracks ---- */
+  --color-line: #1e2c44; /* hairline on the ground */
+  --color-line-dark: #2a3a54; /* hairline on a card, chart grid */
+  --color-track: #25354f; /* bar tracks, empty run marks */
+  --color-field: #3b4c68; /* input and outline borders */
+
+  /* ---- Comparison, and flagged findings. ----
+     A COMPARISON (you vs a competitor, crawler seen vs not seen) steps DOWN to
+     slate and dimmer dots. A FLAGGED FINDING (a blocked crawler, absence from
+     a cited source) is a status chip in one of the design's hues. Each pair
+     measures at least 7.9:1, text on its own tint. Chips only: never a text
+     colour on its own, never a section fill. */
+  --color-bad: #7d8daf;
+  --color-dot: #8fa3c4;
+  --color-dot-bad: #2c3c57;
+  --color-risk: #f2b5b1;
+  --color-risk-bg: #3b1f27;
+  --color-caution: #efcf92;
+  --color-caution-bg: #352b1a;
+  --color-ok: #a9dbb5;
+  --color-ok-bg: #17302a;
+  --color-note: #b9d0f3;
+  --color-note-bg: #182b48;
+
+  /* ---- Depth. Three shadows and no fourth. ----
+     On the night a shadow is black and deep, and a card's edge is its
+     hairline. card: tiles, notes and cards. float: the one big object in a
+     section (the hero's report pages, the menu). pill: the small labels. */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 22px 44px -26px rgba(0, 0, 0, 0.6);
+  --shadow-float:
+    0 2px 8px rgba(0, 0, 0, 0.3), 0 30px 60px -24px rgba(0, 0, 0, 0.55),
+    0 70px 130px -60px rgba(0, 0, 0, 0.7);
+  --shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- Paper: the report's light scope -------------------------------------
+   The report's pages are the one light thing on the site (`.rp`, wherever a
+   page of the PDF is drawn: the hero, the sample report). Inside one, every
+   token is its light value again, so the report's own components read ink
+   on paper with no second set of classes. These are the values the site
+   wore before the night theme, and their ratios hold: on white, ink 17:1,
+   ink-soft 7.5:1, ink-faint 5.2:1; on paper-dim ink-faint is 4.77:1. The
+   sheet itself is a soft white (.rp below), where ink-faint measures 4.9:1. */
+.paper,
+.rp {
+  --color-ink: #0d1b2e;
+  --color-accent: #24364f;
+  --color-ink-soft: #4a5568;
+  --color-ink-faint: #636d80;
+  --color-ink-dim: #a3abb8;
+  --color-slate: #4a5b80;
+  --color-paper: #ffffff;
+  --color-paper-dim: #f3f5f8;
+  --color-inset: #f7f9fb;
+  --color-frost: #eef3f9;
+  --color-frost-dim: #e2e9f2;
+  --color-night: #0b1628;
+  --color-night-raised: #13223a;
   --color-paper-sky: #d6ebfb;
   --color-paper-lilac: #e6e1fa;
   --color-paper-peach: #fde5d0;
   --color-paper-mint: #d8efe2;
-
-  /* ---- The bright notes. ----
-     Sky is the brand's (the plume's tallest): the run marks on navy, the sky
-     panels, the selection. Cobalt is the bright note on white: the run marks
-     and bars on light, links in long copy. Cobalt measures 4.9:1 on white and
-     4.4:1 on paper-dim, so on a tile it is a mark or large text only. */
-  --color-sky: #7fa6d9;
-  --color-sky-soft: #a6c3e6;
   --color-sky-pale: #e4f0fb;
   --color-cobalt: #2f6fd0;
-
-  /* ---- Rules and tracks ---- */
-  --color-line: #e8ecf1; /* hairline on white */
-  --color-line-dark: #dbe1e9; /* hairline on a tile, chart grid */
-  --color-track: #e2e7ee; /* bar tracks, empty run marks */
-  --color-field: #c9d1dc; /* input and outline borders */
-
-  /* ---- Comparison, and flagged findings. ----
-     A COMPARISON (you vs a competitor, crawler seen vs not seen) steps DOWN to
-     slate and paler dots. A FLAGGED FINDING (a blocked crawler, absence from a
-     cited source) is a status chip in one of the design's hues. Each pair
-     measures at least 5.5:1, text on its own tint. Chips only: never a text
-     colour on its own, never a section fill. */
+  --color-line: #e8ecf1;
+  --color-line-dark: #dbe1e9;
+  --color-track: #e2e7ee;
+  --color-field: #c9d1dc;
   --color-bad: #4a5b80;
   --color-dot: #c9d5e6;
   --color-dot-bad: #dce4ef;
@@ -95,16 +168,6 @@
   --color-ok-bg: #e6f0e8;
   --color-note: #12325c;
   --color-note-bg: #eaf0fa;
-
-  /* ---- Depth. Three shadows and no fourth. ----
-     card: tiles, notes and report artifacts. float: the one big object in a
-     section (the hero's report pages, the menu). pill: the floating header. */
-  --shadow-card:
-    0 1px 2px rgba(13, 27, 46, 0.05), 0 18px 40px -24px rgba(13, 27, 46, 0.22);
-  --shadow-float:
-    0 2px 6px rgba(13, 27, 46, 0.06), 0 24px 48px -22px rgba(13, 27, 46, 0.24),
-    0 64px 120px -60px rgba(13, 27, 46, 0.4);
-  --shadow-pill: 0 1px 2px rgba(13, 27, 46, 0.06), 0 10px 26px -14px rgba(13, 27, 46, 0.3);
 }
 
 /* The two breakpoints past the design's 1440 track, where the site keeps
@@ -154,17 +217,27 @@ html {
 }
 
 /* ---- The page ------------------------------------------------------------
-   The frame is gone (2026-12-03, Josh: "currently the whole white baackgorund
-   is carded ina r ounded rectangel. just make tahe whoel thing white"). The
-   sky rework set the whole page in a white sheet with rounded corners, inset
-   from the window on a pale sky, after the reference. Now the page is white
-   from edge to edge of the window, and the sky lives only in the sky panels.
+   The night, from edge to edge of the window, on every page (the night
+   theme, 2026-12-03). Before it the page was white from edge to edge
+   (2026-12-03, Josh: "just make tahe whoel thing white"), and before that a
+   white sheet with rounded corners inset on a pale sky, after the reference.
+   `color-scheme` tells the browser too, so form controls and scrollbars come
+   up dark; a report page sets it back to light.
 
    `.site-page` holds the footer at the foot of a short page. It keeps
    `overflow: clip` so nothing that runs past the column (the tilted notes,
    the hero's report off its panel) can scroll the page sideways. Clip,
    never hidden: hidden makes a scroll container, and the pinned fold inside
    would then stick to it instead of the window. */
+html {
+  color-scheme: dark;
+}
+
+.paper,
+.rp {
+  color-scheme: light;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);
@@ -180,8 +253,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-sky-soft);
-  color: var(--color-ink);
+  background: rgba(127, 166, 217, 0.42);
+  color: #fff;
 }
 
 /* ---- Display type --------------------------------------------------------
@@ -209,30 +282,46 @@ body {
 }
 
 /* ---- Header --------------------------------------------------------------
-   The reference's floating nav: nothing spans the window. Three white pills
-   ride over the page, the lockup on the left, the nav centred, the actions on
-   the right, each casting a soft shadow so it reads over white, over the sky
-   panels and over navy alike. One dress on every page, so no page has to tell
-   the header what is under it. The bar itself lets clicks through; only the
-   pills take them. */
+   One bar across the window (the night theme, 2026-12-03, Josh: "the top bar
+   feels disconnected and weird"). The lockup on the left, the nav dead
+   centre, the actions on the right, all on the content's own edges. It is
+   the night the page is: clear at the top of the page, so the home's sky
+   runs up under it, then solid ground with a hairline once the page has
+   scrolled, so copy never runs under the links. That change rides the
+   scroll in CSS (`hdr-solid`); a browser without scroll timelines, or anyone
+   who prefers reduced motion, gets the solid bar from the start, which on
+   the night looks the same at the top. Until this, the header was the
+   reference's three floating white pills, which read as stickers on the
+   night. One dress on every page. */
 .site-header {
   position: fixed;
   inset-inline: 0;
-  top: 12px;
+  top: 0;
   z-index: 40;
-  padding-inline: calc(var(--gutter) - 6px);
-  pointer-events: none;
+  height: 68px;
+  padding-inline: var(--gutter);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-paper);
 }
 
-.hdr-pill {
-  pointer-events: auto;
-  border: 1px solid rgba(13, 27, 46, 0.07);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.97);
-  box-shadow: var(--shadow-pill);
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: hdr-solid linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 72px;
+    }
+  }
 }
 
-/* Content starts below the floating pills. */
+@keyframes hdr-solid {
+  from {
+    border-bottom-color: transparent;
+    background-color: transparent;
+  }
+}
+
+/* Content starts below the bar, with room to breathe. */
 .site-main {
   padding-top: 84px;
 }
@@ -246,45 +335,47 @@ body {
 }
 
 .nav-link:hover {
-  background: var(--color-paper-dim);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--color-ink);
 }
 
 /* The current page, applied by NavHighlighter. */
 .nav-on {
-  background: var(--color-paper-dim);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--color-ink);
 }
 
 /* "Book a call" in the header: plain text beside the one filled button. */
 .nav-cta-text {
-  color: var(--color-ink);
+  color: var(--color-ink-soft);
   transition: color 150ms;
 }
 
 .nav-cta-text:hover {
-  color: var(--color-ink-faint);
-}
-
-/* The menu button below 1024px: a round white pill like the rest. */
-.nav-cta {
-  pointer-events: auto;
-  border: 1px solid rgba(13, 27, 46, 0.07);
-  background: #fff;
-  box-shadow: var(--shadow-pill);
   color: var(--color-ink);
 }
 
+/* The menu button below 1024px: a round outline on the bar. */
+.nav-cta {
+  border: 1px solid var(--color-field);
+  background: transparent;
+  color: var(--color-ink);
+  transition: border-color 150ms;
+}
+
+.nav-cta:hover {
+  border-color: var(--color-ink-faint);
+}
+
 .nav-panel {
-  pointer-events: auto;
-  border: 1px solid var(--color-line);
-  border-radius: 24px;
-  background: #fff;
+  border: 1px solid var(--color-line-dark);
+  border-radius: 20px;
+  background: var(--color-paper-dim);
   box-shadow: var(--shadow-float);
 }
 
 .nav-panel li + li {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-line-dark);
 }
 
 .nav-panel a {
@@ -309,7 +400,11 @@ body {
    card size. Radius, weight and tracking live here and nowhere else: these
    rules are unlayered, so a `tracking-*` or `rounded-*` utility at the call
    site loses to them silently. No arrow is ever appended to a label: the
-   shape says "press", the words say what happens. */
+   shape says "press", the words say what happens.
+
+   On the night the primary is a soft white with navy words; the secondaries
+   are dark. Every tone reads its colours from the scope it sits in, so the
+   same class is right on the night and on a report page. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -329,52 +424,56 @@ body {
     border-color 150ms;
 }
 
-/* The primary on light: the reference's dark button. */
+/* The primary: the strongest fill the ground allows. A soft white on the
+   night; navy with white words on a report page. */
 .btn-ink {
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-paper);
 }
 
 .btn-ink:hover {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-paper);
 }
 
-/* The primary on navy. */
+/* The primary where a section is the deep night (the close, the price card):
+   the same soft white, written out so it holds in any scope. */
 .btn-white {
-  background: #fff;
-  color: var(--color-ink);
+  background: #e8edf5;
+  color: var(--color-navy);
 }
 
 .btn-white:hover {
-  background: var(--color-sky-pale);
-  color: var(--color-ink);
+  background: #fff;
+  color: var(--color-navy);
 }
 
-/* The secondary on light: a grey button, the reference's quiet action. */
+/* The quiet secondary: a card-coloured button with a hairline. */
 .btn-soft {
+  border-color: var(--color-line-dark);
   background: var(--color-paper-dim);
   color: var(--color-ink);
 }
 
 .btn-soft:hover {
+  border-color: var(--color-field);
   background: var(--color-line-dark);
   color: var(--color-ink);
 }
 
-/* The secondary where grey would vanish (on a tile, on a sky panel). */
+/* The outlined secondary: on a card, or over a sky. */
 .btn-outline {
   border-color: var(--color-field);
-  background: #fff;
+  background: transparent;
   color: var(--color-ink);
 }
 
 .btn-outline:hover {
-  border-color: var(--color-ink);
+  border-color: var(--color-ink-faint);
   color: var(--color-ink);
 }
 
-/* The secondary on navy. */
+/* The secondary over a sky or the deep night. */
 .btn-ghost {
   border-color: rgba(255, 255, 255, 0.24);
   background: rgba(255, 255, 255, 0.08);
@@ -389,23 +488,24 @@ body {
 
 .btn-sky {
   background: var(--color-sky);
-  color: var(--color-ink);
+  color: var(--color-navy);
 }
 
 .btn-sky:hover {
   background: var(--color-sky-soft);
-  color: var(--color-ink);
+  color: var(--color-navy);
 }
 
-/* The form submit on /free-check. */
+/* The form submit on /free-check: the bright note, with the ground's colour
+   for its words (navy on the night's light blue, white on a page's cobalt). */
 .btn-cobalt {
   background: var(--color-cobalt);
-  color: #fff;
+  color: var(--color-paper);
 }
 
 .btn-cobalt:hover {
   background: var(--color-ink);
-  color: #fff;
+  color: var(--color-paper);
 }
 
 /* ---- Data fills -----------------------------------------------------------
@@ -464,11 +564,12 @@ body {
   }
 }
 
-/* The sheet: everything on the home page after the fold, in one white box
-   that rides up over it. Opaque all the way down, or the pinned fold would
-   show through. Rounded at the top and shadowed upward, so its edge reads as a
-   sheet coming over the sky. `overflow: clip`, never `hidden`: clip makes no
-   scroll container, so anything sticky inside still pins to the window. */
+/* The sheet: everything on the home page after the fold, in one box that
+   rides up over it. Opaque all the way down, or the pinned fold would show
+   through. Rounded at the top, with a hairline of light on its edge and a
+   shadow cast upward, so it reads as the night's ground rising over the
+   dawn. `overflow: clip`, never `hidden`: clip makes no scroll container, so
+   anything sticky inside still pins to the window. */
 .fold-sheet {
   view-timeline: --sheet block;
   view-timeline-inset: 0;
@@ -476,8 +577,12 @@ body {
   z-index: 1;
   overflow: clip;
   border-radius: clamp(20px, 2vw, 36px) clamp(20px, 2vw, 36px) 0 0;
+  /* The night's ground since the night theme (2026-12-03). It was the
+     morning's frost for a day, the colour the dawn sky then ended on. */
   background: var(--color-paper);
-  box-shadow: 0 -30px 60px -34px rgba(13, 27, 46, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 -30px 70px -30px rgba(0, 0, 0, 0.55);
 }
 
 /* ---- Scroll depth ---------------------------------------------------------
@@ -504,32 +609,161 @@ body {
       timeline-scope: --sheet;
     }
 
-    /* The copy lifts away as one, and everything but the buttons dims.
-       The pair holds full strength until the sheet covers it: dimmed, it
-       read as disabled (the home benchmark, 2026-12-03). */
+    /* The copy lifts away as the sheet covers the fold. It no longer dims
+       (2026-12-03): dimmed, the buttons read as disabled, and on the dark
+       dawn sky the sheet rising over it is depth enough. */
     .fold-pin[data-pinned] .hero-copy {
       animation: hero-lift linear both;
       animation-timeline: --sheet;
       animation-range: entry 0% entry 70%;
     }
+  }
+}
 
-    .fold-pin[data-pinned] .hero-copy > :not(.hero-actions) {
-      animation: hero-dim linear both;
-      animation-timeline: --sheet;
-      animation-range: entry 0% entry 70%;
+/* ---- Arrival (the night-to-dawn redesign, 2026-12-03) ---------------------
+   Josh, after the home benchmark: "all these other sites have good scroll
+   animations and segment spacing / fading", and he chose "Fades plus a few
+   scroll moments": things fade and rise in as they arrive, and the scroll is
+   never held. This reverses the 2026-11-29 rule that nothing fades in, on
+   his word. What still holds:
+   - Pure CSS. No script hides or shows a word, so every word is in the raw
+     HTML and on screen with JavaScript off; a browser without scroll
+     timelines gets the still page.
+   - Nothing for anyone who prefers reduced motion.
+   - Copy is at full strength by the time it reaches the upper part of the
+     screen, where someone reads it (motion.spec.ts scrolls every page and
+     checks).
+   - The scroll is the reader's: nothing pins but the fold, nothing snaps.
+
+   Four moves:
+   - The hero arrives: its copy rises in line by line on load, then the
+     report rises out of the dawn.
+   - The report's pages spread apart as the page starts to scroll.
+   - `.reveal`: a block fades and rises in as it enters, scrubbed with the
+     scroll; `--i` on siblings in one row staggers them.
+   - The run marks fill in turn once their panel is in view (BarFill), like
+     the rate bars. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: hero-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(80ms + var(--i, 0) * 90ms);
+  }
+
+  .hero-copy > :nth-child(2) {
+    --i: 1;
+  }
+
+  .hero-copy > :nth-child(3) {
+    --i: 2;
+  }
+
+  .hero-copy > :nth-child(4) {
+    --i: 3;
+  }
+
+  .hero-copy > :nth-child(5) {
+    --i: 4;
+  }
+
+  .hero-pages {
+    animation: pages-in 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) 420ms both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .hero-sheet-front {
+      animation: sheet-lift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 520px;
     }
+
+    .hero-sheet-left {
+      animation: sheet-spread-left linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 520px;
+    }
+
+    .hero-sheet-right {
+      animation: sheet-spread-right linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 520px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 4%) cover calc(24% + var(--i, 0) * 4%);
+    }
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
+@keyframes pages-in {
+  from {
+    opacity: 0;
+    translate: 0 80px;
+  }
+}
+
+@keyframes sheet-lift {
+  to {
+    translate: 0 -22px;
+  }
+}
+
+@keyframes sheet-spread-left {
+  to {
+    translate: -9% 2%;
+    rotate: -2deg;
+  }
+}
+
+@keyframes sheet-spread-right {
+  to {
+    translate: 9% 2%;
+    rotate: 2deg;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 44px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* The run marks (RunPanel, through RunStrip's `animate`): a filled mark
+   waits in the empty marks' colour, then takes its own in turn once its
+   panel is in view. Each mark's delay is inline. JavaScript off, reduced
+   motion or a missing island: filled from the start (the bars' rule). */
+.run-anim .run-on {
+  transition: background-color 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js-reveal [data-fill]:not(.is-in) .run-anim .run-on {
+  background-color: var(--color-track);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .run-anim .run-on {
+    transition: none;
   }
 }
 
 @keyframes hero-lift {
   to {
     translate: 0 -56px;
-  }
-}
-
-@keyframes hero-dim {
-  to {
-    opacity: 0.25;
   }
 }
 
@@ -543,20 +777,41 @@ body {
 }
 
 /* ---- The sky panel and the navy panel ------------------------------------
-   The reference's two grounds inside the white page. A sky panel holds a
-   product artifact (the hero's report, the showcase cards, the close); its
-   picture is a generated sky (lib/scenery.ts) and its CSS background is the
-   same gradient, so nothing waits on the file. The navy panel is the
-   reference's dark service list: white text measured at its lightest corner. */
+   The two panels that hold the product on the night. A sky panel holds an
+   artifact (the showcase cards, the /how-it-works console); its picture is a
+   generated night sky with the dawn low in it (lib/scenery.ts `dusk`), and
+   its CSS background is the same gradient, so nothing waits on the file. A
+   navy panel is the reference's dark list (the audit's price card, the
+   sample report's viewer): a step lighter than the ground, lit from its top
+   corner, with a hairline. White small text on it measures above 5:1 at 60%
+   at its lightest corner. */
 .sky-panel {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(180deg, #9cc9ee 0%, #bfdef6 45%, #dcedfa 80%, #e9f3fc 100%);
+  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, #0a1426 0%, #12234a 55%, #2a3768 85%, #3e3f6e 100%);
 }
 
 .navy-panel {
-  background: linear-gradient(168deg, #23426c 0%, #142a4b 42%, #0b1628 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(168deg, #1b3157 0%, #142644 42%, #101e36 100%);
+}
+
+/* ---- The grounds (the night theme, 2026-12-03) ----------------------------
+   One ground on every page: the night (paper). The home opens on the dawn
+   sky (the fold, lib/scenery.ts `dawn`) and ends on the starred night of
+   the close, which runs into the deep night of the footer. Between them one
+   band, the findings (`.band-navy`), sits on the deep night with a hairline
+   at each edge, so the list reads as its own room without a second colour.
+   Every band runs to the window's edges; the copy keeps the column.
+
+   White small text on the band measures 7:1 at 60% white; the floor stays
+   60%. */
+.band-navy {
+  border-block: 1px solid var(--color-line);
+  background: var(--color-night);
+  color: #fff;
 }
 
 /* ---- The hero's report (HeroReport.tsx, 2026-12-03) ----------------------
@@ -608,6 +863,15 @@ body {
 
 .hero-sheet .rp {
   box-shadow: var(--shadow-float);
+}
+
+/* The two sheets behind stand a step out of the light (the night theme,
+   2026-12-03), so the front page is the brightest thing on the screen and
+   the paper reads as depth, never as a wall of white. Decoration: both are
+   aria-hidden, and the front page carries the words. */
+.hero-sheet-left .rp,
+.hero-sheet-right .rp {
+  filter: brightness(0.8);
 }
 
 .hero-sheet-front {
@@ -775,25 +1039,28 @@ body {
   gap: 16px;
 }
 
-/* A note speaks, so it wears the plume's heel: a white card on the viewer's
-   navy. */
+/* A note speaks, so it wears the plume's heel: a card on the night, in the
+   site's voice, beside the report's paper. */
 .tour-note {
   position: relative;
+  border: 1px solid var(--color-line-dark);
   border-radius: 20px 20px 20px 0;
-  background: #fff;
+  background: var(--color-paper-dim);
   padding: var(--note-pad);
   box-shadow: var(--shadow-card);
 }
 
-/* The page: paper, square-cornered, a hairline round its edge and the card
-   shadow under it, white on the viewer's navy. */
+/* The page: paper, square-cornered, a hairline round its edge and a deep
+   shadow under it. A soft white (#f7f9fc), never #fff: on the night a pure
+   white sheet glares. It is the one light thing on the site, and it sets the
+   light tokens for everything drawn on it (".paper", at the top). */
 .rp {
   display: flex;
   flex-direction: column;
   padding: 22px 20px 16px;
   border: 1px solid var(--color-line);
   border-radius: 2px;
-  background: #fff;
+  background: #f7f9fc;
   box-shadow: var(--shadow-card);
   color: var(--color-ink);
 }
@@ -1186,20 +1453,20 @@ body {
    edges. It is also the container the wordmark is sized against. */
 .footer-band {
   container-type: inline-size;
-  background: linear-gradient(
-    180deg,
-    var(--color-paper) 0,
-    var(--color-paper-dim) clamp(40px, 5vw, 100px)
-  );
+  /* Night since the redesign (2026-12-03): it carries on from the close's
+     starred sky, so the page ends where the hero began. */
+  background: #08111f;
 }
 
-/* Giga's pastel haze, warm on the left and cool on the right, rising from
-   the foot of the page. */
+/* Giga's pastel haze, in the dawn's colours since 2026-12-03: warm on the
+   left and cool on the right, rising behind the wordmark like the light
+   before sunrise. Faint, so white text keeps its contrast over it: at its
+   brightest the ground under 70% white still measures above 7:1. */
 .footer-haze {
   background:
-    radial-gradient(38% 55% at 18% 62%, rgba(244, 205, 186, 0.42), transparent 72%),
-    radial-gradient(40% 58% at 52% 72%, rgba(222, 211, 240, 0.4), transparent 72%),
-    radial-gradient(42% 60% at 84% 58%, rgba(194, 213, 240, 0.48), transparent 72%);
+    radial-gradient(38% 55% at 22% 30%, rgba(241, 199, 171, 0.16), transparent 72%),
+    radial-gradient(40% 58% at 52% 22%, rgba(211, 169, 168, 0.14), transparent 72%),
+    radial-gradient(42% 60% at 80% 30%, rgba(127, 166, 217, 0.16), transparent 72%);
 }
 
 /* The wordmark, enormous and faint, over the footer's columns. Its letters
@@ -1226,7 +1493,7 @@ body {
   font-weight: 500;
   line-height: 0.8;
   letter-spacing: -0.05em;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.09);
   -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 45%, transparent 100%);
 }

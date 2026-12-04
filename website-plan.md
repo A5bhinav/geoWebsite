@@ -69,8 +69,9 @@ The order is the reference's, with Sable's own content in every slot. Every
 section that ends in a decision ends in the same pair: **Get your audit**
 (filled) and **Book a call**.
 
-1. **Fold**, white and centred, five things and about 45 words, then the
-   product:
+1. **Fold**, on the dawn sky since 2026-12-03 (§6, "Night to dawn" and
+   "The night theme"),
+   centred, five things and about 45 words in white, then the product:
 
    > [ $1,197 one-time, walkthrough call included ]  (links to #pricing)
    >
@@ -1290,6 +1291,67 @@ call bookings) so you know where the funnel leaks.
      decision, the run deferred on 2026-12-01), Research in the header, three
      to five founding clients on the record for logos, quotes and outcomes,
      and people on the site (raised once; the no-names decision stands).
+
+- **Night to dawn (2026-12-03, Josh, the same evening).** On the benchmark
+  changes: "this is slightly better, overall it just feels too bland. I
+  don't like the all white sterile look of the site for one, I think it just
+  gernally needs a redesign. Also all these other sites have good scroll
+  animations and segment spacing / fading". Offered three looks (night to
+  dawn like Mercury, dark throughout like Linear and Profound, light but
+  tinted like Attio and Peec) and two motion levels, he chose **"Night to
+  dawn, like Mercury"** and **"Fades plus a few scroll moments"**. Decisions:
+  1. **The home is a sequence of grounds, edge to edge.** A generated dawn
+     sky for the fold (night and stars where the copy sits in white, then
+     twilight and a dawn glow behind the report), the morning's frost for
+     the sections with white cards, a full-width navy band for "What our
+     audit tells you", and a starred night for the close that runs into a
+     navy footer, where the dawn's colours glow behind the wordmark. The
+     close is the shared `Cta`, so every page now ends on the night.
+  2. **Things arrive.** The hero's copy rises in line by line on load and
+     the report rises after it; the report's side pages spread apart as the
+     page starts to scroll; sections fade and rise in as they enter; the run
+     marks fill in turn. All CSS, nothing for reduced motion, and the scroll
+     is never held. This reverses "nothing fades in" (2026-11-29), on his
+     word; motion.spec.ts now checks that copy is at full strength wherever
+     it is read, the upper part of the screen, on every scroll position.
+  3. **The headline sets at Manrope 460 in white** (it was 380 in ink on
+     white): light weights thin out on a dark ground.
+  4. **Inner pages keep the white page for now**, with the new close and
+     footer. The rollout to them waits on Josh's verdict on the home.
+  5. **No new copy.** Every word is as before; the five-run panel's copy is
+     still awaiting sign-off from the benchmark entry above.
+  6. **The social card still shows the old white fold.** Regenerate it with
+     scripts/make-brand-assets.py once the look is settled.
+- **The night theme (2026-12-03, Josh, later the same evening).** On the
+  night-to-dawn home: "all the white still feels way too bright and harsh,
+  and the top bar feels disconnected and weird / need to pick a cohesive
+  theme". Decisions (CLAUDE.md, "The night theme"):
+  1. **One theme on every page: the night.** The ground is the brand's navy
+     (#0b1628) from edge to edge, on the home and on every inner page; cards
+     and tiles sit a step lighter with a hairline; text is a soft white in
+     three tones. The frost sections, the white cards and the white inner
+     pages are gone. This is close to the "dark throughout" look offered
+     earlier that evening, with night to dawn's dawn hero and starred close
+     kept; the "light but tinted" look is the alternative if the night is
+     wrong.
+  2. **The report is the one light thing.** Its pages (the hero's three,
+     every page on /sample-report) are paper, a soft white, and keep their
+     light colours through a scope (`.rp`); the two sheets behind the hero's
+     front page stand out of the light. Everything else that was white (the
+     run panel, the stat tiles, the report panels, the price cards, the
+     forms, the sample report's notes) is a card on the night.
+  3. **The header is one bar** across the window, clear over the top of the
+     page and solid once it scrolls. The three floating white pills are gone.
+  4. **The dawn stays the light.** The hero's sky ends in the night's blue
+     under a warm horizon behind the report (it paled to frost before); the
+     showcase cards and the /how-it-works console sit on a new `dusk` sky
+     (the night with the dawn low in it); the close starts on the page's own
+     ground, so it has no edge.
+  5. **One legend changed with the colours.** The /how-it-works re-run card
+     said "Dark is run one. Blue is what run two added."; run one is grey on
+     the night, so it now says "Grey is run one." No other copy changed.
+  6. **The social card is still the old light fold**, now two looks behind.
+     Redraw it for the night once Josh has judged the theme.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

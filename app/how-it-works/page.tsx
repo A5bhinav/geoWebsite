@@ -263,7 +263,7 @@ export default function HowItWorks() {
         </div>
         <div className="px-[clamp(8px,1.1vw,18px)]">
           <div className="sky-panel rounded-[clamp(20px,2vw,34px)] px-[clamp(10px,3vw,56px)] py-[clamp(20px,4vw,72px)]">
-            <Scenery scene="sky" priority position="center 30%" />
+            <Scenery scene="dusk" priority position="center bottom" />
             <StageTabs stages={STAGES} />
           </div>
         </div>

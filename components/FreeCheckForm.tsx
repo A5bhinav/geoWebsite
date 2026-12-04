@@ -115,7 +115,7 @@ export default function FreeCheckForm() {
 
   if (status === "done") {
     return (
-      <div data-testid="free-check-confirmation" className="border-t-2 border-ink pt-6">
+      <div data-testid="free-check-confirmation" className="border-t-2 border-field pt-6">
         <h2 className="display text-[27px] text-ink">
           Got it. We&rsquo;re running your check.
         </h2>
@@ -148,7 +148,7 @@ export default function FreeCheckForm() {
                 type="tel"
                 required
                 placeholder="(510) 555-0100"
-                className="w-full rounded-[10px] border border-field bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-cobalt focus:outline-none"
+                className="w-full rounded-[10px] border border-field bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-cobalt focus:outline-none"
               />
               <button
                 type="submit"

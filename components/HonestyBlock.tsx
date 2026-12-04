@@ -16,7 +16,7 @@ export default function HonestyBlock({ withLabel = true }: { withLabel?: boolean
   return (
     <aside className="max-w-[680px]">
       {withLabel && <Chip>{heading}</Chip>}
-      <div className="mt-3.5 border-t-2 border-ink pt-5">
+      <div className="mt-3.5 border-t-2 border-field pt-5">
         <p className="text-[19px] leading-[1.6] text-ink-soft">
           <b className="font-semibold text-ink">{parts.opener}</b>
           {parts.mid}

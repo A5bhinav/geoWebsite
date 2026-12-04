@@ -27,10 +27,9 @@ import { Lockup } from "./Plume";
  * and it still renders BRAND from lib/site.ts. The haze and the wordmark are
  * the footer's alone (globals.css, "The footer's wordmark and haze").
  *
- * The haze darkens the ground, so every line of text on it is ink-soft or
- * ink. Ink-faint, the usual tone for labels, measured 4.14:1 at the haze's
- * bluest, under the 4.5:1 floor (re-measure from the pixels if the haze or
- * the layout moves).
+ * On the night (2026-12-03) the haze lightens the ground a little, so the
+ * text on it is white at 60–70%, above 7:1 under the haze's brightest point
+ * (re-measure from the pixels if the haze or the layout moves).
  */
 
 const GROUPS = [
@@ -60,20 +59,20 @@ if (UNPLACED.length) {
 
 export default function Footer() {
   return (
-    <footer className="footer-band relative isolate overflow-clip text-ink">
+    <footer className="footer-band relative isolate overflow-clip text-white">
       <div aria-hidden="true" className="footer-haze pointer-events-none absolute inset-0 -z-10" />
       <div aria-hidden="true" data-mark={BRAND} className="footer-mark pointer-events-none" />
 
       <div className={`${SECTION_X} grid gap-12 pb-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20`}>
         <div className="min-w-0">
-          <Lockup u={7} size={22} tone="light" subline="AI SEO" />
-          <p className="mt-5 max-w-[36ch] text-[15px] leading-[1.65] text-ink-soft">
+          <Lockup u={7} size={22} tone="dark" subline="AI SEO" />
+          <p className="mt-5 max-w-[36ch] text-[15px] leading-[1.65] text-white/70">
             We measure where your business appears in AI answers, and fix what
             keeps you out.
           </p>
-          <p className="mt-4 text-[14.5px] text-ink-soft">
+          <p className="mt-4 text-[14.5px] text-white/70">
             {`${NAP.city}, ${NAP.region}. `}
-            <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-ink">
+            <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-white">
               {EMAIL}
             </a>
           </p>
@@ -82,13 +81,13 @@ export default function Footer() {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-14 gap-y-10 sm:grid-cols-3 wide:gap-x-20">
           {COLUMNS.map((column) => (
             <div key={column.label} className="min-w-0">
-              <p className="text-[14px] text-ink-soft">{column.label}</p>
+              <p className="text-[14px] text-white/60">{column.label}</p>
               <ul className="mt-4 flex flex-col gap-3">
                 {column.pages.map((page) => (
                   <li key={page.href}>
                     <Link
                       href={page.href}
-                      className="text-[15px] font-medium text-ink transition-colors hover:text-ink-soft"
+                      className="text-[15px] font-medium text-white transition-colors hover:text-white/70"
                     >
                       {page.label}
                     </Link>
@@ -101,7 +100,7 @@ export default function Footer() {
       </div>
 
       <div className={SECTION_X}>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-ink/10 py-7 text-[13.5px] text-ink-soft">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-white/10 py-7 text-[13.5px] text-white/60">
           <p>{`© ${new Date().getFullYear()} ${BRAND}`}</p>
         </div>
       </div>

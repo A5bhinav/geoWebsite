@@ -5,7 +5,10 @@ import { PAGES } from "./pages";
  * The motion layer since 2026-11-29 (Josh, after withdaydream.com: "see how
  * they do spacing and scroll animations ... and then implement"):
  *
- *   - nothing fades in: copy is at full strength the moment it is on screen;
+ *   - things fade and rise in as they arrive (2026-12-03, the night-to-dawn
+ *     redesign, reversing "nothing fades in" on Josh's word), all CSS, and
+ *     copy is at full strength wherever someone reads it, the upper part of
+ *     the screen, on every scroll position;
  *   - the home fold pins by its foot and the rest of the page rides up over
  *     it as one opaque sheet (FoldPin.tsx measures the pin);
  *   - rate bars fill once their panel is in view, and are simply full with
@@ -51,6 +54,9 @@ const toggleFaq = (page: Page, index: number) =>
     index,
   );
 
+/* The 2026-11-29 hook hid copy until a script showed it. The fades since
+   2026-12-03 are CSS scroll timelines (`.reveal`) and need no script, so a
+   script-gated hook stays banned. */
 test("no page ships the retired fade-in hooks", async ({ request }) => {
   for (const page of PAGES) {
     const html = await (await request.get(page.path)).text();
@@ -64,26 +70,43 @@ test.describe("with motion allowed", () => {
   // One test per page: five WebKit page loads in one test outran the 30s
   // budget under a full parallel run.
   for (const path of ["/", "/how-it-works/", "/about/", "/pricing/", "/sample-report/"]) {
-    test(`${path}: copy is at full strength before anything scrolls`, async ({ page }) => {
+    test(`${path}: copy is at full strength wherever it is read`, async ({ page }) => {
+      test.setTimeout(60_000);
       await page.goto(path);
-      await settle(page);
-      const faint = await page.evaluate(() => {
+      // The hero's arrival: its copy rises in over about 1.3s on load.
+      await page.waitForTimeout(1800);
+      const faint = await page.evaluate(async () => {
         // Effective opacity: an element is only as visible as its ancestors.
         const effective = (el: Element | null) => {
           let o = 1;
           for (let e = el; e; e = e.parentElement) o *= Number(getComputedStyle(e).opacity);
           return o;
         };
-        return [...document.querySelectorAll("main :is(h1, h2, h3, p, li)")]
-          .filter((el) => {
+        const frame = () =>
+          new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const vh = window.innerHeight;
+        const last = document.documentElement.scrollHeight - vh;
+        const misses = new Set<string>();
+        // Half a screen at a time, top to bottom: anything whose top sits in
+        // the upper 40% of the screen is being read, so it must be done
+        // arriving. Lower down it may still be fading in.
+        for (let y = 0; ; y += Math.round(vh / 2)) {
+          window.scrollTo(0, Math.min(y, last));
+          await frame();
+          for (const el of document.querySelectorAll("main :is(h1, h2, h3, p, li)")) {
             // The console's other stages are hidden on purpose, by design.
             const slot = el.closest(".stage-slot");
-            return !(slot && getComputedStyle(slot).visibility === "hidden");
-          })
-          .filter((el) => el.textContent?.trim() && effective(el) < 0.99)
-          .map((el) => el.textContent!.trim().slice(0, 50));
+            if (slot && getComputedStyle(slot).visibility === "hidden") continue;
+            if (!el.textContent?.trim()) continue;
+            const r = el.getBoundingClientRect();
+            if (r.height === 0 || r.top < 0 || r.top > vh * 0.4) continue;
+            if (effective(el) < 0.99) misses.add(el.textContent.trim().slice(0, 50));
+          }
+          if (y >= last) break;
+        }
+        return [...misses];
       });
-      expect(faint, `${path}: copy below full strength on load`).toEqual([]);
+      expect(faint, `${path}: copy still faint in the upper part of the screen`).toEqual([]);
     });
   }
 
@@ -141,7 +164,8 @@ test.describe("with motion allowed", () => {
 
   test("rate bars fill once their panel is in view", async ({ page }) => {
     await page.goto("/");
-    const panel = page.locator("figure[data-fill]").first();
+    // The first panel with bars: the run panel above it fills marks, not bars.
+    const panel = page.locator("figure[data-fill]:has(.bar-fill)").first();
     const bar = panel.locator(".bar-fill").first();
     const scale = () => bar.evaluate((el) => getComputedStyle(el).scale);
     // Off screen, the bar waits empty.
@@ -198,16 +222,19 @@ test.describe("with motion allowed", () => {
 });
 
 test.describe("with reduced motion (the suite's default)", () => {
-  test("nothing pins, and the bars are full", async ({ page }) => {
+  test("nothing pins or fades in, and the bars are full", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     const state = await page.evaluate(() => ({
       fold: getComputedStyle(document.querySelector(".fold-pin")!).position,
       pinned: document.querySelector(".fold-pin")!.hasAttribute("data-pinned"),
       bars: [...document.querySelectorAll(".bar-fill")].map((el) => getComputedStyle(el).scale),
+      faded: [...document.querySelectorAll(".reveal")].filter((el) => getComputedStyle(el).opacity !== "1").length,
     }));
     expect(state.fold).not.toBe("sticky");
     expect(state.pinned).toBe(false);
+    // Nothing arrives: every block that would fade in is simply there.
+    expect(state.faded).toBe(0);
     expect(state.bars.length).toBeGreaterThan(0);
     // Full either way: no empty state ("none"), or filled at once ("1").
     expect(state.bars.every((s) => /^(none|1( 1)?)$/.test(s))).toBe(true);

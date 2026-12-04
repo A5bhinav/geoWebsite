@@ -21,10 +21,19 @@ landing page Josh supplied as screenshots** (Josh: "Overhaul the current
 design, imitating the site of the screenshots attached and when rebuilding use
 the principles you just established"), the same morning he called the Giga
 rework (2026-11-29, giga.ai) "very boring and definitely vibe coded".
-**Spacing and scroll motion stay withdaydream.com's** (2026-11-29): the scaled
-column, Daydream's section rhythm, the pinned fold and no fade-ins. **The
-principles from the 2026-11-30 audit of AI-default tells bind every change.**
-The system that came out of all three is written down in "Design system"
+**Spacing and the pinned fold stay withdaydream.com's** (2026-11-29): the
+scaled column, Daydream's section rhythm and the pinned fold. **Since
+2026-12-03 the home is "night to dawn", after mercury.com** (Josh, after a
+benchmark against Profound, Attio, Mercury and others: "it just feels too
+bland ... I don't like the all white sterile look", then he picked "Night to
+dawn" and "Fades plus a few scroll moments"): a dawn sky for the hero, a
+starred close, and fades as things arrive. **The same evening the whole site
+went to one night theme** (Josh: "all the white still feels way too bright
+and harsh, and the top bar feels disconnected and weird / need to pick a
+cohesive theme"): the night is the ground of every page, cards sit a step
+lighter, the report's own pages are the one light thing, and the header is
+one bar. **The principles from the 2026-11-30 audit of AI-default tells bind
+every change.** The system that came out of all of these is written down in "Design system"
 below; read that before styling anything. We imitate the reference's
 composition, type and rhythm, never its brand: none of its copy, name, marks,
 photographs or logos. `mockup/sable-site.dc.html` (the "Sable"
@@ -59,8 +68,8 @@ repo, and shipping one loses leads silently until someone checks by hand.
 not deployable without it (no meta CSP, no /.well-known/security.txt).
 
 `npm test` runs three projects: **chromium, webkit (Desktop Safari) and
-mobile-safari (iPhone)**. WebKit is not optional here: `Header` is
-`position: fixed` pills on every page, the home fold pins with `position:
+mobile-safari (iPhone)**. WebKit is not optional here: `Header` is a
+`position: fixed` bar on every page, the home fold pins with `position:
 sticky`, and the /how-it-works console runs on `:has()`, all of which Safari
 handles differently. `visual.spec.ts`
 writes chromium shots to `tests/screenshots/` (the design-critique loop) and
@@ -251,7 +260,10 @@ visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
   headline in Manrope on white over `out/scenery/cloud.svg`, which it
   rasterises with the Playwright Chromium the test suite installs (Pillow
   cannot draw the sky's SVG blur and gradients), and again the same day for
-  the headline "Get your business / recommended by AI.". It needs a venv with Pillow, fontTools and brotli;
+  the headline "Get your business / recommended by AI.". **It is stale since
+  the night theme (2026-12-03)**: the card still shows the light fold, so the
+  script needs redrawing for the night (white headline on the `dawn` sky)
+  once Josh has judged the theme. It needs a venv with Pillow, fontTools and brotli;
   the system Python has none of them.
   Next emits the `og:image`, `twitter:image` and icon
   tags from the file names alone, so nothing else needs editing. It is NOT in
@@ -278,7 +290,42 @@ visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
   option. If a feature seems to need a heavy dependency, it's probably the
   wrong feature.
 
-## Design system (the sky rework of Sable, 2026-11-30)
+## Design system (the sky rework of Sable, 2026-11-30; night to dawn and the night theme, 2026-12-03)
+
+**The night theme (2026-12-03, evening). One theme, every page.** The
+night-to-dawn home (next paragraph) went up with frost sections, white cards
+and the white page on every inner page. Josh, the same evening: "all the
+white still feels way too bright and harsh, and the top bar feels
+disconnected and weird / need to pick a cohesive theme". So the site wears
+one theme everywhere: the night (`--color-paper` #0b1628) from edge to edge
+of the window, cards and tiles a step lighter (`paper-dim` #13223a) with a
+hairline, text in three soft whites, and the report's own pages (`.rp`) as
+the one light thing on the site, which is also what an audit buyer
+receives. The header is one bar across the window, clear at the top of the
+page and solid once it scrolls ("Header"). The dawn is where the light comes
+from: its warm horizon behind the hero's report, the dusk low in the product
+panels, its haze behind the footer's wordmark. It is not the AI default the
+principles ban (a near-black page with one bright accent): the ground is the
+brand's navy, and the light is the dawn's own colours and Sky. The tokens
+are re-valued for the night and a report page sets their light values back
+("Tokens"), so one set of classes reads right on both. Never bring back a
+white or frost ground, white cards or the floating pills without asking.
+
+**Night to dawn (2026-12-03).** After a benchmark of nine home pages
+(website-plan §6, "The home benchmark"), Josh: "overall it just feels too
+bland. I don't like the all white sterile look of the site ... it just
+generally needs a redesign. Also all these other sites have good scroll
+animations and segment spacing / fading". Offered three looks, he chose
+"Night to dawn, like Mercury", and of two motion levels "Fades plus a few
+scroll moments" (nothing holds the scroll). So the home now opens on a
+generated dawn sky (`dawn` in lib/scenery.ts): night and stars where the
+copy sits in white, twilight, then the dawn on the horizon behind the
+report's pages, and every page ends on a starred night (`Cta`, scene
+`night`) that runs into the navy footer, where the dawn's colours glow
+behind the wordmark. Its frost sections, white cards and white inner pages
+lasted one evening, until the night theme (above). Everything below binds;
+"The page, the grounds and the sheet", "Header" and "Motion" are written
+for the night theme and the fades.
 
 Josh, 2026-11-30, the morning after the Giga rework: "The current site feels
 very boring and definitely vibe coded". After an audit of what makes a page
@@ -303,8 +350,9 @@ website-plan.md §2 and §6.
 
 **Spacing and the pinned fold still follow withdaydream.com** (2026-11-29,
 Josh: "see how they do spacing and scroll animations ... and then
-implement"): the scaled column, the section rhythm, the fold pinned by its
-foot under one sheet, and no fade-ins. The Daydream stacking steps left with
+implement"): the scaled column, the section rhythm and the fold pinned by
+its foot under one sheet. Daydream's "no fade-ins" held until 2026-12-03,
+when Josh asked for fades ("Motion"). The Daydream stacking steps left with
 the sky rework, because the reference sets its steps as sticky notes.
 
 **The principles (the 2026-11-30 audit). They bind every change.** The audit
@@ -384,95 +432,126 @@ Manrope's 650.
   touching any of them. `.display-light` comes after it and wins when both
   are set.
 
-**Tokens** (`app/globals.css` `@theme`). Navy ink on white, edge to edge.
-ink `#0d1b2e` (headings, fills: a chosen navy, never a `#111`) · accent
-`#24364f` (hover on ink fills) · ink-soft `#4a5568` (body) · ink-faint
-`#636d80` (labels, meta, sources) · ink-dim `#a3abb8` (**non-text only**) ·
-slate `#4a5b80` (second chart series, the stepped-down side of a comparison)
-· paper `#ffffff` (the page) · paper-dim `#f3f5f8` (tiles and cards: a cool
-grey, never cream) · inset `#f7f9fb` · frost / frost-dim (light panels on
-navy) · night `#0b1628` (the navy panels, the product's sidebar, the console)
-· night-raised `#13223a` · the note pastels paper-sky, paper-lilac, paper-peach and paper-mint (fills only)
-· sky `#7fa6d9` · sky-soft · sky-pale `#e4f0fb` · cobalt `#2f6fd0` · line /
-line-dark · track · field · the status pairs risk, caution, ok and note (text
-on its own tint, chips only) · shadows `card`, `float` and `pill`, and no
-fourth.
-- **The contrast ratios are the invariant, not the hex values.** On white,
-  ink-soft is 7.5:1 and ink-faint 5.2:1. On paper-dim, the harder light
-  surface, ink-faint is 4.77:1 and is the floor for any text on light. The
-  footer's haze is harder still: ink-faint falls to 4.14:1 on it, so text on
-  the footer is ink-soft or ink (5.92:1 at worst). On the
-  navy panels white at 60% is the floor for small text (4.8:1 at the
-  gradient's lightest corner). Each status pair is at least 5.5:1, and ink-soft
-  on every note pastel is above 5.9:1. Re-measure before changing any of them.
-- **Text on a sky panel is ink, never ink-soft.** The sky's darkest stop,
-  `#9cc9ee` at the top, takes ink at 9.9:1 and ink-soft at only 4.3:1. The
-  skies (lib/scenery.ts) stay at or lighter than that stop wherever copy
-  lands; re-measure from the pixels if a sky or the copy on one moves.
+**Tokens** (`app/globals.css` `@theme`, NOT inline, so every colour utility
+reads a variable). The night, edge to edge. ink `#e8edf5` (headings and the
+strongest text: a soft white, never `#fff`, which glares on navy) · accent
+`#ffffff` (hover on ink fills) · ink-soft `#b4bfcf` (body) · ink-faint
+`#8e9ab0` (labels, meta, sources) · ink-dim `#4d5c76` (**non-text only**) ·
+slate `#7d8daf` (second chart series, the stepped-down side of a comparison)
+· navy `#0d1b2e` (the brand's ink: words on a light fill, in any scope) ·
+paper `#0b1628` (the ground) · paper-dim `#13223a` (cards and tiles) · inset
+`#0f1c31` · frost / frost-dim (the cards inside the console) · night
+`#08111f` (the deep night: the findings band, the console, the sample
+report's viewer, the footer) · night-raised · the note fills paper-sky,
+paper-lilac, paper-peach and paper-mint (the dawn's hues, faint on the
+night; peach is a warm plum and mint a sea blue there, since a true peach or
+mint turns brown or green that dark; fills only) · sky `#7fa6d9` · sky-soft
+· sky-pale (a sky-tinted fill) · cobalt `#82b4f7` · line / line-dark · track
+· field · the status pairs risk, caution, ok and note (text on its own tint,
+chips only) · shadows `card`, `float` and `pill` (black and deep on the
+night), and no fourth.
+- **The report is paper.** `.rp` (and `.paper`) re-declares every colour
+  token at its light value, the values the site wore before the night theme
+  (ink `#0d1b2e` on white, cobalt `#2f6fd0`, the pastels), so ReportSections
+  and everything else drawn on a page reads ink on paper with the same
+  classes, and `color-scheme` goes back to light there. The sheet is a soft
+  white (`#f7f9fc`), never `#fff`, and on the hero the two sheets behind
+  stand out of the light (`brightness(0.8)`). Nothing else on the site is
+  light: a new card is paper-dim with a hairline, never `bg-white`, and
+  words on a light fill (a white button, a sky chip, the "Fix list" label
+  over a page) are `navy`, which no scope changes.
+- **The contrast ratios are the invariant, not the hex values.** On the
+  ground ink is 15:1, ink-soft 9.7:1 and ink-faint 6.4:1. On paper-dim, the
+  harder dark surface, ink-faint is 5.6:1, and 4.5:1 is the floor for any
+  small text on whatever it sits on. Slate is 4.78:1 on a card and cobalt
+  7.5:1. Each status pair is at least 7.9:1, and ink-soft on every note fill
+  at least 7.4:1. On the report's paper the light ratios hold (ink-faint
+  4.9:1 on the sheet, 4.77:1 on paper-dim). On the deep night and the navy
+  panels white at 60% is the floor for small text. The footer's text is
+  white at 60–70% (above 7:1 under the haze's brightest point).
+  Re-measure before changing any of them.
+- **Text on the dawn is white** and stays above 63% of the fold's height,
+  where the sky is no lighter than `#253c70` and 75% white holds above 6:1.
+  Re-measure from the pixels if the sky or the copy on it moves.
 
 **The bright notes.** **Sky** is the brand's own (the plume's tallest): the
-sky panels, the run marks and checks on navy, the selection. **Cobalt** is
-the bright note on white: the run marks and bars on light, a link in long
-copy. Cobalt is 4.9:1 on white but 4.4:1 on paper-dim, so on a tile it is a
-mark or large text only. The PRIMARY BUTTON is neither: it is ink on light and
-white on navy (`.btn-ink`, `.btn-white`), the reference's dark button.
+checks, the hero's five-run proof line, the stage bar, the selection.
+**Cobalt** is the bright note on the night, a light blue (`#82b4f7`): the
+client's run marks and bars, a link in long copy. Inside a report page it is
+the old cobalt (`#2f6fd0`), the bright note on paper. The PRIMARY BUTTON is
+neither: a soft white with navy words on the night (`.btn-ink`,
+`.btn-white`), and navy with white words inside a report page.
 
-**The page, the grounds and the sheet.** The page is white from edge to edge
-of the window (`.site-page`, `overflow: clip`, which holds the footer at the
-foot of a short page and stops anything wider than the column from scrolling
-the page sideways). Until 2026-12-03 it was one white sheet with rounded
-corners, inset from the window on a pale sky: the reference's signature. Josh
-asked for it to go: "currently the whole white baackgorund is carded ina r
-ounded rectangel. just make tahe whoel thing white". The sky now lives only
-in the sky panels. Never bring the frame back without asking. On the white,
-four grounds and no fifth: white (the page), paper-dim tiles and cards,
-**sky panels** and **navy panels**. A sky panel (`.sky-panel` plus a generated sky laid by `Scenery`)
-holds a product artifact: the hero's report pages, the showcase cards, the
-closing band and the /how-it-works console. Every page's ground is the white
-sheet, /sample-report's included. Its report sits on one navy panel inset
-and rounded like the console's, the way a dark PDF viewer sets pages on a
-dark ground: white sheets with a hairline, and white notes beside them on
-dashed Sky leaders. The panel carries no text of its own. That page was one
-flat sky from 2026-12-01 to 2026-12-03, at Josh's ask, until he saw it:
-"return the sample report page to the same theme and colours as the other
-pages. The complete blue feels weird". White sheets straight on the white
-page failed the same day: "there isn't enough contrast, and the white on
-white looks weird". A paper-dim panel came next and went the same day too:
-"make the backgorudn around the sample report be ark blue". A navy panel
-(`.navy-panel`) is the reference's dark list: the deliverables, the audit's
-price card and the sample report's viewer. The
-skies come from `lib/scenery.ts` and are served as .svg files by
-`app/scenery/[name]/route.ts`. Each is a gradient, faint streaks and one
-cumulus from a seeded generator: `sky` (the hero, its cloud high so it peeks
-over the window), `cloud` (the close, its cloud behind the ask) and `haze`
-(the showcase cards). A sky depicts no place and carries no words; it is a
-CSS background, never inline SVG, which would ship every path twice through
-the RSC payload. The four Giga landscapes were removed with the rework, one
-of them because it was captioned "Berkeley, CA" and was not Berkeley. **On
-the home, everything after the fold rides on one sheet** (`.fold-sheet`:
-opaque white, rounded at the top, `overflow: clip` so anything sticky inside
-still pins to the window) that slides up over the pinned fold ("Motion"). A
-new home section goes inside the sheet, or the pinned fold shows through it;
-motion.spec.ts fails on a section outside it. No page has a dark hero any
-more, so `data-hero` and the header's two dresses are gone.
+**The page, the grounds and the sheet.** Since the night theme (2026-12-03)
+every page's ground is the night, from edge to edge of the window
+(`.site-page`, `overflow: clip`, which holds the footer at the foot of a
+short page and stops anything wider than the column from scrolling the page
+sideways; `color-scheme: dark`, so form controls come up dark). On it, cards
+and tiles are paper-dim with a hairline, and a form field is a well of the
+ground in its card. Two panels hold the product. A **sky panel**
+(`.sky-panel` plus a generated sky laid by `Scenery`) holds an artifact, the
+showcase cards and the /how-it-works console, on the `dusk` sky: the night
+with the dawn low in it. A **navy panel** (`.navy-panel`, a step lighter
+than the ground and lit from its top corner) is the reference's dark list:
+the audit's price card and the audit's tier on /pricing. The **deep night**
+(`night`, #08111f) is the home's findings band (`.band-navy`, a hairline at
+each edge), the console, the sample report's viewer and the footer. The home
+opens on the dawn (the fold's sky, `dawn`), and every page ends on the
+starred night of `Cta` (scene `night`, its top the ground's own colour so
+the close has no edge), which runs into the footer. The history, so none of
+it comes back by accident: the sky rework set the page in a white rounded
+sheet inset on a pale sky (2026-11-30); it went white from edge to edge on
+the morning of 2026-12-03 (Josh: "just make tahe whoel thing white"); the
+home's frost sections and white cards lasted that evening. Never bring the
+frame, the white or the frost back without asking.
+- **/sample-report** is the report as the PDF on a dark viewer: the pages,
+  paper with a hairline, on one well of the deep night inset and rounded
+  like the console, and the notes beside them as cards on the night on dashed
+  Sky leaders. The well carries no text of its own. Before the night theme
+  the page went through a flat sky (2026-12-01), white sheets on the white
+  page ("the white on white looks weird"), a grey panel and a navy panel
+  ("make the backgorudn around the sample report be ark blue"), the last
+  three on 2026-12-03.
+- The skies come from `lib/scenery.ts` and are served as .svg files by
+  `app/scenery/[name]/route.ts`. Each is a gradient with faint streaks, and
+  stars or a glow where the scene has them, from a seeded generator: `dawn`
+  (the home's fold), `dusk` (the product panels) and `night` (the close).
+  `cloud`, the last light sky, stays only because the social card is still
+  drawn on it, until the card is redrawn for the night. A sky depicts no
+  place and carries no words; it is a CSS background, never inline SVG,
+  which would ship every path twice through the RSC payload. The four Giga
+  landscapes were removed with the sky rework, one of them because it was
+  captioned "Berkeley, CA" and was not Berkeley.
+- **On the home, everything after the fold rides on one sheet**
+  (`.fold-sheet`: the opaque ground, rounded at the top with a hairline of
+  light on its edge, `overflow: clip` so anything sticky inside still pins to
+  the window) that slides up over the pinned fold ("Motion"): the night's
+  ground rising over the dawn. A new home section goes inside the sheet, or
+  the pinned fold shows through it; motion.spec.ts fails on a section
+  outside it.
 
-**Header.** The reference's floating nav: nothing spans the window. Three
-white pills (`.hdr-pill`, shadow `pill`) ride 12px from the top of the window
-on the content's edges: the lockup on the left, the nav dead centre, and the
-actions on the right, "Book a call" as text beside the one filled `.btn-ink`
-"Get your audit". The reference centres its logo with its nav and carries no
-action; ours keeps the lockup and the sale in the bar, so the three spread to
-the edges. One dress on every page: each pill is white, so it reads over
-white, sky and navy alike, and no page has to tell the header what is under
-it. The bar itself lets clicks through (`pointer-events: none`); only the
-pills take them. `.site-main` pads 84px to clear it. Below 1024px: the
-lockup, the button and a round menu button (`.nav-cta`), with "Book a call"
-moved into the MobileNav card (`.nav-panel`). The current page's link is
-filled grey (`.nav-on`, set by NavHighlighter). There is no bottom CTA bar
-(removed 2026-09-14).
+**Header.** One bar across the window (the night theme, 2026-12-03, Josh:
+"the top bar feels disconnected and weird"), 68px tall, on the content's
+edges: the lockup on the left (`tone="dark"`), the nav dead centre, and the
+actions on the right, "Book a call" as text beside the one filled
+`.btn-white` "Get your audit". It is the night the page is: clear at the top
+of the page, so the home's sky runs up under it, then solid ground with a
+hairline once the page has scrolled 72px (`hdr-solid` on a `scroll(root)`
+timeline), so copy never runs under the links. Without scroll timelines, or
+with reduced motion, it is solid from the start, which on the night looks
+the same at the top. Until that evening it was the reference's three
+floating white pills, which read as stickers on the night; never bring them
+back without asking. One dress on every page. `.site-main` pads 84px to
+clear it. Below 1024px: the lockup, the button and a round outlined menu
+button (`.nav-cta`), with "Book a call" moved into the MobileNav card
+(`.nav-panel`). The current page's link carries a faint fill (`.nav-on`, set
+by NavHighlighter). There is no bottom CTA bar (removed 2026-09-14).
 
 **Footer.** A band across the whole page, under "Sable" set enormous and
-faint over a pastel haze: the lockup and one line, NAP and the inbox, the
+faint over a pastel haze; since 2026-12-03 the band is the night (#08111f),
+carrying on from the close, the haze is the dawn's colours and the letters
+are white at 9%, and the text is white at 60–70% (above 7:1 under the
+haze's brightest point). The lockup and one line, NAP and the inbox, the
 links in three columns, then the rights line. No LinkedIn links, here or
 anywhere (Josh, 2026-11-30). The columns are built from `ALL_PAGES`, and the build
 fails if a page in `ALL_PAGES` lands in no column: every page stays one link
@@ -484,15 +563,15 @@ from every other (website-plan §1).
   nowhere else. The word is CSS content from `data-mark` (BRAND), so it is
   never page text. Its sizes are Giga's last, capped at `38cqi` of the band
   (`.footer-band` is the size container) so it keeps both edges on the
-  narrowest phones. Text on the haze is ink-soft or ink ("Tokens"). What came
+  narrowest phones. Text on the haze is white at 60–70% ("Tokens"). What came
   back is the look; Giga's footer words (`·`, LinkedIn, "We report
   measurements, not promises") did not.
 - **The glow runs the full width** (Josh, the same day: "extend the pastel
   glow to the entire width of the footer rather than contained as a rounded
   rectangle"). So the footer is the site's one band: its ground and haze run
-  edge to edge of the window. The ground turns from the page's white to paper-dim over the
-  wordmark's top room, so the band has no top edge and the white letters
-  start on grey. The copy keeps the page's column (`SECTION_X`).
+  edge to edge of the window. Its ground is the deep night the close ends
+  on, so the band has no top edge. The copy keeps the page's column
+  (`SECTION_X`).
 
 **Shapes and buttons.** **The plume's heel:** everything that speaks
 (buttons, label capsules, chips, the question bubbles, the note and cursor
@@ -502,10 +581,14 @@ corner, the mark's own teardrop. On a button that is `border-radius: 999px
 and a square heel on the fourth at any height (`.heel`, and built into
 `.btn`). Containers stay fully rounded: 16–18px the product panels and tiles,
 22px the stat tiles, 20–34px (clamped) the panels and cards, 6px
-the sticky notes. **Buttons are `.btn` plus one tone:** `.btn-ink` (primary
-on light), `.btn-white` (primary on navy), `.btn-soft` (secondary on white, a
-grey button), `.btn-outline` (secondary on a sky or a tile, where grey would
-vanish), `.btn-ghost` (secondary on navy), `.btn-sky` and `.btn-cobalt`.
+the sticky notes. **Buttons are `.btn` plus one tone:** `.btn-ink` (the
+primary: a soft white with navy words on the night, navy with white words on
+a report page), `.btn-white` (the same soft white, written out so it holds
+in any scope: the header, the close, the price card), `.btn-soft` (the quiet
+secondary, a card-coloured button with a hairline), `.btn-outline` (the
+outlined secondary, on a card or over a sky), `.btn-ghost` (the secondary
+over a sky or the deep night), `.btn-sky` and `.btn-cobalt`. Each tone reads
+its colours from the scope it sits in.
 **No arrow is ever appended to a label**: the shape says "press" and the
 words say what happens. Radius, weight and tracking live in globals.css and
 are unlayered, so a `rounded-*` or `tracking-*` utility at the call site loses
@@ -516,10 +599,26 @@ button side by side are one height. **The sale is always `ActionPair`**
 dark): never hand-build the pair at a call site, or a page can drift from the
 destinations in lib/site.ts. The header pair is its own markup.
 
-**Motion** (2026-11-29 after withdaydream.com, trimmed by the sky rework). The
-page moves by structure, never by fading things in. No library, reduced-motion
-safe, and none of it ever keeps a word out of the raw HTML. Six kinds, and a
-seventh needs a reason, not a preference:
+**Motion** (2026-11-29 after withdaydream.com, trimmed by the sky rework,
+and given fades on 2026-12-03). Until 2026-12-03 the page moved by structure
+and never faded anything in. Josh then asked for "good scroll animations and
+segment spacing / fading" and chose "Fades plus a few scroll moments", so
+things now arrive (globals.css, "Arrival"). What still holds: no library;
+pure CSS, so no script ever hides a word and every word is in the raw HTML
+and on screen with JavaScript off; nothing for reduced motion; copy at full
+strength by the time it reaches the upper 40% of the screen, which
+motion.spec.ts checks by scrolling every page; and the scroll is the
+reader's: nothing pins but the fold, nothing snaps or holds. The kinds, and
+a new one needs a reason, not a preference:
+- **Arrival** (2026-12-03): the hero's copy rises in line by line on load
+  and the report rises out of the dawn after it; the report's side pages
+  spread and tilt apart over the first 520px of scroll (a `scroll(root)`
+  timeline); and `.reveal` blocks fade and rise in as they enter, scrubbed
+  with the scroll by a `view()` timeline, `--i` staggering siblings in one
+  row. A `.reveal` never goes on an element that sets its own translate or
+  that positions absolute children: the reveal's translate overrides the
+  one and becomes the other's containing block mid-move, so it sits on an
+  inner wrapper or on each item instead (the bubbles, the notes).
 - **The pinned fold** (`position: sticky`, globals.css "The pinned fold"). The
   home fold pins BY ITS FOOT (the bottom of its sky panel) and the rest of the
   page rides up over the hero's report as one opaque sheet. Where it pins is
@@ -528,19 +627,21 @@ seventh needs a reason, not a preference:
   fold `data-pinned`; no script, no pin. It stands down for reduced motion.
 - **Data fills**: rate bars (`.bar-fill`) fill once their panel is in view.
   The panel carries `data-fill` and the `BarFill` island puts `.is-in` on it
-  once; each row's delay is its inline `--stagger`. **Nothing fades, rises or
-  de-blurs into place**: copy is at full strength the moment it is on screen,
-  and motion.spec.ts fails on any `data-reveal` in the export. The bars' empty
-  state hangs off `html.js-reveal`, a name kept because the inline script that
-  sets it is hash-pinned in harden-export.mjs.
+  once; each row's delay is its inline `--stagger`. The run panel's marks fill
+  the same way, in turn (RunStrip `animate`). No script-gated hook ever hides
+  copy: motion.spec.ts fails on any `data-reveal` in the export. The bars'
+  empty state hangs off `html.js-reveal`, a name kept because the inline
+  script that sets it is hash-pinned in harden-export.mjs.
 - **Scroll depth** (scroll-linked, inside `@supports (animation-timeline:
-  view())`): the pinned fold's copy (`.hero-copy`) lifts away and dims while
-  the sheet covers it, all but its buttons (`.hero-actions`), which hold full
-  strength because dimmed they read as disabled (2026-12-03), timed by the
+  view())`): the pinned fold's copy (`.hero-copy`) lifts away while the
+  sheet covers it (it dimmed too until 2026-12-03, when dimmed buttons read
+  as disabled and the dark sky made the depth plain), timed by the
   sheet's own view timeline (hoisted to
   `.site-main` with `timeline-scope`), and `.depth-in` objects (the console)
   settle from 94%. View timelines here set `view-timeline-inset: 0`: the
-  default takes the page's 96px scroll-padding.
+  default takes the page's 96px scroll-padding. The header turns from clear
+  to solid over the first 72px of scroll ("Header"), so copy never runs
+  under the links (the night theme, 2026-12-03).
 - **The accordion**: the FAQ's answer unrolls as its `<details>` opens and
   rolls up as it closes, and the plus turns to a cross on the same clock
   (Josh, 2026-11-30: "a smooth opening dropdown animation", then "a smooth
@@ -652,13 +753,13 @@ Methodology caveats ship next to the chart, not behind a link.
 · Eyebrow (the sentence-case capsule over a head, only where it adds
 something) · Chip (`solid` | `outline` | `sky`) · Scenery (a generated sky
 behind a sky panel) · RunStrip (the five-run marker) · Icon (ten line icons,
-drawn here, no library) · ArtifactCard (white panel, ink mono header strip) ·
+drawn here, no library) · ArtifactCard (a card with a deep-night mono header strip) ·
 SamplingCard · FindingsPanel (a titled panel of finding rows, each with a bar
 or a note and a status chip) · StatTile (the reference's grey stat card: the
 sentence and its source on top, the figure at the foot, the figure first in
 the markup) · HonestyBlock · FaqSection (`columns`, or `accordion` for native
-`<details>`) · Cta (the closing band on a sky, on every page, the home
-included) · ActionPair (THE conversion pair) · ActionLink (a link that may
+`<details>`) · Cta (the closing band on every page, the home included: a
+starred night since 2026-12-03, running into the navy footer) · ActionPair (THE conversion pair) · ActionLink (a link that may
 leave the site, for the checkout and booking URLs) · Check · StageTabs (with
 `ConsoleCards`, one card per stage) · FounderCards (/about only since
 2026-11-30, when the home's founders section was removed at Josh's ask;
@@ -678,7 +779,7 @@ site-wide, in the layout. AccordionClose (holds a FAQ close until the answer
 has rolled up) mounts with FaqSection's accordion. Deleted in the sky rework and in git at the commit
 before it: GlassPanels, Showcase, FeatureColumns, FoldList, StepStack and the
 four landscapes. /sample-report only (2026-12-01): `ReportTour` (the report
-as the PDF on a navy viewer panel: US Letter pages, 680 by 880 px scaled
+as the PDF on a deep-night viewer: US Letter pages, 680 by 880 px scaled
 whole by `--tour-zoom`, each with its notes in the margins on dashed
 leaders, sticky beside the page from 1280px; the notes are the site's voice,
 the pages the report's; no toolbar and no script) and
@@ -790,10 +891,12 @@ pricing · the buying questions · the close on a sky.
   app/page.tsx: heading left, lede right, bottom-aligned), so the headings line
   up down the page. The problem and the steps centre theirs, as the reference
   centres its portraits' headline and its protocols.
-- **Grounds alternate by object, not by band:** white sections carry grey
-  tiles, sky panels and navy panels as cards inside the column. There is no
-  full-bleed dark band any more. The footer is the one band of any kind, at
-  Josh's ask ("Footer").
+- **One ground since the night theme** ("The page, the grounds and the
+  sheet"): the dawn fold, then the night with its cards a step lighter, the
+  findings on the deep night between two hairlines, the night again, the
+  starred close and the footer. The sky panels (the showcase cards) and the
+  navy price card stay objects inside the column, and Ongoing GEO beside the
+  price card is an outlined card, so the audit leads.
 - Positioning is CSS only (the bubbles and the notes take fixed spots from xl
   and run as lists below it). The markup order never changes, so the copy
   comes first for phones, screen readers and crawlers.

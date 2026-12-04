@@ -115,7 +115,7 @@ export function FindingsCard() {
         {FINDINGS.map((row) => (
           <li
             key={row.label}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[10px] bg-white px-3.5 py-2.5"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[10px] bg-paper px-3.5 py-2.5"
           >
             <div className="min-w-0">
               <p className="text-[14.5px] leading-[1.35] text-ink">{row.label}</p>
@@ -141,7 +141,7 @@ export function FixesCard() {
         {SAMPLE_FIXES.map((item, i) => (
           <li
             key={item.fix}
-            className="grid grid-cols-[26px_minmax(0,1fr)_auto] items-center gap-3 rounded-[10px] bg-white px-3.5 py-3"
+            className="grid grid-cols-[26px_minmax(0,1fr)_auto] items-center gap-3 rounded-[10px] bg-paper px-3.5 py-3"
           >
             <span className="font-mono text-[12px] text-accent">
               {String(i + 1).padStart(2, "0")}
@@ -184,10 +184,10 @@ export function RerunCard() {
             className="grid grid-cols-[88px_minmax(0,1fr)_52px] items-center gap-3.5 py-[7px] sm:grid-cols-[96px_minmax(0,1fr)_52px]"
           >
             <span className="text-[14.5px] text-ink">{row.engine}</span>
-            {/* Run one in ink, and what run two added in cobalt on top of it. */}
+            {/* Run one in grey, and what run two added in cobalt on top of it. */}
             <span aria-hidden="true" className="flex h-1 overflow-hidden rounded-full bg-track">
               <span
-                className="block h-full bg-ink"
+                className="block h-full bg-ink-faint"
                 style={{ width: `${pct(Math.min(row.before, row.after), row.runs)}%` }}
               />
               <span
@@ -202,7 +202,7 @@ export function RerunCard() {
         ))}
       </ul>
       <p className="mt-3 text-[13px] leading-[1.5] text-ink-soft">
-        Dark is run one. Blue is what run two added.
+        Grey is run one. Blue is what run two added.
       </p>
     </ConsoleCard>
   );

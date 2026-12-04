@@ -101,7 +101,7 @@ export default function OurScore() {
         <div className="mt-12 overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left text-[clamp(14px,0.972vw,17px)]">
             <thead>
-              <tr className="border-b-2 border-ink text-[13px] font-semibold text-ink-faint">
+              <tr className="border-b-2 border-field text-[13px] font-semibold text-ink-faint">
                 <th className="py-3 pr-4 font-semibold">Category</th>
                 <th className="py-3 pr-4 font-semibold">What we check</th>
                 <th className="py-3 font-semibold">Result</th>

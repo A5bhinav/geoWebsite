@@ -249,7 +249,7 @@ export default function ContactForm() {
           {INTENTS.map((o) => (
             <label
               key={o.id}
-              className="heel group relative flex cursor-pointer items-center justify-between gap-3 border border-field bg-white px-5 py-3 text-ink transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-cobalt has-[:focus-visible]:ring-offset-2 sm:flex-col sm:justify-center sm:gap-0.5 sm:px-3 sm:py-3.5 sm:text-center"
+              className="heel group relative flex cursor-pointer items-center justify-between gap-3 border border-field bg-paper-dim px-5 py-3 text-ink transition-colors hover:border-ink-faint has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-cobalt has-[:focus-visible]:ring-offset-2 sm:flex-col sm:justify-center sm:gap-0.5 sm:px-3 sm:py-3.5 sm:text-center"
             >
               <input
                 type="radio"
@@ -264,7 +264,7 @@ export default function ContactForm() {
               </span>
               {/* Transitions with the pill, or it turns white a beat before
                   the pill turns navy and vanishes for that beat. */}
-              <span className="text-[13px] leading-tight text-ink-faint transition-colors group-has-[:checked]:text-white/75">
+              <span className="text-[13px] leading-tight text-ink-faint transition-colors group-has-[:checked]:text-paper/75">
                 {o.detail}
               </span>
             </label>

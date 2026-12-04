@@ -1,6 +1,6 @@
 /**
  * The product panel beside each home capability (mockup/sable-site.dc.html):
- * a white card with a titled header and a stack of finding rows. A row carries
+ * a card on the night with a titled header and a stack of finding rows. A row carries
  * a label, then either a rate bar or a one-line note, and a status chip.
  *
  * Chip tones follow the flagged-finding rule in globals.css: `risk`, `caution`
@@ -41,7 +41,7 @@ export default function FindingsPanel({
   rows: readonly FindingRow[];
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-white shadow-card">
+    <div className="overflow-hidden rounded-2xl border border-line bg-paper-dim shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-paper-dim px-5 py-4">
         <p className="text-[15px] font-semibold text-ink">{title}</p>
         <p className="text-[12.5px] text-ink-faint">{meta}</p>

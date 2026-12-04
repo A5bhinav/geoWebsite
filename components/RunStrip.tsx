@@ -17,6 +17,11 @@
  * two directions"): the competitor beside the client's cobalt, on the home's
  * run panel. `size` and `gap` take a CSS length for a mark that scales with
  * the screen there; a number is pixels.
+ *
+ * `animate` (2026-12-03): inside a `data-fill` panel, the filled marks wait
+ * in the empty colour and fill in turn once BarFill marks the panel in view,
+ * each `delay` + 90ms after the last (globals.css, "Arrival"). Without the
+ * script, or with reduced motion, they are simply filled.
  */
 export default function RunStrip({
   named,
@@ -24,6 +29,8 @@ export default function RunStrip({
   tone = "light",
   size = 8,
   gap = 3,
+  animate = false,
+  delay = 0,
   label,
   className = "",
 }: {
@@ -32,6 +39,10 @@ export default function RunStrip({
   tone?: "light" | "dark" | "ink" | "slate";
   size?: number | string;
   gap?: number | string;
+  /** Fill the marks in turn once the surrounding `data-fill` panel is in view. */
+  animate?: boolean;
+  /** With `animate`: ms before this strip's first mark fills. */
+  delay?: number;
   /** The accessible sentence; false when the text beside it says it. */
   label?: string | false;
   className?: string;
@@ -45,12 +56,17 @@ export default function RunStrip({
       : { role: "img", "aria-label": label ?? `Named in ${named} of ${runs} runs` };
 
   return (
-    <span {...a11y} className={`inline-flex items-end ${className}`} style={{ gap }}>
+    <span {...a11y} className={`inline-flex items-end ${animate ? "run-anim" : ""} ${className}`} style={{ gap }}>
       {Array.from({ length: runs }, (_, i) => (
         <span
           key={i}
-          className={`block ${i < named ? on : off}`}
-          style={{ width: size, height: size, borderRadius: "60% 60% 60% 0" }}
+          className={`block ${i < named ? `${on} ${animate ? "run-on" : ""}` : off}`}
+          style={{
+            width: size,
+            height: size,
+            borderRadius: "60% 60% 60% 0",
+            ...(animate && i < named ? { transitionDelay: `${delay + i * 90}ms` } : {}),
+          }}
         />
       ))}
     </span>

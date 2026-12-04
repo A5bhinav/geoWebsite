@@ -14,9 +14,11 @@ import { AUDIT_CTA, AUDIT_HREF, CALL_CTA, CALL_HREF } from "@/lib/site";
  * its button; ours carries no arrow (CLAUDE.md, "Design system"), so the
  * shape is the signature and the label says what happens.
  *
- * `tone`: light (on white), sky (on a sky panel, where grey would vanish), or
- * dark (on navy). The pair wraps on a phone with the primary first and full
- * width, so the thing to press is never the second.
+ * `tone`: light (on the night's ground), sky (over a sky panel), or dark (on
+ * the deep night and the navy panels). Since the night theme (2026-12-03)
+ * every primary is the soft white; the secondaries differ only in how they
+ * sit on what is under them. The pair wraps on a phone with the primary
+ * first and full width, so the thing to press is never the second.
  */
 export default function ActionPair({
   tone = "light",
