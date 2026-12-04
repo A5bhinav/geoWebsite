@@ -46,9 +46,13 @@ export const metadata: Metadata = pageMeta({
  * it being annotated / notes on the sides of the graphic talking about each
  * section", then "make the page the blue, and have the graphic white / make
  * the sample audit look like an actual pdf and actual areport though. Remove
- * scroll snapping"). The page is blue; on it, the report is a white PDF from
- * the top of its cover to its fix list, and the notes beside each page say
- * what it answers and how to read it (components/ReportTour.tsx).
+ * scroll snapping"). The blue went on 2026-12-03 ("return the sample report
+ * page to the same theme and colours as the other pages. The complete blue
+ * feels weird"), so the page is white like every other, and the report sits
+ * on a grey viewer panel inside it ("the white on white looks weird", the
+ * same day). On the panel, the report is a white PDF from the top of its
+ * cover to its fix list, and the notes beside each page say what it answers
+ * and how to read it (components/ReportTour.tsx).
  *
  * Before that (2026-09-16, "show the reader the page") the page walked the
  * sections as separate blocks, copy on the left and the section's card on
@@ -248,26 +252,21 @@ export default function SampleReport() {
         trail={[crumb("/sample-report/")]}
       />
 
-      {/* The page is blue to the end of the report (globals.css, "The sample
-          report, as the PDF"); the close and the footer are the site's. */}
-      <div className="report-blue">
-        <section className={`${SECTION_X} ${HEAD_SPLIT} pb-12 pt-14 md:pb-[60px] md:pt-[68px]`}>
-          <div className="min-w-0">
-            <Eyebrow>Sample report</Eyebrow>
-            <h1 className={`display ${EYEBROW_GAP} max-w-[17ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty`}>
-              The whole report, before you pay for one
-            </h1>
-          </div>
-          {/* Ink-soft holds 5.4:1 on the blue; ink-faint would not. */}
-          <p className="max-w-[54ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
-            {`Every section, built from the same query set we would run for you. The
-            figures below are one illustrative cycle for ${SAMPLE_CLIENT}, a
-            fictional client.`}
-          </p>
-        </section>
+      <section className={`${SECTION_X} ${HEAD_SPLIT} pb-12 pt-14 md:pb-[60px] md:pt-[68px]`}>
+        <div className="min-w-0">
+          <Eyebrow>Sample report</Eyebrow>
+          <h1 className={`display ${EYEBROW_GAP} max-w-[17ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty`}>
+            The whole report, before you pay for one
+          </h1>
+        </div>
+        <p className="max-w-[54ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+          {`Every section, built from the same query set we would run for you. The
+          figures below are one illustrative cycle for ${SAMPLE_CLIENT}, a
+          fictional client.`}
+        </p>
+      </section>
 
-        <ReportTour steps={STEPS} />
-      </div>
+      <ReportTour steps={STEPS} />
 
       <Cta
         heading="Want yours?"

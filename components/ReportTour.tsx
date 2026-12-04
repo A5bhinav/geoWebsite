@@ -1,4 +1,5 @@
 import Plume from "./Plume";
+import { SECTION_BOTTOM } from "@/lib/layout";
 import { SAMPLE_CLIENT, SAMPLE_LABEL } from "@/lib/sample";
 
 /**
@@ -10,12 +11,18 @@ import { SAMPLE_CLIENT, SAMPLE_LABEL } from "@/lib/sample";
  * white / make the sample audit look like an actual pdf and actual areport
  * though. Remove scroll snapping". Then: "remove the persistent pdf name bar
  * at the top", so the viewer's toolbar (the file name and a page counter) and
- * the PageCounter island behind it are gone.
+ * the PageCounter island behind it are gone. On 2026-12-03 the blue went too
+ * ("The complete blue feels weird"): the page is white like every other. The
+ * report then sat white on white, and that went the same day ("there isn't
+ * enough contrast, and the white on white looks weird").
  *
- * So the page is blue and the report is white: the report's pages, US Letter
- * sheets with a running head, a numbered heading, captioned figures and a
- * folio. Every page carries its notes in the margins on dashed leaders: what
- * the page answers on the left, how to read it on the right. From 1280px the
+ * So the report sits on one grey panel inside the white page, the way a PDF
+ * viewer sets its pages on grey. It is inset a hair inside the frame and
+ * rounded like the site's other big panels. On it, the pages are white US
+ * Letter sheets with a running head, a numbered heading, captioned figures
+ * and a folio. Every page carries its notes in the margins on dashed leaders,
+ * white cards: what the page answers on the left, how to read it on the
+ * right. From 1280px the
  * notes hold beside their page while it scrolls past (`position: sticky`), so
  * the side changes when the page does. Below 1024px they run above and below
  * their page.
@@ -81,29 +88,35 @@ function Page({ step, number }: { step: TourStep; number: number }) {
 
 export default function ReportTour({ steps }: { steps: readonly TourStep[] }) {
   return (
-    <section data-tour className="tour">
-      <ol className="tour-sheet">
-        {steps.map((step, i) => (
-          <li key={step.id} id={step.id} className="tour-step">
-            <div className="tour-note tour-note-a">
-              <h2 className="text-[clamp(18px,1.39vw,26px)] font-semibold leading-[1.25] tracking-[-0.02em] text-ink text-pretty">
-                {step.title}
-              </h2>
-              <p className="mt-2.5 text-[clamp(15px,1.11vw,19px)] leading-[1.6] text-ink-soft text-pretty">
-                {step.body}
-              </p>
-            </div>
-            <Page step={step} number={i + 1} />
-            {step.aside && (
-              <div className="tour-note tour-note-b">
-                <p className="text-[clamp(14.5px,1.04vw,18px)] leading-[1.6] text-ink-soft text-pretty">
-                  {step.aside}
-                </p>
-              </div>
-            )}
-          </li>
-        ))}
-      </ol>
+    <section data-tour className={`tour ${SECTION_BOTTOM}`}>
+      {/* The viewer: a grey panel, inset and rounded like the /how-it-works
+          console's. No overflow rule on it, or the notes stop holding. */}
+      <div className="px-[clamp(8px,1.1vw,18px)]">
+        <div className="rounded-[clamp(20px,2vw,34px)] bg-paper-dim py-[clamp(20px,4vw,72px)]">
+          <ol className="tour-sheet">
+            {steps.map((step, i) => (
+              <li key={step.id} id={step.id} className="tour-step">
+                <div className="tour-note tour-note-a">
+                  <h2 className="text-[clamp(18px,1.39vw,26px)] font-semibold leading-[1.25] tracking-[-0.02em] text-ink text-pretty">
+                    {step.title}
+                  </h2>
+                  <p className="mt-2.5 text-[clamp(15px,1.11vw,19px)] leading-[1.6] text-ink-soft text-pretty">
+                    {step.body}
+                  </p>
+                </div>
+                <Page step={step} number={i + 1} />
+                {step.aside && (
+                  <div className="tour-note tour-note-b">
+                    <p className="text-[clamp(14.5px,1.04vw,18px)] leading-[1.6] text-ink-soft text-pretty">
+                      {step.aside}
+                    </p>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }

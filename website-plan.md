@@ -185,9 +185,10 @@ startup client), shown as rendered pages, annotated with margin notes:
 Close with: "Want yours? → Free visibility check."
 
 **As built (2026-12-01):** "rendered pages, annotated with margin notes" is
-now literally the page. On a blue page, the illustrative cycle's report is a
-white PDF, cover to fix list, twelve US Letter pages, each with its notes in
-the margins. The scroll is native. The close became
+now literally the page. On a grey viewer panel inside the site's white page
+(the whole page was blue from 2026-12-01 to 2026-12-03), the illustrative
+cycle's report is a white PDF, cover to fix list, twelve US Letter pages,
+each with its notes in the margins. The scroll is native. The close became
 the audit-or-call band with the conversion redesign. Decisions in §6, "The
 sample report as one annotated document".
 
@@ -1109,12 +1110,22 @@ call bookings) so you know where the funnel leaks.
   first build: "make the page the blue, and have the graphic white / make the
   sample audit look like an actual pdf and actual areport though. Remove
   scroll snapping". Then: "remove the persistent pdf name bar at the top".
-  Decisions, as they stand after the third:
-  1. **The page is blue and the report is white.** From under the header to
-     the end of the report the page is one flat sky, `sky-mid` (#bfdef6, the
-     sky panels' middle stop): ink 12.3:1 on it, ink-soft 5.4:1, ink-faint
-     only 3.7:1, so ink-faint never sits on it. The close and the footer are
-     the site's, on white.
+  Then, on 2026-12-03: "return the sample report page to the same theme and
+  colours as the other pages. The complete blue feels weird". Then, on
+  seeing white pages on the white page: "now need to make it some way for it
+  to stand out a little more, there isn't enough contrast, and thew hite on
+  white looks weird". Decisions, as they stand after the fifth:
+  1. **The page is white, like every other page, and the report sits on a
+     grey viewer panel.** One paper-dim panel, inset a hair inside the frame
+     and rounded like the /how-it-works console's, holds the pages and their
+     notes, the way a PDF viewer sets pages on grey. On it, each page is a
+     white sheet with a hairline (`line`) and the card shadow, and the notes
+     are white cards with the plume's heel. The panel carries no text, so
+     nothing in ink-faint sits on grey outside a note. From 2026-12-01 to
+     2026-12-03 the whole page was one flat sky (`sky-mid`, #bfdef6) from
+     under the header to the end of the report; the blue and its token went
+     on the fourth ask. The fourth ask's white sheets straight on white, with
+     grey notes, lasted until the fifth.
   2. **The report is the PDF.** Twelve US Letter pages (680 by 880 px,
      scaled whole by `zoom` to their column, the way a PDF viewer scales a
      page): a cover with a title block

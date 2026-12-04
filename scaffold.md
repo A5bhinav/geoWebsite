@@ -89,7 +89,7 @@ geoWebsite/
 │   ├── StageAutoplay.tsx       # 'use client' behavior-only island: console autoplay, renders nothing
 │   ├── HonestyBlock.tsx        # the no-guarantees block (reused verbatim)
 │   ├── FaqSection.tsx          # renders Q&A pairs + emits FAQPage JSON-LD from same data; `accordion` unrolls each answer (CSS) and AccordionClose rolls it back up
-│   ├── ReportTour.tsx          # /sample-report: the report as the PDF on a blue page, each page's notes in its margins (2026-12-01)
+│   ├── ReportTour.tsx          # /sample-report: the report as the PDF on a grey viewer panel, each page's notes in its margins (2026-12-01; panel 2026-12-03)
 │   ├── ReportSections.tsx      # the report's page bodies: cover, ten sections, fix list (ReportPreview folded in)
 │   ├── FreeCheckForm.tsx       # 'use client' island: the form's submit state
 │   └── ContactForm.tsx         # 'use client' island: /contact's form (2026-11-30, §6e)
@@ -127,7 +127,7 @@ here — when the name and prices land, they change in ONE file.
 | layout | Header, Footer | Organization + WebSite + ProfessionalService (site-wide) |
 | / | White fold (terms pill, headline, pair, RunStrip proof line) over a sky panel with ProductWindow, CoverageGrid, QuestionBubbles, statement + StatTile×3, the navy deliverables list, ShowcaseCard×2 (VisibilityPanel, FixListPanel), StepNotes, pricing (the audit card and the Ongoing GEO range), FaqSection (accordion), Cta; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30) | WebPage + Service (audit Offer) + FAQPage |
 | /free-check | Slim header, FreeCheckForm, what-you'll-get list | WebPage + BreadcrumbList |
-| /sample-report | Blue page: head, ReportTour (twelve US Letter pages from ReportSections, two margin notes each, sticky beside the page from 1280px; no script), then Cta (2026-12-01) | WebPage + BreadcrumbList |
+| /sample-report | White page, like the rest: head, ReportTour on a grey viewer panel (twelve US Letter pages from ReportSections, two margin notes each, sticky beside the page from 1280px; no script), then Cta (2026-12-01; blue ground swapped for the panel 2026-12-03) | WebPage + BreadcrumbList |
 | /how-it-works | FaqSection (question-form H2s), HonestyBlock, Cta | WebPage + BreadcrumbList + FAQPage |
 | /pricing | 3 tier cards, FaqSection, Cta | WebPage + BreadcrumbList + Service ×2 + FAQPage |
 | /learn | article index, Cta | CollectionPage + BreadcrumbList |

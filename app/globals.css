@@ -69,10 +69,6 @@
   --color-sky: #7fa6d9;
   --color-sky-soft: #a6c3e6;
   --color-sky-pale: #e4f0fb;
-  /* The sky panels' middle stop, flat: the /sample-report page's ground
-     (2026-12-01). Ink 12.3:1, ink-soft 5.4:1, ink-faint only 3.7:1, so
-     ink-faint never sits on it. */
-  --color-sky-mid: #bfdef6;
   --color-cobalt: #2f6fd0;
 
   /* ---- Rules and tracks ---- */
@@ -572,11 +568,18 @@ body {
    then the same day: "make the page the blue, and have the graphic white /
    make the sample audit look like an actual pdf and actual areport though.
    Remove scroll snapping", and then "remove the persistent pdf name bar at
-   the top", which took the viewer's toolbar and its page counter.
+   the top", which took the viewer's toolbar and its page counter. On
+   2026-12-03 the blue went: "return the sample report page to the same
+   theme and colours as the other pages. The complete blue feels weird".
+   White pages straight on the white page went the same day: "there isn't
+   enough contrast, and the white on white looks weird".
 
-   The page is one flat sky (`.report-blue`, sky-mid) from under the header
-   to the end of the report, and the report on it is white: US Letter pages,
-   each with its notes in the margins on dashed leaders.
+   So the page is white, as every page is, and the report sits on one grey
+   panel inside it (paper-dim, inset and rounded in ReportTour.tsx like the
+   site's other big panels), the way a PDF viewer sets its pages on grey.
+   On the grey, the pages are white US Letter sheets with a hairline and the
+   card shadow, and the notes are white cards in the margins on dashed
+   leaders. The panel carries no text of its own.
 
    THE SCROLL IS NATIVE. Nothing pins, nothing is moved by script and no
    script runs; the hold-and-glide that came first read as scroll snapping
@@ -588,61 +591,54 @@ body {
    A PAGE IS A FIXED SHEET from 768px: 680 by 880 px (US Letter, 8.5 by 11),
    laid out once and scaled whole by `zoom` to its column, the way a PDF
    viewer scales a page; `--tour-page` is that column. Below 768px a sheet
-   would be too small to read, so it reflows to the phone instead.
-
-   On the blue, text is ink or ink-soft (5.4:1 on sky-mid); ink-faint
-   measures 3.7:1 there, so it is used only on the white pages and notes. */
-.report-blue {
+   would be too small to read, so it reflows to the phone instead. */
+.tour {
   --tour-top: 84px; /* .site-main's clearance under the floating header */
-  --tour-x: clamp(20px, 3vw, 64px); /* the report's side margin */
+  /* The report's side margin inside the grey panel. The panel's own inset
+     comes first, so this stays small enough for the 1024px layout (260px
+     of notes, the gap and the page) to fit inside it. */
+  --tour-x: clamp(16px, 2.4vw, 56px);
   /* Where a page's top lines up when its notes start to hold: under the
      floating header, with room to breathe. */
   --tour-stick: calc(var(--tour-top) + 24px);
   --tour-colgap: clamp(36px, 3vw, 64px); /* note to page */
   --tour-zoom: 1;
   --tour-page: calc(680px * var(--tour-zoom));
-
-  /* Under the header too: the page is blue from the frame's top edge. */
-  margin-top: calc(-1 * var(--tour-top));
-  padding-top: var(--tour-top);
-  padding-bottom: clamp(56px, 6vw, 120px);
-  border-radius: 0 0 clamp(20px, 2vw, 34px) clamp(20px, 2vw, 34px);
-  background: var(--color-sky-mid);
 }
 
 /* The sheet's scale, stepped so the page and two notes fill each range. */
 @media (min-width: 64rem) {
-  .report-blue {
+  .tour {
     --tour-zoom: 0.92;
   }
 }
 
 @media (min-width: 80rem) {
-  .report-blue {
+  .tour {
     --tour-zoom: 0.86;
   }
 }
 
 @media (min-width: 90rem) {
-  .report-blue {
+  .tour {
     --tour-zoom: 0.96;
   }
 }
 
 @media (min-width: 100rem) {
-  .report-blue {
+  .tour {
     --tour-zoom: 1.06;
   }
 }
 
 @media (min-width: 112.5rem) {
-  .report-blue {
+  .tour {
     --tour-zoom: 1.2;
   }
 }
 
 @media (min-width: 137.5rem) {
-  .report-blue {
+  .tour {
     --tour-zoom: 1.42;
   }
 }
@@ -660,7 +656,8 @@ body {
   gap: 14px;
 }
 
-/* A note speaks, so it wears the plume's heel. */
+/* A note speaks, so it wears the plume's heel: a white card on the viewer's
+   grey. */
 .tour-note {
   position: relative;
   border-radius: 20px 20px 20px 0;
@@ -669,12 +666,13 @@ body {
   box-shadow: var(--shadow-card);
 }
 
-/* The page: paper, square-cornered, a hairline round its edge. */
+/* The page: paper, square-cornered, a hairline round its edge and the card
+   shadow under it, white on the viewer's grey. */
 .rp {
   display: flex;
   flex-direction: column;
   padding: 22px 20px 16px;
-  border: 1px solid rgba(13, 27, 46, 0.06);
+  border: 1px solid var(--color-line);
   border-radius: 2px;
   background: #fff;
   box-shadow: var(--shadow-card);

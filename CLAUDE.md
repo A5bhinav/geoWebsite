@@ -393,8 +393,7 @@ grey, never cream) · inset `#f7f9fb` · frost / frost-dim (light panels on
 navy) · night `#0b1628` (the navy panels, the product's sidebar, the console)
 · night-raised `#13223a` · frame `#d5e6f5` (the sky around the page) · the
 note pastels paper-sky, paper-lilac, paper-peach and paper-mint (fills only)
-· sky `#7fa6d9` · sky-soft · sky-pale `#e4f0fb` · sky-mid `#bfdef6` (the
-sky panels' middle stop, flat: /sample-report's ground) · cobalt `#2f6fd0` · line /
+· sky `#7fa6d9` · sky-soft · sky-pale `#e4f0fb` · cobalt `#2f6fd0` · line /
 line-dark · track · field · the status pairs risk, caution, ok and note (text
 on its own tint, chips only) · shadows `card`, `float` and `pill`, and no
 fourth.
@@ -409,9 +408,7 @@ fourth.
 - **Text on a sky panel is ink, never ink-soft.** The sky's darkest stop,
   `#9cc9ee` at the top, takes ink at 9.9:1 and ink-soft at only 4.3:1. The
   skies (lib/scenery.ts) stay at or lighter than that stop wherever copy
-  lands; re-measure from the pixels if a sky or the copy on one moves. The
-  flat sky-mid ground of /sample-report is lighter: ink 12.3:1, ink-soft
-  5.4:1, but ink-faint only 3.7:1, so nothing in ink-faint sits on it.
+  lands; re-measure from the pixels if a sky or the copy on one moves.
 
 **The bright notes.** **Sky** is the brand's own (the plume's tallest): the
 sky panels, the run marks and checks on navy, the selection. **Cobalt** is
@@ -426,11 +423,15 @@ the pale sky: the reference's signature. Inside it, four grounds and no
 fifth: white (the page), paper-dim tiles and cards, **sky panels** and **navy
 panels**. A sky panel (`.sky-panel` plus a generated sky laid by `Scenery`)
 holds a product artifact: the hero's product window, the showcase cards, the
-closing band and the /how-it-works console. /sample-report is the one page
-whose ground is the sky itself (2026-12-01, Josh: "make the page the blue,
-and have the graphic white"): from under the header to the end of the
-report it is one flat sky, `sky-mid` (`.report-blue`), with the white report
-on it; its close and footer are the site's. A navy
+closing band and the /how-it-works console. Every page's ground is the white
+sheet, /sample-report's included. Its report sits on one paper-dim panel
+inset and rounded like the console's, the way a PDF viewer sets pages on
+grey: white sheets with a hairline and the card shadow, and white notes
+beside them. That page was one flat sky from 2026-12-01 to 2026-12-03, at
+Josh's ask, until he saw it: "return the sample report page to the same
+theme and colours as the other pages. The complete blue feels weird". White
+sheets straight on the white page failed the same day: "there isn't enough
+contrast, and the white on white looks weird". A navy
 panel (`.navy-panel`) is
 the reference's dark list: the deliverables, and the audit's price card. The
 skies come from `lib/scenery.ts` and are served as .svg files by
@@ -667,10 +668,10 @@ site-wide, in the layout. AccordionClose (holds a FAQ close until the answer
 has rolled up) mounts with FaqSection's accordion. Deleted in the sky rework and in git at the commit
 before it: GlassPanels, Showcase, FeatureColumns, FoldList, StepStack and the
 four landscapes. /sample-report only (2026-12-01): `ReportTour` (the report
-as the PDF on a blue page: US Letter pages, 680 by 880 px scaled whole by
-`--tour-zoom`, each with its notes in the margins on dashed leaders, sticky
-beside the page from 1280px; the notes are the site's voice, the pages the
-report's; no toolbar and no script) and
+as the PDF on a grey viewer panel: US Letter pages, 680 by 880 px scaled
+whole by `--tour-zoom`, each with its notes in the margins on dashed
+leaders, sticky beside the page from 1280px; the notes are the site's voice,
+the pages the report's; no toolbar and no script) and
 `ReportSections` (the page bodies: the cover, eight sections, two appendices
 and the fix list, with numbered figures and tables, all reading the
 illustrative cycle in `lib/sample.ts`). `ReportPreview` folded into
