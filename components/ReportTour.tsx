@@ -92,22 +92,24 @@ export default function ReportTour({ steps }: { steps: readonly TourStep[] }) {
       {/* The viewer: a grey panel, inset and rounded like the /how-it-works
           console's. No overflow rule on it, or the notes stop holding. */}
       <div className="px-[clamp(8px,1.1vw,18px)]">
-        <div className="rounded-[clamp(20px,2vw,34px)] bg-paper-dim py-[clamp(20px,4vw,72px)]">
+        <div className="rounded-[clamp(20px,2vw,34px)] bg-paper-dim py-[clamp(28px,5vw,104px)]">
           <ol className="tour-sheet">
             {steps.map((step, i) => (
               <li key={step.id} id={step.id} className="tour-step">
                 <div className="tour-note tour-note-a">
-                  <h2 className="text-[clamp(18px,1.39vw,26px)] font-semibold leading-[1.25] tracking-[-0.02em] text-ink text-pretty">
+                  {/* The title's size is --note-title (globals.css), which the
+                      leader also reads to meet this first line. */}
+                  <h2 className="text-[length:var(--note-title)] font-semibold leading-[1.25] tracking-[-0.02em] text-ink text-pretty">
                     {step.title}
                   </h2>
-                  <p className="mt-2.5 text-[clamp(15px,1.11vw,19px)] leading-[1.6] text-ink-soft text-pretty">
+                  <p className="mt-2 text-[clamp(14px,1vw,17px)] leading-[1.6] text-ink-soft text-pretty">
                     {step.body}
                   </p>
                 </div>
                 <Page step={step} number={i + 1} />
                 {step.aside && (
                   <div className="tour-note tour-note-b">
-                    <p className="text-[clamp(14.5px,1.04vw,18px)] leading-[1.6] text-ink-soft text-pretty">
+                    <p className="text-[clamp(13.5px,0.94vw,16px)] leading-[1.6] text-ink-soft text-pretty">
                       {step.aside}
                     </p>
                   </div>

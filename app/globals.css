@@ -601,59 +601,66 @@ body {
   /* Where a page's top lines up when its notes start to hold: under the
      floating header, with room to breathe. */
   --tour-stick: calc(var(--tour-top) + 24px);
-  --tour-colgap: clamp(36px, 3vw, 64px); /* note to page */
-  --tour-zoom: 1;
+  /* Note to page: room enough that a note reads as a margin note, not a
+     caption stuck to the sheet. */
+  --tour-colgap: clamp(40px, 4vw, 88px);
+  /* Page to page, once the notes are in the margin. */
+  --tour-gap: clamp(40px, 3.6vw, 80px);
+  /* A note's padding and title size. The leader reads both, so it meets
+     the note's first line at every width. */
+  --note-pad: clamp(16px, 1.25vw, 24px);
+  --note-title: clamp(16px, 1.18vw, 22px);
+  --tour-zoom: 0.9;
   --tour-page: calc(680px * var(--tour-zoom));
 }
 
-/* The sheet's scale, stepped so the page and two notes fill each range. */
+/* The sheet's scale. Josh, 2026-12-03: "everything feels slightly too
+   large, and the pages feel too tight and cramped. When I zoom out a few
+   times then it feels nicer". So a whole page fits a laptop screen under
+   the header with room round it: 558 by 722 px at 1440, about what a 1440
+   window shows at 67% zoom. 0.8 is the floor, because the sheet's smallest
+   type is 10px and must never render under 8px. */
 @media (min-width: 64rem) {
   .tour {
-    --tour-zoom: 0.92;
-  }
-}
-
-@media (min-width: 80rem) {
-  .tour {
-    --tour-zoom: 0.86;
+    --tour-zoom: 0.8;
   }
 }
 
 @media (min-width: 90rem) {
   .tour {
-    --tour-zoom: 0.96;
+    --tour-zoom: 0.82;
   }
 }
 
 @media (min-width: 100rem) {
   .tour {
-    --tour-zoom: 1.06;
+    --tour-zoom: 0.9;
   }
 }
 
 @media (min-width: 112.5rem) {
   .tour {
-    --tour-zoom: 1.2;
+    --tour-zoom: 0.96;
   }
 }
 
 @media (min-width: 137.5rem) {
   .tour {
-    --tour-zoom: 1.42;
+    --tour-zoom: 1.2;
   }
 }
 
 .tour-sheet {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 56px;
   padding-inline: var(--tour-x);
 }
 
 .tour-step {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 /* A note speaks, so it wears the plume's heel: a white card on the viewer's
@@ -662,7 +669,7 @@ body {
   position: relative;
   border-radius: 20px 20px 20px 0;
   background: #fff;
-  padding: clamp(18px, 1.6vw, 28px);
+  padding: var(--note-pad);
   box-shadow: var(--shadow-card);
 }
 
@@ -727,7 +734,7 @@ body {
 @media (min-width: 64rem) {
   /* A viewer's gap between pages, once the notes are in the margin. */
   .tour-sheet {
-    gap: 28px;
+    gap: var(--tour-gap);
   }
 
   .tour-step {
@@ -737,7 +744,7 @@ body {
     justify-content: center;
     align-items: start;
     column-gap: var(--tour-colgap);
-    row-gap: 16px;
+    row-gap: 20px;
     width: auto;
   }
 
@@ -763,8 +770,9 @@ body {
     pointer-events: none;
   }
 
+  /* Half the title's 1.25 line past the padding: the first line's middle. */
   .tour-note::before {
-    top: 31px;
+    top: calc(var(--note-pad) + var(--note-title) * 0.625 - 0.75px);
     left: 100%;
     width: calc(var(--tour-colgap) - 3px);
     height: 1.5px;
@@ -776,7 +784,7 @@ body {
   }
 
   .tour-note::after {
-    top: 28px;
+    top: calc(var(--note-pad) + var(--note-title) * 0.625 - 4px);
     left: calc(100% + var(--tour-colgap) - 4px);
     width: 8px;
     height: 8px;
@@ -796,7 +804,7 @@ body {
 
   .tour-note {
     width: 100%;
-    max-width: clamp(240px, 22vw, 420px);
+    max-width: clamp(230px, 20vw, 380px);
   }
 
   .tour-note-a {

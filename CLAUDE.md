@@ -678,7 +678,11 @@ illustrative cycle in `lib/sample.ts`). `ReportPreview` folded into
 `ReportSections` the same day. A report page is a fixed sheet from 768px, so
 its content must fit 880 px; a page that runs long grows instead of
 clipping, which reads as a broken PDF, so measure all twelve after any change
-to a page.
+to a page. `--tour-zoom` never goes under 0.8: the sheets' smallest type is
+10px, and it must not render under 8px. At 1440 a sheet is 558 by 722, so a
+whole page fits a laptop screen under the header (Josh, 2026-12-03:
+"everything feels slightly too large ... When I zoom out a few times then it
+feels nicer").
 /contact only: `ContactForm`
 (2026-11-30: three choices as heel-shaped radios, three fields and a note,
 the choice read from `#audit` / `#call` after hydration and from same-page

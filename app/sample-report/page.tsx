@@ -255,7 +255,9 @@ export default function SampleReport() {
       <section className={`${SECTION_X} ${HEAD_SPLIT} pb-12 pt-14 md:pb-[60px] md:pt-[68px]`}>
         <div className="min-w-0">
           <Eyebrow>Sample report</Eyebrow>
-          <h1 className={`display ${EYEBROW_GAP} max-w-[17ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty`}>
+          {/* The inner pages' common size (2026-12-03, "everything feels
+              slightly too large"): it led the report by too much. */}
+          <h1 className={`display ${EYEBROW_GAP} max-w-[17ch] text-[clamp(34px,4.4vw,96px)] leading-[1.03] text-ink text-pretty`}>
             The whole report, before you pay for one
           </h1>
         </div>

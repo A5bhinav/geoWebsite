@@ -295,9 +295,24 @@ test.describe("the sample report's margin notes", () => {
         };
       });
     };
-    // Its page a quarter of the way past, then half: the note stays put.
-    const a = await where(stepTop + 200);
-    const b = await where(stepTop + 400);
+    // Read off the layout, so the check follows the sheet's size: the note
+    // holds from when it reaches its line until the page's foot meets its foot.
+    const geo = await page.evaluate(() => {
+      const step = document.querySelectorAll(".tour-step")[4];
+      const note = step.querySelector(".tour-note-a")!;
+      return {
+        stepH: step.getBoundingClientRect().height,
+        noteH: note.getBoundingClientRect().height,
+        stick: parseFloat(getComputedStyle(note).top),
+        offset: note.getBoundingClientRect().top - step.getBoundingClientRect().top,
+      };
+    });
+    const last = geo.stepH - geo.stick - geo.noteH;
+    // A real hold: more than half the page passes its note.
+    expect(last - (geo.offset - geo.stick)).toBeGreaterThan(geo.stepH / 2);
+    // Its page a quarter of the way past, then nearly to its foot: the note stays put.
+    const a = await where(stepTop + geo.stepH / 4);
+    const b = await where(stepTop + last - 8);
     expect(Math.abs(a.note - a.stick)).toBeLessThanOrEqual(1);
     expect(Math.abs(b.note - b.stick)).toBeLessThanOrEqual(1);
     // Past its page, the end of the page carries it off: never beyond it.

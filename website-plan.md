@@ -1176,7 +1176,18 @@ call bookings) so you know where the funnel leaks.
      type from the hero window's grid (SAMPLE_GRID) as five-run marks per
      engine, and Figure 5 sets the client against the most-named competitor,
      engine by engine, on each engine's full 500-answer track.
-  9. **Open:** a phone gets the notes and pages in turn; a phone version of
+  9. **Smaller, with more room round it** (2026-12-03, Josh: "everything
+     feels slightly too large, and the pages feel too tight and cramped.
+     When I zoom out a few times then it feels nicer"). A sheet is now 558
+     by 722 px at 1440, about what a 1440 window showed at 67% zoom, so a
+     whole page fits a laptop screen under the header. Its scale never goes
+     under 0.8, because the sheet's smallest type is 10px and must not
+     render under 8px. The notes' type and padding are smaller, and there is
+     more room between pages, between a note and its page, and inside the
+     panel. The headline takes the inner pages' common size (4.4vw). The
+     pages' own margins did not change: pages 2 and 5 have 15 to 22px to
+     spare at 880px.
+  10. **Open:** a phone gets the notes and pages in turn; a phone version of
      the sticky notes was not built.
 
 - **An example report, and no self-audit claim (2026-12-01, Josh).** First:
