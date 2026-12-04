@@ -84,17 +84,24 @@ section that ends in a decision ends in the same pair: **Get your audit**
    >
    > (five filled run marks) Every question runs five times on each engine
 
-   Under it a sky panel with the **product window** rising out of it: the
-   report's Questions screen for the illustrative client, six questions with a
-   five-run strip per engine and a total per question, and two floating
-   labels where the reference floats its own: "Fix list" at the sidebar's fix
-   list, "Walkthrough" at the button that books it. The proof line stands where the reference runs a
-   star rating: we have no ratings, so it carries the method.
+   Under it a sky panel with **the report** rising out of it (2026-12-03, §6,
+   "The home benchmark"): three pages of the PDF from /sample-report, the
+   verbatim answers in front, the cover behind on the left, the fix list
+   behind on the right, and one floating label, "Fix list", where the
+   reference floats its own. It shows the PDF because the PDF and a
+   walkthrough call are what an audit buyer receives. The proof line stands
+   where the reference runs a star rating: we have no ratings, so it carries
+   the method.
 
-2. **Coverage** ("Measured on" / "Five engines, five runs each"): the five
-   engines in grey tiles where the reference runs client logos, each with its
-   maker and the crawler tokens behind it (from lib/crawlers.ts). Words, never
-   logos.
+2. **The five runs** (2026-12-03), where the reference runs client logos:
+   "Five engines, five runs each" over "AI answers change from one run to the
+   next. So we ask every question five times on each engine, and count the
+   runs that name you." Then a grey panel: the category question from the
+   illustrative report, its five runs on each engine drawn large, the
+   client's in cobalt beside its top competitor's in slate, and the totals
+   (5 of 25 against 17). Each engine keeps its maker and crawler tokens
+   (lib/crawlers.ts), so the coverage grid this replaced still has its job
+   done. Words, never logos.
 
 3. **The problem**: "Your customers are asking AI for recommendations."
    centred among six question bubbles (kinds of question real customers ask,
@@ -129,9 +136,10 @@ section that ends in a decision ends in the same pair: **Get your audit**
    plans, by design (Josh, 2026-11-30). Under the cards the
    no-rankings line and the quiet fallback to the free check.
 
-9. **Before you buy**: the eight buying questions as an accordion with its own
+9. **Before you buy**: the nine buying questions as an accordion with its own
    FAQPage schema. Four answers are shared verbatim with /faq. Each answer
-   unrolls as it opens.
+   unrolls as it opens. The ninth (2026-12-03), "How is this different from a
+   free AI visibility scan?", answers the competitors' free "audits".
 
 10. **The close**, on a sky: "See what AI tells your customers about you." /
     "One audit, five engines, and a fix list you keep. $1,197, one-time." and
@@ -1242,6 +1250,46 @@ call bookings) so you know where the funnel leaks.
      over the fold, not the frame.
   3. **The frame does not come back without asking** (CLAUDE.md, "Design
      system").
+
+- **The home benchmark (2026-12-03, Josh).** "look at sites like profound,
+  attio, mercury, etc. and compare to ours, and figure out how we can
+  improve". Nine home pages were measured the same way: Sable, Profound, Peec
+  AI, AthenaHQ and Scrunch (GEO), Attio, Mercury, Linear and Ramp (craft). The
+  write-up is a private artifact,
+  https://claude.ai/artifact/Fp4sFWNn6V2RWUdLYEp1P8. It found the fold in
+  range on words and clean of the tells, and the gap in proof: the product
+  sat 790px down a 1440x900 screen where the others start theirs at
+  210–580px, nobody vouches for us where 7 of 8 show customer logos, and the
+  GEO competitors publish research. Josh: "sounds good". Asked what a client
+  receives: "clients get the pdf and a call, if they pay for monthly runs they
+  get the dashboard as well". Decisions:
+  1. **The fold shows the report** (HeroReport): three pages of the PDF, the
+     sample report's own sheets, read from the one list in
+     components/ReportPages.tsx. The verbatim answers stand in front and the
+     fix list behind on the right, the lede's two halves; the cover is on the
+     left. They replace the product window, an app window that implied a
+     dashboard the audit does not include. The dashboard belongs only where
+     the monthly plans are sold.
+  2. **The product moves up.** The headline went from 5.7vw to 4.45vw (82px
+     to 64px at 1440, the size four of the eight set), and the sky's room
+     for the cloud from 9vw to 2.4vw. The report's top now sits at 623px on a
+     1440x900 screen, and its head shows on an iPhone fold, which showed no
+     product at all. Same five things, same words.
+  3. **The five runs, drawn large, take the logo slot** (RunPanel), replacing
+     the coverage grid. The five-run strip is the product's unit and our one
+     device; the benchmark found it only at the size of a dot.
+  4. **A ninth buying question** answers AthenaHQ's "Free Audit (10m)" and
+     Scrunch's 30-second audit by saying what ours does.
+  5. **The fold's buttons hold full strength** while its copy dims: dimmed,
+     they read as disabled in the captures.
+  6. **New copy, awaiting Josh's sign-off:** the run panel's lede, its
+     question label ("Category question") and its totals sentence, and the
+     ninth question and its answer. The run panel's heading is the coverage
+     grid's approved note, and "Fix list" is the window's approved label.
+  7. **Open from the benchmark:** one public study from the runner (a spend
+     decision, the run deferred on 2026-12-01), Research in the header, three
+     to five founding clients on the record for logos, quotes and outcomes,
+     and people on the site (raised once; the no-names decision stands).
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

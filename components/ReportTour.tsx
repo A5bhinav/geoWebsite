@@ -55,9 +55,16 @@ export type TourStep = {
   cover?: boolean;
 };
 
-function Page({ step, number }: { step: TourStep; number: number }) {
+/** What a sheet prints: the parts of a step the page itself shows. */
+export type ReportSheet = Pick<TourStep, "label" | "heading" | "lede" | "page" | "cover">;
+
+/**
+ * One page of the report as the PDF prints it. The tour sets it beside its
+ * notes; the home hero (HeroReport.tsx) sets three of them on its sky.
+ */
+export function ReportPage({ step, number }: { step: ReportSheet; number: number }) {
   return (
-    <article data-fill data-tour-page className="rp @container text-left">
+    <article data-fill className="rp @container text-left">
       {!step.cover && (
         <div className="rp-head">
           <span className="flex min-w-0 items-center gap-2">
@@ -108,7 +115,7 @@ export default function ReportTour({ steps }: { steps: readonly TourStep[] }) {
                     {step.body}
                   </p>
                 </div>
-                <Page step={step} number={i + 1} />
+                <ReportPage step={step} number={i + 1} />
                 {step.aside && (
                   <div className="tour-note tour-note-b">
                     <p className="text-[clamp(13.5px,0.94vw,16px)] leading-[1.6] text-ink-soft text-pretty">

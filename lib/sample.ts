@@ -363,8 +363,10 @@ export const SAMPLE_RERUN_ROWS = SAMPLE_ROWS.map((row) => {
   return { engine: row.engine, runs: row.runs, before: row.you, after };
 });
 
-/* ---- The home hero's Questions view (2026-11-30) --------------------------
-   Six questions from the cycle as the report's Questions screen lists them:
+/* ---- The report's question grid (2026-11-30) -------------------------------
+   Six questions from the cycle as the report's Questions screen lists them,
+   drawn as Figure 2 on Section 1 (it was the home hero's window until
+   2026-12-03):
    each run five times on each engine, the runs that named the client filled.
    ILLUSTRATIVE, like the rest of this file, and held to it. The category row
    IS SAMPLE_ROWS (read, not retyped), and every row sits where its question

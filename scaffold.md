@@ -125,9 +125,9 @@ here — when the name and prices land, they change in ONE file.
 | Page | Composition | Schema (JSON-LD) |
 |---|---|---|
 | layout | Header, Footer | Organization + WebSite + ProfessionalService (site-wide) |
-| / | White fold (terms pill, headline, pair, RunStrip proof line) over a sky panel with ProductWindow, CoverageGrid, QuestionBubbles, statement + StatTile×3, the navy deliverables list, ShowcaseCard×2 (VisibilityPanel, FixListPanel), StepNotes, pricing (the audit card and the Ongoing GEO range), FaqSection (accordion), Cta; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30) | WebPage + Service (audit Offer) + FAQPage |
+| / | White fold (terms pill, headline, pair, RunStrip proof line) over a sky panel with HeroReport (three pages of the PDF from ReportPages), RunPanel, QuestionBubbles, statement + StatTile×3, the navy deliverables list, ShowcaseCard×2 (VisibilityPanel, FixListPanel), StepNotes, pricing (the audit card and the Ongoing GEO range), FaqSection (accordion), Cta; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30; report hero and run panel 2026-12-03) | WebPage + Service (audit Offer) + FAQPage |
 | /free-check | Slim header, FreeCheckForm, what-you'll-get list | WebPage + BreadcrumbList |
-| /sample-report | White page, like the rest: head, ReportTour on a navy viewer panel (twelve US Letter pages from ReportSections, two margin notes each, sticky beside the page from 1280px; no script), then Cta (2026-12-01; blue ground swapped for the panel 2026-12-03, the panel grey then navy the same day) | WebPage + BreadcrumbList |
+| /sample-report | White page, like the rest: head, ReportTour on a navy viewer panel (twelve US Letter pages from ReportPages and ReportSections, two margin notes each, sticky beside the page from 1280px; no script), then Cta (2026-12-01; blue ground swapped for the panel 2026-12-03, the panel grey then navy the same day) | WebPage + BreadcrumbList |
 | /how-it-works | FaqSection (question-form H2s), HonestyBlock, Cta | WebPage + BreadcrumbList + FAQPage |
 | /pricing | 3 tier cards, FaqSection, Cta | WebPage + BreadcrumbList + Service ×2 + FAQPage |
 | /learn | article index, Cta | CollectionPage + BreadcrumbList |

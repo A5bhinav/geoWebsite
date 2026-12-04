@@ -1,0 +1,148 @@
+import RunStrip from "./RunStrip";
+import { RUNS } from "@/lib/home";
+import {
+  SAMPLE_CLIENT,
+  SAMPLE_COMPETITORS,
+  SAMPLE_LABEL,
+  SAMPLE_QUERY,
+  SAMPLE_ROWS,
+} from "@/lib/sample";
+
+/**
+ * THE RUN PANEL (2026-12-03, the home benchmark): one question, asked five
+ * times on each of the five engines, drawn large. The five-run strip is the
+ * product's unit and the site's one device of its own (CLAUDE.md, "Own the
+ * device"); the benchmark found it only ever at the size of a dot, where the
+ * best sites draw their own product's unit big (Profound's map of cited
+ * sources, Ramp's live counters).
+ *
+ * It sits where the reference runs its client logos, the slot the coverage
+ * grid held from 2026-11-30. The engines keep their makers and crawler
+ * tokens, so that grid's job rides along.
+ *
+ * Every mark is read from SAMPLE_ROWS, the category question's runs: the
+ * client in cobalt, the bright note on light, and its top competitor stepping
+ * down to slate (CLAUDE.md, "Absence has two directions"). Those rows also
+ * make the share-of-voice table, so the panel cannot disagree with the report.
+ * Illustrative, and labelled so. A real <ul> of text, every count in the HTML.
+ */
+
+const RIVAL = SAMPLE_COMPETITORS[0];
+
+const ROWS = RUNS.engines.map((engine) => {
+  // lib/home.ts fails the build if an engine has no row.
+  const row = SAMPLE_ROWS.find((r) => r.engine === engine.sample)!;
+  return { ...engine, you: row.you, rival: row.competitor, runs: row.runs };
+});
+
+const sum = (key: "you" | "rival" | "runs") => ROWS.reduce((total, row) => total + row[key], 0);
+const YOU_TOTAL = sum("you");
+const RIVAL_TOTAL = sum("rival");
+const RUNS_TOTAL = sum("runs");
+
+/* The marks scale with the screen: 15px on a phone, 30px at 1728 and up. */
+const MARK = "clamp(15px, 1.75vw, 30px)";
+const GAP = "clamp(4px, 0.42vw, 8px)";
+
+const ROW_GRID = "grid gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] lg:items-center xl:gap-x-[3vw]";
+
+function Runs({
+  name,
+  engine,
+  named,
+  runs,
+  tone,
+}: {
+  name: string;
+  engine: string;
+  named: number;
+  runs: number;
+  tone: "light" | "slate";
+}) {
+  return (
+    <div className="min-w-0">
+      {/* The column heads carry the name from lg; below it, each strip does. */}
+      <p className="mb-2 truncate text-[12.5px] font-semibold text-ink-faint lg:sr-only">{name}</p>
+      <div className="flex items-center gap-3 lg:gap-4">
+        <RunStrip
+          named={named}
+          runs={runs}
+          tone={tone}
+          size={MARK}
+          gap={GAP}
+          label={`${engine} named ${name} in ${named} of ${runs} runs`}
+        />
+        <span className="whitespace-nowrap font-mono text-[12.5px] tabular-nums text-ink wide:text-[13.5px]">
+          {`${named} of ${runs}`}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function Key({ name, tone }: { name: string; tone: "light" | "slate" }) {
+  return (
+    <span className="flex min-w-0 items-center gap-2">
+      <RunStrip named={1} runs={1} tone={tone} size={10} label={false} />
+      <span className="truncate">{name}</span>
+    </span>
+  );
+}
+
+export default function RunPanel() {
+  return (
+    <figure className="rounded-[clamp(20px,2vw,34px)] bg-paper-dim px-[clamp(20px,3.6vw,64px)] pb-[clamp(24px,3vw,52px)] pt-[clamp(24px,3.2vw,56px)]">
+      <figcaption className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+        <span className="min-w-0">
+          <span className="block text-[13.5px] font-semibold text-ink-faint wide:text-[14.5px]">
+            {RUNS.questionLabel}
+          </span>
+          <span className="mt-2 block font-mono text-[clamp(15px,1.35vw,23px)] leading-snug text-ink">
+            {SAMPLE_QUERY}
+          </span>
+        </span>
+        <span className="text-[13px] text-ink-faint wide:text-[14px]">{SAMPLE_LABEL}</span>
+      </figcaption>
+
+      <div
+        aria-hidden="true"
+        className={`${ROW_GRID} mt-[clamp(28px,3vw,52px)] hidden pb-3 text-[13.5px] font-semibold text-ink-faint lg:grid wide:text-[14.5px]`}
+      >
+        <span>Engine</span>
+        <Key name={SAMPLE_CLIENT} tone="light" />
+        <Key name={RIVAL} tone="slate" />
+      </div>
+
+      <ul className="mt-6 border-t border-line-dark lg:mt-0">
+        {ROWS.map((row) => (
+          <li key={row.name} className={`${ROW_GRID} border-b border-line-dark py-[clamp(16px,1.6vw,26px)]`}>
+            <div className="min-w-0">
+              <p className="text-[clamp(17px,1.3vw,23px)] font-semibold leading-tight tracking-[-0.025em] text-ink">
+                {row.name}
+              </p>
+              <p className="mt-1 text-[13px] text-ink-faint">
+                {row.maker}
+                {/* One span per token, so a token never breaks at its hyphen. */}
+                <span className="ml-2 font-mono text-[11px] text-ink-soft wide:text-[12px]">
+                  {row.bots.map((bot, i) => (
+                    <span key={bot} className="whitespace-nowrap">
+                      {i < row.bots.length - 1 ? `${bot}, ` : bot}
+                    </span>
+                  ))}
+                </span>
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-x-4 lg:contents">
+              <Runs name={SAMPLE_CLIENT} engine={row.name} named={row.you} runs={row.runs} tone="light" />
+              <Runs name={RIVAL} engine={row.name} named={row.rival} runs={row.runs} tone="slate" />
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-6 text-[clamp(15px,1.04vw,18px)] font-semibold leading-[1.5] text-ink">
+        {`${SAMPLE_CLIENT} was named in ${YOU_TOTAL} of ${RUNS_TOTAL} runs. ${RIVAL} was named in ${RIVAL_TOTAL}.`}
+      </p>
+    </figure>
+  );
+}

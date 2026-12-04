@@ -88,17 +88,19 @@ export const HERO = {
 } as const;
 
 /**
- * The coverage grid, where the reference runs its client logos (2026-11-30).
- * Names as words, never logos: we name no client and borrow no marks. Each
- * engine carries the crawlers that feed it, which the audit checks, as their
- * own user-agent tokens: machine identifiers, so they are set in mono.
+ * The five engines the audit asks, each with the crawlers that feed it, which
+ * the audit checks, as their own user-agent tokens: machine identifiers, so
+ * they are set in mono. Names as words, never logos: we borrow no marks.
+ * `sample` is the engine's label in lib/sample.ts, where the tables say "AI
+ * Overviews". The run panel (RUNS, below) carries them since 2026-12-03; the
+ * coverage grid that held them from 2026-11-30 is in git at 2e193a1.
  */
 const ENGINE_COVERAGE = [
-  { name: "ChatGPT", maker: "OpenAI", bots: ["GPTBot", "OAI-SearchBot", "ChatGPT-User"] },
-  { name: "Claude", maker: "Anthropic", bots: ["ClaudeBot", "Claude-SearchBot", "Claude-User"] },
-  { name: "Gemini", maker: "Google", bots: ["Google-Extended"] },
-  { name: "Perplexity", maker: "Perplexity", bots: ["PerplexityBot", "Perplexity-User"] },
-  { name: "Google AI Overviews", maker: "Google Search", bots: ["Googlebot"] },
+  { name: "ChatGPT", sample: "ChatGPT", maker: "OpenAI", bots: ["GPTBot", "OAI-SearchBot", "ChatGPT-User"] },
+  { name: "Claude", sample: "Claude", maker: "Anthropic", bots: ["ClaudeBot", "Claude-SearchBot", "Claude-User"] },
+  { name: "Gemini", sample: "Gemini", maker: "Google", bots: ["Google-Extended"] },
+  { name: "Perplexity", sample: "Perplexity", maker: "Perplexity", bots: ["PerplexityBot", "Perplexity-User"] },
+  { name: "Google AI Overviews", sample: "AI Overviews", maker: "Google Search", bots: ["Googlebot"] },
 ] as const;
 
 /* Every token must be one the crawler roster tracks (lib/crawlers.ts), so the
@@ -112,11 +114,30 @@ for (const engine of ENGINE_COVERAGE) {
   }
 }
 
-export const COVERAGE = {
-  /* NEW (sky rework): the grid's two labels, the reference's "Our clients"
-     and its date range. */
-  label: "Measured on",
-  note: "Five engines, five runs each",
+/* Every engine must have its row in the illustrative cycle, so the run panel
+   can never draw an engine the sample does not measure. Fails the build. */
+for (const engine of ENGINE_COVERAGE) {
+  if (!SAMPLE_ROWS.some((row) => row.engine === engine.sample)) {
+    throw new Error(`lib/home.ts: no SAMPLE_ROWS row for ${engine.sample} (lib/sample.ts)`);
+  }
+}
+
+/**
+ * THE FIVE RUNS, DRAWN LARGE (2026-12-03, the home benchmark), in the slot
+ * after the fold where the reference runs its client logos. One question from
+ * the illustrative cycle, the category question, asked five times on each
+ * engine: the client's runs in cobalt, its top competitor's in slate. The
+ * five-run strip is the product's unit (CLAUDE.md, "Own the device"), and
+ * until today it showed only at the size of a dot. The engines keep their
+ * crawler tokens, so the coverage grid's job rides along.
+ *
+ * The heading is the coverage grid's approved note. The lede and the
+ * question's label are NEW, awaiting Josh's sign-off (website-plan §6).
+ */
+export const RUNS = {
+  heading: "Five engines, five runs each",
+  lede: "AI answers change from one run to the next. So we ask every question five times on each engine, and count the runs that name you.",
+  questionLabel: "Category question",
   engines: ENGINE_COVERAGE,
 } as const;
 
@@ -371,6 +392,15 @@ export const AUDIT_FAQS: Faq[] = [
   },
   shared("Can you guarantee ChatGPT will recommend me?"),
   shared("How is this different from an SEO audit?"),
+  {
+    /* NEW (2026-12-03, the home benchmark), awaiting Josh's sign-off.
+       AthenaHQ gives a "Free Audit (10m)" and Scrunch one in 30 seconds, so
+       a buyer comparing reads our price against a free one. The answer says
+       what we do and leaves the comparison to the reader. */
+    question: "How is this different from a free AI visibility scan?",
+    answer:
+      "We start from the questions your customers ask. Each one runs five times on each of the five engines, and every answer is checked against a fact sheet you approve. Then we walk you through the ranked fix list on a call.",
+  },
   {
     question: "What do you need from me?",
     answer:

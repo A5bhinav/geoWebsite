@@ -161,8 +161,8 @@ export function VisibilityBody() {
       </figure>
 
       {/* The rate, one question at a time: the five-run marker, the
-          product's unit (CLAUDE.md, "Own the device"). SAMPLE_GRID is the
-          hero window's grid, so the two can never disagree. */}
+          product's unit (CLAUDE.md, "Own the device"). SAMPLE_GRID reads
+          SAMPLE_ROWS for its category row, so the two can never disagree. */}
       <figure className="mt-7">
         <Caption>Figure 2. Runs naming the business, one question of each type</Caption>
         {/* On a phone the five engine columns need more room than the page

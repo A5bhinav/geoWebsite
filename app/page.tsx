@@ -3,15 +3,15 @@ import Link from "next/link";
 import ActionLink from "@/components/ActionLink";
 import ActionPair from "@/components/ActionPair";
 import Check from "@/components/Check";
-import CoverageGrid from "@/components/CoverageGrid";
 import Cta from "@/components/Cta";
 import FaqSection from "@/components/FaqSection";
 import FoldPin from "@/components/FoldPin";
+import HeroReport from "@/components/HeroReport";
 import JsonLd from "@/components/JsonLd";
 import PageSchema from "@/components/PageSchema";
-import ProductWindow from "@/components/ProductWindow";
 import QuestionBubbles from "@/components/QuestionBubbles";
 import { FixListPanel, VisibilityPanel } from "@/components/ReportPanels";
+import RunPanel from "@/components/RunPanel";
 import RunStrip from "@/components/RunStrip";
 import Scenery from "@/components/Scenery";
 import ShowcaseCard from "@/components/ShowcaseCard";
@@ -24,6 +24,7 @@ import {
   HERO,
   PRICE,
   PROBLEM,
+  RUNS,
   STEPS,
 } from "@/lib/home";
 import { SECTION, SECTION_X } from "@/lib/layout";
@@ -64,8 +65,9 @@ const LEDE = "max-w-[46ch] text-[clamp(16px,1.15vw,19.5px)] leading-[1.6] text-i
  *
  * The reference's order, with Sable's own content in every slot:
  *   fold        its centred hero over a sky panel; the product rising out of
- *               it is the report's Questions screen (ProductWindow)
- *   coverage    its client-logo grid: the five engines and their crawlers
+ *               it is the report itself, three pages of the PDF (HeroReport)
+ *   runs        its client-logo row: one question run five times on each of
+ *               the five engines, drawn large (RunPanel)
  *   problem     its portraits around a headline: the questions customers ask
  *   evidence    its big statement over three grey stat cards (cited figures)
  *   the list    its navy service list: the six things the audit tells you
@@ -111,16 +113,17 @@ export default function Home() {
           its pill, a six-word headline in two lines, one line, the pair, and
           the proof line where it runs five stars (ours is a full five-run
           strip, the method, since we have no ratings to show). Then the sky
-          panel with the product rising out of it.
+          panel with the product rising out of it: the PDF, which is what an
+          audit buyer receives (2026-12-03).
 
           `fold-pin` (after withdaydream.com, 2026-11-29): the fold holds by
-          its foot while the sheet below rides up over the product window, and
+          its foot while the sheet below rides up over the report, and
           its copy lifts away as it is covered. FoldPin measures where it pins.
           Never pinned for reduced motion or with JavaScript off. */}
       <FoldPin />
       <section className="fold-pin relative bg-paper">
         <div
-          className={`hero-copy ${SECTION_X} flex flex-col items-center pb-[clamp(40px,4.4vw,76px)] pt-[clamp(36px,4.4vw,84px)] text-center`}
+          className={`hero-copy ${SECTION_X} flex flex-col items-center pb-[clamp(36px,3vw,56px)] pt-[clamp(32px,3.4vw,72px)] text-center`}
         >
           <a
             href="#pricing"
@@ -132,10 +135,13 @@ export default function Home() {
           {/* "recommended by AI." sets at 341px at 40px, wider than the
               column of a 320–390px phone (268–338px). So below sm the size
               follows the screen (9.5vw, 30–40px) and both lines hold down to
-              a 320px screen; from sm it is the 40px floor and 5.7vw, as
-              before. Measured 2026-11-30, Chromium and WebKit. Re-measure if
-              the words change. */}
-          <h1 className="display display-light mt-7 text-[clamp(30px,9.5vw,40px)] leading-[1.02] text-ink sm:text-[clamp(40px,5.7vw,120px)] wide:mt-9">
+              a 320px screen; from sm it is the 40px floor and 4.45vw, 64px at
+              1440. It was 5.7vw (82px) until the home benchmark
+              (2026-12-03), the largest of nine sites measured; the others set
+              48–72px, and the size was what kept the product below the fold.
+              Measured 2026-11-30, Chromium and WebKit. Re-measure if the
+              words change. */}
+          <h1 className="display display-light mt-7 text-[clamp(30px,9.5vw,40px)] leading-[1.02] text-ink sm:text-[clamp(40px,4.45vw,96px)] wide:mt-9">
             <span className="block">{HERO.heading}</span>
             <span className="block">{HERO.headingAccent}</span>
           </h1>
@@ -144,7 +150,7 @@ export default function Home() {
             {HERO.lede}
           </p>
 
-          <ActionPair align="center" className="mt-9 w-full max-w-[420px] sm:max-w-none" />
+          <ActionPair align="center" className="hero-actions mt-9 w-full max-w-[420px] sm:max-w-none" />
 
           <p className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[14.5px] font-medium text-ink-soft wide:text-[15.5px]">
             <RunStrip named={5} tone="ink" size={9} label={false} />
@@ -153,13 +159,15 @@ export default function Home() {
         </div>
 
         <div className="px-[clamp(8px,1.1vw,18px)]">
-          {/* The window hangs from a fixed offset under the cloud and runs off
-              the panel's foot, as the reference crops its screenshot: its
-              header (and the illustrative label in it) is always on show,
-              and only the last row is cut. */}
-          <div className="sky-panel flex h-[clamp(420px,38vw,700px)] items-start justify-center rounded-[clamp(20px,2vw,34px)] px-3 pt-[clamp(56px,9vw,170px)] sm:px-8">
+          {/* The report hangs a short way under the panel's top and runs off
+              its foot, as the reference crops its screenshot: each sheet's
+              head is always on show, and the panel cuts the rest. The room
+              above it was 9vw for the cloud until the home benchmark
+              (2026-12-03), which put the product 790px down a 1440x900
+              screen. */}
+          <div className="sky-panel flex h-[clamp(440px,40vw,760px)] items-start justify-center rounded-[clamp(20px,2vw,34px)] px-3 pt-[clamp(20px,2.4vw,46px)] sm:px-8">
             <Scenery scene="sky" priority position="center 30%" />
-            <ProductWindow />
+            <HeroReport />
           </div>
         </div>
       </section>
@@ -169,9 +177,18 @@ export default function Home() {
           (globals.css, "The pinned fold"). Every section below lives inside
           it, so none can let the fold show through. */}
       <div className="fold-sheet">
-        {/* ---- COVERAGE (the reference's client grid) ---------------------- */}
-        <section className={`${SECTION_X} pb-[clamp(16px,2vw,32px)] pt-[clamp(40px,4.4vw,80px)]`}>
-          <CoverageGrid />
+        {/* ---- THE FIVE RUNS (the reference's client logos) ----------------
+            One question, five runs on each of the five engines, drawn large
+            (2026-12-03, the home benchmark). The engines and their crawlers,
+            which the coverage grid carried here, ride along. */}
+        <section className={SECTION}>
+          <div className={HEAD_SPLIT_ROW}>
+            <h2 className={`${H2} max-w-[14ch]`}>{RUNS.heading}</h2>
+            <p className={LEDE}>{RUNS.lede}</p>
+          </div>
+          <div className="mt-12 md:mt-16">
+            <RunPanel />
+          </div>
         </section>
 
         {/* ---- THE PROBLEM, among the questions customers ask --------------- */}

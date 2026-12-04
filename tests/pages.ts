@@ -37,6 +37,8 @@ export const PAGES: PageSpec[] = [
       "What our audit tells you",
       "How the audit works",
       "Your customers are asking AI for recommendations.",
+      /* The run panel (2026-12-03), where the coverage grid stood. */
+      "Five engines, five runs each",
       "of U.S. consumers used AI tools to find local businesses",
       "BrightLocal, 2026",
       "Can you guarantee ChatGPT will recommend me?",

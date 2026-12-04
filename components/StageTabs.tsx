@@ -47,7 +47,7 @@ export default function StageTabs({ stages }: { stages: readonly Stage[] }) {
 
   return (
     /* Solid night since the sky rework (2026-11-30): it sits on a sky panel
-       as the product window does on the home, and frosted glass was one of
+       as the hero's report does on the home, and frosted glass was one of
        the template tells the 2026-11-30 audit counted. */
     <div
       id={CONSOLE_ID}

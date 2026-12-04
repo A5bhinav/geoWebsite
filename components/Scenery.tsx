@@ -3,7 +3,7 @@ import { sceneUrl, type SceneName } from "@/lib/scenery";
 
 /**
  * A generated sky (lib/scenery.ts) laid behind a sky panel: the hero's
- * product window, the showcase cards, the close.
+ * report pages, the showcase cards, the close.
  *
  * Decorative: aria-hidden, no pointer events, no words. The picture is a CSS
  * background on a plain <div>, so it never enters the accessibility tree or

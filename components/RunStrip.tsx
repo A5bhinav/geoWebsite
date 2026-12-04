@@ -12,24 +12,32 @@
  * Accessible as one image with its sentence as the label. `label={false}`
  * makes it decorative, for where the words beside it already say it (the
  * hero's proof line).
+ *
+ * `slate` is the stepped-down side of a comparison (CLAUDE.md, "Absence has
+ * two directions"): the competitor beside the client's cobalt, on the home's
+ * run panel. `size` and `gap` take a CSS length for a mark that scales with
+ * the screen there; a number is pixels.
  */
 export default function RunStrip({
   named,
   runs = 5,
   tone = "light",
   size = 8,
+  gap = 3,
   label,
   className = "",
 }: {
   named: number;
   runs?: number;
-  tone?: "light" | "dark" | "ink";
-  size?: number;
+  tone?: "light" | "dark" | "ink" | "slate";
+  size?: number | string;
+  gap?: number | string;
   /** The accessible sentence; false when the text beside it says it. */
   label?: string | false;
   className?: string;
 }) {
-  const on = tone === "dark" ? "bg-sky" : tone === "ink" ? "bg-ink" : "bg-cobalt";
+  const on =
+    tone === "dark" ? "bg-sky" : tone === "ink" ? "bg-ink" : tone === "slate" ? "bg-slate" : "bg-cobalt";
   const off = tone === "dark" ? "bg-white/[0.16]" : "bg-track";
   const a11y =
     label === false
@@ -37,7 +45,7 @@ export default function RunStrip({
       : { role: "img", "aria-label": label ?? `Named in ${named} of ${runs} runs` };
 
   return (
-    <span {...a11y} className={`inline-flex items-end gap-[3px] ${className}`}>
+    <span {...a11y} className={`inline-flex items-end ${className}`} style={{ gap }}>
       {Array.from({ length: runs }, (_, i) => (
         <span
           key={i}

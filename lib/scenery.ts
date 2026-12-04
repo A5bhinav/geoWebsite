@@ -46,7 +46,7 @@ const H = 1000;
 
 export const SCENES = {
   /** The hero panel: the cloud high and centred, so its crown shows above
-      the product window and the window covers its base, as the reference
+      the report's front page and the page covers its base, as the reference
       layers its screenshot over its cloud. */
   sky: {
     seed: 11,

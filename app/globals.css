@@ -98,7 +98,7 @@
 
   /* ---- Depth. Three shadows and no fourth. ----
      card: tiles, notes and report artifacts. float: the one big object in a
-     section (the product window, the menu). pill: the floating header. */
+     section (the hero's report pages, the menu). pill: the floating header. */
   --shadow-card:
     0 1px 2px rgba(13, 27, 46, 0.05), 0 18px 40px -24px rgba(13, 27, 46, 0.22);
   --shadow-float:
@@ -162,7 +162,7 @@ html {
 
    `.site-page` holds the footer at the foot of a short page. It keeps
    `overflow: clip` so nothing that runs past the column (the tilted notes,
-   the product window off its panel) can scroll the page sideways. Clip,
+   the hero's report off its panel) can scroll the page sideways. Clip,
    never hidden: hidden makes a scroll container, and the pinned fold inside
    would then stick to it instead of the window. */
 body {
@@ -452,7 +452,7 @@ body {
    flow. Nothing is hidden: the fold's copy is in the raw HTML and on screen.
 
    The fold pins by its FOOT: it scrolls until the bottom of its sky panel is
-   on screen, then holds while the sheet comes up over the product window.
+   on screen, then holds while the sheet comes up over the hero's report.
    That top is (screen height - fold height), which CSS cannot know, so
    FoldPin.tsx measures it into `--fold-top` and marks the fold `data-pinned`.
    No script, no pin. */
@@ -504,18 +504,32 @@ body {
       timeline-scope: --sheet;
     }
 
+    /* The copy lifts away as one, and everything but the buttons dims.
+       The pair holds full strength until the sheet covers it: dimmed, it
+       read as disabled (the home benchmark, 2026-12-03). */
     .fold-pin[data-pinned] .hero-copy {
-      animation: hero-recede linear both;
+      animation: hero-lift linear both;
+      animation-timeline: --sheet;
+      animation-range: entry 0% entry 70%;
+    }
+
+    .fold-pin[data-pinned] .hero-copy > :not(.hero-actions) {
+      animation: hero-dim linear both;
       animation-timeline: --sheet;
       animation-range: entry 0% entry 70%;
     }
   }
 }
 
-@keyframes hero-recede {
+@keyframes hero-lift {
+  to {
+    translate: 0 -56px;
+  }
+}
+
+@keyframes hero-dim {
   to {
     opacity: 0.25;
-    translate: 0 -56px;
   }
 }
 
@@ -530,7 +544,7 @@ body {
 
 /* ---- The sky panel and the navy panel ------------------------------------
    The reference's two grounds inside the white page. A sky panel holds a
-   product artifact (the hero's window, the showcase cards, the close); its
+   product artifact (the hero's report, the showcase cards, the close); its
    picture is a generated sky (lib/scenery.ts) and its CSS background is the
    same gradient, so nothing waits on the file. The navy panel is the
    reference's dark service list: white text measured at its lightest corner. */
@@ -543,6 +557,99 @@ body {
 
 .navy-panel {
   background: linear-gradient(168deg, #23426c 0%, #142a4b 42%, #0b1628 100%);
+}
+
+/* ---- The hero's report (HeroReport.tsx, 2026-12-03) ----------------------
+   What an audit buyer receives, rising out of the fold's sky: three pages of
+   the PDF, the sample report's own sheets (.rp, below). The verbatim
+   answers stand in front; from 1024px the cover and the fix list sit behind
+   them, lower and to either side. The sheets scale whole by --tour-zoom, the property .rp
+   already reads, so a hero page is the page /sample-report prints. Each
+   sheet sits in an unzoomed wrapper, so the offsets here are screen pixels,
+   and the panel clips whatever runs past its foot. Below 768px the front
+   page reflows to the phone, as the sample report's pages do. */
+.hero-pages {
+  --tour-zoom: 0.62;
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+@media (min-width: 48rem) {
+  .hero-pages {
+    width: calc(680px * var(--tour-zoom));
+    max-width: none;
+  }
+}
+
+@media (min-width: 80rem) {
+  .hero-pages {
+    --tour-zoom: 0.76;
+  }
+}
+
+@media (min-width: 90rem) {
+  .hero-pages {
+    --tour-zoom: 0.8;
+  }
+}
+
+@media (min-width: 100rem) {
+  .hero-pages {
+    --tour-zoom: 0.9;
+  }
+}
+
+@media (min-width: 137.5rem) {
+  .hero-pages {
+    --tour-zoom: 1.1;
+  }
+}
+
+.hero-sheet .rp {
+  box-shadow: var(--shadow-float);
+}
+
+.hero-sheet-front {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-sheet-left,
+.hero-sheet-right,
+.hero-cursor {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .hero-sheet-left,
+  .hero-sheet-right {
+    display: block;
+    position: absolute;
+    top: clamp(28px, 3vw, 56px);
+    z-index: 1;
+  }
+
+  .hero-sheet-left {
+    right: 56%;
+  }
+
+  .hero-sheet-right {
+    left: 56%;
+  }
+}
+
+/* The floating label, on the fix list behind the front sheet. */
+@media (min-width: 80rem) {
+  .hero-cursor {
+    position: absolute;
+    top: clamp(120px, 11vw, 210px);
+    left: 104%;
+    z-index: 3;
+    display: flex;
+    align-items: flex-start;
+    width: max-content;
+  }
 }
 
 /* ---- The step notes (StepNotes.tsx) --------------------------------------

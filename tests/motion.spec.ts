@@ -107,7 +107,7 @@ test.describe("with motion allowed", () => {
     expect(at.top).toBeCloseTo(Math.min(0, at.screen - at.height), 0);
 
     // The moment it pins, its foot (the bottom of the sky panel, under the
-    // product window) is on screen: nothing of the fold is covered unseen.
+    // report) is on screen: nothing of the fold is covered unseen.
     const pinsAt = at.start - at.top;
     await page.evaluate((y) => window.scrollTo(0, y), pinsAt);
     await settle(page);

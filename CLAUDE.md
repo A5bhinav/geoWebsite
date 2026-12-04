@@ -87,9 +87,9 @@ that fails its own audit.
 
 `app/` (one folder per route — see scaffold.md §2 for the full tree) ·
 `components/` (Header, Footer, Cta, ActionPair, ActionLink, Scenery,
-ProductWindow, RunStrip, CoverageGrid, QuestionBubbles, StepNotes, ReportPanels,
+HeroReport, RunPanel, RunStrip, QuestionBubbles, StepNotes, ReportPanels,
 ShowcaseCard, FounderCards, Icon, Eyebrow, StatTile, FindingsPanel, StageTabs,
-HonestyBlock, FaqSection, ReportTour, ReportSections, FreeCheckForm,
+HonestyBlock, FaqSection, ReportTour, ReportSections, ReportPages, FreeCheckForm,
 ContactForm, and the render-nothing islands FoldPin, BarFill, StageAutoplay,
 AccordionClose)
 · `lib/`
@@ -427,7 +427,7 @@ ounded rectangel. just make tahe whoel thing white". The sky now lives only
 in the sky panels. Never bring the frame back without asking. On the white,
 four grounds and no fifth: white (the page), paper-dim tiles and cards,
 **sky panels** and **navy panels**. A sky panel (`.sky-panel` plus a generated sky laid by `Scenery`)
-holds a product artifact: the hero's product window, the showcase cards, the
+holds a product artifact: the hero's report pages, the showcase cards, the
 closing band and the /how-it-works console. Every page's ground is the white
 sheet, /sample-report's included. Its report sits on one navy panel inset
 and rounded like the console's, the way a dark PDF viewer sets pages on a
@@ -522,7 +522,7 @@ safe, and none of it ever keeps a word out of the raw HTML. Six kinds, and a
 seventh needs a reason, not a preference:
 - **The pinned fold** (`position: sticky`, globals.css "The pinned fold"). The
   home fold pins BY ITS FOOT (the bottom of its sky panel) and the rest of the
-  page rides up over the product window as one opaque sheet. Where it pins is
+  page rides up over the hero's report as one opaque sheet. Where it pins is
   screen height minus fold height, which CSS cannot know, so the
   behavior-only `FoldPin` island measures it into `--fold-top` and marks the
   fold `data-pinned`; no script, no pin. It stands down for reduced motion.
@@ -535,7 +535,9 @@ seventh needs a reason, not a preference:
   sets it is hash-pinned in harden-export.mjs.
 - **Scroll depth** (scroll-linked, inside `@supports (animation-timeline:
   view())`): the pinned fold's copy (`.hero-copy`) lifts away and dims while
-  the sheet covers it, timed by the sheet's own view timeline (hoisted to
+  the sheet covers it, all but its buttons (`.hero-actions`), which hold full
+  strength because dimmed they read as disabled (2026-12-03), timed by the
+  sheet's own view timeline (hoisted to
   `.site-main` with `timeline-scope`), and `.depth-in` objects (the console)
   settle from 94%. View timelines here set `view-timeline-inset: 0`: the
   default takes the page's 96px scroll-padding.
@@ -665,9 +667,11 @@ photo the day `public/team/<key>.jpg` exists, the founder's own reason until
 then; never a generated or stock face). **No founder name ships anywhere**
 (Josh, 2026-11-30): not in copy, bylines, the feed, schema or a file name.
 Copy says "we" or "a founder", articles credit the Organization, and
-geo.spec.ts scans the export for the names. Home only: ProductWindow (the
-hero's Questions screen, a real `<table>` of the sample grid, with two
-floating labels, "Fix list" and "Walkthrough"), CoverageGrid (the engines and the crawlers behind them),
+geo.spec.ts scans the export for the names. Home only: HeroReport (three
+pages of the sample report on the fold's sky, the verbatim answers in front,
+the cover and the fix list behind, with one floating label, "Fix list"),
+RunPanel (one question, five runs on each engine, the client's marks in
+cobalt beside its top competitor's in slate, with each engine's crawlers),
 QuestionBubbles, StepNotes, ReportPanels (`VisibilityPanel`, `FixListPanel`),
 ShowcaseCard and FoldPin. BarFill (fills the bars in any `data-fill` panel) is
 site-wide, in the layout. AccordionClose (holds a FAQ close until the answer
@@ -734,16 +738,21 @@ left-aligned heads.
   business / recommended by AI.", Josh, 2026-11-30), one line, ActionPair,
   and the proof line
   (a full five-run strip and "Every question runs five times on each engine")
-  where the reference runs five stars. Then the sky panel, with the product
-  window hung from a fixed offset under the cloud and running off the panel's
-  foot, so its header and the illustrative label in it are always on show.
-  About 45 words above a 1440x900 fold. **Adding a sixth thing to the fold
+  where the reference runs five stars. Then the sky panel, with the report
+  rising out of it: three pages of the PDF, hung a short way under the
+  panel's top and running off its foot, so each sheet's head is always on
+  show. The fold shows the report because the PDF and a walkthrough call are
+  what an audit buyer receives; the dashboard comes only with the monthly
+  plans (Josh, 2026-12-03). About 45 words above a 1440x900 fold. **Adding a sixth thing to the fold
   needs a reason, not a preference**, and so does lengthening any of the five.
   - "recommended by AI." is 341px at the headline's 40px floor, wider than
     the column of any phone under 400px. So below `sm` the size follows the
     screen (`clamp(30px,9.5vw,40px)`) and both lines hold down to a 320px
-    screen with 9px to spare; from `sm` it is the 40px floor and 5.7vw, as
-    before (measured 2026-11-30, Chromium and WebKit). Re-measure if the
+    screen with 9px to spare; from `sm` it is the 40px floor and 4.45vw,
+    64px at 1440 (measured 2026-11-30, Chromium and WebKit). It was 5.7vw,
+    82px, until the home benchmark (2026-12-03): the largest of nine sites
+    measured, which set 48–72px, and the reason the product sat 790px down
+    a 1440x900 screen. Now the report's top is at 623px. Re-measure if the
     words change.
   - **The headline states the end result and promises nothing about it**
     (Josh, 2026-11-30: "talking about the end result", then "maybe get your
@@ -754,14 +763,15 @@ left-aligned heads.
     number, no timeframe. The page's two no-guarantee lines answer for it,
     the price card's and the buying FAQ's, and tests/pages.ts pins both.
     Neither may be cut while the headline names a result.
-  - The fold pins by its foot while the sheet rides over the window
+  - The fold pins by its foot while the sheet rides over the report
     (`fold-pin`, "Motion"). It starts below the header's clearance, so
     motion.spec.ts reads its start rather than assuming zero.
-  - Below md the window drops its sidebar and three engine columns: a phone
-    gets the questions with ChatGPT, Gemini and the total.
+  - Below 1024px the report is its front page alone, and below 768px that
+    page reflows to the phone, as /sample-report's pages do.
 
 **Section rhythm (home, the sky rework).** The reference's order, each slot
-holding ours: the fold · the coverage grid (its client logos) · the problem
+holding ours: the fold · the run panel (its client logos; the coverage grid
+until 2026-12-03) · the problem
 heading among the question bubbles (its portraits) · the statement over three
 stat tiles · the navy deliverables list (its service list) · two showcase
 cards (its captioned photo cards) · the step notes on their dashed path · the
@@ -789,9 +799,10 @@ pricing · the buying questions · the close on a sky.
   comes first for phones, screen readers and crawlers.
 
 **Claim + artifact rule.** No section ships as text-only. Every claim is paired
-with a concrete artifact (the product window, the report panels, the stat
-tiles, the console's stage cards, the query set card, the judge verdict).
-Every page gets one signature element (home: the product window on its sky;
+with a concrete artifact (the hero's report pages, the run panel, the report
+panels, the stat tiles, the console's stage cards, the query set card, the
+judge verdict). Every page gets one signature element (home: the report on
+its sky;
 /how-it-works: the console; /sample-report: the report viewer). On the home every one of the six deliverables also
 carries one mono line from the illustrative report, computed from
 lib/sample.ts, in the navy list, so each claim shows its artifact in
@@ -801,17 +812,17 @@ miniature.
 `lib/sample.ts` and are labeled "illustrative example" wherever they render
 (`SAMPLE_LABEL`, "Illustrative example, not a real client"). The Bluequarry
 dataset is ONE canonical set, and every panel that shows it computes from it
-rather than retyping it (the product window, the report panels, the navy
-list's sample lines, the /how-it-works console's stage cards, the
-/sample-report pages). The hero's
-question grid (`SAMPLE_GRID`) is part of that set: its category row IS
+rather than retyping it (the hero's report pages, the run panel, the report
+panels, the navy list's sample lines, the /how-it-works console's stage
+cards, the /sample-report pages). The report's
+question grid (`SAMPLE_GRID`, its Figure 2) is part of that set: its category row IS
 `SAMPLE_ROWS`, and every row sits where its question type lands in
 `SAMPLE_BY_TYPE`. The Track card's second run (`SAMPLE_RERUN_ROWS`) is the only
 figure set not derived from `SAMPLE_ROWS`: modest and mixed on purpose, with
-Google AI flat, so it cannot read as a promised result. The product window
-carries `SAMPLE_LABEL` under the client's name in its sidebar (in its header
-below md), each report panel in its own header, each /sample-report page in
-its footer, and the navy list's sample lines in a caption. The competitors are the fictional cast already verified for
+Google AI flat, so it cannot read as a promised result. Each report page
+carries `SAMPLE_LABEL` in its footer, on the hero and on /sample-report alike,
+the run panel in its caption, each report panel in its own header, and the
+navy list's sample lines in a caption. The competitors are the fictional cast already verified for
 /sample-report, never a real business. Never label invented data as a real or
 anonymized client — swap in a real run via lib/sample.ts when one is cleared
 (website-plan §6).
