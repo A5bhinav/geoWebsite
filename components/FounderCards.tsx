@@ -27,7 +27,7 @@ function photoFor(key: string): string | null {
 
 export default function FounderCards() {
   return (
-    <div className="grid gap-4 md:grid-cols-2 wide:gap-6">
+    <div className="grid gap-4 md:grid-cols-2">
       {FOUNDERS.map((f) => {
         const photo = photoFor(f.key);
         return (
@@ -38,21 +38,21 @@ export default function FounderCards() {
                 alt={`The co-founder who ${f.focus.toLowerCase()}`}
                 width={1200}
                 height={900}
-                className="aspect-[4/3] w-full rounded-[clamp(20px,1.8vw,30px)] object-cover"
+                className="aspect-[4/3] w-full rounded-[16px] object-cover"
               />
             )}
             <div
               className={
                 photo
                   ? "mt-5 px-1"
-                  : "flex h-full flex-col rounded-[clamp(20px,1.8vw,30px)] bg-paper-dim p-[clamp(24px,2.6vw,44px)]"
+                  : "flex h-full flex-col rounded-[16px] bg-paper-dim p-[clamp(24px,2.6vw,37px)]"
               }
             >
-              <h3 className="text-[clamp(22px,1.8vw,32px)] font-semibold leading-tight tracking-[-0.03em] text-ink">
+              <h3 className="text-[clamp(18px,1.72vw,22px)] font-semibold leading-tight tracking-[-0.03em] text-ink">
                 {f.focus}
               </h3>
-              <p className="mt-1.5 text-[clamp(14.5px,1vw,16.5px)] text-ink-faint">Co-founder</p>
-              <p className="mt-5 max-w-[60ch] text-[clamp(15.5px,1.1vw,18.5px)] leading-[1.65] text-ink-soft">
+              <p className="mt-1.5 text-[14.5px] text-ink-faint">Co-founder</p>
+              <p className="mt-5 max-w-[60ch] text-[16px] leading-[1.65] text-ink-soft">
                 {f.bio}
               </p>
             </div>

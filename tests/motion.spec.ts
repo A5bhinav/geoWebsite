@@ -9,8 +9,9 @@ import { PAGES } from "./pages";
  *     redesign, reversing "nothing fades in" on Josh's word), all CSS, and
  *     copy is at full strength wherever someone reads it, the upper part of
  *     the screen, on every scroll position;
- *   - the home fold pins by its foot and the rest of the page rides up over
- *     it as one opaque sheet (FoldPin.tsx measures the pin);
+ *   - nothing pins (2026-12-03, the Attio and Profound pass): the home's
+ *     fold pinned by its foot under a sheet that rode up over it from
+ *     2026-11-29 until then;
  *   - rate bars fill once their panel is in view, and are simply full with
  *     reduced motion or with JavaScript off;
  *   - a buying question's answer unrolls as it opens and rolls back up
@@ -25,7 +26,7 @@ import { PAGES } from "./pages";
  *
  * Runs in all three projects: sticky positioning and :has() are exactly what
  * WebKit and iOS Safari handle differently. Rules in globals.css, "Data
- * fills" and "The pinned fold".
+ * fills" and "Scroll depth".
  */
 
 const settle = (page: Page) =>
@@ -110,61 +111,26 @@ test.describe("with motion allowed", () => {
     });
   }
 
-  test("the home fold pins by its foot, and the sheet rides over it", async ({ page }) => {
+  test("nothing pins: the hero scrolls away with the page", async ({ page }) => {
     await page.goto("/");
-    const fold = page.locator(".fold-pin");
-    await expect(fold).toHaveAttribute("data-pinned", "");
-
-    const at = await fold.evaluate((el) => ({
-      position: getComputedStyle(el).position,
-      top: parseFloat(getComputedStyle(el).top),
-      height: (el as HTMLElement).offsetHeight,
-      screen: document.documentElement.clientHeight,
-      // Where the fold starts in the page. Not zero since the sky rework
-      // (2026-11-30): the floating header's clearance sits above it, so it
-      // reaches its pin that much further down the scroll.
-      start: el.getBoundingClientRect().top + window.scrollY,
-    }));
-    expect(at.position).toBe("sticky");
-    // By its foot: it holds once its last line is on screen, never before.
-    expect(at.top).toBeCloseTo(Math.min(0, at.screen - at.height), 0);
-
-    // The moment it pins, its foot (the bottom of the sky panel, under the
-    // report) is on screen: nothing of the fold is covered unseen.
-    const pinsAt = at.start - at.top;
-    await page.evaluate((y) => window.scrollTo(0, y), pinsAt);
+    const hero = page.locator("main > section").first();
+    const before = await hero.evaluate((el) => el.getBoundingClientRect().top);
+    await page.evaluate(() => window.scrollTo(0, 600));
     await settle(page);
-    const foot = await fold.evaluate((el) => el.getBoundingClientRect().bottom);
-    expect(foot).toBeLessThanOrEqual(at.screen + 1);
-
-    // Further on, it has not moved, and the sheet covers its lower part.
-    await page.evaluate((y) => window.scrollTo(0, y), pinsAt + at.screen * 0.6);
-    await settle(page);
-    const held = await fold.evaluate((el) => el.getBoundingClientRect().top);
-    expect(Math.abs(held - at.top)).toBeLessThanOrEqual(1);
-    const covered = await page.evaluate(
-      (y) => !!document.elementFromPoint(window.innerWidth / 2, y)?.closest(".fold-sheet"),
-      at.screen * 0.8,
+    const after = await hero.evaluate((el) => el.getBoundingClientRect().top);
+    expect(Math.abs(before - 600 - after)).toBeLessThanOrEqual(1);
+    // Nothing in the page holds its place: only the header is fixed.
+    const held = await page.evaluate(() =>
+      [...document.querySelectorAll("main *")].filter((el) =>
+        ["sticky", "fixed"].includes(getComputedStyle(el).position),
+      ).length,
     );
-    expect(covered).toBe(true);
-  });
-
-  test("every section after the fold rides on the opaque sheet", async ({ page }) => {
-    await page.goto("/");
-    const layout = await page.evaluate(() => ({
-      looseSections: document.querySelectorAll("main > section:not(.fold-pin)").length,
-      sheetSections: document.querySelectorAll("main > .fold-sheet > section").length,
-      sheetFill: getComputedStyle(document.querySelector(".fold-sheet")!).backgroundColor,
-    }));
-    // A section outside the sheet would let the pinned fold show through.
-    expect(layout.looseSections).toBe(0);
-    expect(layout.sheetSections).toBeGreaterThan(5);
-    expect(layout.sheetFill).toMatch(/^rgb\(/);
+    expect(held).toBe(0);
   });
 
   test("rate bars fill once their panel is in view", async ({ page }) => {
     await page.goto("/");
-    // The first panel with bars: the run panel above it fills marks, not bars.
+    // The first panel with bars: the run panel fills marks, not bars.
     const panel = page.locator("figure[data-fill]:has(.bar-fill)").first();
     const bar = panel.locator(".bar-fill").first();
     const scale = () => bar.evaluate((el) => getComputedStyle(el).scale);
@@ -198,9 +164,12 @@ test.describe("with motion allowed", () => {
 
   test("a buying question unrolls, and rolls back up before it closes", async ({ page }) => {
     await page.goto("/");
-    // The roll-up needs AccordionClose. FoldPin marks the fold in the same
-    // hydration pass, so once the fold is pinned the island is listening.
-    await expect(page.locator(".fold-pin")).toHaveAttribute("data-pinned", "");
+    // The roll-up needs AccordionClose. BarFill hydrates in the same pass and
+    // marks a panel once it is in view, so once a panel scrolled into view
+    // is marked, the island is listening.
+    const panel = page.locator("figure[data-fill]").first();
+    await panel.scrollIntoViewIfNeeded();
+    await expect(panel).toHaveClass(/\bis-in\b/);
     const item = page.locator("details.faq-item").nth(1);
     await item.scrollIntoViewIfNeeded();
     const height = () => item.evaluate((el) => el.getBoundingClientRect().height);
@@ -222,17 +191,13 @@ test.describe("with motion allowed", () => {
 });
 
 test.describe("with reduced motion (the suite's default)", () => {
-  test("nothing pins or fades in, and the bars are full", async ({ page }) => {
+  test("nothing fades in, and the bars are full", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
     const state = await page.evaluate(() => ({
-      fold: getComputedStyle(document.querySelector(".fold-pin")!).position,
-      pinned: document.querySelector(".fold-pin")!.hasAttribute("data-pinned"),
       bars: [...document.querySelectorAll(".bar-fill")].map((el) => getComputedStyle(el).scale),
       faded: [...document.querySelectorAll(".reveal")].filter((el) => getComputedStyle(el).opacity !== "1").length,
     }));
-    expect(state.fold).not.toBe("sticky");
-    expect(state.pinned).toBe(false);
     // Nothing arrives: every block that would fade in is simply there.
     expect(state.faded).toBe(0);
     expect(state.bars.length).toBeGreaterThan(0);
@@ -259,14 +224,11 @@ test.describe("with reduced motion (the suite's default)", () => {
 test.describe("with JavaScript off", () => {
   test.use({ javaScriptEnabled: false, contextOptions: { reducedMotion: "no-preference" } });
 
-  test("the fold does not pin, and every bar is full", async ({ page }) => {
+  test("every bar is full", async ({ page }) => {
     await page.goto("/");
     const state = await page.evaluate(() => ({
-      fold: getComputedStyle(document.querySelector(".fold-pin")!).position,
       bars: [...document.querySelectorAll(".bar-fill")].map((el) => getComputedStyle(el).scale),
     }));
-    // The pin needs FoldPin's measurement, so no script means no pin.
-    expect(state.fold).not.toBe("sticky");
     // Bars are data: without the script's empty state they are drawn full.
     expect(state.bars.every((s) => s === "none")).toBe(true);
   });

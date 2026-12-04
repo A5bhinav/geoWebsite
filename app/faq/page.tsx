@@ -40,12 +40,12 @@ export default function FaqPage() {
           <div className={HEAD_SPLIT}>
             <div className="min-w-0">
               <Eyebrow>FAQ</Eyebrow>
-              <h1 className={`display ${EYEBROW_GAP} max-w-[18ch] text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink text-pretty`}>
+              <h1 className={`display ${EYEBROW_GAP} max-w-[18ch] text-[clamp(34px,4.06vw,52px)] leading-[1.05] text-ink text-pretty`}>
                 The questions we get, answered directly.
               </h1>
             </div>
             <p
-              className="max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
+              className="max-w-[52ch] text-[16px] leading-[1.7] text-ink-soft"
             >
               Including the ones with answers you may not want.
             </p>

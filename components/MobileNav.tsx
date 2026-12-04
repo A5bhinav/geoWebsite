@@ -23,7 +23,7 @@ export default function MobileNav() {
         aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen((v) => !v)}
-        className="nav-cta flex h-[42px] w-[42px] items-center justify-center rounded-full"
+        className="nav-cta flex h-[38px] w-[38px] items-center justify-center rounded-full"
       >
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           {open ? (
@@ -35,7 +35,7 @@ export default function MobileNav() {
       </button>
 
       {open && (
-        <nav aria-label="Mobile" className="nav-panel absolute inset-x-0 top-[76px] px-5 py-2">
+        <nav aria-label="Mobile" className="nav-panel absolute inset-x-0 top-[70px] px-5 py-2">
           <ul>
             {NAV_LINKS.map((link) => (
               <li key={link.href}>

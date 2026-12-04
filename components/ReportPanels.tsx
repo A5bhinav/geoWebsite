@@ -24,7 +24,7 @@ const n = (value: number) => value.toLocaleString("en-US");
 
 function Head({ title }: { title: string }) {
   return (
-    <figcaption className="border-b border-line-dark px-5 py-3.5 wide:px-6">
+    <figcaption className="border-b border-line-dark px-5 py-3.5">
       <span className="block text-[13.5px] font-semibold text-ink">{title}</span>
       <span className="mt-0.5 block text-[11.5px] text-ink-faint">{`${SAMPLE_CLIENT}. ${SAMPLE_LABEL}`}</span>
     </figcaption>
@@ -37,12 +37,12 @@ export function VisibilityPanel() {
   return (
     <figure
       data-fill
-      className="relative w-full max-w-[460px] rounded-[16px] border border-line-dark bg-paper-dim text-left shadow-[var(--shadow-float)] wide:max-w-[520px]"
+      className="relative w-full max-w-[460px] rounded-[16px] border border-line-dark bg-paper-dim text-left shadow-[var(--shadow-float)]"
     >
       <Head title="AI visibility audit" />
-      <div className="px-5 pb-6 pt-5 wide:px-6 wide:pb-7">
+      <div className="px-5 pb-6 pt-5">
         <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-[clamp(40px,3.4vw,58px)] font-normal leading-none tracking-[-0.05em] text-ink">
+          <span className="text-[clamp(32px,3.12vw,40px)] font-normal leading-none tracking-[-0.05em] text-ink">
             {`${rate}%`}
           </span>
           <span className="text-[13px] text-ink-soft">{`of answers name ${SAMPLE_CLIENT}`}</span>
@@ -79,9 +79,9 @@ export function VisibilityPanel() {
 /** The page the report ends on: the fixes, ranked, and where each one lives. */
 export function FixListPanel() {
   return (
-    <figure className="relative w-full max-w-[460px] rounded-[16px] border border-line-dark bg-paper-dim text-left shadow-[var(--shadow-float)] wide:max-w-[520px]">
+    <figure className="relative w-full max-w-[460px] rounded-[16px] border border-line-dark bg-paper-dim text-left shadow-[var(--shadow-float)]">
       <Head title="Fix list, ranked by evidence" />
-      <ol className="px-5 pb-3 pt-1 wide:px-6">
+      <ol className="px-5 pb-3 pt-1">
         {SAMPLE_FIXES.map((fix, i) => (
           <li key={fix.fix} className="grid grid-cols-[22px_minmax(0,1fr)] gap-3 border-b border-line-dark py-4 last:border-b-0">
             <span className="pt-px font-mono text-[12px] text-ink-faint">{i + 1}</span>

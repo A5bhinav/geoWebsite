@@ -31,10 +31,12 @@ export default function ActionPair({
   align?: "start" | "center";
   className?: string;
 }) {
+  /* Compact, as Attio's and Profound's are (36 to 40px tall at 14 to 15px;
+     the Attio and Profound pass, 2026-12-03). They were 52px at 16px. */
   const sizing =
     size === "lg"
-      ? "px-7 py-[15px] text-[16px] wide:px-8 wide:py-[17px] wide:text-[17.5px]"
-      : "px-6 py-3 text-[15px] wide:px-7 wide:py-3.5 wide:text-[16px]";
+      ? "px-5 py-[10px] text-[15px]"
+      : "px-4 py-[8px] text-[14.5px]";
   const primary = tone === "dark" ? "btn-white" : "btn-ink";
   const secondary = tone === "dark" ? "btn-ghost" : tone === "sky" ? "btn-outline" : "btn-soft";
 

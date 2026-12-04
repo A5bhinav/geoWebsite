@@ -64,30 +64,30 @@ export default function Pricing() {
       <section className={`${SECTION_X} ${HEAD_SPLIT} pb-12 pt-14 md:pb-14 md:pt-[68px]`}>
         <div className="min-w-0">
           <Eyebrow>{PRICING_COPY.eyebrow}</Eyebrow>
-          <h1 className={`display ${EYEBROW_GAP} max-w-[18ch] text-[clamp(42px,5.4vw,116px)] leading-[1.03] text-ink text-pretty`}>
+          <h1 className={`display ${EYEBROW_GAP} max-w-[18ch] text-[clamp(42px,4.06vw,52px)] leading-[1.03] text-ink text-pretty`}>
             {`${PRICING_COPY.heading} ${PRICING_COPY.headingAccent}`}
           </h1>
         </div>
         <p
-          className="max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
+          className="max-w-[52ch] text-[16px] leading-[1.7] text-ink-soft"
         >
           {PRICING_COPY.body}
         </p>
       </section>
 
       <section className={`${SECTION_X} pb-16 md:pb-[100px]`}>
-        <div className="grid items-stretch gap-4 lg:grid-cols-3 wide:gap-6">
+        <div className="grid items-stretch gap-4 lg:grid-cols-3">
           {SERVICE_TIERS.map((tier) => {
             const dark = tier.featured;
             return (
               <div
                 key={tier.name}
-                className={`flex min-w-0 flex-col rounded-[clamp(20px,1.8vw,30px)] p-7 sm:p-8 wide:p-10 ${
+                className={`flex min-w-0 flex-col rounded-[16px] p-7 sm:p-8 ${
                   dark ? "navy-panel text-white" : "bg-paper-dim"
                 }`}
               >
                 <h2
-                  className={`text-[clamp(17px,1.2vw,21px)] font-semibold tracking-[-0.02em] ${
+                  className={`text-[17.5px] font-semibold tracking-[-0.02em] ${
                     dark ? "text-white" : "text-ink"
                   }`}
                 >
@@ -98,20 +98,20 @@ export default function Pricing() {
                     sit in two lines instead of three. */}
                 <p
                   className={`mt-[22px] font-light leading-[1.05] tracking-[-0.04em] ${
-                    /\d/.test(tier.price) ? "text-[clamp(38px,3.4vw,72px)]" : "text-[clamp(28px,2.3vw,46px)]"
+                    /\d/.test(tier.price) ? "text-[clamp(32px,3.12vw,40px)]" : "text-[clamp(24px,2.34vw,30px)]"
                   } ${dark ? "text-white" : "text-ink"}`}
                 >
                   {tier.price}
                 </p>
                 <p
-                  className={`mt-2.5 text-[clamp(14px,0.972vw,17px)] ${
+                  className={`mt-2.5 text-[14px] ${
                     dark ? "text-white/72" : "text-ink-faint"
                   }`}
                 >
                   {tier.priceNote}
                 </p>
                 <p
-                  className={`mt-5 text-[clamp(15.5px,1.076vw,19px)] leading-[1.65] ${
+                  className={`mt-5 text-[15.5px] leading-[1.65] ${
                     dark ? "text-white/88" : "text-ink-soft"
                   }`}
                 >
@@ -124,7 +124,7 @@ export default function Pricing() {
                     {tier.includes.map((item) => (
                       <li
                         key={item}
-                        className={`grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5 text-[clamp(15px,1.042vw,19px)] leading-[1.55] ${
+                        className={`grid grid-cols-[16px_minmax(0,1fr)] items-start gap-2.5 text-[15px] leading-[1.55] ${
                           dark ? "text-white" : "text-ink"
                         }`}
                       >
@@ -159,7 +159,7 @@ export default function Pricing() {
           })}
         </div>
         <p
-          className="mt-6 max-w-[60ch] text-[clamp(14px,0.972vw,17px)] leading-[1.6] text-ink-faint"
+          className="mt-6 max-w-[60ch] text-[14px] leading-[1.6] text-ink-faint"
         >
           {PRICING_COPY.honesty}
         </p>

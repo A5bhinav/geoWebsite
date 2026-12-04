@@ -21,7 +21,7 @@ export default function Eyebrow({
 }) {
   return (
     <p
-      className={`heel inline-flex items-center px-3.5 py-1.5 text-[13px] font-semibold leading-none tracking-[-0.005em] wide:text-[14px] ${
+      className={`heel inline-flex items-center px-3.5 py-1.5 text-[13px] font-semibold leading-none tracking-[-0.005em] ${
         onDark ? "bg-white/10 text-white/90" : "bg-paper-dim text-ink-soft"
       } ${className}`}
     >

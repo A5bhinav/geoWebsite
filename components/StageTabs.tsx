@@ -80,14 +80,14 @@ export default function StageTabs({ stages }: { stages: readonly Stage[] }) {
         ))}
       </div>
 
-      <div className="grid items-start gap-10 p-6 sm:p-10 lg:grid-cols-2 wide:gap-24 wide:p-14">
+      <div className="grid items-start gap-10 p-6 sm:p-10 lg:grid-cols-2">
         <div className="stage-stack min-w-0">
           {stages.map((stage) => (
             <div key={stage.label} className="stage-slot">
-              <h2 className="display text-[clamp(26px,2.8vw,54px)] leading-[1.15] text-white text-pretty">
+              <h2 className="display text-[clamp(26px,2.66vw,34px)] leading-[1.15] text-white text-pretty">
                 {stage.title}
               </h2>
-              <p className="mt-[18px] max-w-[46ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-white/82">
+              <p className="mt-[18px] max-w-[46ch] text-[16px] leading-[1.7] text-white/82">
                 {stage.body}
               </p>
             </div>

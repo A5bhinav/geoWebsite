@@ -42,29 +42,29 @@ export default function Learn() {
       <div className={SECTION}>
         <div className={HEAD_SPLIT}>
           <h1
-            className="display text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink"
+            className="display text-[clamp(34px,4.06vw,52px)] leading-[1.05] text-ink"
           >
             Learn
           </h1>
           <p
-            className="max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
+            className="max-w-[52ch] text-[16px] leading-[1.7] text-ink-soft"
           >
             Plain answers to the questions business owners ask about AI search.
             Each article opens with the answer.
           </p>
         </div>
 
-        <ul className="mt-12 grid gap-x-10 md:grid-cols-2 wide:grid-cols-3 wide:gap-x-16">
+        <ul className="mt-12 grid gap-x-10 md:grid-cols-2">
           {articles.map((article) => (
             <li
               key={article.slug}
               className="border-t border-line-dark"
             >
               <Link href={`/learn/${article.slug}/`} className="group block py-7">
-                <h2 className="display max-w-[28ch] text-[clamp(22px,1.528vw,30px)] leading-[1.25] text-ink">
+                <h2 className="display max-w-[28ch] text-[clamp(17px,1.64vw,21px)] leading-[1.25] text-ink">
                   {article.title}
                 </h2>
-                <p className="mt-2 max-w-[60ch] text-[clamp(15px,1.042vw,18px)] leading-[1.65] text-ink-soft">
+                <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.65] text-ink-soft">
                   {article.description}
                 </p>
                 <span className="mt-3 inline-block text-[15px] font-medium text-ink transition-colors group-hover:text-accent">

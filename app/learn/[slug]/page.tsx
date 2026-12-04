@@ -78,7 +78,7 @@ export default async function Article({
           page spans the screen while the body keeps a readable line length:
           prose stretched across a wide row is harder to read, not easier. */}
       <div
-        className={`${SECTION} grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16 wide:gap-24`}
+        className={`${SECTION} grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16`}
       >
         <div className="min-w-0 lg:sticky lg:top-[104px] lg:self-start">
           <Link
@@ -88,7 +88,7 @@ export default async function Article({
             ← All articles
           </Link>
           <div>
-            <h1 className="display mt-4 text-[clamp(34px,3.2vw,64px)] leading-[1.1] text-ink text-pretty">
+            <h1 className="display mt-4 text-[clamp(32px,3.12vw,40px)] leading-[1.1] text-ink text-pretty">
               {meta.title}
             </h1>
             {/* The byline is not decoration. The Article JSON-LD credits the

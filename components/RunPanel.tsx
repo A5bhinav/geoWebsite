@@ -16,9 +16,14 @@ import {
  * best sites draw their own product's unit big (Profound's map of cited
  * sources, Ramp's live counters).
  *
- * It sits where the reference runs its client logos, the slot the coverage
- * grid held from 2026-11-30. The engines keep their makers and crawler
- * tokens, so that grid's job rides along.
+ * It comes after the showcase cards (2026-12-03, the same night, Josh: "Does
+ * it make sense to go from the intial page to five engines five runs each?
+ * ... the user doesn't know what that means"): by then the visitor knows the
+ * problem, what the audit finds and the report it ends in, so this is the
+ * method behind numbers they have already seen. It opened the sheet for a
+ * day, in the reference's client-logo slot, where the coverage grid stood
+ * from 2026-11-30. The engines keep their makers and crawler tokens, so that
+ * grid's job rides along.
  *
  * Every mark is read from SAMPLE_ROWS, the category question's runs: the
  * client in cobalt, the bright note on light, and its top competitor stepping
@@ -40,9 +45,10 @@ const YOU_TOTAL = sum("you");
 const RIVAL_TOTAL = sum("rival");
 const RUNS_TOTAL = sum("runs");
 
-/* The marks scale with the screen: 15px on a phone, 30px at 1728 and up. */
-const MARK = "clamp(15px, 1.75vw, 30px)";
-const GAP = "clamp(4px, 0.42vw, 8px)";
+/* The marks scale with the screen: 14px on a phone, 22px from 1280px (fixed
+   past it since the Attio and Profound pass, 2026-12-03; 30px before). */
+const MARK = "clamp(14px, 1.72vw, 22px)";
+const GAP = "clamp(4px, 0.4vw, 6px)";
 
 const ROW_GRID = "grid gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] lg:items-center xl:gap-x-[3vw]";
 
@@ -76,7 +82,7 @@ function Runs({
           delay={delay}
           label={`${engine} named ${name} in ${named} of ${runs} runs`}
         />
-        <span className="whitespace-nowrap font-mono text-[12.5px] tabular-nums text-ink wide:text-[13.5px]">
+        <span className="whitespace-nowrap font-mono text-[12.5px] tabular-nums text-ink">
           {`${named} of ${runs}`}
         </span>
       </div>
@@ -99,23 +105,23 @@ export default function RunPanel() {
        marks in turn as the panel comes into view. */
     <figure
       data-fill
-      className="rounded-[clamp(20px,2vw,34px)] border border-line bg-paper-dim px-[clamp(20px,3.6vw,64px)] pb-[clamp(24px,3vw,52px)] pt-[clamp(24px,3.2vw,56px)] shadow-[var(--shadow-card)]"
+      className="rounded-[16px] border border-line-dark bg-paper-dim px-[clamp(20px,3.6vw,40px)] pb-[clamp(24px,3vw,36px)] pt-[clamp(24px,3.2vw,36px)]"
     >
       <figcaption className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
         <span className="min-w-0">
-          <span className="block text-[13.5px] font-semibold text-ink-faint wide:text-[14.5px]">
+          <span className="block text-[13.5px] font-semibold text-ink-faint">
             {RUNS.questionLabel}
           </span>
-          <span className="mt-2 block font-mono text-[clamp(15px,1.35vw,23px)] leading-snug text-ink">
+          <span className="mt-2 block font-mono text-[16px] leading-snug text-ink">
             {SAMPLE_QUERY}
           </span>
         </span>
-        <span className="text-[13px] text-ink-faint wide:text-[14px]">{SAMPLE_LABEL}</span>
+        <span className="text-[13px] text-ink-faint">{SAMPLE_LABEL}</span>
       </figcaption>
 
       <div
         aria-hidden="true"
-        className={`${ROW_GRID} mt-[clamp(28px,3vw,52px)] hidden pb-3 text-[13.5px] font-semibold text-ink-faint lg:grid wide:text-[14.5px]`}
+        className={`${ROW_GRID} mt-[clamp(28px,3vw,43px)] hidden pb-3 text-[13.5px] font-semibold text-ink-faint lg:grid`}
       >
         <span>Engine</span>
         <Key name={SAMPLE_CLIENT} tone="light" />
@@ -124,15 +130,15 @@ export default function RunPanel() {
 
       <ul className="mt-6 border-t border-line-dark lg:mt-0">
         {ROWS.map((row, r) => (
-          <li key={row.name} className={`${ROW_GRID} border-b border-line-dark py-[clamp(16px,1.6vw,26px)]`}>
+          <li key={row.name} className={`${ROW_GRID} border-b border-line-dark py-[clamp(16px,1.6vw,23px)]`}>
             <div className="min-w-0">
-              <p className="text-[clamp(17px,1.3vw,23px)] font-semibold leading-tight tracking-[-0.025em] text-ink">
+              <p className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">
                 {row.name}
               </p>
               <p className="mt-1 text-[13px] text-ink-faint">
                 {row.maker}
                 {/* One span per token, so a token never breaks at its hyphen. */}
-                <span className="ml-2 font-mono text-[11px] text-ink-soft wide:text-[12px]">
+                <span className="ml-2 font-mono text-[11px] text-ink-soft">
                   {row.bots.map((bot, i) => (
                     <span key={bot} className="whitespace-nowrap">
                       {i < row.bots.length - 1 ? `${bot}, ` : bot}
@@ -150,7 +156,7 @@ export default function RunPanel() {
         ))}
       </ul>
 
-      <p className="mt-6 text-[clamp(15px,1.04vw,18px)] font-semibold leading-[1.5] text-ink">
+      <p className="mt-6 text-[15px] font-semibold leading-[1.5] text-ink">
         {`${SAMPLE_CLIENT} was named in ${YOU_TOTAL} of ${RUNS_TOTAL} runs. ${RIVAL} was named in ${RIVAL_TOTAL}.`}
       </p>
     </figure>

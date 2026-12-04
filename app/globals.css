@@ -185,15 +185,18 @@
 }
 
 html {
-  /* The header floats over the page, so an in-page anchor would otherwise
-     land under it. */
-  scroll-padding-top: 96px;
+  /* The header is fixed, so an in-page anchor would otherwise land under
+     it. */
+  scroll-padding-top: 88px;
 }
 
 /* ---- The gutter (lib/layout.ts) ------------------------------------------
-   The scaled column (2026-11-29, after withdaydream.com): 20px on phones,
-   32px from sm, 40px from md, Daydream's 1200px column at 1440, then 8.333vw
-   a side, so a bigger screen gets the same composition larger. */
+   20px on phones, 32px from sm, 40px from md, and from 1280px a column of
+   1200px centred in the window, at every width past it (the Attio and
+   Profound pass, 2026-12-03). Until then the column kept growing past 1440
+   (8.333vw a side, after withdaydream.com), and the type grew with it, which
+   is what made the headings read so large on a big screen: Attio and
+   Profound hold one column and one type size at every width. */
 :root {
   --gutter: 20px;
 }
@@ -212,7 +215,7 @@ html {
 
 @media (min-width: 80rem) {
   :root {
-    --gutter: max(40px, min(50vw - 600px, 8.333vw));
+    --gutter: max(40px, calc(50vw - 600px));
   }
 }
 
@@ -258,10 +261,13 @@ body {
 }
 
 /* ---- Display type --------------------------------------------------------
-   Headings are Manrope, the reference's kind of sans: geometric, set at a
-   regular weight and tracked in hard at display sizes, so a headline reads as
-   one shape. The same family carries the body, so the type is one voice and
-   the hierarchy comes from size and weight alone.
+   Headings are Manrope at a medium weight, tracked in a little (the Attio
+   and Profound pass, 2026-12-03: Attio sets its headings at 500 to 600 and
+   -0.01 to -0.02em, Profound at 500 and -0.02em; ours were 460 and -0.035em,
+   which read as heavy at our old sizes). The same family carries the body,
+   so the type is one voice and the hierarchy comes from size and weight
+   alone. Sizes are fixed past 1280px, as theirs are: the hero 52px, a page
+   or section head 40px, a card head 18 to 22px, copy 15 to 18px.
 
    The class is deliberately unlayered: Tailwind's utilities live in its
    `utilities` cascade layer, and unlayered CSS beats layered CSS regardless of
@@ -272,58 +278,44 @@ body {
    `.display` so it wins when both are on an element. */
 .display {
   font-family: var(--font-manrope), system-ui, sans-serif;
-  font-weight: 460;
-  letter-spacing: -0.035em;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 
 .display-light {
-  font-weight: 380;
-  letter-spacing: -0.042em;
+  font-weight: 420;
+  letter-spacing: -0.03em;
 }
 
 /* ---- Header --------------------------------------------------------------
-   One bar across the window (the night theme, 2026-12-03, Josh: "the top bar
-   feels disconnected and weird"). The lockup on the left, the nav dead
-   centre, the actions on the right, all on the content's own edges. It is
-   the night the page is: clear at the top of the page, so the home's sky
-   runs up under it, then solid ground with a hairline once the page has
-   scrolled, so copy never runs under the links. That change rides the
-   scroll in CSS (`hdr-solid`); a browser without scroll timelines, or anyone
-   who prefers reduced motion, gets the solid bar from the start, which on
-   the night looks the same at the top. Until this, the header was the
-   reference's three floating white pills, which read as stickers on the
-   night. One dress on every page. */
+   One bar across the window, after Attio and Profound (2026-12-03): solid
+   ground with a hairline under it, 64px tall, the lockup on the column's
+   left edge with the nav right beside it, and the two actions on the right,
+   "Book a call" outlined beside the one filled button. It was one bar with
+   the nav centred, clear over the home's sky (the night theme, the same
+   evening), and before that the reference's three floating white pills,
+   which read as stickers on the night. One dress on every page. */
 .site-header {
   position: fixed;
   inset-inline: 0;
   top: 0;
   z-index: 40;
-  height: 68px;
+  height: 64px;
   padding-inline: var(--gutter);
   border-bottom: 1px solid var(--color-line);
   background: var(--color-paper);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .site-header {
-      animation: hdr-solid linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 72px;
-    }
-  }
-}
-
-@keyframes hdr-solid {
-  from {
-    border-bottom-color: transparent;
-    background-color: transparent;
-  }
-}
-
-/* Content starts below the bar, with room to breathe. */
+/* Content starts below the bar. Sections are told apart by the room
+   between them. For one night (2026-12-03) the page sat in a frame of
+   hairlines after Profound and Attio: two rails down the column's edges, a
+   rule across the window between sections, and grids of cells that shared
+   their lines. Josh, 2026-12-04: "revert the profound segmenting thing.
+   That seems uniquely theres and imitating it would feel too unoriginal".
+   Never bring it back without asking. */
 .site-main {
-  padding-top: 84px;
+  position: relative;
+  padding-top: 64px;
 }
 
 .nav-link {
@@ -342,16 +334,6 @@ body {
 /* The current page, applied by NavHighlighter. */
 .nav-on {
   background: rgba(255, 255, 255, 0.08);
-  color: var(--color-ink);
-}
-
-/* "Book a call" in the header: plain text beside the one filled button. */
-.nav-cta-text {
-  color: var(--color-ink-soft);
-  transition: color 150ms;
-}
-
-.nav-cta-text:hover {
   color: var(--color-ink);
 }
 
@@ -544,77 +526,24 @@ body {
   }
 }
 
-/* ---- The pinned fold (2026-11-29, after withdaydream.com) -----------------
-   The home fold stays pinned while the rest of the page rises over it as one
-   sheet. `position: sticky`, so the scroll itself is never touched: no
-   snapping, no smoothing, no scripted speed. It stands down for anyone who
-   prefers reduced motion, and the page is then the same layout in normal
-   flow. Nothing is hidden: the fold's copy is in the raw HTML and on screen.
-
-   The fold pins by its FOOT: it scrolls until the bottom of its sky panel is
-   on screen, then holds while the sheet comes up over the hero's report.
-   That top is (screen height - fold height), which CSS cannot know, so
-   FoldPin.tsx measures it into `--fold-top` and marks the fold `data-pinned`.
-   No script, no pin. */
-@media (prefers-reduced-motion: no-preference) {
-  .fold-pin[data-pinned] {
-    position: sticky;
-    top: var(--fold-top, 0px);
-    z-index: 0;
-  }
-}
-
-/* The sheet: everything on the home page after the fold, in one box that
-   rides up over it. Opaque all the way down, or the pinned fold would show
-   through. Rounded at the top, with a hairline of light on its edge and a
-   shadow cast upward, so it reads as the night's ground rising over the
-   dawn. `overflow: clip`, never `hidden`: clip makes no scroll container, so
-   anything sticky inside still pins to the window. */
-.fold-sheet {
-  view-timeline: --sheet block;
-  view-timeline-inset: 0;
-  position: relative;
-  z-index: 1;
-  overflow: clip;
-  border-radius: clamp(20px, 2vw, 36px) clamp(20px, 2vw, 36px) 0 0;
-  /* The night's ground since the night theme (2026-12-03). It was the
-     morning's frost for a day, the colour the dawn sky then ended on. */
-  background: var(--color-paper);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 -30px 70px -30px rgba(0, 0, 0, 0.55);
-}
-
 /* ---- Scroll depth ---------------------------------------------------------
    Scroll-LINKED motion, frame by frame with the scrollbar. CSS scroll-driven
    animations: no JavaScript, no library, progressive (a browser without scroll
    timelines gets the still page, and so does anyone who prefers reduced
-   motion). Opacity, translate and scale only. Two moves are left:
+   motion). Opacity, translate and scale only. One move is left: the page's
+   large objects (`.depth-in`: the /how-it-works console) settle from 94% as
+   they come in.
 
-   - The pinned fold's copy lifts away and dims while the sheet covers it,
-     timed by the sheet's own view timeline (hoisted with `timeline-scope`).
-   - The page's large objects (`.depth-in`: the /how-it-works console) settle
-     from 94% as they come in. */
+   Nothing pins (the Attio and Profound pass, 2026-12-03). The home's fold
+   pinned by its foot while the rest of the page rode up over it as one
+   rounded sheet, after withdaydream.com (2026-11-29); in the frame of
+   hairlines that layer read as a second page laid over the first, and
+   neither reference holds any part of its page. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .depth-in {
       animation: depth-in linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-  }
-
-  @supports (animation-timeline: view()) and (timeline-scope: none) {
-    .site-main {
-      timeline-scope: --sheet;
-    }
-
-    /* The copy lifts away as the sheet covers the fold. It no longer dims
-       (2026-12-03): dimmed, the buttons read as disabled, and on the dark
-       dawn sky the sheet rising over it is depth enough. */
-    .fold-pin[data-pinned] .hero-copy {
-      animation: hero-lift linear both;
-      animation-timeline: --sheet;
       animation-range: entry 0% entry 70%;
     }
   }
@@ -735,7 +664,7 @@ body {
 @keyframes reveal {
   from {
     opacity: 0;
-    translate: 0 44px;
+    translate: 0 28px;
   }
   to {
     opacity: 1;
@@ -761,12 +690,6 @@ body {
   }
 }
 
-@keyframes hero-lift {
-  to {
-    translate: 0 -56px;
-  }
-}
-
 @keyframes depth-in {
   from {
     scale: 0.94;
@@ -776,53 +699,59 @@ body {
   }
 }
 
-/* ---- The sky panel and the navy panel ------------------------------------
-   The two panels that hold the product on the night. A sky panel holds an
-   artifact (the showcase cards, the /how-it-works console); its picture is a
-   generated night sky with the dawn low in it (lib/scenery.ts `dusk`), and
-   its CSS background is the same gradient, so nothing waits on the file. A
-   navy panel is the reference's dark list (the audit's price card, the
-   sample report's viewer): a step lighter than the ground, lit from its top
-   corner, with a hairline. White small text on it measures above 5:1 at 60%
-   at its lightest corner. */
-.sky-panel {
+/* ---- The well and the navy panel -----------------------------------------
+   Two grounds hold the product on the night (the Attio and Profound pass,
+   2026-12-03). A well is the deep night inside a hairline, the way a dark
+   viewer sits under what it shows: the hero's report, the showcase panels,
+   the /how-it-works console, the sample report's pages. It replaced the
+   sky panels (a generated dusk sky behind each artifact) and the dawn sky
+   behind the hero's report, which read as blocks of colour laid on the page.
+   A navy panel is the one card that leads (the audit's price card, the
+   audit's tier on /pricing): a flat step lighter than a card, with a
+   Sky-tinted hairline. White small text on it measures above 5:1 at 60%. */
+.well {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--color-line);
-  background: linear-gradient(180deg, #0a1426 0%, #12234a 55%, #2a3768 85%, #3e3f6e 100%);
+  border: 1px solid var(--color-line-dark);
+  background: var(--color-night);
 }
 
 .navy-panel {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: linear-gradient(168deg, #1b3157 0%, #142644 42%, #101e36 100%);
-}
-
-/* ---- The grounds (the night theme, 2026-12-03) ----------------------------
-   One ground on every page: the night (paper). The home opens on the dawn
-   sky (the fold, lib/scenery.ts `dawn`) and ends on the starred night of
-   the close, which runs into the deep night of the footer. Between them one
-   band, the findings (`.band-navy`), sits on the deep night with a hairline
-   at each edge, so the list reads as its own room without a second colour.
-   Every band runs to the window's edges; the copy keeps the column.
-
-   White small text on the band measures 7:1 at 60% white; the floor stays
-   60%. */
-.band-navy {
-  border-block: 1px solid var(--color-line);
-  background: var(--color-night);
-  color: #fff;
+  border: 1px solid rgba(127, 166, 217, 0.3);
+  background: #142645;
 }
 
 /* ---- The hero's report (HeroReport.tsx, 2026-12-03) ----------------------
-   What an audit buyer receives, rising out of the fold's sky: three pages of
-   the PDF, the sample report's own sheets (.rp, below). The verbatim
-   answers stand in front; from 1024px the cover and the fix list sit behind
-   them, lower and to either side. The sheets scale whole by --tour-zoom, the property .rp
-   already reads, so a hero page is the page /sample-report prints. Each
-   sheet sits in an unzoomed wrapper, so the offsets here are screen pixels,
-   and the panel clips whatever runs past its foot. Below 768px the front
-   page reflows to the phone, as the sample report's pages do. */
+   What an audit buyer receives, in a viewer under the hero's copy: three
+   pages of the PDF, the sample report's own sheets (.rp, below), in a well
+   (`.hero-frame`; the Attio and Profound pass, 2026-12-03). The viewer has
+   no foot: its last fifth fades into the page, so the report reads as
+   rising out of the page, never as a block laid under the copy. Until
+   2026-12-04 it ran out to the page's frame of hairlines and the rule under
+   the section cropped it; the frame went at Josh's word (the note on
+   `.site-main`, above). The verbatim answers stand
+   in front; from 1024px the cover and the fix list sit behind them, lower
+   and to either side. The sheets scale whole by --tour-zoom, the property
+   .rp already reads, so a hero page is the page /sample-report prints. Each
+   sheet sits in an unzoomed wrapper, so the offsets here are screen pixels.
+   Below 768px the front page reflows to the phone, as the sample report's
+   pages do. */
+.hero-frame {
+  display: flex;
+  justify-content: center;
+  height: clamp(340px, 46vw, 500px);
+  padding: 28px 12px 0;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+
+@media (min-width: 48rem) {
+  .hero-frame {
+    padding-top: 40px;
+  }
+}
 .hero-pages {
   --tour-zoom: 0.62;
   position: relative;
@@ -846,18 +775,6 @@ body {
 @media (min-width: 90rem) {
   .hero-pages {
     --tour-zoom: 0.8;
-  }
-}
-
-@media (min-width: 100rem) {
-  .hero-pages {
-    --tour-zoom: 0.9;
-  }
-}
-
-@media (min-width: 137.5rem) {
-  .hero-pages {
-    --tour-zoom: 1.1;
   }
 }
 
@@ -890,7 +807,7 @@ body {
   .hero-sheet-right {
     display: block;
     position: absolute;
-    top: clamp(28px, 3vw, 56px);
+    top: 40px;
     z-index: 1;
   }
 
@@ -907,31 +824,12 @@ body {
 @media (min-width: 80rem) {
   .hero-cursor {
     position: absolute;
-    top: clamp(120px, 11vw, 210px);
+    top: 150px;
     left: 104%;
     z-index: 3;
     display: flex;
     align-items: flex-start;
     width: max-content;
-  }
-}
-
-/* ---- The step notes (StepNotes.tsx) --------------------------------------
-   The reference's sticky notes on a dashed path. Each note is tilted by its
-   own `--tilt` and straightens when pointed at: motion that answers the hand,
-   the one kind the site adds without a reason in writing. */
-.step-note {
-  rotate: var(--tilt, 0deg);
-  box-shadow: var(--shadow-card);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .step-note {
-    transition: rotate 320ms var(--ease-out-expo);
-  }
-
-  .step-note:hover {
-    rotate: 0deg;
   }
 }
 
@@ -969,7 +867,7 @@ body {
    viewer scales a page; `--tour-page` is that column. Below 768px a sheet
    would be too small to read, so it reflows to the phone instead. */
 .tour {
-  --tour-top: 84px; /* .site-main's clearance under the floating header */
+  --tour-top: 64px; /* .site-main's clearance under the fixed header */
   /* The report's side margin inside the navy panel. The panel's own inset
      comes first, so this stays small enough for the 1024px layout (260px
      of notes, the gap and the page) to fit inside it. */
@@ -1008,23 +906,7 @@ body {
   }
 }
 
-@media (min-width: 100rem) {
-  .tour {
-    --tour-zoom: 0.9;
-  }
-}
 
-@media (min-width: 112.5rem) {
-  .tour {
-    --tour-zoom: 0.96;
-  }
-}
-
-@media (min-width: 137.5rem) {
-  .tour {
-    --tour-zoom: 1.2;
-  }
-}
 
 .tour-sheet {
   display: flex;
@@ -1447,15 +1329,52 @@ body {
 
 /* The footer is a band across the whole page, as Giga's was (Josh, the same
    day: "extend the pastel glow to the entire width of the footer rather than
-   contained as a rounded rectangle"). Its ground turns from the page's white
-   to paper-dim over the wordmark's top room, so the band has no top edge and
-   the letters start on grey, where white can show; it runs to the window's
-   edges. It is also the container the wordmark is sized against. */
+   contained as a rounded rectangle"): the deep night, edge to edge of the
+   window. It is also the container the wordmark is sized against. */
 .footer-band {
   container-type: inline-size;
-  /* Night since the redesign (2026-12-03): it carries on from the close's
-     starred sky, so the page ends where the hero began. */
-  background: #08111f;
+  background: var(--color-night);
+}
+
+/* No top edge: the band blends into the page (2026-12-04, Josh: "have the
+   bottom sable footer blend into the page instead of having a harsh line").
+   It began on a hard line once the Attio and Profound pass put the close on
+   the page's ground; until then the close's starred night ran on into it.
+   So the page's own colour lies over the band's top and fades out. The top
+   row is the page's ground exactly, and the night and the haze have fully
+   arrived by the middle of the wordmark, above the first line of text, so
+   the text keeps the contrast measured on the night (Footer.tsx). It sits
+   over the haze and under the wordmark, so the letters rise out of the
+   page. The fade eases (smoothstep, in stops), because a straight ramp
+   across a flat ground leaves a faint line where it stops. */
+.footer-band::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: clamp(96px, 13vw, 300px);
+  background: var(--color-paper);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000,
+    rgb(0 0 0 / 0.94) 15%,
+    rgb(0 0 0 / 0.78) 30%,
+    rgb(0 0 0 / 0.5) 50%,
+    rgb(0 0 0 / 0.22) 70%,
+    rgb(0 0 0 / 0.06) 85%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000,
+    rgb(0 0 0 / 0.94) 15%,
+    rgb(0 0 0 / 0.78) 30%,
+    rgb(0 0 0 / 0.5) 50%,
+    rgb(0 0 0 / 0.22) 70%,
+    rgb(0 0 0 / 0.06) 85%,
+    transparent
+  );
 }
 
 /* Giga's pastel haze, in the dawn's colours since 2026-12-03: warm on the

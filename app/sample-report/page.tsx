@@ -65,11 +65,11 @@ export default function SampleReport() {
           <Eyebrow>Sample report</Eyebrow>
           {/* The inner pages' common size (2026-12-03, "everything feels
               slightly too large"): it led the report by too much. */}
-          <h1 className={`display ${EYEBROW_GAP} max-w-[17ch] text-[clamp(34px,4.4vw,96px)] leading-[1.03] text-ink text-pretty`}>
+          <h1 className={`display ${EYEBROW_GAP} max-w-[17ch] text-[clamp(34px,4.06vw,52px)] leading-[1.03] text-ink text-pretty`}>
             The whole report, before you pay for one
           </h1>
         </div>
-        <p className="max-w-[54ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+        <p className="max-w-[54ch] text-[16px] leading-[1.7] text-ink-soft">
           {`Every section, built from the same query set we would run for you. The
           figures below are one illustrative cycle for ${SAMPLE_CLIENT}, a
           fictional client.`}

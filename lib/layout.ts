@@ -7,30 +7,27 @@
  * individual section was fine and the page still read as unstructured, because
  * the eye tracks the left edge and that edge never held still.
  *
- * THE SCALED COLUMN (2026-11-29, Josh, after withdaydream.com: "see how they
- * do spacing ... and then implement"). Daydream sets its content in a 1200px
- * column, 120px from each edge of a 1440 screen. Josh chose that column, scaled:
- * the gutter is Daydream's 40px up to 1280, opens to Daydream's 120px at 1440,
- * and past 1440 grows in step with the screen (8.333vw a side), so a 1728 or
- * 2560 screen gets the same composition larger, never a fixed box with empty
- * sides. That keeps the point of the 2026-09-14 rule ("make sure it fills the
- * entire width of the page when fullscreen"): the composition still scales
- * with the screen, and headings keep growing past 1440 with it. The function
- * lives once, as `--gutter` in globals.css.
+ * ONE FIXED COLUMN (the Attio and Profound pass, 2026-12-03, Josh: "I think
+ * one issue is how big the title text is. The other ones are way smaller and
+ * cleaner ... I really like Attio and profound"). The content sits in a
+ * 1200px column from 1280px up, centred, at every width past it, and the type
+ * holds one size with it: Attio and Profound measured the same at 1440 and
+ * 1920, while ours grew with the screen until the hero's headline set at 85px
+ * and a section head at 72px on a 1920 screen. From 2026-11-29 the column
+ * was Daydream's 1200px at 1440 and grew past it (8.333vw a side, Josh's
+ * pick then, after withdaydream.com). The function lives once, as `--gutter`
+ * in globals.css, and the page's frame (two rails and the rules between
+ * sections, "The frame" there) hangs off it.
  *
- * What still has a measure is reading copy, set in `ch`: a line stays legible
- * to roughly 75 characters however wide the screen is, so a paragraph is never
- * stretched to fill a row. Width is filled by the grid instead: from 1600px up
- * a text-only head splits into its heading on the left and its copy on the
- * right (`HEAD_SPLIT`), and lists become grids.
+ * Reading copy keeps a measure in `ch`, so a paragraph is never stretched
+ * across a row.
  *
  * Import these. Do not retype the classes at a call site.
  */
 
 /**
- * Side padding: `--gutter` (globals.css). 20px on phones, 32px from sm,
- * Daydream's 40px from md, Daydream's 1200px column at 1440, then 8.333vw a
- * side.
+ * Side padding: `--gutter` (globals.css). 20px on phones, 32px from sm, 40px
+ * from md, and from 1280px whatever centres a 1200px column.
  */
 export const GUTTER = "px-[var(--gutter)]";
 
@@ -38,32 +35,48 @@ export const GUTTER = "px-[var(--gutter)]";
 export const SECTION_X = `w-full ${GUTTER}`;
 
 /**
- * Daydream's vertical rhythm (2026-11-29): more room above a section's head
- * than below its last block, so each section reads as its own room. 64 / 56
- * on phones, 96 / 80 from md, 112 / 96 at 1440 (Daydream's home measures 96 to
- * 112 above and 80 below), then growing with the screen like the type does.
- * The two halves are exported for the sections that end somewhere else, such
- * as the home's close, which runs straight into the footer.
+ * The vertical rhythm: 64px above and below on phones, 80px from md and 96px
+ * from 1280px, the same at every width past it. With a rule across the
+ * window between sections, each section is a room of its own at equal
+ * padding, as Attio and Profound set theirs. The two halves are exported for
+ * the sections that end somewhere else.
  */
-export const SECTION_TOP = "pt-16 md:pt-24 xl:pt-[clamp(96px,7.78vw,200px)]";
-export const SECTION_BOTTOM = "pb-14 md:pb-20 xl:pb-[clamp(80px,6.67vw,170px)]";
+export const SECTION_TOP = "pt-16 md:pt-20 xl:pt-24";
+export const SECTION_BOTTOM = "pb-16 md:pb-20 xl:pb-24";
 export const SECTION_Y = `${SECTION_TOP} ${SECTION_BOTTOM}`;
 
 /** Both, which is what almost every call site wants. */
 export const SECTION = `${SECTION_X} ${SECTION_Y}`;
 
 /**
- * Daydream's head stack: the eyebrow sits 16px over its heading (Daydream
- * sets 14px), so the label and the heading read as one unit and the room
- * goes around the group instead of inside it.
+ * The eyebrow sits 16px over its heading, so the label and the heading read
+ * as one unit and the room goes around the group instead of inside it.
  */
-export const EYEBROW_GAP = "mt-4 wide:mt-5";
+export const EYEBROW_GAP = "mt-4";
 
 /**
- * A text-only head (a heading and its copy) that stacks below 1600px and
- * splits across the page from there up: heading left, copy right,
- * bottom-aligned. Children space themselves with this grid's gap rather than
- * margins, so the stacked and the split layouts share one markup.
+ * A text-only head (a heading and its copy), stacked: the heading, then its
+ * copy under it, both on the column's left edge, as Attio and Profound set
+ * every section head. It split across the page from 1600px while the column
+ * grew; one fixed column has no room to fill.
  */
-export const HEAD_SPLIT =
-  "grid gap-y-5 wide:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] wide:items-end wide:gap-x-24";
+export const HEAD_SPLIT = "grid gap-y-5";
+
+/**
+ * The type scale (the Attio and Profound pass, 2026-12-03). Fixed from
+ * 1280px; below it each size steps down with the screen. The hero's headline
+ * is its own (app/page.tsx). Attio sets its section heads at 40px and its
+ * card heads at 24px, Profound its heads at 48px and its copy at 16 to 18px.
+ */
+export const TYPE = {
+  /** A page's headline (h1) on an inner page. */
+  h1: "display text-[clamp(34px,4.1vw,52px)] leading-[1.06]",
+  /** A section head (h2). */
+  h2: "display text-[clamp(28px,3.2vw,40px)] leading-[1.1]",
+  /** A card or row head (h3). */
+  h3: "text-[clamp(18px,1.5vw,20px)] font-semibold leading-snug tracking-[-0.015em]",
+  /** The copy under a head. */
+  lede: "text-[clamp(16px,1.3vw,17px)] leading-[1.6] text-pretty",
+  /** Body copy in a card. */
+  body: "text-[15px] leading-[1.6]",
+} as const;

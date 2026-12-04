@@ -41,10 +41,10 @@ export default function NotFound() {
         <p className="text-[14px] font-semibold text-ink-faint">
           404
         </p>
-        <h1 className="display mt-4 text-[clamp(40px,4.4vw,96px)] leading-[1.05] text-ink">
+        <h1 className="display mt-4 text-[clamp(40px,4.06vw,52px)] leading-[1.05] text-ink">
           That page isn&rsquo;t here.
         </h1>
-        <p className="mt-5 max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+        <p className="mt-5 max-w-[52ch] text-[16px] leading-[1.7] text-ink-soft">
           The link may be old, or the page has moved.
         </p>
       </div>
@@ -65,7 +65,7 @@ export default function NotFound() {
         <h2 className="text-[14px] font-semibold text-ink-faint">
           Every page
         </h2>
-        <ul className="mt-4 grid gap-x-8 gap-y-2.5 text-[clamp(14px,0.972vw,17px)] sm:grid-cols-2 lg:grid-cols-4 wide:grid-cols-6">
+        <ul className="mt-4 grid gap-x-8 gap-y-2.5 text-[14px] sm:grid-cols-2 lg:grid-cols-4">
           {ALL_PAGES.map((page) => (
             <li key={page.href}>
               <Link

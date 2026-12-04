@@ -68,7 +68,7 @@ const LINK_CLASS =
 export default function Contact() {
   return (
     <div
-      className={`${SECTION_X} grid items-start gap-12 pb-16 pt-12 md:pb-[100px] md:pt-[68px] lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10 wide:grid-cols-[minmax(0,1fr)_minmax(0,640px)] wide:gap-x-24`}
+      className={`${SECTION_X} grid items-start gap-12 pb-16 pt-12 md:pb-[100px] md:pt-[68px] lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10`}
     >
       <PageSchema
         meta={metadata}
@@ -80,11 +80,11 @@ export default function Contact() {
       <div className="min-w-0 lg:col-start-1 lg:row-start-1">
         <Eyebrow>Contact</Eyebrow>
         <h1
-          className={`display ${EYEBROW_GAP} max-w-[14ch] text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink text-balance`}
+          className={`display ${EYEBROW_GAP} max-w-[14ch] text-[clamp(34px,4.06vw,52px)] leading-[1.05] text-ink text-balance`}
         >
           Start your audit or book a call
         </h1>
-        <p className="mt-5 max-w-[44ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+        <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.7] text-ink-soft">
           Tell us where to look and what you need. We reply within one business
           day.
         </p>
@@ -109,7 +109,7 @@ export default function Contact() {
         <h2 className="text-[15px] font-semibold text-ink">What happens next</h2>
         {/* The type size sits on the list, so its `ch` measure is counted in
             the size the steps are set in. */}
-        <ol className="mt-4 max-w-[60ch] text-[clamp(15px,1.042vw,19px)]">
+        <ol className="mt-4 max-w-[60ch] text-[15px]">
           {NEXT_STEPS.map((step, i) => (
             <li
               key={step.key}
@@ -127,7 +127,7 @@ export default function Contact() {
         <dl className="mt-4 max-w-[52ch]">
           <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line-dark py-3">
             <dt className="text-[14px] font-semibold text-ink-faint">Email</dt>
-            <dd className="text-[clamp(15px,1.042vw,19px)]">
+            <dd className="text-[15px]">
               <a href={`mailto:${EMAIL}`} className={LINK_CLASS}>
                 {EMAIL}
               </a>
@@ -136,7 +136,7 @@ export default function Contact() {
           {BOOKING_URL ? (
             <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line-dark py-3">
               <dt className="text-[14px] font-semibold text-ink-faint">Calendar</dt>
-              <dd className="text-[clamp(15px,1.042vw,19px)]">
+              <dd className="text-[15px]">
                 <a href={BOOKING_URL} className={LINK_CLASS}>
                   {`Pick a time for a ${CALL_LENGTH} call`}
                 </a>
@@ -146,7 +146,7 @@ export default function Contact() {
           {AUDIT_CHECKOUT_URL ? (
             <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline gap-2.5 border-t border-line-dark py-3">
               <dt className="text-[14px] font-semibold text-ink-faint">Checkout</dt>
-              <dd className="text-[clamp(15px,1.042vw,19px)]">
+              <dd className="text-[15px]">
                 <a href={AUDIT_CHECKOUT_URL} className={LINK_CLASS}>
                   {`Pay ${PRICING.audit} by card`}
                 </a>

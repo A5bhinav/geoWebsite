@@ -21,9 +21,17 @@ landing page Josh supplied as screenshots** (Josh: "Overhaul the current
 design, imitating the site of the screenshots attached and when rebuilding use
 the principles you just established"), the same morning he called the Giga
 rework (2026-11-29, giga.ai) "very boring and definitely vibe coded".
-**Spacing and the pinned fold stay withdaydream.com's** (2026-11-29): the
-scaled column, Daydream's section rhythm and the pinned fold. **Since
-2026-12-03 the home is "night to dawn", after mercury.com** (Josh, after a
+**Since late on 2026-12-03 the look is Attio's and Profound's** (Josh: "I
+think one issue is how big the title text is. The other ones are way smaller
+and cleaner ... I really like Attio and profound. Please draw more
+inspiration from those as far as how they designed their site"): one fixed
+1200px column, type at fixed sizes far smaller than before, compact
+buttons, the report in a viewer that fades into the page, and nothing
+pinned. It took the place of withdaydream.com's scaled column and pinned
+fold (2026-11-29). Their frame of hairlines lasted one night (Josh,
+2026-12-04: "revert the profound segmenting thing. That seems uniquely
+theres and imitating it would feel too unoriginal"). **Earlier on
+2026-12-03 the home became "night to dawn", after mercury.com** (Josh, after a
 benchmark against Profound, Attio, Mercury and others: "it just feels too
 bland ... I don't like the all white sterile look", then he picked "Night to
 dawn" and "Fades plus a few scroll moments"): a dawn sky for the hero, a
@@ -99,7 +107,7 @@ that fails its own audit.
 HeroReport, RunPanel, RunStrip, QuestionBubbles, StepNotes, ReportPanels,
 ShowcaseCard, FounderCards, Icon, Eyebrow, StatTile, FindingsPanel, StageTabs,
 HonestyBlock, FaqSection, ReportTour, ReportSections, ReportPages, FreeCheckForm,
-ContactForm, and the render-nothing islands FoldPin, BarFill, StageAutoplay,
+ContactForm, and the render-nothing islands BarFill, StageAutoplay and
 AccordionClose)
 · `lib/`
 (`site.ts` brand/NAP/pricing constants, `home.ts` home copy, `offers.ts`
@@ -290,7 +298,53 @@ visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
   option. If a feature seems to need a heavy dependency, it's probably the
   wrong feature.
 
-## Design system (the sky rework of Sable, 2026-11-30; night to dawn and the night theme, 2026-12-03)
+## Design system (the sky rework of Sable, 2026-11-30; night to dawn, the night theme, and the Attio and Profound pass, 2026-12-03)
+
+**The Attio and Profound pass (2026-12-03, late). How the page is built.**
+On the night theme, Josh: "I think one issue is how big the title text is.
+The other ones are way smaller and cleaner. Also the blue section below it
+the fact taht it's visible on the initial screen makes it feel like
+disconnected and weird. I really like Attio and profound. Please draw more
+inspiration from those as far as how they designed their site". Measured at
+1440 and 1920 (both sites hold every size at every width): Attio's headline
+64px in one line at 600, its section heads 40px at 500, its card heads 24px,
+its buttons 36px tall; Profound's headline and section heads 48px at 500,
+its buttons 32px; both set copy at 14 to 18px. Ours grew with the screen:
+the headline 64px at 1440 and 85px at 1920, a section head 55px and 72px. So:
+- **Type at fixed sizes** (`TYPE` in lib/layout.ts): the hero's headline
+  52px in two lines, an inner page's headline 52px, a section head 40px, a
+  card head 18 to 20px, a lede 17px, card copy 15px; each fixed from 1280px
+  and stepping down with the screen below it. `.display` is Manrope 500 at
+  -0.025em (it was 460 at -0.035em). Never a size that grows past 1280px
+  with the viewport again.
+- **One column, fixed**: 1200px from 1280px up, centred at any width past it
+  (`--gutter`).
+- **No frame of hairlines, ever** (Josh, 2026-12-04: "revert the profound
+  segmenting thing. That seems uniquely theres and imitating it would feel
+  too unoriginal"). For one night the page had Profound's and Attio's
+  blueprint: two rails down the column's edges, a rule across the window
+  between sections, and grids of cells that shared their lines
+  (`.lattice`). It went the next morning. Sections are told apart by the
+  room between them; a grid is cards or plain columns with gaps. A
+  reference's signature device stays its own, even where the rest of its
+  manner is borrowed.
+- **The product sits under the copy.** The hero's report is three pages in
+  a viewer (`.well.hero-frame`, the deep night inside a hairline) whose last
+  fifth fades into the page, so it rises out of the page and never reads as
+  a block laid under the copy. No sky behind it: the dawn band that
+  brightened behind the report is what read as a disconnected blue section.
+  The showcase panels and the /how-it-works console sit in wells too. No
+  page shows a generated sky any more.
+- **Nothing pins.** The fold no longer holds by its foot under a sheet.
+- **The header** is a solid bar with a hairline, the nav beside the lockup,
+  "Book a call" outlined beside "Get your audit" ("Header").
+- **Buttons are compact**: 36 to 42px tall at 14 to 15px, the plume's heel
+  kept.
+- **Heads stack on the left edge**: the heading, then its copy under it.
+  Only the hero and the close centre theirs.
+The night theme's colours hold, and so do the principles. Never bring back
+growing type, the scaled column, a sky behind the product, the pinned fold
+or the frame of hairlines without asking.
 
 **The night theme (2026-12-03, evening). One theme, every page.** The
 night-to-dawn home (next paragraph) went up with frost sections, white cards
@@ -323,7 +377,8 @@ copy sits in white, twilight, then the dawn on the horizon behind the
 report's pages, and every page ends on a starred night (`Cta`, scene
 `night`) that runs into the navy footer, where the dawn's colours glow
 behind the wordmark. Its frost sections, white cards and white inner pages
-lasted one evening, until the night theme (above). Everything below binds;
+lasted one evening, until the night theme (above), and its skies went in the
+Attio and Profound pass the same night (above). Everything below binds;
 "The page, the grounds and the sheet", "Header" and "Motion" are written
 for the night theme and the fades.
 
@@ -348,12 +403,13 @@ that came the 2026-09-14 "Sable" look, the "Berkeley" system and the "weir"
 system. What each page shows is a product decision, recorded in
 website-plan.md §2 and §6.
 
-**Spacing and the pinned fold still follow withdaydream.com** (2026-11-29,
-Josh: "see how they do spacing and scroll animations ... and then
+**withdaydream.com set spacing and motion from 2026-11-29 to 2026-12-03**
+(Josh: "see how they do spacing and scroll animations ... and then
 implement"): the scaled column, the section rhythm and the fold pinned by
-its foot under one sheet. Daydream's "no fade-ins" held until 2026-12-03,
-when Josh asked for fades ("Motion"). The Daydream stacking steps left with
-the sky rework, because the reference sets its steps as sticky notes.
+its foot under one sheet. Its "no fade-ins" went on 2026-12-03, when Josh
+asked for fades ("Motion"), and the scaled column, the rhythm and the pin
+went in the Attio and Profound pass the same night. The Daydream stacking
+steps left with the sky rework.
 
 **The principles (the 2026-11-30 audit). They bind every change.** The audit
 measured the Giga rework against the 2026 AI-default looks, which Anthropic's
@@ -421,8 +477,10 @@ sets capitals.
 **Typography.** Three families, all via `next/font/google` (self-hosted at
 build; never a fonts CDN `<link>`, which would break the static export).
 **Manrope** carries everything a person reads, headlines to footnotes, loaded
-as the variable font: `.display` sets it at 460 and tracks it to -0.035em, and
-`.display-light` (380, -0.042em) is the hero's headline and the price.
+as the variable font: `.display` sets it at 500 and tracks it to -0.025em, and
+`.display-light` (420, -0.03em) is the prices and an inner page's lighter
+headline. Sizes are `TYPE` in lib/layout.ts, fixed from 1280px (the Attio
+and Profound pass).
 **Libre Franklin** is the wordmark and nothing else (the lockup is canonical,
 brand sheet §07). **JetBrains Mono** is machine output only (the principles).
 Labels are sentence case in Manrope semibold. Nothing is heavier than
@@ -482,28 +540,31 @@ the old cobalt (`#2f6fd0`), the bright note on paper. The PRIMARY BUTTON is
 neither: a soft white with navy words on the night (`.btn-ink`,
 `.btn-white`), and navy with white words inside a report page.
 
-**The page, the grounds and the sheet.** Since the night theme (2026-12-03)
-every page's ground is the night, from edge to edge of the window
-(`.site-page`, `overflow: clip`, which holds the footer at the foot of a
-short page and stops anything wider than the column from scrolling the page
-sideways; `color-scheme: dark`, so form controls come up dark). On it, cards
-and tiles are paper-dim with a hairline, and a form field is a well of the
-ground in its card. Two panels hold the product. A **sky panel**
-(`.sky-panel` plus a generated sky laid by `Scenery`) holds an artifact, the
-showcase cards and the /how-it-works console, on the `dusk` sky: the night
-with the dawn low in it. A **navy panel** (`.navy-panel`, a step lighter
-than the ground and lit from its top corner) is the reference's dark list:
-the audit's price card and the audit's tier on /pricing. The **deep night**
-(`night`, #08111f) is the home's findings band (`.band-navy`, a hairline at
-each edge), the console, the sample report's viewer and the footer. The home
-opens on the dawn (the fold's sky, `dawn`), and every page ends on the
-starred night of `Cta` (scene `night`, its top the ground's own colour so
-the close has no edge), which runs into the footer. The history, so none of
-it comes back by accident: the sky rework set the page in a white rounded
-sheet inset on a pale sky (2026-11-30); it went white from edge to edge on
-the morning of 2026-12-03 (Josh: "just make tahe whoel thing white"); the
-home's frost sections and white cards lasted that evening. Never bring the
-frame, the white or the frost back without asking.
+**The page and the grounds.** Since the night theme (2026-12-03) every
+page's ground is the night, from edge to edge of the window (`.site-page`,
+`overflow: clip`, which holds the footer at the foot of a short page and
+stops anything wider than the column from scrolling the page sideways;
+`color-scheme: dark`, so form controls come up dark). Sections are told
+apart by the room between them, never by rules or rails (the frame of
+hairlines lasted one night, "The Attio and Profound pass"). On the ground,
+a card is paper-dim with a hairline and a form field is a well of the ground
+in its card. A **well** (`.well`, the deep night inside a
+hairline) holds the product: the hero's report pages, the showcase panels,
+the /how-it-works console. A **navy panel** (`.navy-panel`, flat, a step
+lighter than a card, with a Sky-tinted hairline) is the card that leads:
+the audit's price card on the home and the audit's tier on /pricing. The
+**deep night** (`night`, #08111f) is the wells, the sample report's viewer
+and the footer. Every page ends on `Cta`, a centred close, which runs into
+the footer. The history,
+so none of it comes back by accident: the sky rework set the page in a
+white rounded sheet inset on a pale sky (2026-11-30); it went white from
+edge to edge on the morning of 2026-12-03 (Josh: "just make tahe whoel
+thing white"); the home's frost sections and white cards lasted that
+evening; the dawn sky behind the hero's report, the dusk skies behind the
+product, the starred close and the pinned fold's rounded sheet went in the
+Attio and Profound pass, and its frame of hairlines the morning after. Never
+bring the white, the frost, the skies, the sheet or the frame back without
+asking.
 - **/sample-report** is the report as the PDF on a dark viewer: the pages,
   paper with a hairline, on one well of the deep night inset and rounded
   like the console, and the notes beside them as cards on the night on dashed
@@ -512,36 +573,25 @@ frame, the white or the frost back without asking.
   page ("the white on white looks weird"), a grey panel and a navy panel
   ("make the backgorudn around the sample report be ark blue"), the last
   three on 2026-12-03.
-- The skies come from `lib/scenery.ts` and are served as .svg files by
-  `app/scenery/[name]/route.ts`. Each is a gradient with faint streaks, and
-  stars or a glow where the scene has them, from a seeded generator: `dawn`
-  (the home's fold), `dusk` (the product panels) and `night` (the close).
-  `cloud`, the last light sky, stays only because the social card is still
-  drawn on it, until the card is redrawn for the night. A sky depicts no
-  place and carries no words; it is a CSS background, never inline SVG,
-  which would ship every path twice through the RSC payload. The four Giga
+- The skies (`lib/scenery.ts`, served as .svg files by
+  `app/scenery/[name]/route.ts`, laid by `Scenery`) are on no page since the
+  Attio and Profound pass. The generator and its scenes stay: `cloud` is
+  still under the social card until the card is redrawn, and `dawn`, `dusk`
+  and `night` are what the night-to-dawn home wore. A sky depicts no place
+  and carries no words; it is a CSS background, never inline SVG, which
+  would ship every path twice through the RSC payload. The four Giga
   landscapes were removed with the sky rework, one of them because it was
   captioned "Berkeley, CA" and was not Berkeley.
-- **On the home, everything after the fold rides on one sheet**
-  (`.fold-sheet`: the opaque ground, rounded at the top with a hairline of
-  light on its edge, `overflow: clip` so anything sticky inside still pins to
-  the window) that slides up over the pinned fold ("Motion"): the night's
-  ground rising over the dawn. A new home section goes inside the sheet, or
-  the pinned fold shows through it; motion.spec.ts fails on a section
-  outside it.
 
-**Header.** One bar across the window (the night theme, 2026-12-03, Josh:
-"the top bar feels disconnected and weird"), 68px tall, on the content's
-edges: the lockup on the left (`tone="dark"`), the nav dead centre, and the
-actions on the right, "Book a call" as text beside the one filled
-`.btn-white` "Get your audit". It is the night the page is: clear at the top
-of the page, so the home's sky runs up under it, then solid ground with a
-hairline once the page has scrolled 72px (`hdr-solid` on a `scroll(root)`
-timeline), so copy never runs under the links. Without scroll timelines, or
-with reduced motion, it is solid from the start, which on the night looks
-the same at the top. Until that evening it was the reference's three
+**Header.** One solid bar across the window, 64px tall, with a hairline
+under it, after Attio and Profound (2026-12-03): the lockup on the column's
+left edge (`tone="dark"`) with the nav right beside it, and on the right
+"Book a call" outlined (`.btn-outline`) beside the one filled `.btn-white`
+"Get your audit", the way Attio sets "Sign in" beside "Start for free".
+Earlier that night it was one bar with the nav dead centre, clear over the
+home's sky and solid on scroll, and before that the reference's three
 floating white pills, which read as stickers on the night; never bring them
-back without asking. One dress on every page. `.site-main` pads 84px to
+back without asking. One dress on every page. `.site-main` pads 64px to
 clear it. Below 1024px: the lockup, the button and a round outlined menu
 button (`.nav-cta`), with "Book a call" moved into the MobileNav card
 (`.nav-panel`). The current page's link carries a faint fill (`.nav-on`, set
@@ -549,7 +599,7 @@ by NavHighlighter). There is no bottom CTA bar (removed 2026-09-14).
 
 **Footer.** A band across the whole page, under "Sable" set enormous and
 faint over a pastel haze; since 2026-12-03 the band is the night (#08111f),
-carrying on from the close, the haze is the dawn's colours and the letters
+which the page fades into, the haze is the dawn's colours and the letters
 are white at 9%, and the text is white at 60–70% (above 7:1 under the
 haze's brightest point). The lockup and one line, NAP and the inbox, the
 links in three columns, then the rights line. No LinkedIn links, here or
@@ -569,9 +619,17 @@ from every other (website-plan §1).
 - **The glow runs the full width** (Josh, the same day: "extend the pastel
   glow to the entire width of the footer rather than contained as a rounded
   rectangle"). So the footer is the site's one band: its ground and haze run
-  edge to edge of the window. Its ground is the deep night the close ends
-  on, so the band has no top edge. The copy keeps the page's column
+  edge to edge of the window. The copy keeps the page's column
   (`SECTION_X`).
+- **The band has no top edge** (Josh, 2026-12-04: "have the bottom sable
+  footer blend into the page instead of having a harsh line"). Since the
+  close sits on the page's ground, the band's top is the page's own colour
+  laid over it (`.footer-band::before`), fading out on an eased curve by
+  the middle of the wordmark, so the letters and the glow rise out of the
+  page. The fade ends above the first line of text at every width
+  (`clamp(96px, 13vw, 300px)` against the wordmark's `clamp(130px, 22vw,
+  500px)`), so the footer's contrast is measured on the night alone. Never
+  give the band a hard top edge without asking.
 
 **Shapes and buttons.** **The plume's heel:** everything that speaks
 (buttons, label capsules, chips, the question bubbles, the note and cursor
@@ -579,9 +637,9 @@ pills, the run marks) has three round corners and one square bottom-left
 corner, the mark's own teardrop. On a button that is `border-radius: 999px
 999px 999px 0`, which the browser scales to a true pill end on three corners
 and a square heel on the fourth at any height (`.heel`, and built into
-`.btn`). Containers stay fully rounded: 16–18px the product panels and tiles,
-22px the stat tiles, 20–34px (clamped) the panels and cards, 6px
-the sticky notes. **Buttons are `.btn` plus one tone:** `.btn-ink` (the
+`.btn`). Containers stay rounded and small: 12–16px the wells, panels and
+cards. Buttons are compact (36 to 42px tall, 14 to 15px), as Attio's and
+Profound's are. **Buttons are `.btn` plus one tone:** `.btn-ink` (the
 primary: a soft white with navy words on the night, navy with white words on
 a report page), `.btn-white` (the same soft white, written out so it holds
 in any scope: the header, the close, the price card), `.btn-soft` (the quiet
@@ -608,23 +666,18 @@ pure CSS, so no script ever hides a word and every word is in the raw HTML
 and on screen with JavaScript off; nothing for reduced motion; copy at full
 strength by the time it reaches the upper 40% of the screen, which
 motion.spec.ts checks by scrolling every page; and the scroll is the
-reader's: nothing pins but the fold, nothing snaps or holds. The kinds, and
-a new one needs a reason, not a preference:
+reader's: nothing pins (the fold did until the Attio and Profound pass),
+nothing snaps or holds. The kinds, and a new one needs a reason, not a
+preference:
 - **Arrival** (2026-12-03): the hero's copy rises in line by line on load
-  and the report rises out of the dawn after it; the report's side pages
+  and the report rises into its viewer after it; the report's side pages
   spread and tilt apart over the first 520px of scroll (a `scroll(root)`
   timeline); and `.reveal` blocks fade and rise in as they enter, scrubbed
   with the scroll by a `view()` timeline, `--i` staggering siblings in one
   row. A `.reveal` never goes on an element that sets its own translate or
   that positions absolute children: the reveal's translate overrides the
   one and becomes the other's containing block mid-move, so it sits on an
-  inner wrapper or on each item instead (the bubbles, the notes).
-- **The pinned fold** (`position: sticky`, globals.css "The pinned fold"). The
-  home fold pins BY ITS FOOT (the bottom of its sky panel) and the rest of the
-  page rides up over the hero's report as one opaque sheet. Where it pins is
-  screen height minus fold height, which CSS cannot know, so the
-  behavior-only `FoldPin` island measures it into `--fold-top` and marks the
-  fold `data-pinned`; no script, no pin. It stands down for reduced motion.
+  inner wrapper or on each item instead.
 - **Data fills**: rate bars (`.bar-fill`) fill once their panel is in view.
   The panel carries `data-fill` and the `BarFill` island puts `.is-in` on it
   once; each row's delay is its inline `--stagger`. The run panel's marks fill
@@ -633,15 +686,10 @@ a new one needs a reason, not a preference:
   empty state hangs off `html.js-reveal`, a name kept because the inline
   script that sets it is hash-pinned in harden-export.mjs.
 - **Scroll depth** (scroll-linked, inside `@supports (animation-timeline:
-  view())`): the pinned fold's copy (`.hero-copy`) lifts away while the
-  sheet covers it (it dimmed too until 2026-12-03, when dimmed buttons read
-  as disabled and the dark sky made the depth plain), timed by the
-  sheet's own view timeline (hoisted to
-  `.site-main` with `timeline-scope`), and `.depth-in` objects (the console)
-  settle from 94%. View timelines here set `view-timeline-inset: 0`: the
-  default takes the page's 96px scroll-padding. The header turns from clear
-  to solid over the first 72px of scroll ("Header"), so copy never runs
-  under the links (the night theme, 2026-12-03).
+  view())`): `.depth-in` objects (the console) settle from 94%. The hero's
+  copy lifted away under the pinned fold's sheet, and the header turned from
+  clear to solid on the scroll, until the Attio and Profound pass took both
+  with the pin.
 - **The accordion**: the FAQ's answer unrolls as its `<details>` opens and
   rolls up as it closes, and the plus turns to a cross on the same clock
   (Josh, 2026-11-30: "a smooth opening dropdown animation", then "a smooth
@@ -689,7 +737,7 @@ script to work. The first panel shows by default, so a browser without `:has()`
 still shows stage one. The selectors are written for four stages, and
 `StageTabs` throws at build time if the count changes.
 - **Autoplay is an enhancement on top** (Josh, 2026-09-14). `StageAutoplay` is
-  a behavior-only island like `BarFill` and `FoldPin` and renders nothing. The checked
+  a behavior-only island like `BarFill` and renders nothing. The checked
   tab's bar fills over `--stage-dwell` (6.4s, in `globals.css`), and on
   `animationend` the island checks the next stage, looping. It only ever sets
   `checked`, so the radio group always names the stage on show. The first
@@ -751,15 +799,15 @@ Methodology caveats ship next to the chart, not behind a link.
 
 **Recurring components** (in `components/`, reuse — never fork): Plume / Lockup
 · Eyebrow (the sentence-case capsule over a head, only where it adds
-something) · Chip (`solid` | `outline` | `sky`) · Scenery (a generated sky
-behind a sky panel) · RunStrip (the five-run marker) · Icon (ten line icons,
+something) · Chip (`solid` | `outline` | `sky`) · Scenery (a generated sky;
+on no page since the Attio and Profound pass) · RunStrip (the five-run marker) · Icon (ten line icons,
 drawn here, no library) · ArtifactCard (a card with a deep-night mono header strip) ·
 SamplingCard · FindingsPanel (a titled panel of finding rows, each with a bar
-or a note and a status chip) · StatTile (the reference's grey stat card: the
-sentence and its source on top, the figure at the foot, the figure first in
-the markup) · HonestyBlock · FaqSection (`columns`, or `accordion` for native
-`<details>`) · Cta (the closing band on every page, the home included: a
-starred night since 2026-12-03, running into the navy footer) · ActionPair (THE conversion pair) · ActionLink (a link that may
+or a note and a status chip) · StatTile (a card: the figure on top, the
+sentence under it, the named source at the foot) · HonestyBlock · FaqSection (`columns`, or `accordion` for native
+`<details>`) · Cta (the close on every page, the home included: a centred
+heading, line and pair since the Attio and Profound pass; a starred night
+for an evening before) · ActionPair (THE conversion pair) · ActionLink (a link that may
 leave the site, for the checkout and booking URLs) · Check · StageTabs (with
 `ConsoleCards`, one card per stage) · FounderCards (/about only since
 2026-11-30, when the home's founders section was removed at Josh's ask;
@@ -769,12 +817,14 @@ then; never a generated or stock face). **No founder name ships anywhere**
 (Josh, 2026-11-30): not in copy, bylines, the feed, schema or a file name.
 Copy says "we" or "a founder", articles credit the Organization, and
 geo.spec.ts scans the export for the names. Home only: HeroReport (three
-pages of the sample report on the fold's sky, the verbatim answers in front,
-the cover and the fix list behind, with one floating label, "Fix list"),
-RunPanel (one question, five runs on each engine, the client's marks in
-cobalt beside its top competitor's in slate, with each engine's crawlers),
-QuestionBubbles, StepNotes, ReportPanels (`VisibilityPanel`, `FixListPanel`),
-ShowcaseCard and FoldPin. BarFill (fills the bars in any `data-fill` panel) is
+pages of the sample report in the fold's viewer, the verbatim answers in
+front, the cover and the fix list behind, with one floating label, "Fix
+list"), RunPanel (one question, five runs on each engine, the client's marks
+in cobalt beside its top competitor's in slate, with each engine's
+crawlers), QuestionBubbles (the questions in a plain grid, each in a
+heel-shaped bubble over the kind of business asking), StepNotes (the four
+steps as four cards; the name is kept from when they were sticky notes), ReportPanels (`VisibilityPanel`,
+`FixListPanel`) and ShowcaseCard (a panel in a well over its caption). FoldPin was deleted with the pinned fold (2026-12-03). BarFill (fills the bars in any `data-fill` panel) is
 site-wide, in the layout. AccordionClose (holds a FAQ close until the answer
 has rolled up) mounts with FaqSection's accordion. Deleted in the sky rework and in git at the commit
 before it: GlassPanels, Showcase, FeatureColumns, FoldList, StepStack and the
@@ -801,36 +851,30 @@ link clicks, since Next moves the hash with pushState). Home copy lives in
 `lib/home.ts`, tier copy in `lib/offers.ts` and the contact choices in
 `lib/contact.ts`, never in the page.
 
-**Width and alignment (the scaled column, 2026-11-29).** Daydream sets its
-content in a 1200px column, and Josh chose that column, scaled. `--gutter`
-(globals.css, read through `GUTTER` in lib/layout.ts) is 20px on phones, 32px
-from sm and Daydream's 40px from md; from 1280 it widens as fast as the screen
-does, so the content holds at Daydream's 1200px until 1440 (a 120px gutter),
-and past 1440 it is 8.333vw a side, so the content stays five sixths of the
-screen. There is no fixed box: a 1728 or 2560 screen gets the same
-composition larger. The sky panels sit a hair inside the window's edge
-(8–18px), wider than the text column, as the reference's do. Type is set in clamps that equal the
-design at 1440 and keep growing past it. Past 1280, a gap between columns is a
-share of the screen too (`xl:gap-x-[4.444vw]`); a fixed `wide:` gap bump eats a
-narrower column. Reading copy keeps a `ch` measure, so a paragraph is never
-stretched across a row. Width is filled by the grid instead: from 1600px a
-text-only head splits into heading left and copy right (`HEAD_SPLIT`), FAQ sets
-run two or three across (`FaqSection columns`), and an article's title column
-sits beside its body. The home and /how-it-works centre their heroes, as the
-reference does; /about, /pricing, /sample-report and the rest keep
-left-aligned heads.
-- **Vertical rhythm is Daydream's** (`SECTION_Y`, from `SECTION_TOP` and
-  `SECTION_BOTTOM`): more room above a section's head than below its last
-  block, so each section reads as its own room. 64 / 56px on phones, 96 / 80
-  from md, 112 / 96 at 1440, growing with the screen past it. A label capsule
-  sits `EYEBROW_GAP` (16px) over its heading, so the room goes around the
-  group, not inside it.
-- **Wide-screen overrides use the `wide:` (1600px) and `ultra:` (2200px)
-  theme breakpoints** declared in `globals.css`, never arbitrary
-  `min-[1600px]:` variants. Tailwind v4 cannot sort a px breakpoint against
+**Width and alignment (one fixed column, the Attio and Profound pass,
+2026-12-03).** `--gutter` (globals.css, read through `GUTTER` in
+lib/layout.ts) is 20px on phones, 32px from sm and 40px from md, and from
+1280px it centres a 1200px column, at every width past it. Type holds one
+size with it (`TYPE`). From 2026-11-29 the column was Daydream's 1200px at
+1440 and grew past it (8.333vw a side) with type that grew too, Josh's pick
+then; on a big screen that set the headline at 85px, and Attio and Profound
+hold one size everywhere. Reading copy keeps a
+`ch` measure, so a paragraph is never stretched across a row. A head
+stacks, its heading over its copy on the column's left edge (`HEAD_SPLIT`,
+`HEAD` in app/page.tsx); FAQ sets run two across (`FaqSection columns`). The
+home and /how-it-works centre their heroes; every section head and the rest
+of the pages are left-aligned, and the close is centred.
+- **Vertical rhythm** (`SECTION_Y`, from `SECTION_TOP` and
+  `SECTION_BOTTOM`): 64px above and below on phones, 80px from md, 96px from
+  1280px, the same past it, so two sections sit 192px apart on a laptop and
+  the room alone tells them apart. A label capsule sits `EYEBROW_GAP` (16px)
+  over its heading, so the room goes around the group, not inside it.
+- **The `wide:` (1600px) and `ultra:` (2200px) theme breakpoints** are still
+  declared in `globals.css` but no call site uses them since the column
+  stopped growing. If one is ever needed, use them, never arbitrary
+  `min-[1600px]:` variants: Tailwind v4 cannot sort a px breakpoint against
   its rem ones, so an arbitrary px override is emitted before `sm:`/`md:`/`lg:`
-  and silently loses to them. The first full-width pass shipped exactly that:
-  every wide gutter, gap and column ratio was in the CSS and none applied.
+  and silently loses to them.
 - **The home fold is five things over the product** (the sky rework, keeping
   the weight Josh set on 2026-11-29: "still too much information on the
   initial screen"; Acctual shows 62 words above the fold, Claude 48, Dovetail
@@ -839,21 +883,21 @@ left-aligned heads.
   business / recommended by AI.", Josh, 2026-11-30), one line, ActionPair,
   and the proof line
   (a full five-run strip and "Every question runs five times on each engine")
-  where the reference runs five stars. Then the sky panel, with the report
-  rising out of it: three pages of the PDF, hung a short way under the
-  panel's top and running off its foot, so each sheet's head is always on
-  show. The fold shows the report because the PDF and a walkthrough call are
+  where the reference runs five stars. Then the viewer (`.well.hero-frame`)
+  with the report in it: three pages of the PDF, hung a short way under the
+  viewer's top, the viewer's last fifth fading into the page, so each
+  sheet's head is always on show and the viewer never ends in a hard edge. The fold shows the report because the PDF and a walkthrough call are
   what an audit buyer receives; the dashboard comes only with the monthly
   plans (Josh, 2026-12-03). About 45 words above a 1440x900 fold. **Adding a sixth thing to the fold
   needs a reason, not a preference**, and so does lengthening any of the five.
   - "recommended by AI." is 341px at the headline's 40px floor, wider than
     the column of any phone under 400px. So below `sm` the size follows the
     screen (`clamp(30px,9.5vw,40px)`) and both lines hold down to a 320px
-    screen with 9px to spare; from `sm` it is the 40px floor and 4.45vw,
-    64px at 1440 (measured 2026-11-30, Chromium and WebKit). It was 5.7vw,
-    82px, until the home benchmark (2026-12-03): the largest of nine sites
-    measured, which set 48–72px, and the reason the product sat 790px down
-    a 1440x900 screen. Now the report's top is at 623px. Re-measure if the
+    screen with 9px to spare; from `sm` it is the 40px floor rising to 52px
+    at 1268px, and 52px past it (the Attio and Profound pass, 2026-12-03:
+    Josh, "how big the title text is. The other ones are way smaller and
+    cleaner"). It was 5.7vw, 82px at 1440, until the home benchmark that
+    morning, then 4.45vw, 64px at 1440 and 85px at 1920. Re-measure if the
     words change.
   - **The headline states the end result and promises nothing about it**
     (Josh, 2026-11-30: "talking about the end result", then "maybe get your
@@ -864,42 +908,45 @@ left-aligned heads.
     number, no timeframe. The page's two no-guarantee lines answer for it,
     the price card's and the buying FAQ's, and tests/pages.ts pins both.
     Neither may be cut while the headline names a result.
-  - The fold pins by its foot while the sheet rides over the report
-    (`fold-pin`, "Motion"). It starts below the header's clearance, so
-    motion.spec.ts reads its start rather than assuming zero.
   - Below 1024px the report is its front page alone, and below 768px that
     page reflows to the phone, as /sample-report's pages do.
 
-**Section rhythm (home, the sky rework).** The reference's order, each slot
-holding ours: the fold · the run panel (its client logos; the coverage grid
-until 2026-12-03) · the problem
-heading among the question bubbles (its portraits) · the statement over three
-stat tiles · the navy deliverables list (its service list) · two showcase
-cards (its captioned photo cards) · the step notes on their dashed path · the
-pricing · the buying questions · the close on a sky.
+**Section rhythm (home).** The order is the story a first-time visitor needs,
+and **each section may use only what the sections above it have said**
+(Josh, 2026-12-03: "check the UI order sanity. Does it make sense to go from
+the intial page to five engines five runs each? ... the user doesn't know
+what that means"). What it is (the fold) · why it matters (the problem
+heading among the question bubbles, the reference's portraits) · how much
+(the statement over three stat tiles) · what the audit finds (the navy
+deliverables list, its service list) · what you get (two showcase cards, its
+captioned photo cards) · how it is measured (the run panel) · what happens
+after you pay (the four steps) · what it costs (the pricing) · the buying
+questions · the close. The run
+panel opened the sheet for a day, in the reference's client-logo slot; the
+method came before the problem, so it moved. Before adding or moving a
+section, read the page top to bottom as a stranger and check it.
 - **The pricing leads with the audit and shows Ongoing GEO as one range**
   (Josh, 2026-11-30: "indicating that there are other services ranging from
-  x to y", then "yeah just the GEO plans"). The navy card is the audit; the
-  grey card is Ongoing GEO, `PRICING.geo` ("$597–$2,497", a month: Essential
+  x to y", then "yeah just the GEO plans"). On the home the audit is the
+  navy card and Ongoing GEO the outlined one beside it (on /pricing the
+  audit is the navy panel among three tiers); Ongoing GEO shows `PRICING.geo` ("$597–$2,497", a month: Essential
   to Authority) from `GEO_PLANS_FROM_USD` / `_TO_USD` in lib/site.ts, with
   the plans' one-time onboarding fee stated in its small print. Never a list
   of the plans on the home or /pricing; the ends move with the price list
   (launch-checklist §2), in lib/site.ts only.
 - **No founders' section on the home** (removed 2026-11-30, Josh). The
   founders are on /about.
-- **Heads on the light sections share one split** (`HEAD_SPLIT_ROW` in
-  app/page.tsx: heading left, lede right, bottom-aligned), so the headings line
-  up down the page. The problem and the steps centre theirs, as the reference
-  centres its portraits' headline and its protocols.
-- **One ground since the night theme** ("The page, the grounds and the
-  sheet"): the dawn fold, then the night with its cards a step lighter, the
-  findings on the deep night between two hairlines, the night again, the
-  starred close and the footer. The sky panels (the showcase cards) and the
-  navy price card stay objects inside the column, and Ongoing GEO beside the
-  price card is an outlined card, so the audit leads.
-- Positioning is CSS only (the bubbles and the notes take fixed spots from xl
-  and run as lists below it). The markup order never changes, so the copy
-  comes first for phones, screen readers and crawlers.
+- **Every head stacks on the left edge** (`HEAD` in app/page.tsx: the
+  heading, then its copy under it), so the headings line up down the page,
+  as Attio and Profound set theirs. Only the hero and the close centre.
+- **One ground** ("The page and the grounds"): the hero's copy over the
+  report's viewer, then the sections on the night, told apart by the room
+  between them: the questions in a plain grid, the figures and the steps as
+  cards, the findings as rows, the two artifacts in wells, the run panel and
+  the prices as cards, and the close over the footer.
+- The grids reflow by columns only (three, two, one across), so the markup
+  order never changes and the copy comes first for phones, screen readers
+  and crawlers.
 
 **Claim + artifact rule.** No section ships as text-only. Every claim is paired
 with a concrete artifact (the hero's report pages, the run panel, the report

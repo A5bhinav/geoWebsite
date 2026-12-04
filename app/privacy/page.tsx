@@ -115,12 +115,12 @@ export default function Privacy() {
           its own reading measure (CLAUDE.md "Width and alignment"). */}
       <div className={HEAD_SPLIT}>
         <h1
-          className="display text-[clamp(34px,4.4vw,96px)] leading-[1.05] text-ink"
+          className="display text-[clamp(34px,4.06vw,52px)] leading-[1.05] text-ink"
         >
           Privacy
         </h1>
         <div className="min-w-0">
-          <p className="max-w-[60ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+          <p className="max-w-[60ch] text-[16px] leading-[1.7] text-ink-soft">
             {BRAND} runs AI visibility checks from {NAP.city}, {NAP.region}. The
             only personal information we hold is what you send through the free
             check or the contact form. This page says exactly what that is, in

@@ -81,12 +81,12 @@ export default function OurScore() {
       <div className={SECTION}>
         <div className={HEAD_SPLIT}>
           <h1
-            className="display max-w-[20ch] text-[clamp(34px,3.6vw,80px)] leading-[1.08] text-ink text-pretty"
+            className="display max-w-[20ch] text-[clamp(32px,3.12vw,40px)] leading-[1.08] text-ink text-pretty"
           >
             We ran our own audit on this website.
           </h1>
           <div className="min-w-0">
-            <p className="max-w-[60ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+            <p className="max-w-[60ch] text-[16px] leading-[1.7] text-ink-soft">
               A company selling AI visibility audits should pass its own. Below
               are the Cat 1–6 results for this site: same rubric, same checks,
               published and dated. Mention-rate tracking for {BRAND}{" "}queries
@@ -99,7 +99,7 @@ export default function OurScore() {
         </div>
 
         <div className="mt-12 overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse text-left text-[clamp(14px,0.972vw,17px)]">
+          <table className="w-full min-w-[640px] border-collapse text-left text-[14px]">
             <thead>
               <tr className="border-b-2 border-field text-[13px] font-semibold text-ink-faint">
                 <th className="py-3 pr-4 font-semibold">Category</th>

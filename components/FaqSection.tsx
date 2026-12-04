@@ -57,8 +57,8 @@ export default function FaqSection({
               open={i === 0 ? true : undefined}
               className="faq-item border-b border-line-dark"
             >
-              <summary className="flex cursor-pointer items-start justify-between gap-6 py-6 wide:py-7">
-                <h3 className="text-[clamp(17px,1.2vw,22px)] font-medium leading-[1.35] tracking-[-0.01em] text-ink text-pretty">
+              <summary className="flex cursor-pointer items-start justify-between gap-6 py-6">
+                <h3 className="text-[17.5px] font-medium leading-[1.35] tracking-[-0.01em] text-ink text-pretty">
                   {f.question}
                 </h3>
                 <span
@@ -79,7 +79,7 @@ export default function FaqSection({
                   accordion"). The padding lives on the <p> inside it, so a
                   closed item keeps none of it. */}
               <div className="faq-body">
-                <p className="max-w-[66ch] pb-7 pr-12 text-[clamp(16px,1.111vw,19.5px)] leading-[1.7] text-ink-soft">
+                <p className="max-w-[66ch] pb-7 pr-12 text-[16px] leading-[1.7] text-ink-soft">
                   {f.answer}
                 </p>
               </div>
@@ -115,7 +115,7 @@ export default function FaqSection({
               className={
                 compact
                   ? "display text-[19px] leading-[1.3] text-ink text-pretty"
-                  : "display max-w-[30ch] text-[clamp(24px,1.667vw,32px)] leading-[1.25] text-ink text-pretty"
+                  : "display max-w-[30ch] text-[clamp(18px,1.72vw,22px)] leading-[1.25] text-ink text-pretty"
               }
             >
               {f.question}
@@ -124,13 +124,13 @@ export default function FaqSection({
               className={
                 compact
                   ? "mt-2.5 text-[14.5px] leading-[1.7] text-ink-soft text-pretty"
-                  : "mt-3 max-w-[64ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft"
+                  : "mt-3 max-w-[64ch] text-[16px] leading-[1.7] text-ink-soft"
               }
             >
               {f.answer}
             </p>
             {detail[f.question] && (
-              <div className="mt-3 max-w-[64ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+              <div className="mt-3 max-w-[64ch] text-[16px] leading-[1.7] text-ink-soft">
                 {detail[f.question]}
               </div>
             )}

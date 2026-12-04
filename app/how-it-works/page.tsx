@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import ArtifactCard from "@/components/ArtifactCard";
-import Scenery from "@/components/Scenery";
 import Chip from "@/components/Chip";
 import Cta from "@/components/Cta";
 import Eyebrow from "@/components/Eyebrow";
@@ -254,16 +253,17 @@ export default function HowItWorks() {
           console, which tells the method one stage at a time. */}
       <section>
         <div
-          className={`${SECTION_X} flex flex-col items-center pb-[clamp(40px,4.4vw,72px)] pt-[clamp(36px,4.4vw,84px)] text-center`}
+          className={`${SECTION_X} flex flex-col items-center pb-[clamp(40px,4.4vw,63px)] pt-[clamp(36px,4.4vw,63px)] text-center`}
         >
           <Eyebrow>{`How ${BRAND} works`}</Eyebrow>
-          <h1 className={`display display-light ${EYEBROW_GAP} max-w-[16ch] text-[clamp(40px,5.2vw,108px)] leading-[1.03] text-ink text-balance`}>
+          <h1 className={`display display-light ${EYEBROW_GAP} max-w-[16ch] text-[clamp(40px,4.06vw,52px)] leading-[1.03] text-ink text-balance`}>
             One system, running on a schedule
           </h1>
         </div>
-        <div className="px-[clamp(8px,1.1vw,18px)]">
-          <div className="sky-panel rounded-[clamp(20px,2vw,34px)] px-[clamp(10px,3vw,56px)] py-[clamp(20px,4vw,72px)]">
-            <Scenery scene="dusk" priority position="center bottom" />
+        {/* The console in a well (the Attio and Profound pass, 2026-12-03;
+            a dusk sky panel before). */}
+        <div className={`${SECTION_X} pb-[clamp(40px,4.4vw,64px)]`}>
+          <div className="well rounded-[16px] p-[clamp(10px,2.4vw,32px)]">
             <StageTabs stages={STAGES} />
           </div>
         </div>
@@ -275,12 +275,12 @@ export default function HowItWorks() {
       <section>
         <div className={`${SECTION_X} ${HEAD_SPLIT} pt-16 md:pt-[100px]`}>
           <div className="min-w-0">
-            <h2 className={`display max-w-[18ch] text-[clamp(32px,3.8vw,80px)] leading-[1.06] text-ink text-pretty`}>
+            <h2 className={`display max-w-[18ch] text-[clamp(32px,3.12vw,40px)] leading-[1.06] text-ink text-pretty`}>
               Measurement you can inspect.
             </h2>
           </div>
           <p
-            className="max-w-[56ch] text-[clamp(16.5px,1.146vw,20.5px)] leading-[1.7] text-ink-soft"
+            className="max-w-[56ch] text-[16.5px] leading-[1.7] text-ink-soft"
           >
             What we run, how often, and how every answer is judged, published
             so you can check it.
@@ -292,15 +292,15 @@ export default function HowItWorks() {
             <section
               key={section.id}
               id={section.id}
-              className="grid items-start gap-8 border-t border-line-dark py-12 first:border-t-0 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14 wide:gap-24 wide:py-16"
+              className="grid items-start gap-8 border-t border-line-dark py-12 first:border-t-0 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14"
             >
               <div className="min-w-0">
                 <Chip tone="outline">{section.label}</Chip>
-                <h2 className="display mt-5 max-w-[20ch] text-[clamp(26px,2.6vw,54px)] leading-[1.12] text-ink text-pretty">
+                <h2 className="display mt-5 max-w-[20ch] text-[clamp(26px,2.66vw,34px)] leading-[1.12] text-ink text-pretty">
                   {section.heading}
                 </h2>
                 {section.id !== "s5" && (
-                  <p className="mt-4 max-w-[52ch] text-[clamp(16px,1.111vw,20px)] leading-[1.7] text-ink-soft">
+                  <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.7] text-ink-soft">
                     <BodyWithBolds body={section.body} bolds={section.bolds} />
                     {section.id === "s2" && <sup>1</sup>}
                   </p>

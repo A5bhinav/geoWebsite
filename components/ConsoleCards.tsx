@@ -167,7 +167,7 @@ export function RerunCard() {
   return (
     <ConsoleCard title={`Same ${SAMPLE_RUNS_TOTAL} answers, re-run`} meta="run 1 → run 2">
       <div className="mb-[18px] flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-        <p className="text-[clamp(34px,3.2vw,46px)] font-light leading-none tracking-[-0.04em] text-ink">
+        <p className="text-[clamp(24px,2.34vw,30px)] font-light leading-none tracking-[-0.04em] text-ink">
           {`${pct(before, SAMPLE_RUNS_TOTAL)}% → ${pct(after, SAMPLE_RUNS_TOTAL)}%`}
         </p>
         <p className="text-[15px] text-ink-soft">

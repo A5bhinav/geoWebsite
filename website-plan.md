@@ -65,13 +65,16 @@ principles you just established"; §6, Sky rework). Copy lives in
 `lib/home.ts`. The Giga home is in git at the commit before the sky rework; the
 home before that at `ca08027`, and the long-form copy at `5ad0939`.
 
-The order is the reference's, with Sable's own content in every slot. Every
-section that ends in a decision ends in the same pair: **Get your audit**
-(filled) and **Book a call**.
+The order is the story a first-time visitor needs, each section using only
+what the ones above it have said (§6, "The home's order"); each slot keeps
+the reference's composition with Sable's own content in it. Every section
+that ends in a decision ends in the same pair: **Get your audit** (filled)
+and **Book a call**.
 
-1. **Fold**, on the dawn sky since 2026-12-03 (§6, "Night to dawn" and
-   "The night theme"),
-   centred, five things and about 45 words in white, then the product:
+1. **Fold**, centred, five things and about 45 words, then the product in
+   a viewer that fades into the page (§6, "The Attio and Profound pass" and
+   "No frame of hairlines"; on the dawn sky from the morning of 2026-12-03
+   until the pass):
 
    > [ $1,197 one-time, walkthrough call included ]  (links to #pricing)
    >
@@ -94,33 +97,35 @@ section that ends in a decision ends in the same pair: **Get your audit**
    where the reference runs a star rating: we have no ratings, so it carries
    the method.
 
-2. **The five runs** (2026-12-03), where the reference runs client logos:
-   "Five engines, five runs each" over "AI answers change from one run to the
-   next. So we ask every question five times on each engine, and count the
-   runs that name you." Then a grey panel: the category question from the
-   illustrative report, its five runs on each engine drawn large, the
-   client's in cobalt beside its top competitor's in slate, and the totals
-   (5 of 25 against 17). Each engine keeps its maker and crawler tokens
-   (lib/crawlers.ts), so the coverage grid this replaced still has its job
-   done. Words, never logos.
-
-3. **The problem**: "Your customers are asking AI for recommendations."
+2. **The problem**: "Your customers are asking AI for recommendations."
    centred among six question bubbles (kinds of question real customers ask,
    across mixed businesses, no business named), where the reference floats
    portraits. "Read a full sample report" under it.
 
-4. **The evidence**: the sentence "When a customer asks AI who to hire, it
+3. **The evidence**: the sentence "When a customer asks AI who to hire, it
    answers with a short list. If you're not on it, you never hear about that
    customer." as the big statement, over the three cited figures
-   (`PROBLEM_STATS`) in grey stat tiles: BrightLocal's 45%, Sterling Sky's 3×
+   (`PROBLEM_STATS`) in stat tiles: BrightLocal's 45%, Sterling Sky's 3×
    fewer, McKinsey's $750B.
 
-5. **What our audit tells you**, the navy list: the six findings as rows, each
+4. **What our audit tells you**, the navy list: the six findings as rows, each
    with its line and one mono sample line from the illustrative report.
 
-6. **Two showcase cards** on skies: "The visibility report" (the report's
+5. **Two showcase cards** on dusk skies: "The visibility report" (the report's
    headline, 25% and a bar per engine) and "A ranked fix list, walked through
    on a call" (the three fixes and where each lives).
+
+6. **The five runs** (2026-12-03): "Five engines, five runs each" over "AI
+   answers change from one run to the next. So we ask every question five
+   times on each engine, and count the runs that name you." Then a panel:
+   the category question from the illustrative report, its five runs on
+   each engine drawn large, the client's marks beside its top competitor's,
+   and the totals (5 of 25 against 17). Each engine keeps its maker and
+   crawler tokens (lib/crawlers.ts), so the coverage grid this replaced
+   still has its job done. Words, never logos. It comes here, after the
+   report, as the method behind the numbers the visitor has just seen; it
+   opened the sheet for a day, where the reference runs client logos, until
+   Josh read the page in order (§6, "The home's order").
 
 7. **How it works**: "How the audit works" / "What happens after you pay, and
    how much of your time it takes." Start · Approve the facts · We run it ·
@@ -142,10 +147,10 @@ section that ends in a decision ends in the same pair: **Get your audit**
    unrolls as it opens. The ninth (2026-12-03), "How is this different from a
    free AI visibility scan?", answers the competitors' free "audits".
 
-10. **The close**, on a sky: "See what AI tells your customers about you." /
+10. **The close**: "See what AI tells your customers about you." /
     "One audit, five engines, and a fix list you keep. $1,197, one-time." and
-    the pair, then the footer: a band across the whole page, under the
-    "Sable" wordmark and the pastel glow.
+    the pair, then the footer, which the page fades into: a band across the
+    whole page, under the "Sable" wordmark and the dawn's glow.
 
 No turnaround time is stated anywhere on the page: none has been decided, and
 the site does not invent operational promises.
@@ -1352,6 +1357,74 @@ call bookings) so you know where the funnel leaks.
      the night, so it now says "Grey is run one." No other copy changed.
   6. **The social card is still the old light fold**, now two looks behind.
      Redraw it for the night once Josh has judged the theme.
+- **The home's order (2026-12-03, Josh, the same night).** "check the UI
+  order sanity. Does it make sense to go from the intial page to five engines
+  five runs each? That doen'st seem to make much sense to me since the user
+  doesn't know what that means... that's just oen example". The page now
+  runs in the order a stranger needs, each section using only what the ones
+  above it have said: what it is (the fold), why it matters (the problem
+  among the questions), how much (the statement and the three figures), what
+  the audit finds (the navy list), what you get (the report and the fix
+  list), how it is measured (the five runs), what happens after you pay (the
+  steps), what it costs (pricing), then the buying questions and the close.
+  The only move: the five runs went from opening the sheet to after the
+  showcase cards. No copy changed. Two lines in the fold carry the same
+  problem and wait on Josh's word: the proof line "Every question runs five
+  times on each engine" is the run panel's idea before anything has
+  explained it, and no engine is named until the findings list.
+- **The Attio and Profound pass (2026-12-03, Josh, later the same night).**
+  "I think one issue is how big the title text is. The other ones are way
+  smaller and cleaner. Also the blue section below it the fact taht it's
+  visible on the initial screen makes it feel like disconnected and weird. I
+  really like Attio and profound. Please draw more inspiration from those as
+  far as how they designed their site". Measured: both sites hold every size
+  at 1440 and 1920 (Attio's headline 64px in one line, section heads 40px;
+  Profound's 48px for both), where ours grew with the screen to 85px and
+  72px. Decisions (CLAUDE.md, "The Attio and Profound pass"):
+  1. **Type at fixed sizes**, far smaller: the hero's headline 52px in two
+     lines, section heads 40px, copy 15 to 17px, buttons 36 to 42px tall.
+  2. **One fixed 1200px column**, centred past 1280px. The scaled column
+     (Daydream, 2026-11-29) is gone.
+  3. **A frame of hairlines**: two rails down the column's edges, a rule
+     across the window between sections, and grids of cells that share
+     their lines. The questions, the figures, the findings, the two
+     artifacts, the steps and the prices are grids now; the tilted bubbles,
+     the stat cards and the sticky notes on their dashed path are gone.
+  4. **The report sits in a viewer inside the frame**, cropped by the
+     section's foot. The dawn sky behind it, the "blue section", is gone,
+     and so are the dusk skies behind the product panels and the starred
+     close: no page shows a generated sky.
+  5. **Nothing pins.** The fold no longer holds by its foot under a rising
+     sheet (Daydream, 2026-11-29).
+  6. **The header**: solid, the nav beside the lockup, "Book a call"
+     outlined beside "Get your audit".
+  7. **No copy changed.** The night theme's colours hold.
+- **No frame of hairlines (2026-12-04, Josh, the next morning).** "revert the
+  profound segmenting thing. That seems uniquely theres and imitating it
+  would feel too unoriginal". Decisions:
+  1. **The frame is gone**: no rails down the column's edges, no rule across
+     the window between sections, no grids of cells sharing their lines.
+     Sections are told apart by the room between them (96px above and below
+     on a laptop).
+  2. **The grids became cards and plain columns**: the figures and the four
+     steps are cards, the questions a plain grid of bubbles, the findings
+     rows with a hairline under each, the two artifacts wells side by side,
+     the audit's price the navy card beside Ongoing GEO's outlined one.
+  3. **The hero's viewer fades into the page** instead of being cropped by
+     a rule, so it never ends in a hard edge.
+  4. **The rest of the pass stays**: fixed type sizes, the fixed column, the
+     compact buttons, the solid header, no skies, nothing pinned.
+  5. **The rule for references, from here**: borrow a reference's manner
+     (sizes, restraint, how it shows the product), never its signature
+     device. Profound's blueprint frame read as theirs.
+- **The footer blends into the page (2026-12-04, Josh, the same day).**
+  "have the bottom sable footer blend into the page instead of having a
+  harsh line". Since the close came onto the page's ground (the Attio and
+  Profound pass), the footer's night had started on a hard edge, with the
+  glow cut off along it. Now the page's colour fades out over the band's
+  top, so the wordmark and the glow rise out of the page, the way the
+  hero's viewer fades into it. The night is whole before the first line of
+  the footer's text, so its contrast holds. No copy changed.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

@@ -1,20 +1,17 @@
 import ActionPair from "./ActionPair";
-import Scenery from "./Scenery";
-import { SECTION_TOP, SECTION_X } from "@/lib/layout";
+import { SECTION, TYPE } from "@/lib/layout";
 import { AUDIT_TITLE, CALL_LENGTH, PRICING } from "@/lib/site";
 
 /**
- * The closing band on every page, the home's included. Since the
- * night-to-dawn redesign (2026-12-03) it is the night, starred and edge to
- * edge (lib/scenery.ts `night`), running on into the navy footer, where the
- * dawn's glow rises behind the wordmark: the home begins at dawn and every
- * page ends at night. It was a sky panel from 2026-11-30. One heading, one
- * line, the conversion pair and the terms, rising in as the band arrives.
+ * The closing section on every page, the home's included: one heading, one
+ * line, the conversion pair and the terms, centred in the frame between two
+ * rules, as Profound closes its page (the Attio and Profound pass,
+ * 2026-12-03). It was a starred night sky from the night-to-dawn redesign
+ * (2026-12-03) and a sky panel from 2026-11-30.
  *
  * It asks for the audit, with a call as the alternative, through ActionPair,
  * so the funnel rule funnel.spec.ts enforces holds on every page that ends
- * with this band. White on the night: 75% white measures above 9:1 on its
- * lightest stop, and the fine print holds 70%.
+ * with it.
  */
 export default function Cta({
   heading = "Find out what AI tells your customers about you.",
@@ -26,19 +23,12 @@ export default function Cta({
   fineprint?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden text-white">
-      <Scenery scene="night" position="center" />
-      <div className={`${SECTION_X} ${SECTION_TOP} pb-[clamp(64px,7vw,150px)] text-center`}>
-        <div className="reveal">
-          <h2 className="display mx-auto max-w-[17ch] text-[clamp(32px,3.6vw,70px)] leading-[1.05] text-white text-balance">
-            {heading}
-          </h2>
-          <p className="mx-auto mt-5 max-w-[48ch] text-[clamp(16px,1.15vw,19.5px)] leading-[1.6] text-white/75 text-pretty">
-            {sub}
-          </p>
-          <ActionPair tone="dark" size="md" align="center" className="mt-9" />
-          <p className="mt-6 text-[14px] font-medium text-white/70">{fineprint}</p>
-        </div>
+    <section className={`${SECTION} text-center`}>
+      <div className="reveal">
+        <h2 className={`${TYPE.h2} mx-auto max-w-[20ch] text-ink text-balance`}>{heading}</h2>
+        <p className={`${TYPE.lede} mx-auto mt-4 max-w-[48ch] text-ink-soft`}>{sub}</p>
+        <ActionPair size="md" align="center" className="mt-8" />
+        <p className="mt-5 text-[13.5px] text-ink-faint">{fineprint}</p>
       </div>
     </section>
   );

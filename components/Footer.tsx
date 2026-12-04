@@ -78,7 +78,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-14 gap-y-10 sm:grid-cols-3 wide:gap-x-20">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-14 gap-y-10 sm:grid-cols-3">
           {COLUMNS.map((column) => (
             <div key={column.label} className="min-w-0">
               <p className="text-[14px] text-white/60">{column.label}</p>

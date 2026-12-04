@@ -104,8 +104,8 @@ export default function ReportTour({ steps }: { steps: readonly TourStep[] }) {
           sits under its pages (the night theme, 2026-12-03; a navy panel
           before, when the page was white). No overflow rule on it, or the
           notes stop holding. */}
-      <div className="px-[clamp(8px,1.1vw,18px)]">
-        <div className="rounded-[clamp(20px,2vw,34px)] border border-line bg-night py-[clamp(28px,5vw,104px)]">
+      <div className="px-[clamp(8px,1.1vw,16px)]">
+        <div className="rounded-[16px] border border-line bg-night py-[clamp(28px,5vw,72px)]">
           <ol className="tour-sheet">
             {steps.map((step, i) => (
               <li key={step.id} id={step.id} className="tour-step">
@@ -115,14 +115,14 @@ export default function ReportTour({ steps }: { steps: readonly TourStep[] }) {
                   <h2 className="text-[length:var(--note-title)] font-semibold leading-[1.25] tracking-[-0.02em] text-ink text-pretty">
                     {step.title}
                   </h2>
-                  <p className="mt-2 text-[clamp(14px,1vw,17px)] leading-[1.6] text-ink-soft text-pretty">
+                  <p className="mt-2 text-[14.5px] leading-[1.6] text-ink-soft text-pretty">
                     {step.body}
                   </p>
                 </div>
                 <ReportPage step={step} number={i + 1} />
                 {step.aside && (
                   <div className="tour-note tour-note-b">
-                    <p className="text-[clamp(13.5px,0.94vw,16px)] leading-[1.6] text-ink-soft text-pretty">
+                    <p className="text-[13.5px] leading-[1.6] text-ink-soft text-pretty">
                       {step.aside}
                     </p>
                   </div>
