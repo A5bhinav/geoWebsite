@@ -12,11 +12,11 @@ import { Lockup } from "./Plume";
  * on every page: the FULL page list (so /learn and every other page stays
  * one internal link away from anywhere), NAP and the inbox.
  *
- * A band across the whole frame, as Giga's was. It sat in a grey card for an
+ * A band across the whole page, as Giga's was. It sat in a grey card for an
  * hour, until Josh asked to "extend the pastel glow to the entire width of
  * the footer rather than contained as a rounded rectangle". So the ground and
- * the haze run edge to edge of the white sheet, the frame's own corners round
- * the foot, and the copy keeps the page's column.
+ * the haze run edge to edge of the window, and the copy keeps the page's
+ * column.
  *
  * What came back is the look. The words follow today's rules: the founders'
  * LinkedIn links stay gone (Josh, 2026-11-30), and so do Giga's `·` strings

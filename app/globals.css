@@ -5,10 +5,12 @@
    attached and when rebuilding use the principles you just established").
    Rules in CLAUDE.md, "Design system".
 
-   The reference is a light fintech page Josh supplied as screenshots: the
-   whole page set in a white rounded frame on a pale sky, a floating pill nav,
-   a centred hero over a sky panel with the product rising out of it, grey
-   tiles, captioned cards, a navy list panel and tilted sticky notes. One sans
+   The reference is a light fintech page Josh supplied as screenshots: a
+   floating pill nav, a centred hero over a sky panel with the product rising
+   out of it, grey tiles, captioned cards, a navy list panel and tilted sticky
+   notes. It also sets the whole page in a white rounded frame on a pale sky;
+   the site wore that until 2026-12-03, when Josh asked for it to go (see
+   "The page" below). One sans
    for everything a person reads (Manrope), the brand's Libre Franklin for the
    wordmark only, JetBrains Mono for machine output only. Navy ink on white,
    a cool grey for tiles, Sky as the bright note.
@@ -45,14 +47,13 @@
   --color-slate: #4a5b80; /* second chart series */
 
   /* ---- Surfaces ---- */
-  --color-paper: #ffffff; /* the page inside the frame */
+  --color-paper: #ffffff; /* the page, edge to edge */
   --color-paper-dim: #f3f5f8; /* tiles and cards: a cool grey, never cream */
   --color-inset: #f7f9fb; /* rows inside a white panel */
   --color-frost: #eef3f9; /* light panels on a navy band */
   --color-frost-dim: #e2e9f2; /* their header strip */
   --color-night: #0b1628; /* the navy panels and the product's sidebar */
   --color-night-raised: #13223a; /* cards on navy */
-  --color-frame: #d5e6f5; /* the sky around the page */
 
   /* The step notes' pastels, after the reference's sticky notes. Fills only:
      ink on each measures 13:1 or better. */
@@ -126,17 +127,12 @@ html {
   scroll-padding-top: 96px;
 }
 
-/* ---- The gutter and the frame (lib/layout.ts) -----------------------------
+/* ---- The gutter (lib/layout.ts) ------------------------------------------
    The scaled column (2026-11-29, after withdaydream.com): 20px on phones,
    32px from sm, 40px from md, Daydream's 1200px column at 1440, then 8.333vw
-   a side, so a bigger screen gets the same composition larger.
-
-   The frame (the sky rework): the whole page sits in a white sheet with
-   rounded corners, `--frame` in from the edge of the window, on a pale sky.
-   The reference's signature, and the reason every page reads as one object. */
+   a side, so a bigger screen gets the same composition larger. */
 :root {
   --gutter: 20px;
-  --frame: 6px;
 }
 
 @media (min-width: 40rem) {
@@ -148,7 +144,6 @@ html {
 @media (min-width: 48rem) {
   :root {
     --gutter: 40px;
-    --frame: 10px;
   }
 }
 
@@ -158,22 +153,29 @@ html {
   }
 }
 
+/* ---- The page ------------------------------------------------------------
+   The frame is gone (2026-12-03, Josh: "currently the whole white baackgorund
+   is carded ina r ounded rectangel. just make tahe whoel thing white"). The
+   sky rework set the whole page in a white sheet with rounded corners, inset
+   from the window on a pale sky, after the reference. Now the page is white
+   from edge to edge of the window, and the sky lives only in the sky panels.
+
+   `.site-page` holds the footer at the foot of a short page. It keeps
+   `overflow: clip` so nothing that runs past the column (the tilted notes,
+   the product window off its panel) can scroll the page sideways. Clip,
+   never hidden: hidden makes a scroll container, and the pinned fold inside
+   would then stick to it instead of the window. */
 body {
-  background: linear-gradient(180deg, #cde2f4 0%, #d9e9f7 45%, #e6f0fa 100%) fixed;
-  background-color: var(--color-frame);
+  background: var(--color-paper);
   color: var(--color-ink);
-  padding: var(--frame);
 }
 
-.site-frame {
+.site-page {
   position: relative;
   display: flex;
-  min-height: calc(100svh - 2 * var(--frame));
+  min-height: 100svh;
   flex-direction: column;
-  /* clip, never hidden: hidden makes a scroll container, and the pinned fold
-     inside would then stick to the frame instead of the window. */
   overflow: clip;
-  border-radius: clamp(18px, 1.9vw, 34px);
   background: var(--color-paper);
 }
 
@@ -216,9 +218,9 @@ body {
 .site-header {
   position: fixed;
   inset-inline: 0;
-  top: calc(var(--frame) + 12px);
+  top: 12px;
   z-index: 40;
-  padding-inline: calc(var(--frame) + var(--gutter) - 6px);
+  padding-inline: calc(var(--gutter) - 6px);
   pointer-events: none;
 }
 
@@ -296,7 +298,7 @@ body {
    the round corners the browser scales every radius down by the same factor,
    which leaves a perfect pill end on three corners and a true square heel on
    the fourth, the plume's own geometry at any height. Containers (panels,
-   tiles, the frame) stay fully rounded: they hold things, they do not speak. */
+   tiles, cards) stay fully rounded: they hold things, they do not speak. */
 .heel {
   border-radius: 999px 999px 999px 0;
 }
@@ -1069,12 +1071,12 @@ body {
    footer and appear nowhere else. Decoration only: both are aria-hidden and
    neither carries text. */
 
-/* The footer is a band across the whole frame, as Giga's was (Josh, the same
+/* The footer is a band across the whole page, as Giga's was (Josh, the same
    day: "extend the pastel glow to the entire width of the footer rather than
    contained as a rounded rectangle"). Its ground turns from the page's white
    to paper-dim over the wordmark's top room, so the band has no top edge and
-   the letters start on grey, where white can show; the frame's own corners
-   round its foot. It is also the container the wordmark is sized against. */
+   the letters start on grey, where white can show; it runs to the window's
+   edges. It is also the container the wordmark is sized against. */
 .footer-band {
   container-type: inline-size;
   background: linear-gradient(
@@ -1096,9 +1098,9 @@ body {
 /* The wordmark, enormous and faint, over the footer's columns. Its letters
    are CSS content from `data-mark` (BRAND), so they are never page text.
    Every value is Giga's last (the build of 2026-11-29 evening) but one: on a
-   phone too narrow for Giga's 130px floor (under about 355px, where the
-   frame's inset is the difference) it shrinks to 38cqi of the band, where
-   "Sable" fills about 90% of the width and keeps both edges.
+   phone too narrow for Giga's 130px floor (under about 342px) it shrinks to
+   38cqi of the band, where "Sable" fills about 90% of the width and keeps
+   both edges.
 
    The haze darkens the ground, so text on it is ink-soft or ink. Ink-faint
    measured 4.14:1 at the haze's bluest (1920px), under the 4.5:1 floor. */

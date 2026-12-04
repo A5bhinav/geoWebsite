@@ -98,8 +98,8 @@ test.describe("with motion allowed", () => {
       height: (el as HTMLElement).offsetHeight,
       screen: document.documentElement.clientHeight,
       // Where the fold starts in the page. Not zero since the sky rework
-      // (2026-11-30): the frame and the floating header's clearance sit above
-      // it, so it reaches its pin that much further down the scroll.
+      // (2026-11-30): the floating header's clearance sits above it, so it
+      // reaches its pin that much further down the scroll.
       start: el.getBoundingClientRect().top + window.scrollY,
     }));
     expect(at.position).toBe("sticky");

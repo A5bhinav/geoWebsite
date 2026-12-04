@@ -135,7 +135,7 @@ section that ends in a decision ends in the same pair: **Get your audit**
 
 10. **The close**, on a sky: "See what AI tells your customers about you." /
     "One audit, five engines, and a fix list you keep. $1,197, one-time." and
-    the pair, then the footer: a band across the whole frame, under the
+    the pair, then the footer: a band across the whole page, under the
     "Sable" wordmark and the pastel glow.
 
 No turnaround time is stated anywhere on the page: none has been decided, and
@@ -1120,7 +1120,7 @@ call bookings) so you know where the funnel leaks.
   after the sixth:
   1. **The page is white, like every other page, and the report sits on a
      navy viewer panel.** One navy panel (`.navy-panel`, the site's dark
-     ground), inset a hair inside the frame and rounded like the
+     ground), inset a hair from the window's edge and rounded like the
      /how-it-works console's, holds the pages and their notes, the way a
      dark PDF viewer sets pages on a dark ground. On it, each page is a white
      sheet with a hairline (`line`), and the notes are white cards with the
@@ -1225,6 +1225,23 @@ call bookings) so you know where the funnel leaks.
      the site checks run on 2026-12-01, which were real: every AI crawler got
      a 200 on every live page, and every page read the same without
      JavaScript. Josh's call.
+
+- **The frame is gone (2026-12-03, Josh).** "currently the whole white
+  baackgorund is carded ina r ounded rectangel. just make tahe whoel thing
+  white". The sky rework set every page in a white sheet with rounded
+  corners, inset 6px (10px from md) from the window on a pale sky: the
+  reference's signature (§6, Sky rework, item 1). Decisions:
+  1. **The page is white from edge to edge of the window.** The pale sky
+     around it and its token (`frame`, #d5e6f5) are gone. The sky shows only
+     in the sky panels, which keep their insets.
+  2. **Everything else keeps its place on the page.** The header pills ride
+     12px from the top of the window, as they rode 12px inside the frame,
+     and still sit on the content's edges. The footer's band runs to the
+     window's edges, its foot is square, and the copy keeps the page's
+     column. The fold's sheet keeps its rounded top: it is the sheet riding
+     over the fold, not the frame.
+  3. **The frame does not come back without asking** (CLAUDE.md, "Design
+     system").
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

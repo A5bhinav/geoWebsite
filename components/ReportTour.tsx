@@ -19,8 +19,8 @@ import { SAMPLE_CLIENT, SAMPLE_LABEL } from "@/lib/sample";
  * sample report be ark blue").
  *
  * So the report sits on one navy panel inside the white page, the way a dark
- * PDF viewer sets its pages on a dark ground. It is inset a hair inside the
- * frame and rounded like the site's other big panels. On it, the pages are
+ * PDF viewer sets its pages on a dark ground. It is inset a hair from the
+ * window's edge and rounded like the site's other big panels. On it, the pages are
  * white US Letter sheets with a running head, a numbered heading, captioned
  * figures and a folio. Every page carries its notes in the margins on dashed
  * leaders, white cards: what the page answers on the left, how to read it on

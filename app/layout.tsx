@@ -108,13 +108,12 @@ export default function RootLayout({
         <JsonLd data={website()} />
         <JsonLd data={professionalService()} />
         <BarFill />
-        {/* The floating pills, outside the frame: they ride over the page
-            and must never be clipped by its rounded corners. */}
+        {/* The floating pills, outside the page's clip: they ride over it. */}
         <Header />
-        {/* The frame: the whole page as one white sheet on the sky, the
-            reference's signature (globals.css, "The gutter and the frame").
-            `site-main` clears the floating header. */}
-        <div className="site-frame">
+        {/* The page: white from edge to edge of the window, the footer held
+            at its foot (globals.css, "The page"). `site-main` clears the
+            floating header. */}
+        <div className="site-page">
           <main className="site-main flex-1">{children}</main>
           <Footer />
         </div>

@@ -286,10 +286,11 @@ read as generated (the principles below), he asked: "Overhaul the current
 design, imitating the site of the screenshots attached and when rebuilding use
 the principles you just established", with four screenshots of a light
 fintech landing page (a fictional "Ledger & Co." template). So the site now
-wears that page's look: the whole page in a white rounded frame on a pale sky,
-a floating pill nav, a centred hero over a sky panel with the product rising
-out of it, grey tiles, captioned cards, a navy list panel and tilted sticky
-notes on a dashed path. It keeps the Sable name, the plume mark, Sky, the copy
+wears that page's look: a floating pill nav, a centred hero over a sky panel
+with the product rising out of it, grey tiles, captioned cards, a navy list
+panel and tilted sticky notes on a dashed path. The reference's white rounded
+frame on a pale sky came too, and went on 2026-12-03 at Josh's ask ("The
+page, the grounds and the sheet"). It keeps the Sable name, the plume mark, Sky, the copy
 and every rule below that is not a colour or a font. It replaces the Giga
 rework (2026-11-29: dark bands over generated landscapes, Newsreader, mono
 eyebrows behind a dot). Giga was never committed on its own: `33359c4` holds
@@ -383,7 +384,7 @@ Manrope's 650.
   touching any of them. `.display-light` comes after it and wins when both
   are set.
 
-**Tokens** (`app/globals.css` `@theme`). Navy ink on white inside a sky frame.
+**Tokens** (`app/globals.css` `@theme`). Navy ink on white, edge to edge.
 ink `#0d1b2e` (headings, fills: a chosen navy, never a `#111`) · accent
 `#24364f` (hover on ink fills) · ink-soft `#4a5568` (body) · ink-faint
 `#636d80` (labels, meta, sources) · ink-dim `#a3abb8` (**non-text only**) ·
@@ -391,8 +392,7 @@ slate `#4a5b80` (second chart series, the stepped-down side of a comparison)
 · paper `#ffffff` (the page) · paper-dim `#f3f5f8` (tiles and cards: a cool
 grey, never cream) · inset `#f7f9fb` · frost / frost-dim (light panels on
 navy) · night `#0b1628` (the navy panels, the product's sidebar, the console)
-· night-raised `#13223a` · frame `#d5e6f5` (the sky around the page) · the
-note pastels paper-sky, paper-lilac, paper-peach and paper-mint (fills only)
+· night-raised `#13223a` · the note pastels paper-sky, paper-lilac, paper-peach and paper-mint (fills only)
 · sky `#7fa6d9` · sky-soft · sky-pale `#e4f0fb` · cobalt `#2f6fd0` · line /
 line-dark · track · field · the status pairs risk, caution, ok and note (text
 on its own tint, chips only) · shadows `card`, `float` and `pill`, and no
@@ -417,11 +417,16 @@ copy. Cobalt is 4.9:1 on white but 4.4:1 on paper-dim, so on a tile it is a
 mark or large text only. The PRIMARY BUTTON is neither: it is ink on light and
 white on navy (`.btn-ink`, `.btn-white`), the reference's dark button.
 
-**The frame, the grounds and the sheet.** The whole page is one white sheet
-(`.site-frame`: rounded, `overflow: clip`) inset `--frame` from the window on
-the pale sky: the reference's signature. Inside it, four grounds and no
-fifth: white (the page), paper-dim tiles and cards, **sky panels** and **navy
-panels**. A sky panel (`.sky-panel` plus a generated sky laid by `Scenery`)
+**The page, the grounds and the sheet.** The page is white from edge to edge
+of the window (`.site-page`, `overflow: clip`, which holds the footer at the
+foot of a short page and stops anything wider than the column from scrolling
+the page sideways). Until 2026-12-03 it was one white sheet with rounded
+corners, inset from the window on a pale sky: the reference's signature. Josh
+asked for it to go: "currently the whole white baackgorund is carded ina r
+ounded rectangel. just make tahe whoel thing white". The sky now lives only
+in the sky panels. Never bring the frame back without asking. On the white,
+four grounds and no fifth: white (the page), paper-dim tiles and cards,
+**sky panels** and **navy panels**. A sky panel (`.sky-panel` plus a generated sky laid by `Scenery`)
 holds a product artifact: the hero's product window, the showcase cards, the
 closing band and the /how-it-works console. Every page's ground is the white
 sheet, /sample-report's included. Its report sits on one navy panel inset
@@ -452,8 +457,8 @@ motion.spec.ts fails on a section outside it. No page has a dark hero any
 more, so `data-hero` and the header's two dresses are gone.
 
 **Header.** The reference's floating nav: nothing spans the window. Three
-white pills (`.hdr-pill`, shadow `pill`) ride `--frame` + 12px from the top on
-the content's edges: the lockup on the left, the nav dead centre, and the
+white pills (`.hdr-pill`, shadow `pill`) ride 12px from the top of the window
+on the content's edges: the lockup on the left, the nav dead centre, and the
 actions on the right, "Book a call" as text beside the one filled `.btn-ink`
 "Get your audit". The reference centres its logo with its nav and carries no
 action; ours keeps the lockup and the sale in the bar, so the three spread to
@@ -466,7 +471,7 @@ moved into the MobileNav card (`.nav-panel`). The current page's link is
 filled grey (`.nav-on`, set by NavHighlighter). There is no bottom CTA bar
 (removed 2026-09-14).
 
-**Footer.** A band across the whole frame, under "Sable" set enormous and
+**Footer.** A band across the whole page, under "Sable" set enormous and
 faint over a pastel haze: the lockup and one line, NAP and the inbox, the
 links in three columns, then the rights line. No LinkedIn links, here or
 anywhere (Josh, 2026-11-30). The columns are built from `ALL_PAGES`, and the build
@@ -485,8 +490,7 @@ from every other (website-plan §1).
 - **The glow runs the full width** (Josh, the same day: "extend the pastel
   glow to the entire width of the footer rather than contained as a rounded
   rectangle"). So the footer is the site's one band: its ground and haze run
-  edge to edge of the white sheet, and the frame's own corners round its
-  foot. The ground turns from the page's white to paper-dim over the
+  edge to edge of the window. The ground turns from the page's white to paper-dim over the
   wordmark's top room, so the band has no top edge and the white letters
   start on grey. The copy keeps the page's column (`SECTION_X`).
 
@@ -497,7 +501,7 @@ corner, the mark's own teardrop. On a button that is `border-radius: 999px
 999px 999px 0`, which the browser scales to a true pill end on three corners
 and a square heel on the fourth at any height (`.heel`, and built into
 `.btn`). Containers stay fully rounded: 16–18px the product panels and tiles,
-22px the stat tiles, 20–34px (clamped) the panels, cards and the frame, 6px
+22px the stat tiles, 20–34px (clamped) the panels and cards, 6px
 the sticky notes. **Buttons are `.btn` plus one tone:** `.btn-ink` (primary
 on light), `.btn-white` (primary on navy), `.btn-soft` (secondary on white, a
 grey button), `.btn-outline` (secondary on a sky or a tile, where grey would
@@ -699,9 +703,8 @@ from sm and Daydream's 40px from md; from 1280 it widens as fast as the screen
 does, so the content holds at Daydream's 1200px until 1440 (a 120px gutter),
 and past 1440 it is 8.333vw a side, so the content stays five sixths of the
 screen. There is no fixed box: a 1728 or 2560 screen gets the same
-composition larger. The frame sits `--frame` (6px, 10px from md) inside the
-window, and the sky panels sit a hair inside the frame (8–18px), wider than
-the text column, as the reference's do. Type is set in clamps that equal the
+composition larger. The sky panels sit a hair inside the window's edge
+(8–18px), wider than the text column, as the reference's do. Type is set in clamps that equal the
 design at 1440 and keep growing past it. Past 1280, a gap between columns is a
 share of the screen too (`xl:gap-x-[4.444vw]`); a fixed `wide:` gap bump eats a
 narrower column. Reading copy keeps a `ch` measure, so a paragraph is never
@@ -752,8 +755,8 @@ left-aligned heads.
     the price card's and the buying FAQ's, and tests/pages.ts pins both.
     Neither may be cut while the headline names a result.
   - The fold pins by its foot while the sheet rides over the window
-    (`fold-pin`, "Motion"). It starts below the frame and the header's
-    clearance, so motion.spec.ts reads its start rather than assuming zero.
+    (`fold-pin`, "Motion"). It starts below the header's clearance, so
+    motion.spec.ts reads its start rather than assuming zero.
   - Below md the window drops its sidebar and three engine columns: a phone
     gets the questions with ChatGPT, Gemini and the total.
 
