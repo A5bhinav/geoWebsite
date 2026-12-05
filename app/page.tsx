@@ -3,6 +3,7 @@ import Link from "next/link";
 import ActionLink from "@/components/ActionLink";
 import ActionPair from "@/components/ActionPair";
 import AnswerDemo from "@/components/AnswerDemo";
+import AnswerField from "@/components/AnswerField";
 import Check from "@/components/Check";
 import Cta from "@/components/Cta";
 import FaqSection from "@/components/FaqSection";
@@ -18,13 +19,22 @@ import {
   AUDIT_FAQS,
   CLOSING,
   DELIVERABLES,
+  FIELD,
   HERO,
   PRICE,
   PROBLEM,
   RUNS,
   STEPS,
 } from "@/lib/home";
-import { SECTION, SECTION_X, TYPE } from "@/lib/layout";
+import {
+  ACT_BOTTOM,
+  ACT_TOP,
+  SECTION_IN_BOTTOM,
+  SECTION_IN_TOP,
+  SECTION_TOP,
+  SECTION_X,
+  TYPE,
+} from "@/lib/layout";
 import { AUDIT_SCHEMA_DESCRIPTION } from "@/lib/offers";
 import { service } from "@/lib/schema";
 import { PROBLEM_STATS } from "@/lib/stats";
@@ -52,6 +62,13 @@ const HEAD = "reveal max-w-[640px]";
 const H2 = `${TYPE.h2} text-ink text-balance`;
 const LEDE = `${TYPE.lede} mt-4 max-w-[52ch] text-ink-soft`;
 
+/* The room around each section, in acts (the rhythm pass, 2026-12-04;
+   lib/layout.ts): close together inside an act, a long pause where the next
+   one starts. OPENS starts an act, CLOSES ends one, IN is between. */
+const OPENS = `${SECTION_X} ${ACT_TOP} ${SECTION_IN_BOTTOM}`;
+const IN = `${SECTION_X} ${SECTION_IN_TOP} ${SECTION_IN_BOTTOM}`;
+const CLOSES = `${SECTION_X} ${SECTION_IN_TOP} ${ACT_BOTTOM}`;
+
 /**
  * THE HOME PAGE. Rebuilt 2026-11-29 to sell the audit (website-plan §2), and
  * re-laid out 2026-11-30 in the sky rework (Josh: "Overhaul the current
@@ -73,14 +90,27 @@ const LEDE = `${TYPE.lede} mt-4 max-w-[52ch] text-ink-soft`;
  *               the sample report's page that answers it, the fix list last
  *               (FindingsTour)
  *   runs        how it is measured: one question run five times on each of
- *               the five engines, drawn large (RunPanel)
- *   steps       what happens after you pay: the four real steps, each over
- *               a window of its artifact (StepNotes)
+ *               the five engines, its totals first and large (RunPanel)
+ *   the field   the whole sample audit: every answer a mark, lit where it
+ *               named the client, by what the customer asked (AnswerField)
+ *   steps       what happens after you pay: the four real steps down one
+ *               line, each across from a picture of its artifact (StepNotes)
  *   pricing     what it costs: the audit as the lead card, the Ongoing GEO
  *               plans as one range beside it
  *   then the buying questions, and the close. The
  *   founders' section left the home on 2026-11-30 (Josh); the founders are
  *   on /about.
+ *
+ * THE RHYTHM PASS (2026-12-04, Josh: "The site feels too boring and
+ * uniform. brainstorm ways to make scrolling it not as boring and
+ * repetitiv", then "build"). Every section had the same shape, sat the same
+ * 192px from the next, and stayed inside the column, so the page beat one
+ * even rhythm. Now the sections fall into three acts, close together inside
+ * an act and a long pause between: the problem (the answer demo and the
+ * figures), the audit (the tour, the runs, the field and the steps), and
+ * buying (the price, the questions and the close). The run panel leads
+ * with its totals, the field is the one graphic wider than the column, and
+ * the steps read down a line where every other section reads across.
  *
  * The principles from the 2026-11-30 audit hold throughout: no label over a
  * heading that restates it, no `·` strings, no arrows on buttons, no coloured
@@ -184,8 +214,10 @@ export default function Home() {
           audit's readout of the same question's five runs beside it.
           The page's one orchestrated moment: it assembles as it scrolls in
           (globals.css, "The answer demo"). The six questions sat here as a
-          grid of bubbles until then. */}
-      <section className={SECTION}>
+          grid of bubbles until then.
+
+          ACT ONE, the problem: this and the figures under it. */}
+      <section className={`${SECTION_X} ${SECTION_TOP} ${SECTION_IN_BOTTOM}`}>
         <div className={HEAD}>
           <h2 className={H2}>{PROBLEM.heading}</h2>
         </div>
@@ -197,8 +229,9 @@ export default function Home() {
       {/* ---- HOW MUCH: the statement over three cited figures -------------
           The figure that leads is drawn as well as stated (2026-12-04): 45%
           as 45 of 100 marks, beside its words, and "3× fewer" as nine marks
-          over three. The projection stays words: nothing measured to draw. */}
-      <section className={SECTION}>
+          over three. The projection stays words: nothing measured to draw.
+          It closes act one. */}
+      <section className={CLOSES}>
         <h2 className="reveal max-w-[34ch] text-[clamp(22px,2.4vw,30px)] font-normal leading-[1.3] tracking-[-0.02em] text-ink text-pretty">
           {PROBLEM.body}
         </h2>
@@ -224,8 +257,10 @@ export default function Home() {
           report's own page beside it, and the fix list last. It took the
           place of six rows of copy and the two showcase cards that followed
           them (the visibility page and the fix list), so the page shows each
-          figure once. */}
-      <section className={SECTION}>
+          figure once.
+
+          ACT TWO, the audit: this, the runs, the field and the steps. */}
+      <section className={OPENS}>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <div className={HEAD}>
             <h2 className={H2}>{DELIVERABLES.heading}</h2>
@@ -251,26 +286,50 @@ export default function Home() {
           engines five runs each? ... the user doesn't know what that means".
           So it comes once the visitor knows the problem, what the audit
           finds and the report it ends in: the method behind the numbers they
-          have just seen, before the steps and the price. */}
-      <section className={SECTION}>
+          have just seen, before the steps and the price.
+
+          The panel leads with its totals, 5 of 25 against 17, set large over
+          their columns (the rhythm pass). It is too tall to fade in as one
+          block: its totals arrive, and each engine's row fills its marks as
+          it comes into view. */}
+      <section className={IN}>
         <div className={HEAD}>
           <h2 className={H2}>{RUNS.heading}</h2>
           <p className={LEDE}>{RUNS.lede}</p>
         </div>
-        <div className="reveal mt-12 md:mt-14">
+        <div className="mt-12 md:mt-14">
           <RunPanel />
         </div>
       </section>
 
+      {/* ---- WHERE AI NAMES YOU: the whole sample audit --------------------
+          The step up from one question to the whole audit (the rhythm pass,
+          2026-12-04): the sample's 2,500 answers, one mark each, lit where
+          they named the client, in five blocks by what the customer asked.
+          The field is wider than the column (AnswerField), so this section
+          has no gutter of its own: the head and the closing line keep the
+          column's edge, and the field takes the window. */}
+      <section className={`${SECTION_IN_TOP} ${SECTION_IN_BOTTOM}`}>
+        <div className={SECTION_X}>
+          <div className={HEAD}>
+            <h2 className={H2}>{FIELD.heading}</h2>
+            <p className={LEDE}>{FIELD.lede}</p>
+          </div>
+        </div>
+        <div className="mt-12 md:mt-14">
+          <AnswerField />
+        </div>
+      </section>
+
       {/* ---- WHAT HAPPENS AFTER YOU PAY -------------------------------------
-          A real sequence, so the four cards are numbered, in order across
-          the row. */}
-      <section className={SECTION}>
+          A real sequence, so the steps are numbered, down one line (the
+          rhythm pass, 2026-12-04). It closes act two. */}
+      <section className={CLOSES}>
         <div className={HEAD}>
           <h2 className={H2}>{STEPS.heading}</h2>
           <p className={LEDE}>{STEPS.body}</p>
         </div>
-        <div className="mt-12 md:mt-14">
+        <div className="mt-12 md:mt-16">
           <StepNotes />
         </div>
       </section>
@@ -281,8 +340,10 @@ export default function Home() {
           plans"), so a buyer sees what the work after the audit costs and
           nobody reads a price list. The no-rankings line sits beside the
           prices, where the decision is made, and the free check is the quiet
-          way out for anyone not ready. */}
-      <section id="pricing" className={SECTION}>
+          way out for anyone not ready.
+
+          ACT THREE, buying: this, the buying questions and the close. */}
+      <section id="pricing" className={OPENS}>
         <div className={HEAD}>
           <h2 className={H2}>{PRICE.heading}</h2>
           <p className={LEDE}>{PRICE.body}</p>
@@ -365,7 +426,7 @@ export default function Home() {
           and every answer is in the raw HTML whether it is open or not. The
           answers unroll as they open and roll up as they close (globals.css
           "The FAQ accordion", with the AccordionClose island). */}
-      <section className={SECTION}>
+      <section className={IN}>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div className="reveal min-w-0">
             <h2 className={`${H2} max-w-[12ch]`}>Before you buy</h2>

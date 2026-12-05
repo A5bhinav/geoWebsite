@@ -839,6 +839,388 @@ body {
   }
 }
 
+/* ---- The 2,500 answers (AnswerField.tsx, the rhythm pass, 2026-12-04) -----
+   Josh: "The site feels too boring and uniform", then "build". Every answer
+   in the sample audit as one mark, lit where it named the client, in five
+   blocks by what the customer asked. The one graphic on the home wider than
+   the column: the field takes the window less its margin, up to 1430px.
+
+   2,500 marks are five boxes. Each block is masked with the plume mark
+   repeated (the five-run marker's teardrop: three round corners and the
+   square heel at the bottom left), and two gradients paint it: the track
+   colour over every answer, cobalt over those that named the client. The
+   marks fill from the bottom row up, left to right, so a block reads as a
+   bar whose height is the rate. AnswerField.tsx works out each block's rows
+   for every layout and hands them over as custom properties: a layout's
+   letter (n, m, w), then `c` columns, `f` full rows, `r` marks in the row
+   above them, and `lf` and `lr` the same for the lit marks. `.afield-block`
+   picks the set for the layout in force. The pitch is a whole number of
+   pixels, so the tiles never drift against the gradients.
+
+   Three layouts, by the field's own width (a container query):
+   - under 600px: the blocks stacked, 50 marks a row, each label over its
+     block;
+   - 600 to 879px: stacked, 75 a row;
+   - from 880px: side by side, every block 25 marks tall and as wide as its
+     answers need (100 columns in all), two and a half marks apart, the
+     labels under them like a bar chart's.
+
+   The fill is a data fill ("Data fills"): once a block is in view the lit
+   marks rise into place from below, block by block where they stand side by
+   side. A fill runs to the end once started, so the field never rests on a
+   wrong count. JavaScript off or reduced motion: lit from the start. */
+.afield {
+  --plume-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11'%3E%3Cpath d='M0 11V7a4 4 0 0 1 4-4a4 4 0 0 1 4 4a4 4 0 0 1-4 4Z'/%3E%3C/svg%3E");
+  container-type: inline-size;
+  padding-inline: 20px;
+}
+
+@media (min-width: 640px) {
+  .afield {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .afield {
+    padding-inline: 40px;
+  }
+}
+
+.afield-grid {
+  --across: 50;
+  --p-min: 5px;
+  --p-max: 11px;
+  --p: 7px;
+  display: grid;
+  justify-content: center;
+  row-gap: 26px;
+}
+
+.afield-block {
+  --c: var(--nc);
+  --f: var(--nf);
+  --r: var(--nr);
+  --lf: var(--nlf);
+  --lr: var(--nlr);
+  display: grid;
+  row-gap: 10px;
+  width: calc(var(--c) * var(--p));
+}
+
+.afield-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+@container (min-width: 600px) {
+  .afield-grid {
+    --across: 75;
+    --p-max: 12px;
+    --p: 9px;
+  }
+
+  .afield-block {
+    --c: var(--mc);
+    --f: var(--mf);
+    --r: var(--mr);
+    --lf: var(--mlf);
+    --lr: var(--mlr);
+  }
+}
+
+@container (min-width: 880px) {
+  .afield-grid {
+    --across: 110;
+    --p-min: 8px;
+    --p-max: 13px;
+    --p: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: calc(2.5 * var(--p));
+  }
+
+  .afield-block {
+    --c: var(--wc);
+    --f: var(--wf);
+    --r: var(--wr);
+    --lf: var(--wlf);
+    --lr: var(--wlr);
+    display: flex;
+    flex-direction: column-reverse;
+    row-gap: 14px;
+  }
+
+  .afield-label {
+    display: grid;
+    gap: 4px;
+  }
+}
+
+/* The most whole pixels a mark that the field's width allows. Where round()
+   is unknown, each layout keeps the fixed pitch set above. */
+@supports (width: round(down, 7.5px, 1px)) {
+  .afield-grid {
+    --p: clamp(var(--p-min), round(down, calc(100cqi / var(--across)), 1px), var(--p-max));
+  }
+}
+
+.afield-marks {
+  position: relative;
+  overflow: clip;
+  width: calc(var(--c) * var(--p));
+  height: calc((var(--f) + min(var(--r), 1)) * var(--p));
+  -webkit-mask: var(--plume-tile) 0 0 / var(--p) var(--p) repeat;
+  mask: var(--plume-tile) 0 0 / var(--p) var(--p) repeat;
+}
+
+.afield-dim,
+.afield-lit {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+}
+
+.afield-dim {
+  background-image:
+    linear-gradient(var(--color-track), var(--color-track)),
+    linear-gradient(var(--color-track), var(--color-track));
+  background-size:
+    100% calc(var(--f) * var(--p)),
+    calc(var(--r) * var(--p)) var(--p);
+  background-position:
+    left bottom,
+    left 0 bottom calc(var(--f) * var(--p));
+}
+
+.afield-lit {
+  background-image:
+    linear-gradient(var(--color-cobalt), var(--color-cobalt)),
+    linear-gradient(var(--color-cobalt), var(--color-cobalt));
+  background-size:
+    100% calc(var(--lf) * var(--p)),
+    calc(var(--lr) * var(--p)) var(--p);
+  background-position:
+    left bottom,
+    left 0 bottom calc(var(--lf) * var(--p));
+  transition: translate 1500ms cubic-bezier(0.22, 0.8, 0.3, 1) 160ms;
+}
+
+@container (min-width: 880px) {
+  .afield-lit {
+    transition-delay: calc(160ms + var(--i, 0) * 150ms);
+  }
+}
+
+/* Waiting: the lit marks sit their own height below the block, clipped. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-fill]:not(.is-in) .afield-lit {
+    translate: 0 calc((var(--lf) + min(var(--lr), 1)) * var(--p));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .afield-lit {
+    transition: none;
+  }
+}
+
+/* ---- The steps' path (StepNotes.tsx, the rhythm pass, 2026-12-04) --------
+   The four steps down one line, each number on it and each picture across
+   from its words, alternating sides from 1024px; on a phone the line runs
+   down the left. Every other section on the home reads across, and this one
+   reads down. The line fades at both ends, so it never stops on a hard edge.
+
+   As the steps scroll up, a Sky line draws down the grey one. Its tip holds
+   at 60% of the screen's height: it starts when the path's top reaches that
+   height and is whole when the path's foot does (an `entry-crossing` range
+   offset by 40vh), and each number lights as it crosses the same height, so
+   the tip and the numbers agree. It is scroll-linked: it moves one for one
+   with the hand and stops where the hand stops, which a line that carries no
+   data may do. The words arrive like every block ("Arrival"); each picture
+   slides in from its own side. Reduced motion, or no scroll timelines: the
+   grey line and the numbers, unlit, and nothing moves. */
+.steps-path {
+  --node-w: 40px;
+  position: relative;
+  view-timeline-name: --steps;
+}
+
+.steps-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--node-w) / 2 - 1px);
+  width: 2px;
+  background: var(--color-line-dark);
+  -webkit-mask-image: linear-gradient(transparent, #000 72px, #000 calc(100% - 72px), transparent);
+  mask-image: linear-gradient(transparent, #000 72px, #000 calc(100% - 72px), transparent);
+}
+
+.steps-line-fill {
+  display: none;
+  background: var(--color-sky);
+  transform-origin: top;
+}
+
+.steps-list {
+  position: relative;
+  display: grid;
+  row-gap: 56px;
+}
+
+.steps-row {
+  display: grid;
+  grid-template-columns: var(--node-w) minmax(0, 1fr);
+  column-gap: 20px;
+  row-gap: 22px;
+  align-items: start;
+}
+
+.steps-node {
+  position: relative;
+  isolation: isolate;
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: var(--node-w);
+  height: 26px;
+  border: 1px solid var(--color-line-dark);
+  background: var(--color-paper);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-soft);
+  view-timeline-name: --step-node;
+}
+
+.steps-node-lit {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid var(--color-sky);
+  background: var(--color-sky-pale);
+  opacity: 0;
+}
+
+.steps-words {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* As wide as its content, up to 440px, so a picture on the left stands
+   against the line instead of out at the column's edge. */
+.steps-art {
+  --dx: 0px;
+  --dy: 20px;
+  grid-column: 2;
+  grid-row: 2;
+  width: fit-content;
+  max-width: min(100%, 440px);
+}
+
+@media (min-width: 1024px) {
+  .steps-line {
+    left: calc(50% - 1px);
+  }
+
+  .steps-list {
+    row-gap: 72px;
+  }
+
+  .steps-row {
+    grid-template-columns: minmax(0, 1fr) var(--node-w) minmax(0, 1fr);
+    column-gap: clamp(32px, 4.4vw, 64px);
+    align-items: center;
+  }
+
+  .steps-node {
+    grid-column: 2;
+  }
+
+  .steps-words {
+    max-width: 400px;
+  }
+
+  .steps-row[data-art="left"] .steps-art {
+    --dx: -32px;
+    --dy: 0px;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .steps-row[data-art="left"] .steps-words {
+    grid-column: 3;
+    justify-self: start;
+  }
+
+  .steps-row[data-art="right"] .steps-words {
+    grid-column: 1;
+    justify-self: end;
+  }
+
+  .steps-row[data-art="right"] .steps-art {
+    --dx: 32px;
+    --dy: 0px;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .steps-line-fill {
+      display: block;
+      animation: steps-draw linear both;
+      animation-timeline: --steps;
+      animation-range: entry-crossing 40vh entry-crossing calc(100% + 40vh);
+    }
+
+    .steps-node-lit {
+      animation: steps-node-on linear both;
+      animation-timeline: --step-node;
+      animation-range: entry-crossing 40vh entry-crossing calc(100% + 40vh);
+    }
+
+    .reveal-side {
+      animation: reveal-side linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+@keyframes steps-draw {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes steps-node-on {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reveal-side {
+  from {
+    opacity: 0;
+    translate: var(--dx, 0px) var(--dy, 20px);
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
 /* ---- The well and the navy panel -----------------------------------------
    Two grounds hold the product on the night (the Attio and Profound pass,
    2026-12-03). A well is the deep night inside a hairline, the way a dark

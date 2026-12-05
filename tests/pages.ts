@@ -39,6 +39,10 @@ export const PAGES: PageSpec[] = [
       "Your customers are asking AI for recommendations.",
       /* The run panel (2026-12-03): the method, after the showcase cards. */
       "Five engines, five runs each",
+      /* The field (the rhythm pass, 2026-12-04): 2,500 marks drawn by CSS,
+         so its counts must ship as text beside them, in the raw HTML. */
+      "Where AI names you",
+      "341 of 375",
       "of U.S. consumers used AI tools to find local businesses",
       "BrightLocal, 2026",
       "Can you guarantee ChatGPT will recommend me?",

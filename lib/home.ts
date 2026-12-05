@@ -29,7 +29,7 @@
 import { AI_BOTS } from "@/lib/crawlers";
 import { SERVICE_TIERS } from "@/lib/offers";
 import type { Faq } from "@/lib/schema";
-import { SAMPLE_ROWS } from "@/lib/sample";
+import { SAMPLE_BY_TYPE, SAMPLE_CLIENT, SAMPLE_CYCLE, SAMPLE_ROWS } from "@/lib/sample";
 import { BRAND, CALL_LENGTH, OFFER, PRICING } from "@/lib/site";
 
 /* Ongoing GEO, one tier with one range (lib/offers.ts). The home reads it
@@ -131,6 +131,53 @@ export const RUNS = {
   questionLabel: "Category question",
   engines: ENGINE_COVERAGE,
 } as const;
+
+/**
+ * EVERY ANSWER IN THE SAMPLE AUDIT (the rhythm pass, 2026-12-04, Josh: "The
+ * site feels too boring and uniform", then "build"). After one question's
+ * twenty-five runs, the whole illustrative cycle: each of its answers drawn
+ * as one mark, lit where it named the client, grouped by what the customer
+ * asked (AnswerField, from SAMPLE_BY_TYPE). It is the page's one graphic
+ * wider than the column, and the step up from one question to a whole audit.
+ *
+ * Every count is read from lib/sample.ts. How many questions a paid audit
+ * runs is not published (website-plan §6, item 14), so the lede says it of
+ * the sample.
+ *
+ * NEW, awaiting Josh's sign-off (website-plan §6, "The rhythm pass"): the
+ * heading, the lede, the five labels and the closing line. The labels say
+ * what the customer did in plain words, because the report's names for the
+ * question types ("problem-aware", "adjacent") mean nothing to a stranger.
+ */
+const byType = (type: string) => {
+  const row = SAMPLE_BY_TYPE.find((t) => t.type === type);
+  if (!row) throw new Error(`lib/home.ts: no SAMPLE_BY_TYPE row for ${type} (lib/sample.ts)`);
+  return row;
+};
+const ASKED_BY_NAME = byType("Brand");
+const DESCRIBED_A_PROBLEM = byType("Problem-aware");
+const count = (value: number) => value.toLocaleString("en-US");
+
+export const FIELD = {
+  heading: "Where AI names you",
+  lede: `The sample audit asked ${SAMPLE_CYCLE.questions} questions, five times on each engine: ${count(SAMPLE_CYCLE.answers)} answers. Each mark is one answer, lit where it named ${SAMPLE_CLIENT}.`,
+  labels: {
+    Brand: "Asked about the business by name",
+    Category: "Asked for the best in its category",
+    Comparison: "Compared options",
+    "Problem-aware": "Described a problem",
+    Adjacent: "Asked a related question",
+  } as Readonly<Record<string, string>>,
+  closing: `When customers asked about ${SAMPLE_CLIENT} by name, ${ASKED_BY_NAME.named} of ${ASKED_BY_NAME.answers} answers named it. When they described a problem, ${DESCRIBED_A_PROBLEM.named} of ${DESCRIBED_A_PROBLEM.answers} did.`,
+};
+
+/* Every question type in the sample needs its plain label, so the field can
+   never draw a block without words under it. Fails the build. */
+for (const t of SAMPLE_BY_TYPE) {
+  if (!FIELD.labels[t.type]) {
+    throw new Error(`lib/home.ts: FIELD has no label for the ${t.type} questions`);
+  }
+}
 
 /**
  * The problem: the heading among the questions customers ask (the reference's

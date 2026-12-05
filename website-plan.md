@@ -71,6 +71,11 @@ the reference's composition with Sable's own content in it. Every section
 that ends in a decision ends in the same pair: **Get your audit** (filled)
 and **Book a call**.
 
+Since the rhythm pass (2026-12-04, §6) the sections after the fold fall
+into three acts, close together inside an act and a long pause between:
+**the problem** (items 2 and 3), **the audit** (items 4 to 7) and
+**buying** (items 8 to 10).
+
 1. **Fold**, centred, five things and about 45 words, then the product in
    a viewer that fades into the page (§6, "The Attio and Profound pass" and
    "No frame of hairlines"; on the dawn sky from the morning of 2026-12-03
@@ -127,23 +132,41 @@ and **Book a call**.
 5. **The five runs** (2026-12-03): "Five engines, five runs each" over "AI
    answers change from one run to the next. So we ask every question five
    times on each engine, and count the runs that name you." Then a panel:
-   the category question from the illustrative report, its five runs on
-   each engine drawn large, the client's marks beside its top competitor's,
-   and the totals (5 of 25 against 17). Each engine keeps its maker and
-   crawler tokens (lib/crawlers.ts), so the coverage grid this replaced
-   still has its job done. Words, never logos. It comes here, after the
-   report, as the method behind the numbers the visitor has just seen; it
-   opened the sheet for a day, where the reference runs client logos, until
-   Josh read the page in order (§6, "The home's order").
+   the category question from the illustrative report, then its totals,
+   **5** of 25 runs for the client against **17** for its top competitor,
+   set large over their own columns (the rhythm pass, 2026-12-04; they were
+   one sentence under the table until then), then the five runs on each
+   engine, the client's marks beside its competitor's. Each engine keeps
+   its maker and crawler tokens (lib/crawlers.ts), so the coverage grid this
+   replaced still has its job done. Words, never logos. It comes here, after
+   the report, as the method behind the numbers the visitor has just seen;
+   it opened the sheet for a day, where the reference runs client logos,
+   until Josh read the page in order (§6, "The home's order").
 
-6. **How it works**: "How the audit works" / "What happens after you pay, and
+6. **The whole sample audit** (the rhythm pass, 2026-12-04): "Where AI
+   names you" over "The sample audit asked 100 questions, five times on
+   each engine: 2,500 answers. Each mark is one answer, lit where it named
+   Bluequarry Growth." Then the field: all 2,500 answers as marks, wider
+   than the column, in five blocks by what the customer asked ("Asked about
+   the business by name", "Asked for the best in its category", "Compared
+   options", "Described a problem", "Asked a related question"), each with
+   its count (341 of 375 down to 5 of 250), and under it: "When customers
+   asked about Bluequarry Growth by name, 341 of 375 answers named it. When
+   they described a problem, 19 of 625 did." Every number is computed from
+   the illustrative cycle. The step up from one question (25 answers) to
+   the whole audit.
+
+7. **How it works**: "How the audit works" / "What happens after you pay, and
    how much of your time it takes." Start · Approve the facts · We run it ·
-   Walk through it, as four cards (they are a sequence, so they are
-   numbered), each over a small window of its artifact since 2026-12-04:
-   the audit or a call first, the fact sheet approved, the twenty-five runs,
-   the fix list.
+   Walk through it (they are a sequence, so they are numbered), down one
+   line since the rhythm pass, each number on the line and each step's
+   picture across from its words, alternating sides: the audit or a call
+   first, the fact sheet approved (its six fields), one answer graded for
+   presence, prominence and accuracy, the fix list with where each fix
+   lives. Until then four columns, each over a small window, the third of
+   them the twenty-five runs.
 
-7. **Pricing**, on the page: "Start with the audit" / "Pay once and keep the
+8. **Pricing**, on the page: "Start with the audit" / "Pay once and keep the
    report and the fix list, whether or not you work with us after." The
    audit's navy card at $1,197 one-time with its six inclusions and the pair.
    Beside it, **Ongoing GEO**: "After the audit, if you want it",
@@ -153,12 +176,12 @@ and **Book a call**.
    plans, by design (Josh, 2026-11-30). Under the cards the
    no-rankings line and the quiet fallback to the free check.
 
-8. **Before you buy**: the nine buying questions as an accordion with its own
+9. **Before you buy**: the nine buying questions as an accordion with its own
    FAQPage schema. Four answers are shared verbatim with /faq. Each answer
    unrolls as it opens. The ninth (2026-12-03), "How is this different from a
    free AI visibility scan?", answers the competitors' free "audits".
 
-9. **The close**: "See what AI tells your customers about you." /
+10. **The close**: "See what AI tells your customers about you." /
     "One audit, five engines, and a fix list you keep. $1,197, one-time." and
     the pair, then the footer, which the page fades into: a band across the
     whole page, under the "Sable" wordmark and the dawn's glow.
@@ -1488,6 +1511,44 @@ call bookings) so you know where the funnel leaks.
   4. **Cards stay where the thing is not a graphic**: the two price cards
      and the FAQ.
   5. No copy changed.
+- **The rhythm pass (2026-12-04, Josh, the same evening).** "The site feels
+  too boring and uniform. brainstorm ways to make scrolling it not as
+  boring and repetitiv". Measured at 1440: seven of the eight sections
+  under the fold opened the same way, every one 192px from the next,
+  nothing wider than the column, nearly all type 13 to 20px, the five-run
+  marks in five of the first six sections, and one fade-and-rise on every
+  block that moved. Brainstormed thirteen ideas (shape, scale, light,
+  motion, things to touch) and recommended four; Josh: "build". Decisions
+  (CLAUDE.md, "The rhythm pass"):
+  1. **Three acts**: the problem, the audit and buying, 128px between
+     sections inside an act and 288px between acts from 1280px (§2, the
+     note before item 1).
+  2. **The run panel leads with its totals**, set large over their columns
+     (§2, item 5).
+  3. **The field of 2,500 answers** after the run panel, the one graphic
+     wider than the column (§2, item 6).
+  4. **The steps down one line**, pictures alternating sides; step three
+     shows a graded answer instead of repeating the run panel (§2, item 7).
+  5. **Each graphic moves its own way**: the run panel fills row by row,
+     the field rises block by block, a Sky line draws down the steps with
+     the scroll.
+  6. **NEW, awaiting Josh's sign-off**: the field's heading ("Where AI
+     names you"), its lede, its five labels and its closing line (all in
+     lib/home.ts `FIELD`); "of 25 runs" under the totals; the steps'
+     picture words: "With a founder. No deck." under the call, the three
+     new fact-sheet fields ("Ownership", "Founding year", "Team size"), the
+     grades ("Presence", "Prominence", "Accuracy", and "Named", "First",
+     "Contradicts the fact sheet") and "Fix list". The graded answer is the
+     sample's existing Gemini excerpt. No heading, lede or body that was
+     already approved changed.
+  7. **Offered, waiting on Josh's yes** because each reverses one of his
+     choices: the ground warming from night toward dawn down the page (a
+     cousin of the skies removed on 2026-12-03) and the steps as a sticky
+     picture beside scrolling words (nothing pins since the Attio and
+     Profound pass). Also offered and not picked: the figures' statement as
+     a centred rest, the tour opening on its page, the report beside the
+     price card, one report page at full size, a run's answer on a mark,
+     and the answer demo's questions switching its conversation.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

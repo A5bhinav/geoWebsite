@@ -1,33 +1,42 @@
-import RunStrip from "./RunStrip";
-import { STEPS } from "@/lib/home";
+import { HERO, STEPS } from "@/lib/home";
 import { TYPE } from "@/lib/layout";
-import { SAMPLE_FIXES, SAMPLE_ROWS } from "@/lib/sample";
-import { AUDIT_TITLE, CALL_LENGTH, PRICING } from "@/lib/site";
+import { SAMPLE_CLIENT, SAMPLE_EXCERPTS, SAMPLE_FACT_FINDINGS, SAMPLE_FIXES } from "@/lib/sample";
+import { AUDIT_TITLE, CALL_LENGTH } from "@/lib/site";
 
 /**
- * The four steps after you pay (buy, approve, run, walk through), as four
- * cards across from 1024px and two from 640px (2026-12-03). They are a real
- * sequence, which is why they are numbered (CLAUDE.md: numbers only on a
- * real sequence), and the row's reading order carries it.
+ * The four steps after you pay (buy, approve, run, walk through). They are a
+ * real sequence, which is why they are numbered (CLAUDE.md: numbers only on
+ * a real sequence).
+ *
+ * A PATH (the rhythm pass, 2026-12-04, Josh: "The site feels too boring and
+ * uniform", then "build"). One line runs down the steps, each step's number
+ * sits on it, and each step's picture stands on the side opposite its words,
+ * alternating, so the section reads down the page as a sequence. Every other
+ * section on the home reads across. From 1024px the line runs down the
+ * middle; on a phone it runs down the left, with the words and then the
+ * picture beside it. As the steps scroll up, a Sky line draws down the grey
+ * one, and each number lights as the line reaches it (globals.css, "The
+ * steps' path"). Until then the steps were four columns across, each over a
+ * picture 112px tall.
  *
  * EACH STEP SHOWS ITS ARTIFACT (2026-12-04, when Josh found the home "too
- * bland and unprofessional" and chose product demos): a small picture over
- * the words, drawn from what the step really involves, on the page itself.
- * The same day the cards and the windows round the pictures went (Josh:
- * "remove the segmenting / carding of the graphics. and have them fit more
- * seamlessly onto the page"), so the four steps are open columns, told
- * apart by the room between them. The choice you start
- * with, the fact sheet you approve (its fields are the facts the engines get
- * wrong in the sample, SAMPLE_FACT_FINDINGS), the twenty-five runs of one
- * question (SAMPLE_ROWS, filling in turn as the run panel's do), and the
- * fix list you are walked through (SAMPLE_FIXES). The pictures repeat what
- * the words say, so they are aria-hidden.
+ * bland and unprofessional" and chose product demos), on the page itself
+ * with no card round it (Josh, the same day: "remove the segmenting /
+ * carding of the graphics"). The choice you start with; the fact sheet you
+ * approve, whose fields are the six facts the engines get wrong in the
+ * sample (SAMPLE_FACT_FINDINGS); one answer graded for presence, prominence
+ * and accuracy (the brand-question excerpt in SAMPLE_EXCERPTS, which
+ * contradicts the fact sheet); and the fix list you are walked through
+ * (SAMPLE_FIXES). Step three showed the twenty-five runs until the rhythm
+ * pass, which repeated the run panel a few screens up. The pictures repeat
+ * what the words say, so they are aria-hidden. The words come first in the
+ * markup, so a phone, a screen reader and a crawler read them first.
  *
- * For one night they were cells in a grid of shared lines, after Attio and
- * Profound, until Josh asked for that framing to go (2026-12-04). Before that
- * they were the reference's sticky notes (the sky rework, 2026-11-30):
- * tilted notes on a dashed path, and before that Daydream's stacking cards
- * (StepStack, 2026-11-29). The name is kept from the notes.
+ * Before the path they were four open columns (2026-12-04), for one night
+ * cells in a grid of shared lines after Attio and Profound, before that the
+ * reference's sticky notes (the sky rework, 2026-11-30): tilted notes on a
+ * dashed path, and before that Daydream's stacking cards (StepStack,
+ * 2026-11-29). The name is kept from the notes.
  */
 
 function Check() {
@@ -38,103 +47,151 @@ function Check() {
   );
 }
 
+function Choice({ on = false, title, sub }: { on?: boolean; title: string; sub: string }) {
+  return (
+    <span className="flex items-start gap-3">
+      <span
+        className={`mt-[3px] size-[15px] shrink-0 rounded-full ${on ? "border-[4.5px] border-sky" : "border border-field"}`}
+      />
+      <span className="min-w-0">
+        <span className={`block text-[15px] leading-snug ${on ? "font-semibold text-ink" : "text-ink-soft"}`}>
+          {title}
+        </span>
+        <span className="mt-1 block text-[13px] text-ink-faint">{sub}</span>
+      </span>
+    </span>
+  );
+}
+
 /** Start: the audit, or a call first. */
 function StartArt() {
   return (
-    <div className="flex flex-col gap-3">
-      <span className="flex items-center justify-between gap-3">
-        <span className="flex min-w-0 items-center gap-2.5">
-          <span className="size-3 shrink-0 rounded-full border-[3.5px] border-sky" />
-          <span className="truncate text-[12.5px] font-semibold text-ink">{AUDIT_TITLE}</span>
-        </span>
-        <span className="shrink-0 font-mono text-[11.5px] text-ink">{PRICING.audit}</span>
-      </span>
-      <span className="flex items-center gap-2.5">
-        <span className="size-3 shrink-0 rounded-full border border-field" />
-        <span className="truncate text-[12.5px] text-ink-soft">{`A ${CALL_LENGTH} call first`}</span>
-      </span>
-    </div>
+    <span className="flex flex-col gap-5">
+      <Choice on title={AUDIT_TITLE} sub={HERO.terms} />
+      <Choice title={`A ${CALL_LENGTH} call first`} sub="With a founder. No deck." />
+    </span>
   );
+}
+
+/* The fact sheet's fields: one for each statement the engines get wrong in
+   the sample, in the order SAMPLE_FACT_FINDINGS lists them. */
+const FACT_FIELDS = ["Services", "Minimum engagement", "Ownership", "Founding year", "Service area", "Team size"];
+if (FACT_FIELDS.length !== SAMPLE_FACT_FINDINGS.length) {
+  throw new Error("StepNotes: one fact-sheet field per finding in SAMPLE_FACT_FINDINGS");
 }
 
 /** Approve the facts: the fact sheet the answers are checked against. */
 function FactsArt() {
   return (
-    <div>
-      <span className="flex items-center justify-between text-[12px] text-ink-faint">
-        <span>Fact sheet</span>
-        <span className="heel bg-ok-bg px-2 py-px text-[10.5px] font-semibold text-ok">Approved</span>
+    <span className="block">
+      <span className="flex items-center justify-between gap-4 text-[13px] text-ink-faint">
+        <span className="truncate">{`Fact sheet, ${SAMPLE_CLIENT}`}</span>
+        <span className="heel shrink-0 bg-ok-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-ok">Approved</span>
       </span>
-      <span className="mt-3 flex flex-col gap-2">
-        {["Services", "Minimum engagement", "Service area"].map((field) => (
-          <span key={field} className="flex items-center gap-2 text-[12.5px] text-ink-soft">
+      <span className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
+        {FACT_FIELDS.map((field) => (
+          <span key={field} className="flex items-center gap-2 text-[14px] text-ink-soft">
             <Check />
             {field}
           </span>
         ))}
       </span>
-    </div>
+    </span>
   );
 }
 
-/** We run it: one question, five runs on each of the five engines. */
-function RunArt() {
+/* The answer step three grades: the brand question's excerpt, the one that
+   contradicts the fact sheet. Fails the build if the excerpt goes. */
+const GRADED =
+  SAMPLE_EXCERPTS.find((e) => e.rule === "Carries an urgent finding") ??
+  (() => {
+    throw new Error("StepNotes: no excerpt in SAMPLE_EXCERPTS carries an urgent finding");
+  })();
+
+function Grade({ term, value, tone }: { term: string; value: string; tone: "ok" | "risk" }) {
   return (
-    <div className="flex flex-col gap-[7px]">
-      {SAMPLE_ROWS.map((row, r) => (
-        <span key={row.engine} className="grid grid-cols-[78px_auto] items-center gap-3">
-          <span className="truncate text-[11.5px] text-ink-faint">{row.engine}</span>
-          <RunStrip named={row.you} runs={row.runs} size={11} gap={5} animate delay={r * 140} label={false} />
-        </span>
-      ))}
-    </div>
+    <span className="flex items-center gap-2 text-[13px] text-ink-faint">
+      {term}
+      <span
+        className={`heel whitespace-nowrap px-2.5 py-0.5 text-[12px] font-semibold ${
+          tone === "ok" ? "bg-ok-bg text-ok" : "bg-risk-bg text-risk"
+        }`}
+      >
+        {value}
+      </span>
+    </span>
   );
 }
 
-/** Walk through it: the fix list, ranked. */
+/** We run it: one answer, graded for presence, prominence and accuracy. */
+function GradeArt() {
+  return (
+    <span className="block">
+      <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] text-ink-faint">
+        <span>{`${GRADED.engine}, ${GRADED.run}`}</span>
+        <span className="font-mono text-[12px] text-ink-soft">{GRADED.question}</span>
+      </span>
+      <span className="mt-3 block text-[15px] leading-[1.55] text-ink">{`“${GRADED.text}”`}</span>
+      <span className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5">
+        <Grade term="Presence" value="Named" tone="ok" />
+        <Grade term="Prominence" value="First" tone="ok" />
+        <Grade term="Accuracy" value="Contradicts the fact sheet" tone="risk" />
+      </span>
+    </span>
+  );
+}
+
+/** Walk through it: the fix list, ranked, each fix with where it lives. */
 function FixArt() {
   return (
-    <ol className="flex flex-col gap-2">
-      {SAMPLE_FIXES.map((fix, i) => (
-        <li key={fix.fix} className="grid grid-cols-[14px_minmax(0,1fr)] items-baseline gap-2">
-          <span className="font-mono text-[11px] text-ink-faint">{i + 1}</span>
-          <span className="truncate text-[12.5px] text-ink-soft">{fix.fix}</span>
-        </li>
-      ))}
-    </ol>
+    <span className="block">
+      <span className="block text-[13px] text-ink-faint">Fix list</span>
+      <span className="mt-4 flex flex-col gap-3">
+        {SAMPLE_FIXES.map((fix, i) => (
+          <span key={fix.fix} className="grid grid-cols-[16px_minmax(0,1fr)_auto] items-baseline gap-x-3">
+            <span className="font-mono text-[12px] text-ink-faint">{i + 1}</span>
+            <span className="text-[14px] leading-[1.45] text-ink-soft">{fix.fix}</span>
+            <span className="heel whitespace-nowrap bg-note-bg px-2.5 py-0.5 text-[11.5px] font-semibold text-note">
+              {fix.where}
+            </span>
+          </span>
+        ))}
+      </span>
+    </span>
   );
 }
 
-const ART = [StartArt, FactsArt, RunArt, FixArt];
+const ART = [StartArt, FactsArt, GradeArt, FixArt];
 
 export default function StepNotes() {
   if (ART.length !== STEPS.steps.length) {
     throw new Error("StepNotes: one artifact per step in lib/home.ts STEPS");
   }
   return (
-    <ol className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-      {STEPS.steps.map((step, i) => {
-        const Art = ART[i];
-        return (
-          <li
-            key={step.no}
-            data-fill
-            className="reveal flex flex-col"
-            style={{ "--i": i } as React.CSSProperties}
-          >
-            {/* One height from 640px, so the four pictures share a foot
-                across the row; a phone stacks them at their own height. */}
-            <div aria-hidden="true" className="flex flex-col justify-end sm:h-[112px]">
-              <Art />
-            </div>
-            <div className="flex flex-1 flex-col pt-7">
-              <span className="text-[13px] font-semibold tabular-nums text-sky">{step.no}</span>
-              <h3 className={`${TYPE.h3} mt-1.5 text-ink`}>{step.name}</h3>
-              <p className="mt-2 text-[15px] leading-[1.6] text-ink-soft">{step.body}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+    <div className="steps-path">
+      {/* The line, and the Sky line that draws down it with the scroll. */}
+      <span aria-hidden="true" className="steps-line" />
+      <span aria-hidden="true" className="steps-line steps-line-fill" />
+      <ol className="steps-list">
+        {STEPS.steps.map((step, i) => {
+          const Art = ART[i];
+          return (
+            <li key={step.no} className="steps-row" data-art={i % 2 === 0 ? "left" : "right"}>
+              <span aria-hidden="true" className="steps-node heel">
+                <span className="steps-node-lit heel" />
+                {step.no}
+              </span>
+              <div className="steps-words reveal">
+                <h3 className={`${TYPE.h3} text-ink`}>{step.name}</h3>
+                <p className="mt-2 max-w-[38ch] text-[15px] leading-[1.6] text-ink-soft">{step.body}</p>
+              </div>
+              <div aria-hidden="true" className="steps-art reveal-side">
+                <Art />
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }

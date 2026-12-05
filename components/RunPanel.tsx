@@ -25,6 +25,13 @@ import {
  * from 2026-11-30. The engines keep their makers and crawler tokens, so that
  * grid's job rides along.
  *
+ * IT LEADS WITH THE RESULT (the rhythm pass, 2026-12-04, Josh: "The site
+ * feels too boring and uniform", then "build"). The totals, 5 of 25 against
+ * 17, stand over their own columns as the largest figures on the page, and
+ * the five engines' rows under them are the proof. Until then the totals
+ * were one 15px sentence under the table, the punchline after the evidence.
+ * The totals carry each column's name and key, so the table's head row went.
+ *
  * Every mark is read from SAMPLE_ROWS, the category question's runs: the
  * client in cobalt, the bright note on light, and its top competitor stepping
  * down to slate (CLAUDE.md, "Absence has two directions"). Those rows also
@@ -50,7 +57,10 @@ const RUNS_TOTAL = sum("runs");
 const MARK = "clamp(14px, 1.72vw, 22px)";
 const GAP = "clamp(4px, 0.4vw, 6px)";
 
-const ROW_GRID = "grid gap-x-8 gap-y-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] lg:items-center xl:gap-x-[3vw]";
+/* One column template for the totals and every row, so a total stands over
+   its own column of marks. */
+const COLUMNS = "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)] gap-x-8 xl:gap-x-[3vw]";
+const ROW_GRID = `grid gap-y-4 ${COLUMNS} lg:items-center`;
 
 function Runs({
   name,
@@ -69,7 +79,7 @@ function Runs({
 }) {
   return (
     <div className="min-w-0">
-      {/* The column heads carry the name from lg; below it, each strip does. */}
+      {/* The totals carry the name from lg; below it, each strip does. */}
       <p className="mb-2 truncate text-[12.5px] font-semibold text-ink-faint lg:sr-only">{name}</p>
       <div className="flex items-center gap-3 lg:gap-4">
         <RunStrip
@@ -90,12 +100,37 @@ function Runs({
   );
 }
 
-function Key({ name, tone }: { name: string; tone: "light" | "slate" }) {
+/** A column's total: its business and key, then the count of runs that
+    named it, large. Cobalt for the client, slate for its rival, as their
+    marks are. */
+function Total({
+  name,
+  named,
+  tone,
+  index,
+}: {
+  name: string;
+  named: number;
+  tone: "light" | "slate";
+  index: number;
+}) {
   return (
-    <span className="flex min-w-0 items-center gap-2">
-      <RunStrip named={1} runs={1} tone={tone} size={10} label={false} />
-      <span className="truncate">{name}</span>
-    </span>
+    <div className="reveal min-w-0" style={{ "--i": index } as React.CSSProperties}>
+      <p className="flex min-w-0 items-center gap-2 text-[13.5px] font-semibold text-ink-soft">
+        <RunStrip named={1} runs={1} tone={tone} size={10} label={false} />
+        <span className="truncate">{name}</span>
+      </p>
+      <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span
+          className={`display display-light text-[clamp(64px,8.1vw,104px)] leading-[0.92] ${
+            tone === "light" ? "text-cobalt" : "text-slate"
+          }`}
+        >
+          {named}
+        </span>
+        <span className="text-[15px] text-ink-soft">{`of ${RUNS_TOTAL} runs`}</span>
+      </p>
+    </div>
   );
 }
 
@@ -105,33 +140,28 @@ export default function RunPanel() {
        carding of the graphics. and have them fit more seamlessly onto the
        page"): no card and no rules between rows; the rows share one grid,
        so the alignment carries the table. A card on the night before.
-       `data-fill` lets BarFill fill the marks in turn as it comes into
-       view. */
-    <figure data-fill>
-      <figcaption className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-        <span className="min-w-0">
-          <span className="block text-[13.5px] font-semibold text-ink-faint">
-            {RUNS.questionLabel}
-          </span>
-          <span className="mt-2 block font-mono text-[16px] leading-snug text-ink">
-            {SAMPLE_QUERY}
-          </span>
-        </span>
-        <span className="text-[13px] text-ink-faint">{SAMPLE_LABEL}</span>
+
+       Each row fills its own marks as it comes into view (`data-fill` on
+       the row, BarFill), so the engines light one after another down the
+       table as it scrolls up the screen; they all filled at once until the
+       rhythm pass. The figure keeps `data-fill` too: BarFill marks it as
+       soon as it shows, and motion.spec.ts reads that as the sign the
+       island is listening. */
+    <figure data-fill className={`grid ${COLUMNS}`}>
+      <figcaption className="min-w-0 lg:self-end">
+        <span className="block text-[13.5px] font-semibold text-ink-faint">{RUNS.questionLabel}</span>
+        <span className="mt-2 block font-mono text-[16px] leading-snug text-ink">{SAMPLE_QUERY}</span>
+        <span className="mt-3 block text-[13px] text-ink-faint">{SAMPLE_LABEL}</span>
       </figcaption>
 
-      <div
-        aria-hidden="true"
-        className={`${ROW_GRID} mt-[clamp(28px,3vw,43px)] hidden pb-3 text-[13.5px] font-semibold text-ink-faint lg:grid`}
-      >
-        <span>Engine</span>
-        <Key name={SAMPLE_CLIENT} tone="light" />
-        <Key name={RIVAL} tone="slate" />
+      <div className="mt-10 grid grid-cols-2 gap-x-4 lg:contents">
+        <Total name={SAMPLE_CLIENT} named={YOU_TOTAL} tone="light" index={0} />
+        <Total name={RIVAL} named={RIVAL_TOTAL} tone="slate" index={1} />
       </div>
 
-      <ul className="mt-4 lg:mt-0">
-        {ROWS.map((row, r) => (
-          <li key={row.name} className={`${ROW_GRID} py-[clamp(14px,1.4vw,20px)]`}>
+      <ul className="mt-8 lg:col-span-3 lg:mt-[clamp(32px,3.4vw,48px)]">
+        {ROWS.map((row) => (
+          <li key={row.name} data-fill className={`${ROW_GRID} py-[clamp(14px,1.4vw,20px)]`}>
             <div className="min-w-0">
               <p className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">
                 {row.name}
@@ -149,17 +179,13 @@ export default function RunPanel() {
               </p>
             </div>
             <div className="grid grid-cols-2 gap-x-4 lg:contents">
-              {/* Row by row, the client's marks a beat before the rival's. */}
-              <Runs name={SAMPLE_CLIENT} engine={row.name} named={row.you} runs={row.runs} tone="light" delay={r * 160} />
-              <Runs name={RIVAL} engine={row.name} named={row.rival} runs={row.runs} tone="slate" delay={r * 160 + 80} />
+              {/* The client's marks a beat before the rival's. */}
+              <Runs name={SAMPLE_CLIENT} engine={row.name} named={row.you} runs={row.runs} tone="light" delay={0} />
+              <Runs name={RIVAL} engine={row.name} named={row.rival} runs={row.runs} tone="slate" delay={140} />
             </div>
           </li>
         ))}
       </ul>
-
-      <p className="mt-8 text-[15px] font-semibold leading-[1.5] text-ink">
-        {`${SAMPLE_CLIENT} was named in ${YOU_TOTAL} of ${RUNS_TOTAL} runs. ${RIVAL} was named in ${RIVAL_TOTAL}.`}
-      </p>
     </figure>
   );
 }

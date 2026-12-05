@@ -22,7 +22,11 @@ import { PAGES } from "./pages";
  *
  * The four steps stacked as sticky cards until the sky rework (2026-11-30),
  * which set them as the reference's sticky notes on a dashed path instead
- * (StepNotes.tsx). Notes do not pin, so that test went with the cards.
+ * (StepNotes.tsx). Notes do not pin, so that test went with the cards. Since
+ * the rhythm pass (2026-12-04) they run down one line whose Sky stroke draws
+ * with the scroll; it holds nothing, so "nothing pins" covers it. The field
+ * of 2,500 answers fills like the bars, once in view, and is lit from the
+ * start with reduced motion or with JavaScript off.
  *
  * Runs in all three projects: sticky positioning and :has() are exactly what
  * WebKit and iOS Safari handle differently. Rules in globals.css, "Data
@@ -143,6 +147,21 @@ test.describe("with motion allowed", () => {
     await expect.poll(scale, { timeout: 6000 }).toMatch(/^1( 1)?$/);
   });
 
+  /* The field of 2,500 answers (the rhythm pass, 2026-12-04): its lit marks
+     wait their own height below each block, clipped, and rise into place
+     once the block is in view. A fill runs to the end, so the field never
+     rests on a wrong count. */
+  test("the field's marks rise into place once their block is in view", async ({ page }) => {
+    await page.goto("/");
+    const block = page.locator(".afield-block").first();
+    const shift = () => block.locator(".afield-lit").evaluate((el) => getComputedStyle(el).translate);
+    // Off screen, the lit marks wait below their block.
+    expect(await shift()).not.toBe("none");
+    await block.scrollIntoViewIfNeeded();
+    await expect(block).toHaveClass(/\bis-in\b/);
+    await expect.poll(shift, { timeout: 6000 }).toBe("none");
+  });
+
   test("the sample report scrolls natively: its pages move one for one", async ({
     page,
   }, testInfo) => {
@@ -198,13 +217,17 @@ test.describe("with reduced motion (the suite's default)", () => {
     await page.waitForLoadState("networkidle");
     const state = await page.evaluate(() => ({
       bars: [...document.querySelectorAll(".bar-fill")].map((el) => getComputedStyle(el).scale),
-      faded: [...document.querySelectorAll(".reveal")].filter((el) => getComputedStyle(el).opacity !== "1").length,
+      faded: [...document.querySelectorAll(".reveal, .reveal-side")].filter((el) => getComputedStyle(el).opacity !== "1").length,
+      field: [...document.querySelectorAll(".afield-lit")].map((el) => getComputedStyle(el).translate),
     }));
     // Nothing arrives: every block that would fade in is simply there.
     expect(state.faded).toBe(0);
     expect(state.bars.length).toBeGreaterThan(0);
     // Full either way: no empty state ("none"), or filled at once ("1").
     expect(state.bars.every((s) => /^(none|1( 1)?)$/.test(s))).toBe(true);
+    // The field's marks are lit where they stand, on every block.
+    expect(state.field.length).toBe(5);
+    expect(state.field.every((t) => t === "none")).toBe(true);
   });
 
   test("a buying question opens and closes at once", async ({ page }) => {
@@ -230,9 +253,13 @@ test.describe("with JavaScript off", () => {
     await page.goto("/");
     const state = await page.evaluate(() => ({
       bars: [...document.querySelectorAll(".bar-fill")].map((el) => getComputedStyle(el).scale),
+      field: [...document.querySelectorAll(".afield-lit")].map((el) => getComputedStyle(el).translate),
     }));
     // Bars are data: without the script's empty state they are drawn full.
     expect(state.bars.every((s) => s === "none")).toBe(true);
+    // So are the field's marks: lit where they stand, no script needed.
+    expect(state.field.length).toBe(5);
+    expect(state.field.every((t) => t === "none")).toBe(true);
   });
 
   test("the sample report reads whole, its notes held by CSS alone", async ({ page }) => {

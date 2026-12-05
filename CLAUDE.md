@@ -104,7 +104,7 @@ that fails its own audit.
 
 `app/` (one folder per route — see scaffold.md §2 for the full tree) ·
 `components/` (Header, Footer, Cta, ActionPair, ActionLink, Scenery,
-HeroReport, AnswerDemo, FindingsTour, RunPanel, RunStrip, StepNotes,
+HeroReport, AnswerDemo, FindingsTour, RunPanel, AnswerField, RunStrip, StepNotes,
 FounderCards, Icon, Eyebrow, StatTile, FindingsPanel, StageTabs,
 HonestyBlock, FaqSection, ReportTour, ReportSections, ReportPages, FreeCheckForm,
 ContactForm, and the render-nothing islands BarFill, StageAutoplay and
@@ -298,7 +298,50 @@ visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
   option. If a feature seems to need a heavy dependency, it's probably the
   wrong feature.
 
-## Design system (the sky rework of Sable, 2026-11-30; night to dawn, the night theme, and the Attio and Profound pass, 2026-12-03; product demos, 2026-12-04)
+## Design system (the sky rework of Sable, 2026-11-30; night to dawn, the night theme, and the Attio and Profound pass, 2026-12-03; product demos and the rhythm pass, 2026-12-04)
+
+**The rhythm pass (2026-12-04, evening). How the page paces.** After the
+product demos, Josh: "The site feels too boring and uniform. brainstorm
+ways to make scrolling it not as boring and repetitiv". Measured at 1440:
+seven of the eight sections under the fold opened the same way (a 40px
+head on the left edge, one block across the column under it), every one
+192px from the next, nothing wider than the column, nearly everything
+13–20px type, the five-run marks in five of the first six sections, and
+one fade-and-rise on all twenty blocks that moved. The demos had given the
+page things to look at, but each went into the same section shape, so the
+page kept one even beat. Offered a brainstorm (shape, scale, light, motion,
+things to touch), he answered "build" to the four recommended. So, on the
+home:
+- **Three acts** (`ACT_TOP` / `ACT_BOTTOM`, `SECTION_IN_TOP` /
+  `SECTION_IN_BOTTOM` in lib/layout.ts): the problem (the answer demo, the
+  figures), the audit (the tour, the runs, the field, the steps), buying
+  (the price, the questions, the close). Inside an act, sections are 128px
+  apart from 1280px (96px on a phone); between acts, 288px (192px). The room
+  is the act break; no rule, label or band marks it.
+- **The run panel leads with its result** (`RunPanel`): 5 of 25 against
+  17, display-light at up to 104px in the marks' own colours (cobalt for the
+  client, slate for its rival), stand over their columns as the page's
+  largest figures, with the engines' rows under them as the proof.
+- **The field** (`AnswerField`): the sample audit's 2,500 answers, one plume
+  mark each, lit where it named the client, in five blocks by what the
+  customer asked. It is **the one graphic wider than the column**: the
+  window less its margin, up to 1430px. Its head and closing line keep the
+  column's edge. It is drawn as five masked boxes, never 2,500 elements.
+- **The steps read down a line** (`StepNotes`): each number on one line, each
+  picture across from its words, alternating sides from 1024px. Every other
+  section reads across. Step three's picture is a graded answer; it showed
+  the twenty-five runs, which repeated the run panel.
+- **Each graphic moves its own way** ("Motion"): the run panel lights row
+  by row, the field rises block by block, and a Sky line draws down the
+  steps with the scroll. Text keeps the plain fade.
+Not built, and each needs Josh's yes, because each reverses something he
+chose: the page's ground warming from night toward dawn as it scrolls (a
+cousin of the skies he removed, "The page and the grounds"), and the steps
+as a sticky picture beside scrolling words (nothing has pinned since the
+Attio and Profound pass). Also offered and not picked yet: the stats as a
+centred rest, the tour opening on its page, the report's cover and fix list
+beside the price card, one report page at full size, a run's answer on a
+mark, and the answer demo's questions switching its conversation.
 
 **Product demos (2026-12-04). What fills the page.** On the night theme
 after the hairline frame went, Josh: "The entire thing being navy blue
@@ -323,8 +366,9 @@ our own chips, never their logos**. So, on the home:
 - **Pictures of the figures** (`StatTile` `chart`): a stat is drawn in
   plume marks where lib/stats.ts gives it numbers to draw; a projection
   stays words, as a strip under the drawn tiles.
-- **Each step shows its artifact** (`StepNotes`): a small window over each
-  step's words.
+- **Each step shows its artifact** (`StepNotes`): a picture of what the
+  step involves, across from its words down a line since the rhythm pass
+  (above); a small window over the words until then.
 - No grain, no texture, no light pools: texture was offered and not chosen,
   and haze is still a tell. Colour comes from the product (the report's
   paper, cobalt, the status chips, the Sky line), never from decoration.
@@ -364,7 +408,8 @@ the headline 64px at 1440 and 85px at 1920, a section head 55px and 72px. So:
   -0.025em (it was 460 at -0.035em). Never a size that grows past 1280px
   with the viewport again.
 - **One column, fixed**: 1200px from 1280px up, centred at any width past it
-  (`--gutter`).
+  (`--gutter`). One graphic leaves it on purpose: the home's field of 2,500
+  answers (the rhythm pass, above). A second needs a reason as strong.
 - **No frame of hairlines, ever** (Josh, 2026-12-04: "revert the profound
   segmenting thing. That seems uniquely theres and imitating it would feel
   too unoriginal"). For one night the page had Profound's and Attio's
@@ -726,7 +771,11 @@ preference:
   row. A `.reveal` never goes on an element that sets its own translate or
   that positions absolute children: the reveal's translate overrides the
   one and becomes the other's containing block mid-move, so it sits on an
-  inner wrapper or on each item instead.
+  inner wrapper or on each item instead. Nor on a block much taller than a
+  phone's screen: its range would leave copy still faint in the upper 40%,
+  so the run panel's totals arrive and its rows do not (the rhythm pass).
+  The steps' pictures arrive from their own side (`.reveal-side`, the same
+  range, a horizontal start from 1024px).
 - **The answer demo's arrival** (2026-12-04, globals.css "The answer
   demo"): the home's one orchestrated moment. One `view()` timeline on the
   figure drives it all: the question rises, the answer streams down under
@@ -741,12 +790,21 @@ preference:
 - **Data fills**: rate bars (`.bar-fill`) fill once their panel is in view.
   The panel carries `data-fill` and the `BarFill` island puts `.is-in` on it
   once; each row's delay is its inline `--stagger`. The run panel's marks fill
-  the same way, in turn (RunStrip `animate`). No script-gated hook ever hides
+  the same way, in turn (RunStrip `animate`), each engine's row as it comes
+  into view, since every row carries its own `data-fill` (the rhythm pass).
+  The field's lit marks rise into place from below once its block is in
+  view, block by block where the blocks stand side by side; a fill always
+  runs to the end, so a count is never shown part drawn. No script-gated hook ever hides
   copy: motion.spec.ts fails on any `data-reveal` in the export. The bars'
   empty state hangs off `html.js-reveal`, a name kept because the inline
   script that sets it is hash-pinned in harden-export.mjs.
 - **Scroll depth** (scroll-linked, inside `@supports (animation-timeline:
-  view())`): `.depth-in` objects (the console) settle from 94%. The hero's
+  view())`): `.depth-in` objects (the console) settle from 94%. The steps'
+  Sky line draws down their grey one (the rhythm pass): its tip holds at 60%
+  of the screen's height (an `entry-crossing` range offset by 40vh), and
+  each step's number lights as it crosses the same height. It stops where
+  the hand stops, which is allowed because it carries no data; marks and
+  bars never stop part way. The hero's
   copy lifted away under the pinned fold's sheet, and the header turned from
   clear to solid on the scroll, until the Attio and Profound pass took both
   with the pin.
@@ -767,8 +825,6 @@ preference:
   transition events from `::details-content`. It stands aside for reduced
   motion and where `::details-content` is unknown. motion.spec.ts proves both
   directions in all three engines.
-- **The step notes straighten when pointed at** (`.step-note:hover`): motion
-  that answers the hand, and only that.
 - **The console's stage bar** on /how-it-works: the checked tab's bar fills and
   hands on to the next stage, and the panels crossfade. The timing is CSS; the
   one script is the behavior-only `StageAutoplay` island that moves the radio
@@ -890,13 +946,20 @@ pages of the sample report in the fold's viewer, the verbatim answers in
 front, the cover and the fix list behind, with one floating label, "Fix
 list"), RunPanel (one question, five runs on each engine, the client's marks
 in cobalt beside its top competitor's in slate, with each engine's
-crawlers), AnswerDemo (2026-12-04: one customer question asked and
+crawlers; since the rhythm pass its totals lead, large, over their
+columns, and each row fills as it arrives), AnswerField (the rhythm pass,
+2026-12-04: the sample audit's 2,500 answers as one plume mark each, lit
+where they named the client, in five blocks by what the customer asked;
+five masked boxes, three layouts by its own width, the one graphic wider
+than the column), AnswerDemo (2026-12-04: one customer question asked and
 answered, beside the list of questions customers ask and the audit's readout
 of its five runs, three open columns on the page; `SAMPLE_ANSWER`), FindingsTour (2026-12-04: the six
 findings and the fix list as tabs beside the sample report's own page for
 each, radio inputs and `:has()` like the console, autoplay through
-`StageAutoplay`), StepNotes (the four steps as four cards, each with a small
-window of its artifact; the name is kept from when they were sticky notes)
+`StageAutoplay`), StepNotes (the four steps down one line since the rhythm
+pass, each number on it and each picture across from its words, sides
+alternating from 1024px; four columns over small windows before it; the
+name is kept from when they were sticky notes)
 and StatTile's charts. QuestionBubbles, ReportPanels (`VisibilityPanel`,
 `FixListPanel`) and ShowcaseCard were deleted in the product-demos pass
 (2026-12-04) and are in git before it. FoldPin was deleted with the pinned fold (2026-12-03). BarFill (fills the bars in any `data-fill` panel) is
@@ -949,8 +1012,11 @@ of the pages are left-aligned, and the close is centred.
 - **Vertical rhythm** (`SECTION_Y`, from `SECTION_TOP` and
   `SECTION_BOTTOM`): 64px above and below on phones, 80px from md, 96px from
   1280px, the same past it, so two sections sit 192px apart on a laptop and
-  the room alone tells them apart. A label capsule sits `EYEBROW_GAP` (16px)
-  over its heading, so the room goes around the group, not inside it.
+  the room alone tells them apart. The home spaces its sections in three
+  acts instead (the rhythm pass): 128px apart inside an act, 288px between
+  acts, from 1280px (96px and 192px on a phone). A label capsule sits
+  `EYEBROW_GAP` (16px) over its heading, so the room goes around the group,
+  not inside it.
 - **The `wide:` (1600px) and `ultra:` (2200px) theme breakpoints** are still
   declared in `globals.css` but no call site uses them since the column
   stopped growing. If one is ever needed, use them, never arbitrary
@@ -1002,8 +1068,13 @@ heading over the answer demo: one customer's question, answered without
 the client) · how much (the statement over the drawn figures) · what the
 audit finds and what you get (the findings tour: each finding beside the
 report page that answers it, the fix list last) · how it is measured (the
-run panel) · what happens after you pay (the four steps) · what it costs
-(the pricing) · the buying questions · the close. Until 2026-12-04 the
+run panel, its totals first) · what the whole audit reads (the field: one
+question was 25 answers, the sample audit is 2,500) · what happens after
+you pay (the four steps) · what it costs (the pricing) · the buying
+questions · the close. Since the rhythm pass these fall into three acts,
+told apart by a longer pause: the problem (the answer demo, the figures),
+the audit (the tour, the runs, the field, the steps), buying (the price,
+the questions, the close). Until 2026-12-04 the
 problem heading stood over a grid of question bubbles, the findings were
 rows with a mono line each, and two showcase cards (the visibility page
 and the fix list) followed them. The run
@@ -1028,16 +1099,17 @@ section, read the page top to bottom as a stranger and check it.
   report's pages, then the sections on the night, told apart by the room
   between them, every graphic on the ground itself: the answer demo in
   three open columns, the drawn figures, the findings tour with its page
-  fading into the night, the run panel's table, the steps over their
-  pictures; the prices as cards, and the close over the footer.
+  fading into the night, the run panel's table, the field, the steps down
+  their line; the prices as cards, and the close over the footer.
 - The grids reflow by columns only (three, two, one across), so the markup
   order never changes and the copy comes first for phones, screen readers
   and crawlers.
 
 **Claim + artifact rule.** No section ships as text-only. Every claim is paired
 with a concrete artifact (the hero's report pages, the answer demo, the
-run panel, the findings tour's pages, the drawn figures, the steps'
-windows, the console's stage cards, the query set card, the judge verdict).
+run panel, the field of 2,500 answers, the findings tour's pages, the drawn
+figures, the steps' pictures, the console's stage cards, the query set
+card, the judge verdict).
 Every page gets one signature element (home: the report in its viewer;
 /how-it-works: the console; /sample-report: the report viewer). On the home
 every one of the six findings shows the whole report page that answers it
@@ -1049,8 +1121,12 @@ the report in miniature.
 (`SAMPLE_LABEL`, "Illustrative example, not a real client"). The Bluequarry
 dataset is ONE canonical set, and every panel that shows it computes from it
 rather than retyping it (the hero's report pages, the answer demo, the run
-panel, the findings tour's pages, the steps' windows, the /how-it-works
-console's stage cards, the /sample-report pages). The answer demo's answer
+panel, the field, the findings tour's pages, the steps' pictures, the
+/how-it-works console's stage cards, the /sample-report pages). The field
+reads `SAMPLE_BY_TYPE` and checks at build time that it adds up to
+`SAMPLE_CYCLE`, and its copy says the 100 questions of the sample, because
+how many questions a paid audit runs is not published (website-plan §6,
+item 14). The answer demo's answer
 (`SAMPLE_ANSWER`, 2026-12-04) is the one engine answer written for the
 home: ChatGPT's first run of the category question, checked at build time
 against `SAMPLE_ROWS` and the excerpts (the client is named once on ChatGPT,
@@ -1061,8 +1137,8 @@ question grid (`SAMPLE_GRID`, its Figure 2) is part of that set: its category ro
 figure set not derived from `SAMPLE_ROWS`: modest and mixed on purpose, with
 Google AI flat, so it cannot read as a promised result. Each report page
 carries `SAMPLE_LABEL` in its footer, on the hero and on /sample-report alike,
-the run panel in its caption, and the answer demo under it (one caption
-for the window and the card). The competitors are the fictional cast already verified for
+the run panel in its caption, the field under it, and the answer demo
+under it (one caption for the window and the card). The competitors are the fictional cast already verified for
 /sample-report, never a real business. Never label invented data as a real or
 anonymized client — swap in a real run via lib/sample.ts when one is cleared
 (website-plan §6).

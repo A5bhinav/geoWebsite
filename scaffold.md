@@ -86,6 +86,9 @@ geoWebsite/
 │   ├── StatTile.tsx            # stat + source line; draws the figure in plume marks where lib/stats.ts gives a `chart` (2026-12-04)
 │   ├── AnswerDemo.tsx          # home only: a customer's question answered, the audit's five-run readout beside it, open on the page; one scroll timeline (2026-12-04)
 │   ├── FindingsTour.tsx        # home only: findings as CSS-only radio tabs beside the sample report's pages; autoplay via StageAutoplay (2026-12-04)
+│   ├── RunPanel.tsx            # home only: one question's five runs per engine, its totals first and large (rhythm pass 2026-12-04)
+│   ├── AnswerField.tsx         # home only: the sample audit's 2,500 answers as masked mark blocks, wider than the column (rhythm pass 2026-12-04)
+│   ├── StepNotes.tsx           # home only: the four steps down one line, pictures alternating sides, a Sky line drawn with the scroll (rhythm pass 2026-12-04)
 │   ├── StageTabs.tsx           # /how-it-works console: CSS-only radio tabs, works with JS off
 │   ├── StageAutoplay.tsx       # 'use client' behavior-only island: console and findings-tour autoplay, renders nothing
 │   ├── HonestyBlock.tsx        # the no-guarantees block (reused verbatim)
@@ -126,7 +129,7 @@ here — when the name and prices land, they change in ONE file.
 | Page | Composition | Schema (JSON-LD) |
 |---|---|---|
 | layout | Header, Footer | Organization + WebSite + ProfessionalService (site-wide) |
-| / | Fold (terms pill, headline, pair, RunStrip proof line) over HeroReport (three pages of the PDF from ReportPages, standing on the page), AnswerDemo (three open columns: the customer questions, one answered without the client, the audit's five-run readout beside it), statement + StatTile×3 (two drawn, the projection as a strip), FindingsTour (the six findings and the fix list as tabs beside the sample report's own pages), RunPanel, StepNotes (each step over a window of its artifact), pricing (the audit card and the Ongoing GEO range), FaqSection (accordion), Cta; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30; report hero and run panel 2026-12-03; product demos 2026-12-04) | WebPage + Service (audit Offer) + FAQPage |
+| / | Fold (terms pill, headline, pair, RunStrip proof line) over HeroReport (three pages of the PDF from ReportPages, standing on the page), AnswerDemo (three open columns: the customer questions, one answered without the client, the audit's five-run readout beside it), statement + StatTile×3 (two drawn, the projection as a strip), FindingsTour (the six findings and the fix list as tabs beside the sample report's own pages), RunPanel (totals first), AnswerField (the sample audit's 2,500 answers, wider than the column), StepNotes (the steps down one line, each across from a picture of its artifact), pricing (the audit card and the Ongoing GEO range), FaqSection (accordion), Cta; spaced in three acts; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30; report hero and run panel 2026-12-03; product demos and the rhythm pass 2026-12-04) | WebPage + Service (audit Offer) + FAQPage |
 | /free-check | Slim header, FreeCheckForm, what-you'll-get list | WebPage + BreadcrumbList |
 | /sample-report | White page, like the rest: head, ReportTour on a navy viewer panel (twelve US Letter pages from ReportPages and ReportSections, two margin notes each, sticky beside the page from 1280px; no script), then Cta (2026-12-01; blue ground swapped for the panel 2026-12-03, the panel grey then navy the same day) | WebPage + BreadcrumbList |
 | /how-it-works | FaqSection (question-form H2s), HonestyBlock, Cta | WebPage + BreadcrumbList + FAQPage |

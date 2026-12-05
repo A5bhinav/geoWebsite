@@ -36,10 +36,10 @@ export const SECTION_X = `w-full ${GUTTER}`;
 
 /**
  * The vertical rhythm: 64px above and below on phones, 80px from md and 96px
- * from 1280px, the same at every width past it. With a rule across the
- * window between sections, each section is a room of its own at equal
- * padding, as Attio and Profound set theirs. The two halves are exported for
- * the sections that end somewhere else.
+ * from 1280px, the same at every width past it, so every inner page's
+ * sections sit an even distance apart. The two halves are exported for the
+ * sections that end somewhere else. The home spaces its sections in acts
+ * instead (below).
  */
 export const SECTION_TOP = "pt-16 md:pt-20 xl:pt-24";
 export const SECTION_BOTTOM = "pb-16 md:pb-20 xl:pb-24";
@@ -47,6 +47,21 @@ export const SECTION_Y = `${SECTION_TOP} ${SECTION_BOTTOM}`;
 
 /** Both, which is what almost every call site wants. */
 export const SECTION = `${SECTION_X} ${SECTION_Y}`;
+
+/**
+ * THE HOME IN ACTS (the rhythm pass, 2026-12-04, Josh: "The site feels too
+ * boring and uniform. brainstorm ways to make scrolling it not as boring and
+ * repetitiv", then "build"). Every section sat the same 192px from the next,
+ * so the page beat one even rhythm from top to bottom. The home now groups
+ * its sections into three acts (the problem, the audit, buying): the
+ * sections of one act sit closer, and a long pause marks the start of the
+ * next. Inside an act two sections are 96px apart on a phone and 128px
+ * from 1280px; between acts, 192px and 288px. Only the home uses these.
+ */
+export const SECTION_IN_TOP = "pt-12 md:pt-14 xl:pt-16";
+export const SECTION_IN_BOTTOM = "pb-12 md:pb-14 xl:pb-16";
+export const ACT_TOP = "pt-24 md:pt-28 xl:pt-36";
+export const ACT_BOTTOM = "pb-24 md:pb-28 xl:pb-36";
 
 /**
  * The eyebrow sits 16px over its heading, so the label and the heading read
