@@ -130,8 +130,10 @@ test.describe("with motion allowed", () => {
 
   test("rate bars fill once their panel is in view", async ({ page }) => {
     await page.goto("/");
-    // The first panel with bars: the run panel fills marks, not bars.
-    const panel = page.locator("figure[data-fill]:has(.bar-fill)").first();
+    // The first panel with bars: the run panel fills marks, not bars, and
+    // the hero's three report pages carry none. Since 2026-12-04 it is the
+    // findings tour's first page (an <article>), well below the fold.
+    const panel = page.locator("[data-fill]:has(.bar-fill)").first();
     const bar = panel.locator(".bar-fill").first();
     const scale = () => bar.evaluate((el) => getComputedStyle(el).scale);
     // Off screen, the bar waits empty.

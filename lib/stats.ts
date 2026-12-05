@@ -12,6 +12,14 @@ export type Stat = {
   bold?: string; // must be an exact substring of `text`
   source: string;
   url?: string;
+  /**
+   * The picture of the figure on its tile (StatTile, 2026-12-04), drawn from
+   * these numbers and nothing else, so it can never say more than the
+   * source does. `share`: `percent` of 100 marks lit. `ratio`: a row of
+   * `times` × 3 marks over a row of 3, the "3× fewer" read straight off.
+   * A projection gets none: there is nothing measured to draw.
+   */
+  chart?: { kind: "share"; percent: number } | { kind: "ratio"; times: number };
 };
 
 export const HOME_STATS: Stat[] = [
@@ -21,6 +29,7 @@ export const HOME_STATS: Stat[] = [
     bold: "up from 6%",
     source: "BrightLocal, 2026",
     url: "https://www.brightlocal.com/research/lcrs-ai-trust/",
+    chart: { kind: "share", percent: 45 },
   },
   {
     // Verified in substance (research-validation.md §1.2): 5,943 unique
@@ -31,6 +40,7 @@ export const HOME_STATS: Stat[] = [
     bold: "The shortlist got smaller.",
     source: "Sterling Sky / Places Scout, 322-market study",
     url: "https://www.sterlingsky.ca/",
+    chart: { kind: "ratio", times: 3 },
   },
   {
     // research-validation.md §1.3: 68% is the LOCAL-BUSINESS average
@@ -279,6 +289,16 @@ export const SAMPLING_FOOTNOTE: Stat = {
  * vendors publishing one are doing the thing we audit other people for.
  */
 export const PROBLEM_STATS: Stat[] = [HOME_STATS[0], HOME_STATS[1], REVENUE_STATS[0]];
+
+/* A tile's picture must draw the figure printed above it, so a chart can
+   never drift from its stat. Fails the build. */
+for (const stat of [...HOME_STATS, ...REVENUE_STATS]) {
+  const drawn =
+    stat.chart?.kind === "share" ? `${stat.chart.percent}%` : stat.chart?.kind === "ratio" ? `${stat.chart.times}×` : null;
+  if (drawn && !stat.value.startsWith(drawn)) {
+    throw new Error(`lib/stats.ts: "${stat.value}" draws a chart of ${drawn}`);
+  }
+}
 
 /* ---- The 2030 agentic-commerce forecasts --------------------------------
    FOUND 2026-09-18, while checking Josh's claim that "the expectation for

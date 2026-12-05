@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ActionLink from "@/components/ActionLink";
 import ActionPair from "@/components/ActionPair";
+import AnswerDemo from "@/components/AnswerDemo";
 import Check from "@/components/Check";
 import Cta from "@/components/Cta";
 import FaqSection from "@/components/FaqSection";
+import FindingsTour from "@/components/FindingsTour";
 import HeroReport from "@/components/HeroReport";
 import JsonLd from "@/components/JsonLd";
 import PageSchema from "@/components/PageSchema";
-import QuestionBubbles from "@/components/QuestionBubbles";
-import { FixListPanel, VisibilityPanel } from "@/components/ReportPanels";
 import RunPanel from "@/components/RunPanel";
 import RunStrip from "@/components/RunStrip";
-import ShowcaseCard from "@/components/ShowcaseCard";
 import StatTile from "@/components/StatTile";
 import StepNotes from "@/components/StepNotes";
 import {
@@ -27,7 +26,6 @@ import {
 } from "@/lib/home";
 import { SECTION, SECTION_X, TYPE } from "@/lib/layout";
 import { AUDIT_SCHEMA_DESCRIPTION } from "@/lib/offers";
-import { SAMPLE_LABEL } from "@/lib/sample";
 import { service } from "@/lib/schema";
 import { PROBLEM_STATS } from "@/lib/stats";
 import {
@@ -64,23 +62,23 @@ const LEDE = `${TYPE.lede} mt-4 max-w-[52ch] text-ink-soft`;
  * what the ones above it have said (Josh, 2026-12-03: "check the UI order
  * sanity"). Each slot keeps the reference's composition, with Sable's own
  * content in it:
- *   fold        what it is: its centred hero over a sky; the product rising
- *               out of it is the report itself, three pages of the PDF
- *               (HeroReport)
- *   problem     why it matters: its portraits around a headline, here the
- *               questions customers ask AI
- *   evidence    how much: its big statement over three stat cards (cited
- *               figures)
- *   the list    what the audit finds: its navy service list, six findings
- *   artifacts   what you get: its captioned photo cards, the report and the
- *               fix list on a dusk sky
+ *   fold        what it is: its centred hero, and under it the product,
+ *               the report itself, three pages of the PDF standing on the
+ *               page (HeroReport)
+ *   problem     why it matters: one customer's question, answered by an AI
+ *               without the client, with the audit reading it (AnswerDemo)
+ *   evidence    how much: the big statement over the cited figures, two of
+ *               them drawn (StatTile)
+ *   the tour    what the audit finds and what you get: each finding beside
+ *               the sample report's page that answers it, the fix list last
+ *               (FindingsTour)
  *   runs        how it is measured: one question run five times on each of
  *               the five engines, drawn large (RunPanel)
- *   steps       what happens after you pay: its sticky notes on a dashed
- *               path, the four real steps
+ *   steps       what happens after you pay: the four real steps, each over
+ *               a window of its artifact (StepNotes)
  *   pricing     what it costs: the audit as the lead card, the Ongoing GEO
  *               plans as one range beside it
- *   then the buying questions, and the close on the starred night. The
+ *   then the buying questions, and the close. The
  *   founders' section left the home on 2026-11-30 (Josh); the founders are
  *   on /about.
  *
@@ -100,6 +98,13 @@ const LEDE = `${TYPE.lede} mt-4 max-w-[52ch] text-ink-soft`;
  * That seems uniquely theres and imitating it would feel too unoriginal".
  * Nothing pins. Things fade and rise in as they arrive (globals.css,
  * "Arrival").
+ *
+ * PRODUCT DEMOS (2026-12-04). Josh: "The entire thing being navy blue feels
+ * too bland. Needs either texture, or some like graphics / demos or
+ * something", and he chose demos over texture. So the sections show the
+ * work instead of describing it in cards: the answer demo, the drawn
+ * figures, the tour of the report and the steps' windows. The engines are
+ * named in our chips, never shown by their logos.
  *
  * Copy lives in lib/home.ts; figures in lib/sample.ts and lib/stats.ts. Every
  * word is server-rendered, the FAQ answers included, so the page reads the
@@ -124,7 +129,8 @@ export default function Home() {
           What it is, in five things and about 45 words: the terms in a pill,
           a six-word headline in two lines, one line, the pair, and the proof
           line. Then the product: the report itself, three pages of the PDF
-          in a viewer whose foot fades into the page (2026-12-03). It sat on a
+          standing on the page, their foot fading into it (2026-12-04; in a
+          well, a viewer of the deep night, from 2026-12-03). It sat on a
           dawn sky that
           brightened behind the report until Josh, the same night: "the blue
           section below it the fact taht it's visible on the initial screen
@@ -164,93 +170,76 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="well hero-frame mt-12 md:mt-14">
+        <div className="hero-frame mt-10 md:mt-12">
           <HeroReport />
         </div>
       </section>
 
-      {/* ---- WHY IT MATTERS: the questions customers ask AI ----------------
-          The reference's portraits around a headline, set as a grid under it
-          since 2026-12-03, each question in a speech bubble (the plume's
-          heel) with the kind of business asking. */}
+      {/* ---- WHY IT MATTERS: one customer's question, answered ------------
+          The answer demo (2026-12-04, Josh: "the whole thing just feels too
+          bland and unprofessional", and he chose product demos), open on
+          the page with no window round it ("remove the segmenting / carding
+          of the graphics"): the questions customers ask, one asked and the
+          answer naming three competitors and leaving the client out, and the
+          audit's readout of the same question's five runs beside it.
+          The page's one orchestrated moment: it assembles as it scrolls in
+          (globals.css, "The answer demo"). The six questions sat here as a
+          grid of bubbles until then. */}
       <section className={SECTION}>
         <div className={HEAD}>
           <h2 className={H2}>{PROBLEM.heading}</h2>
-          <Link
-            href={PROBLEM.link.href}
-            className="btn btn-soft mt-6 px-4 py-[8px] text-[14.5px]"
-          >
-            {PROBLEM.link.label}
-          </Link>
         </div>
         <div className="mt-12 md:mt-14">
-          <QuestionBubbles />
+          <AnswerDemo />
         </div>
       </section>
 
-      {/* ---- HOW MUCH: the statement over three cited figures ------------- */}
+      {/* ---- HOW MUCH: the statement over three cited figures -------------
+          The figure that leads is drawn as well as stated (2026-12-04): 45%
+          as 45 of 100 marks, beside its words, and "3× fewer" as nine marks
+          over three. The projection stays words: nothing measured to draw. */}
       <section className={SECTION}>
         <h2 className="reveal max-w-[34ch] text-[clamp(22px,2.4vw,30px)] font-normal leading-[1.3] tracking-[-0.02em] text-ink text-pretty">
           {PROBLEM.body}
         </h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-3 md:mt-12">
+        {/* The two drawn figures share a row, the one that leads wider; the
+            projection runs under them as one strip. */}
+        <div className="mt-12 grid gap-x-16 gap-y-14 md:mt-14 md:grid-cols-2 lg:grid-cols-12">
           {PROBLEM_STATS.map((stat, i) => (
-            <div key={stat.source + stat.value} className="reveal" style={{ "--i": i } as React.CSSProperties}>
-              <StatTile stat={stat} />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ---- WHAT THE AUDIT FINDS (the reference's service list) ----------
-          All six findings as rows, each with one line of the illustrative
-          report in mono, so every claim shows its artifact in miniature. */}
-      <section className={SECTION}>
-        <div className={HEAD}>
-          <h2 className={H2}>{DELIVERABLES.heading}</h2>
-        </div>
-        <ul className="mt-10 border-t border-line md:mt-12">
-          {DELIVERABLES.items.map((item) => (
-            <li
-              key={item.title}
-              className="reveal grid gap-x-16 gap-y-2 border-b border-line py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
+            <div
+              key={stat.source + stat.value}
+              className={`reveal ${
+                i === 0 ? "md:col-span-2 lg:col-span-7" : stat.chart ? "lg:col-span-5" : "lg:col-span-12"
+              }`}
+              style={{ "--i": i } as React.CSSProperties}
             >
-              <h3 className={`${TYPE.h3} max-w-[26ch] text-ink`}>{item.title}</h3>
-              <div className="min-w-0">
-                <p className="max-w-[56ch] text-[15px] leading-[1.6] text-ink-soft">{item.body}</p>
-                <p className="mt-2 font-mono text-[12px] text-ink-faint">{item.sample}</p>
-              </div>
-            </li>
+              <StatTile stat={stat} wide={i === 0} strip={!stat.chart} />
+            </div>
           ))}
-        </ul>
-        <p className="mt-5 text-[13px] text-ink-faint">{`Sample lines: ${SAMPLE_LABEL.toLowerCase()}`}</p>
+        </div>
       </section>
 
-      {/* ---- WHAT YOU GET (the reference's captioned photo cards) ---------
-          The report's headline and the fix list, each in a well, with its
-          caption under it. */}
+      {/* ---- WHAT THE AUDIT FINDS, AS THE REPORT SHOWS IT -------------------
+          The findings tour (2026-12-04): each finding a tab, the sample
+          report's own page beside it, and the fix list last. It took the
+          place of six rows of copy and the two showcase cards that followed
+          them (the visibility page and the fix list), so the page shows each
+          figure once. */}
       <section className={SECTION}>
-        <div className="grid gap-x-6 gap-y-14 lg:grid-cols-2">
-          <div>
-            <div className="reveal h-full">
-              <ShowcaseCard
-                title={DELIVERABLES.card.title}
-                body={DELIVERABLES.body}
-                link={DELIVERABLES.card.link}
-                art={<VisibilityPanel />}
-              />
-            </div>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+          <div className={HEAD}>
+            <h2 className={H2}>{DELIVERABLES.heading}</h2>
+            <p className={LEDE}>{DELIVERABLES.body}</p>
           </div>
-          <div>
-            <div className="reveal h-full" style={{ "--i": 1 } as React.CSSProperties}>
-              <ShowcaseCard
-                title={DELIVERABLES.payoff.title}
-                body={DELIVERABLES.payoff.body}
-                link={DELIVERABLES.payoff.link}
-                art={<FixListPanel />}
-              />
-            </div>
-          </div>
+          <Link
+            href={DELIVERABLES.link.href}
+            className="reveal btn btn-soft px-4 py-[8px] text-[14.5px]"
+          >
+            {DELIVERABLES.link.label}
+          </Link>
+        </div>
+        <div className="mt-10 md:mt-12">
+          <FindingsTour />
         </div>
       </section>
 

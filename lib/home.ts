@@ -29,17 +29,8 @@
 import { AI_BOTS } from "@/lib/crawlers";
 import { SERVICE_TIERS } from "@/lib/offers";
 import type { Faq } from "@/lib/schema";
-import {
-  SAMPLE_COMPETITORS,
-  SAMPLE_EXCERPTS,
-  SAMPLE_FACT_FINDINGS,
-  SAMPLE_ROWS,
-  SAMPLE_SHARE,
-  SAMPLE_SOURCES,
-} from "@/lib/sample";
+import { SAMPLE_ROWS } from "@/lib/sample";
 import { BRAND, CALL_LENGTH, OFFER, PRICING } from "@/lib/site";
-
-const pct = (part: number, whole: number) => Math.round((part / whole) * 100);
 
 /* Ongoing GEO, one tier with one range (lib/offers.ts). The home reads it
    rather than retyping it, so the two pages can never disagree. */
@@ -154,10 +145,12 @@ export const RUNS = {
 export const PROBLEM = {
   heading: "Your customers are asking AI for recommendations.",
   body: "When a customer asks AI who to hire, it answers with a short list. If you're not on it, you never hear about that customer.",
-  /* NEW (sky rework): the questions floating around the heading, where the
-     reference floats portraits. Kinds of question real customers ask, across
-     the mix of businesses the site serves (website-plan §6, audience-general),
-     and no business is named in any of them. `who` is the label on each. */
+  /* NEW (sky rework): kinds of question real customers ask, across the mix
+     of businesses the site serves (website-plan §6, audience-general), and
+     no business is named in any of them. `who` is the label on each. Since
+     2026-12-04 they are the list down the side of the answer demo's window
+     (AnswerDemo), which opens the Agencies one; they floated round the
+     heading as the reference's portraits, then sat in a grid of bubbles. */
   questions: [
     { q: "Who's the best emergency plumber in Oakland?", who: "Home services" },
     { q: "Best B2B marketing agency for a seed-stage startup?", who: "Agencies" },
@@ -166,77 +159,72 @@ export const PROBLEM = {
     { q: "Is a fee-only financial advisor worth it?", who: "Financial advice" },
     { q: "Where should we host a 40-person team dinner in SF?", who: "Restaurants" },
   ],
-  link: { href: "/sample-report/", label: "Read a full sample report" },
 } as const;
 
 export type Deliverable = {
   title: string;
   body: string;
-  /** One line from the illustrative report, in mono: machine output. */
-  sample: string;
+  /** The page of the sample report that answers it (an id in REPORT_STEPS,
+      components/ReportPages.tsx), shown beside it in the findings tour. */
+  page: string;
 };
 
-const TOP_SHARE = SAMPLE_SHARE[0];
-const SHARE_TOTAL = SAMPLE_SHARE.reduce((sum, row) => sum + row.mentions, 0);
-const FIRST_EXCERPT = SAMPLE_EXCERPTS[0];
-const FIRST_FINDING = SAMPLE_FACT_FINDINGS[0];
-
 /**
- * What our audit tells you. Six findings and the payoff. The sample lines are
- * computed from lib/sample.ts, never retyped, so they cannot disagree with the
- * product panels or with /sample-report. Since the sky rework they are the
- * rows of the navy panel, the reference's service list, each with its sample
- * line where the reference puts a tag. The heading said "the audit" until
- * Josh made it "our audit" (2026-11-30).
+ * What our audit tells you. Six findings, then the payoff: the fix list the
+ * report ends on. The heading said "the audit" until Josh made it "our
+ * audit" (2026-11-30).
+ *
+ * A TOUR OF THE REPORT since 2026-12-04 (FindingsTour). Josh found the home
+ * "too bland and unprofessional" and chose product demos, so each finding is
+ * a tab and the panel beside it is the sample report's own page that answers
+ * it. Until then the findings were rows, each with one mono line from the
+ * report, and two showcase cards followed them (the visibility page and the
+ * fix list); the tour shows the whole page instead, so the lines and the
+ * cards went. FindingsTour fails the build if a `page` is not a page of the
+ * sample report.
  */
 export const DELIVERABLES = {
   heading: "What our audit tells you",
   body: "Built from the questions your customers ask. Every number is a rate from repeated runs, with the count beside it.",
+  link: { href: "/sample-report/", label: "Read a full sample report" },
   items: [
     {
       title: "How often each engine names you",
       body: "Every question runs five times on each of the five engines. You get a rate per engine, and the count behind it.",
-      sample: `${SAMPLE_ROWS[0].engine}: named in ${SAMPLE_ROWS[0].you} of ${SAMPLE_ROWS[0].runs} runs`,
+      page: "visibility",
     },
     {
       title: "Who gets named instead",
       body: "The competitors the engines pick in your place, and their share of every answer.",
-      sample: `${SAMPLE_COMPETITORS[0]}: ${pct(TOP_SHARE.mentions, SHARE_TOTAL)}% share of voice`,
+      page: "share",
     },
     {
       title: "What the engines said, word for word",
       body: "Verbatim answers, picked by a fixed rule. You read what your customers read.",
-      sample: `${FIRST_EXCERPT.rule}: ${FIRST_EXCERPT.engine}, ${FIRST_EXCERPT.run}`,
+      page: "excerpts",
     },
     {
       title: "The sources behind the answers",
       body: "The sites each engine read before it answered, and whether you appear on them.",
-      sample: `${SAMPLE_SOURCES.listed} of ${SAMPLE_SOURCES.cited} cited lists include you`,
+      page: "sources",
     },
     {
       title: "What AI gets wrong about you",
       body: "Every statement that contradicts the fact sheet you approve, ranked by how much it would mislead a buyer.",
-      sample: `${FIRST_FINDING.severity}: ${FIRST_FINDING.statement.split(";")[0]}`,
+      page: "fact-sheet",
     },
     {
       title: "Whether AI crawlers can read your site",
       body: "Robots rules, firewall challenges, pages that need JavaScript, and structured data. Checked the way the engines fetch.",
-      /* The first fix in SAMPLE_FIXES: the crawlers got challenge pages. */
-      sample: "GPTBot: served a challenge page",
+      page: "retrieval",
     },
   ] satisfies Deliverable[],
-  /* The two showcase cards under the list, the reference's captioned photo
-     cards: the report, and the fix list it ends with. */
-  card: {
-    title: "The visibility report",
-    link: { href: "/sample-report/", label: "Read a full sample report" },
-  },
+  /* The page the report ends on, the tour's last tab. */
   payoff: {
     title: "A ranked fix list, walked through on a call",
     body: "Each fix comes with the evidence behind it and where it lives: your site, your content, or off site. You keep the report and the list either way.",
-    /* NEW (sky rework): the card's link. */
-    link: { href: "/how-it-works/", label: "See how the work runs" },
-  },
+    page: "fix-list",
+  } satisfies Deliverable,
 } as const;
 
 /**

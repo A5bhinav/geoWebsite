@@ -83,9 +83,11 @@ geoWebsite/
 │   ├── FoldList.tsx            # one-open-at-a-time list in a showcase card (<details name>)
 │   ├── GlassPanels.tsx         # home only: the product panels floating on the scenes
 │   ├── Icon.tsx                # the ten line icons (no icon library)
-│   ├── StatTile.tsx            # stat + source line
+│   ├── StatTile.tsx            # stat + source line; draws the figure in plume marks where lib/stats.ts gives a `chart` (2026-12-04)
+│   ├── AnswerDemo.tsx          # home only: a customer's question answered, the audit's five-run readout beside it, open on the page; one scroll timeline (2026-12-04)
+│   ├── FindingsTour.tsx        # home only: findings as CSS-only radio tabs beside the sample report's pages; autoplay via StageAutoplay (2026-12-04)
 │   ├── StageTabs.tsx           # /how-it-works console: CSS-only radio tabs, works with JS off
-│   ├── StageAutoplay.tsx       # 'use client' behavior-only island: console autoplay, renders nothing
+│   ├── StageAutoplay.tsx       # 'use client' behavior-only island: console and findings-tour autoplay, renders nothing
 │   ├── HonestyBlock.tsx        # the no-guarantees block (reused verbatim)
 │   ├── FaqSection.tsx          # renders Q&A pairs + emits FAQPage JSON-LD from same data; `accordion` unrolls each answer (CSS) and AccordionClose rolls it back up
 │   ├── ReportTour.tsx          # /sample-report: the report as the PDF on a navy viewer panel, each page's notes in its margins (2026-12-01; panel 2026-12-03, grey then navy)
@@ -124,7 +126,7 @@ here — when the name and prices land, they change in ONE file.
 | Page | Composition | Schema (JSON-LD) |
 |---|---|---|
 | layout | Header, Footer | Organization + WebSite + ProfessionalService (site-wide) |
-| / | Fold (terms pill, headline, pair, RunStrip proof line) over the report's viewer, in the hairline frame (Attio and Profound pass, 2026-12-03) with HeroReport (three pages of the PDF from ReportPages), QuestionBubbles, statement + StatTile×3, the navy deliverables list, ShowcaseCard×2 (VisibilityPanel, FixListPanel), RunPanel, StepNotes, pricing (the audit card and the Ongoing GEO range), FaqSection (accordion), Cta; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30; report hero and run panel 2026-12-03) | WebPage + Service (audit Offer) + FAQPage |
+| / | Fold (terms pill, headline, pair, RunStrip proof line) over HeroReport (three pages of the PDF from ReportPages, standing on the page), AnswerDemo (three open columns: the customer questions, one answered without the client, the audit's five-run readout beside it), statement + StatTile×3 (two drawn, the projection as a strip), FindingsTour (the six findings and the fix list as tabs beside the sample report's own pages), RunPanel, StepNotes (each step over a window of its artifact), pricing (the audit card and the Ongoing GEO range), FaqSection (accordion), Cta; ActionPair throughout (rebuilt 2026-11-29; sky rework 2026-11-30; report hero and run panel 2026-12-03; product demos 2026-12-04) | WebPage + Service (audit Offer) + FAQPage |
 | /free-check | Slim header, FreeCheckForm, what-you'll-get list | WebPage + BreadcrumbList |
 | /sample-report | White page, like the rest: head, ReportTour on a navy viewer panel (twelve US Letter pages from ReportPages and ReportSections, two margin notes each, sticky beside the page from 1280px; no script), then Cta (2026-12-01; blue ground swapped for the panel 2026-12-03, the panel grey then navy the same day) | WebPage + BreadcrumbList |
 | /how-it-works | FaqSection (question-form H2s), HonestyBlock, Cta | WebPage + BreadcrumbList + FAQPage |

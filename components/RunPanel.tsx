@@ -101,12 +101,13 @@ function Key({ name, tone }: { name: string; tone: "light" | "slate" }) {
 
 export default function RunPanel() {
   return (
-    /* A card on the night (2026-12-03); `data-fill` lets BarFill fill the
-       marks in turn as the panel comes into view. */
-    <figure
-      data-fill
-      className="rounded-[16px] border border-line-dark bg-paper-dim px-[clamp(20px,3.6vw,40px)] pb-[clamp(24px,3vw,36px)] pt-[clamp(24px,3.2vw,36px)]"
-    >
+    /* On the page itself since 2026-12-04 (Josh: "remove the segmenting /
+       carding of the graphics. and have them fit more seamlessly onto the
+       page"): no card and no rules between rows; the rows share one grid,
+       so the alignment carries the table. A card on the night before.
+       `data-fill` lets BarFill fill the marks in turn as it comes into
+       view. */
+    <figure data-fill>
       <figcaption className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
         <span className="min-w-0">
           <span className="block text-[13.5px] font-semibold text-ink-faint">
@@ -128,9 +129,9 @@ export default function RunPanel() {
         <Key name={RIVAL} tone="slate" />
       </div>
 
-      <ul className="mt-6 border-t border-line-dark lg:mt-0">
+      <ul className="mt-4 lg:mt-0">
         {ROWS.map((row, r) => (
-          <li key={row.name} className={`${ROW_GRID} border-b border-line-dark py-[clamp(16px,1.6vw,23px)]`}>
+          <li key={row.name} className={`${ROW_GRID} py-[clamp(14px,1.4vw,20px)]`}>
             <div className="min-w-0">
               <p className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-ink">
                 {row.name}
@@ -156,7 +157,7 @@ export default function RunPanel() {
         ))}
       </ul>
 
-      <p className="mt-6 text-[15px] font-semibold leading-[1.5] text-ink">
+      <p className="mt-8 text-[15px] font-semibold leading-[1.5] text-ink">
         {`${SAMPLE_CLIENT} was named in ${YOU_TOTAL} of ${RUNS_TOTAL} runs. ${RIVAL} was named in ${RIVAL_TOTAL}.`}
       </p>
     </figure>

@@ -329,6 +329,56 @@ export const SAMPLE_EXCERPTS = [
   },
 ] as const;
 
+/**
+ * THE HOME'S ANSWER DEMO (2026-12-04, Josh: "Needs either texture, or some
+ * like graphics / demos or something", then "Product demos"): one answer, as
+ * a customer sees it. ChatGPT's first run of the category question, which
+ * names the three competitors and leaves the client out. NEW ILLUSTRATIVE
+ * TEXT, the engine's voice like the excerpts above, flagged for Josh in
+ * website-plan §6.
+ *
+ * It has to agree with the rest of this file, so the build checks it below:
+ * the client is named once on ChatGPT (SAMPLE_ROWS), in run 2 (the "Named
+ * late" excerpt), so run 1 must not name it; every business in `named` is in
+ * the text, in that order; and every cited domain is one the cycle cites.
+ */
+export const SAMPLE_ANSWER = {
+  engine: "ChatGPT",
+  run: 1,
+  question: SAMPLE_QUERY,
+  text: `For a seed-stage B2B startup, ${SAMPLE_COMPETITORS[0]} is the agency founders mention most. ${SAMPLE_COMPETITORS[1]} is a strong pick if you want paid and content under one contract, and ${SAMPLE_COMPETITORS[2]} is known for content-led growth. Ask each one for seed-stage case studies before you sign.`,
+  named: [SAMPLE_COMPETITORS[0], SAMPLE_COMPETITORS[1], SAMPLE_COMPETITORS[2]],
+  cited: ["industrypub.com", "foundersforum.com", "reviewsite.com"],
+} as const;
+
+/* Fails the build, like the checks in lib/home.ts. */
+function checkSampleAnswer() {
+  const fail = (why: string): never => {
+    throw new Error(`lib/sample.ts: SAMPLE_ANSWER ${why}`);
+  };
+  const row =
+    SAMPLE_ROWS.find((r) => r.engine === SAMPLE_ANSWER.engine) ??
+    fail(`names an engine with no SAMPLE_ROWS row (${SAMPLE_ANSWER.engine})`);
+  const namedRun = SAMPLE_EXCERPTS.find(
+    (e) => e.engine === SAMPLE_ANSWER.engine && e.text.includes(SAMPLE_CLIENT),
+  );
+  if (namedRun?.run === `run ${SAMPLE_ANSWER.run} of ${row.runs}`) {
+    fail("is the run where the client is named; it must be a run that leaves it out");
+  }
+  if (SAMPLE_ANSWER.text.includes(SAMPLE_CLIENT)) fail("names the client; this run leaves it out");
+  let from = 0;
+  for (const name of SAMPLE_ANSWER.named) {
+    const at = SAMPLE_ANSWER.text.indexOf(name, from);
+    if (at < 0) fail(`lists ${name}, which is not in its text in that order`);
+    from = at + name.length;
+  }
+  const domains = new Set<string>(SAMPLE_CITATIONS.top.map((t) => t.domain));
+  for (const domain of SAMPLE_ANSWER.cited) {
+    if (!domains.has(domain)) fail(`cites ${domain}, which SAMPLE_CITATIONS does not list`);
+  }
+}
+checkSampleAnswer();
+
 /** The appendix that makes every figure above checkable. */
 export const SAMPLE_METHOD = [
   {

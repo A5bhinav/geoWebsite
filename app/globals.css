@@ -699,6 +699,146 @@ body {
   }
 }
 
+/* ---- The answer demo (AnswerDemo.tsx, 2026-12-04) -------------------------
+   Josh: "Needs either texture, or some like graphics / demos or something",
+   and he chose product demos. The home's one orchestrated moment: as the
+   demo scrolls in, the question rises, the answer streams down line by line,
+   the businesses it names are marked in turn, and the verdict and the
+   audit's readout arrive. One scroll timeline on the figure drives all of
+   it,
+   so the parts keep their order at any scroll speed, and the scroll is the
+   reader's: nothing holds or snaps.
+
+   The ranges are set so each part plays while it is on screen, in the
+   lower half, and is whole before its own top can reach the upper 40%,
+   where copy is read (motion.spec.ts scrolls and checks). The tightest case
+   is a phone (393 by 659): there the question must be done by about cover
+   33% and the answer by 39%, so they finish at 19% and 32%; the verdict and
+   the readout finish by 46%. The readout is highest from 1280px, beside the
+   answer, where it must be whole by about cover 50% (1280 by 720 and 1440
+   by 900). Re-measure if the demo's height or the place of its parts
+   changes. Since 2026-12-04 nothing frames it: no window, no card. The answer streams with a mask, never
+   opacity, and the names' marks are backgrounds. Reduced motion or no
+   scroll timelines: the finished demo. */
+.answer-name {
+  border-radius: 4px;
+  padding: 0 3px;
+  margin: 0 -1px;
+  background-color: transparent;
+  background-image: linear-gradient(rgba(125, 141, 175, 0.26), rgba(125, 141, 175, 0.26));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--color-ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* The open conversation in the window's list: a Sky line on its edge. */
+.answer-open {
+  box-shadow: inset 2px 0 0 var(--color-sky);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .answer-demo {
+      view-timeline-name: --answer;
+    }
+
+    .answer-window,
+    .answer-ask,
+    .answer-text,
+    .answer-name,
+    .answer-sources,
+    .answer-verdict,
+    .answer-card {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --answer;
+    }
+
+    .answer-window {
+      animation-name: answer-window;
+      animation-range: cover 0% cover 16%;
+    }
+
+    .answer-ask {
+      animation-name: answer-rise;
+      animation-range: cover 10% cover 19%;
+    }
+
+    /* The mask is a gradient half opaque, half clear, with one soft line
+       between: sized so the element sees the clear half, then slid until it
+       sees the opaque half, so the soft line sweeps down the text. */
+    .answer-text {
+      -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 55%);
+      mask-image: linear-gradient(180deg, #000 45%, transparent 55%);
+      -webkit-mask-size: 100% 222.3%;
+      mask-size: 100% 222.3%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      animation-name: answer-stream;
+      animation-range: cover 17% cover 32%;
+    }
+
+    .answer-name {
+      animation-name: answer-mark;
+      animation-range: cover calc(28% + var(--k, 0) * 3%) cover calc(35% + var(--k, 0) * 3%);
+    }
+
+    .answer-sources {
+      animation-name: answer-rise;
+      animation-range: cover 30% cover 36%;
+    }
+
+    .answer-verdict {
+      animation-name: answer-rise;
+      animation-range: cover 36% cover 44%;
+    }
+
+    .answer-card {
+      animation-name: answer-card;
+      animation-range: cover 34% cover 46%;
+    }
+  }
+}
+
+@keyframes answer-window {
+  from {
+    translate: 0 32px;
+  }
+}
+
+@keyframes answer-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes answer-stream {
+  from {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+}
+
+@keyframes answer-mark {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@keyframes answer-card {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
 /* ---- The well and the navy panel -----------------------------------------
    Two grounds hold the product on the night (the Attio and Profound pass,
    2026-12-03). A well is the deep night inside a hairline, the way a dark
@@ -722,14 +862,15 @@ body {
 }
 
 /* ---- The hero's report (HeroReport.tsx, 2026-12-03) ----------------------
-   What an audit buyer receives, in a viewer under the hero's copy: three
-   pages of the PDF, the sample report's own sheets (.rp, below), in a well
-   (`.hero-frame`; the Attio and Profound pass, 2026-12-03). The viewer has
-   no foot: its last fifth fades into the page, so the report reads as
-   rising out of the page, never as a block laid under the copy. Until
-   2026-12-04 it ran out to the page's frame of hairlines and the rule under
-   the section cropped it; the frame went at Josh's word (the note on
-   `.site-main`, above). The verbatim answers stand
+   What an audit buyer receives, under the hero's copy: three pages of the
+   PDF, the sample report's own sheets (.rp, below), standing on the page
+   itself (`.hero-frame`). Their last fifth fades into the page, so the
+   report rises out of it, never a block laid under the copy. They sat in a
+   well, the deep night inside a hairline, from the Attio and Profound pass
+   (2026-12-03) until Josh, 2026-12-04: "remove the segmenting / carding of
+   the graphics. and have them fit more seamlessly onto the page"; for one
+   night before that the page's frame of hairlines cropped them. The
+   verbatim answers stand
    in front; from 1024px the cover and the fix list sit behind them, lower
    and to either side. The sheets scale whole by --tour-zoom, the property
    .rp already reads, so a hero page is the page /sample-report prints. Each
@@ -740,17 +881,9 @@ body {
   display: flex;
   justify-content: center;
   height: clamp(340px, 46vw, 500px);
-  padding: 28px 12px 0;
-  border-bottom: 0;
-  border-radius: 16px 16px 0 0;
+  padding: 20px 12px 0;
   -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
-}
-
-@media (min-width: 48rem) {
-  .hero-frame {
-    padding-top: 40px;
-  }
 }
 .hero-pages {
   --tour-zoom: 0.62;
@@ -1232,6 +1365,239 @@ body {
 @keyframes stage-fill {
   from {
     scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+/* ---- The findings tour (FindingsTour.tsx, 2026-12-04) ---------------------
+   "What our audit tells you" as a tour of the report: seven tabs (the six
+   findings and the fix list) beside the report page that answers the one
+   checked. Built like the console above: radio inputs that are direct
+   children of `.finds`, read by :has(), so it works with no script and
+   every page is in the raw HTML. The first page shows by default, so a
+   browser without :has() still shows one.
+
+   A page changes at full strength: the slot on show is visible and the
+   rest are hidden, and the new sheet only slides up a little. Nothing
+   fades, so text is never caught half-faded where someone reads it.
+
+   Sheets sit at --tour-zoom 0.8 from 768px, the floor that keeps the
+   report's 10px type at 8px or more; the stage crops each page's foot with
+   the hero viewer's fade. Two columns from 1280px, where a page fits beside
+   the tabs; below that the tabs sit over the page.
+
+   AUTOPLAY is StageAutoplay with this tour's inputs and its `finding-fill`
+   animation: the checked tab's Sky line fills down its edge over
+   --finds-dwell, then the next tab is checked, until the reader picks one.
+
+   THE COUNT IS SEVEN. FindingsTour.tsx throws at build time if its list
+   changes without these selectors. */
+.finds {
+  --finds-dwell: 6.4s;
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 80rem) {
+  .finds {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: start;
+    gap: 48px;
+  }
+}
+
+.finding-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.finding-tab {
+  position: relative;
+  border-radius: 12px;
+  padding: 13px 18px 14px 22px;
+}
+
+.finding-title {
+  color: var(--color-ink-soft);
+  transition: color 150ms;
+}
+
+.finding-body {
+  color: var(--color-ink-faint);
+}
+
+/* The title's label stretches over its row, so the whole row picks it. */
+.finding-label {
+  cursor: pointer;
+}
+
+.finding-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.finding-tab:hover .finding-title {
+  color: var(--color-ink);
+}
+
+/* The Sky line down the checked tab's edge: full while it stands, filling
+   while autoplay runs. */
+.finding-fill {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-sky);
+  scale: 1 0;
+  transform-origin: center top;
+}
+
+/* The stage: the sheet on the page itself, no well round it (Josh,
+   2026-12-04: "remove the segmenting / carding of the graphics"), its foot
+   fading into the night. The top room keeps the sheet's shadow inside the
+   mask, which clips at the stage's edge. */
+.finding-stage {
+  display: grid;
+  height: clamp(520px, 52vw, 640px);
+  padding: 16px 8px 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+}
+
+@media (min-width: 48rem) {
+  .finding-stage {
+    --tour-zoom: 0.8;
+  }
+}
+
+.finding-slot {
+  grid-area: 1 / 1;
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+}
+
+.finding-sheet {
+  width: 100%;
+  max-width: 560px;
+  translate: 0 14px;
+}
+
+@media (min-width: 48rem) {
+  .finding-sheet {
+    width: calc(680px * var(--tour-zoom));
+    max-width: none;
+  }
+}
+
+.finding-sheet .rp {
+  box-shadow: var(--shadow-float);
+}
+
+.finding-slot:first-child,
+.finds:has(> .finding-input:nth-of-type(2):checked) .finding-slot:nth-child(2),
+.finds:has(> .finding-input:nth-of-type(3):checked) .finding-slot:nth-child(3),
+.finds:has(> .finding-input:nth-of-type(4):checked) .finding-slot:nth-child(4),
+.finds:has(> .finding-input:nth-of-type(5):checked) .finding-slot:nth-child(5),
+.finds:has(> .finding-input:nth-of-type(6):checked) .finding-slot:nth-child(6),
+.finds:has(> .finding-input:nth-of-type(7):checked) .finding-slot:nth-child(7) {
+  visibility: visible;
+}
+
+.finds:has(> .finding-input:not(:first-of-type):checked) .finding-slot:first-child {
+  visibility: hidden;
+}
+
+/* The sheet on show stands in place; a sheet coming on slides up into it. */
+.finding-slot:first-child .finding-sheet,
+.finds:has(> .finding-input:nth-of-type(2):checked) .finding-slot:nth-child(2) .finding-sheet,
+.finds:has(> .finding-input:nth-of-type(3):checked) .finding-slot:nth-child(3) .finding-sheet,
+.finds:has(> .finding-input:nth-of-type(4):checked) .finding-slot:nth-child(4) .finding-sheet,
+.finds:has(> .finding-input:nth-of-type(5):checked) .finding-slot:nth-child(5) .finding-sheet,
+.finds:has(> .finding-input:nth-of-type(6):checked) .finding-slot:nth-child(6) .finding-sheet,
+.finds:has(> .finding-input:nth-of-type(7):checked) .finding-slot:nth-child(7) .finding-sheet {
+  translate: none;
+}
+
+.finds:has(> .finding-input:not(:first-of-type):checked) .finding-slot:first-child .finding-sheet {
+  translate: 0 14px;
+}
+
+/* A hidden sheet slides back down out of sight, so it is set to come on. */
+@media (prefers-reduced-motion: no-preference) {
+  .finding-sheet {
+    transition: translate 520ms var(--ease-out-expo);
+  }
+}
+
+.finds:has(> .finding-input:nth-of-type(1):checked) .finding-tab:nth-child(1) .finding-title,
+.finds:has(> .finding-input:nth-of-type(2):checked) .finding-tab:nth-child(2) .finding-title,
+.finds:has(> .finding-input:nth-of-type(3):checked) .finding-tab:nth-child(3) .finding-title,
+.finds:has(> .finding-input:nth-of-type(4):checked) .finding-tab:nth-child(4) .finding-title,
+.finds:has(> .finding-input:nth-of-type(5):checked) .finding-tab:nth-child(5) .finding-title,
+.finds:has(> .finding-input:nth-of-type(6):checked) .finding-tab:nth-child(6) .finding-title,
+.finds:has(> .finding-input:nth-of-type(7):checked) .finding-tab:nth-child(7) .finding-title {
+  color: var(--color-ink);
+}
+
+.finds:has(> .finding-input:nth-of-type(1):checked) .finding-tab:nth-child(1) .finding-body,
+.finds:has(> .finding-input:nth-of-type(2):checked) .finding-tab:nth-child(2) .finding-body,
+.finds:has(> .finding-input:nth-of-type(3):checked) .finding-tab:nth-child(3) .finding-body,
+.finds:has(> .finding-input:nth-of-type(4):checked) .finding-tab:nth-child(4) .finding-body,
+.finds:has(> .finding-input:nth-of-type(5):checked) .finding-tab:nth-child(5) .finding-body,
+.finds:has(> .finding-input:nth-of-type(6):checked) .finding-tab:nth-child(6) .finding-body,
+.finds:has(> .finding-input:nth-of-type(7):checked) .finding-tab:nth-child(7) .finding-body {
+  color: var(--color-ink-soft);
+}
+
+.finds:has(> .finding-input:nth-of-type(1):checked) .finding-tab:nth-child(1) .finding-fill,
+.finds:has(> .finding-input:nth-of-type(2):checked) .finding-tab:nth-child(2) .finding-fill,
+.finds:has(> .finding-input:nth-of-type(3):checked) .finding-tab:nth-child(3) .finding-fill,
+.finds:has(> .finding-input:nth-of-type(4):checked) .finding-tab:nth-child(4) .finding-fill,
+.finds:has(> .finding-input:nth-of-type(5):checked) .finding-tab:nth-child(5) .finding-fill,
+.finds:has(> .finding-input:nth-of-type(6):checked) .finding-tab:nth-child(6) .finding-fill,
+.finds:has(> .finding-input:nth-of-type(7):checked) .finding-tab:nth-child(7) .finding-fill {
+  scale: 1 1;
+}
+
+.finds:has(> .finding-input:nth-of-type(1):focus-visible) .finding-tab:nth-child(1),
+.finds:has(> .finding-input:nth-of-type(2):focus-visible) .finding-tab:nth-child(2),
+.finds:has(> .finding-input:nth-of-type(3):focus-visible) .finding-tab:nth-child(3),
+.finds:has(> .finding-input:nth-of-type(4):focus-visible) .finding-tab:nth-child(4),
+.finds:has(> .finding-input:nth-of-type(5):focus-visible) .finding-tab:nth-child(5),
+.finds:has(> .finding-input:nth-of-type(6):focus-visible) .finding-tab:nth-child(6),
+.finds:has(> .finding-input:nth-of-type(7):focus-visible) .finding-tab:nth-child(7) {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .finds[data-autoplay]:has(> .finding-input:nth-of-type(1):checked) .finding-tab:nth-child(1) .finding-fill,
+  .finds[data-autoplay]:has(> .finding-input:nth-of-type(2):checked) .finding-tab:nth-child(2) .finding-fill,
+  .finds[data-autoplay]:has(> .finding-input:nth-of-type(3):checked) .finding-tab:nth-child(3) .finding-fill,
+  .finds[data-autoplay]:has(> .finding-input:nth-of-type(4):checked) .finding-tab:nth-child(4) .finding-fill,
+  .finds[data-autoplay]:has(> .finding-input:nth-of-type(5):checked) .finding-tab:nth-child(5) .finding-fill,
+  .finds[data-autoplay]:has(> .finding-input:nth-of-type(6):checked) .finding-tab:nth-child(6) .finding-fill,
+  .finds[data-autoplay]:has(> .finding-input:nth-of-type(7):checked) .finding-tab:nth-child(7) .finding-fill {
+    animation: finding-fill var(--finds-dwell) linear both;
+  }
+
+  .finds:focus-within .finding-fill,
+  .finds[data-paused] .finding-fill {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes finding-fill {
+  from {
+    scale: 1 0;
   }
   to {
     scale: 1 1;

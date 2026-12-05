@@ -98,24 +98,33 @@ and **Book a call**.
    the method.
 
 2. **The problem**: "Your customers are asking AI for recommendations."
-   centred among six question bubbles (kinds of question real customers ask,
-   across mixed businesses, no business named), where the reference floats
-   portraits. "Read a full sample report" under it.
+   over **the answer demo** (§6, "Product demos", 2026-12-04): on the page
+   in three open columns, no window round it: the six questions customers
+   ask (kinds of question across mixed businesses, no business named), the
+   agency one asked and the answer naming three competitors and leaving
+   the client out, and beside it the audit's readout, the same question's
+   five runs. It assembles as it scrolls in. Until then the questions stood in a grid
+   of bubbles with "Read a full sample report" under them.
 
 3. **The evidence**: the sentence "When a customer asks AI who to hire, it
    answers with a short list. If you're not on it, you never hear about that
    customer." as the big statement, over the three cited figures
-   (`PROBLEM_STATS`) in stat tiles: BrightLocal's 45%, Sterling Sky's 3×
-   fewer, McKinsey's $750B.
+   (`PROBLEM_STATS`): BrightLocal's 45% drawn as 45 of 100 marks and
+   Sterling Sky's 3× fewer as nine marks over three, side by side, and
+   McKinsey's $750B projection as a strip under them (a projection is not
+   drawn).
 
-4. **What our audit tells you**, the navy list: the six findings as rows, each
-   with its line and one mono sample line from the illustrative report.
+4. **What our audit tells you**, as **the findings tour** (2026-12-04):
+   "Built from the questions your customers ask. Every number is a rate
+   from repeated runs, with the count beside it." and "Read a full sample
+   report", then the six findings as tabs, each beside the sample report's
+   own page that answers it, and last "A ranked fix list, walked through on
+   a call" beside the fix list. It steps through them on its own until the
+   reader picks one. Until then the findings were rows with a mono sample
+   line each, followed by two showcase cards ("The visibility report" and
+   the fix list), which the tour absorbed.
 
-5. **Two showcase cards** on dusk skies: "The visibility report" (the report's
-   headline, 25% and a bar per engine) and "A ranked fix list, walked through
-   on a call" (the three fixes and where each lives).
-
-6. **The five runs** (2026-12-03): "Five engines, five runs each" over "AI
+5. **The five runs** (2026-12-03): "Five engines, five runs each" over "AI
    answers change from one run to the next. So we ask every question five
    times on each engine, and count the runs that name you." Then a panel:
    the category question from the illustrative report, its five runs on
@@ -127,12 +136,14 @@ and **Book a call**.
    opened the sheet for a day, where the reference runs client logos, until
    Josh read the page in order (§6, "The home's order").
 
-7. **How it works**: "How the audit works" / "What happens after you pay, and
+6. **How it works**: "How the audit works" / "What happens after you pay, and
    how much of your time it takes." Start · Approve the facts · We run it ·
-   Walk through it, as four tilted sticky notes on a dashed path (they are a
-   sequence, so they are numbered).
+   Walk through it, as four cards (they are a sequence, so they are
+   numbered), each over a small window of its artifact since 2026-12-04:
+   the audit or a call first, the fact sheet approved, the twenty-five runs,
+   the fix list.
 
-8. **Pricing**, on the page: "Start with the audit" / "Pay once and keep the
+7. **Pricing**, on the page: "Start with the audit" / "Pay once and keep the
    report and the fix list, whether or not you work with us after." The
    audit's navy card at $1,197 one-time with its six inclusions and the pair.
    Beside it, **Ongoing GEO**: "After the audit, if you want it",
@@ -142,12 +153,12 @@ and **Book a call**.
    plans, by design (Josh, 2026-11-30). Under the cards the
    no-rankings line and the quiet fallback to the free check.
 
-9. **Before you buy**: the nine buying questions as an accordion with its own
+8. **Before you buy**: the nine buying questions as an accordion with its own
    FAQPage schema. Four answers are shared verbatim with /faq. Each answer
    unrolls as it opens. The ninth (2026-12-03), "How is this different from a
    free AI visibility scan?", answers the competitors' free "audits".
 
-10. **The close**: "See what AI tells your customers about you." /
+9. **The close**: "See what AI tells your customers about you." /
     "One audit, five engines, and a fix list you keep. $1,197, one-time." and
     the pair, then the footer, which the page fades into: a band across the
     whole page, under the "Sable" wordmark and the dawn's glow.
@@ -1425,6 +1436,47 @@ call bookings) so you know where the funnel leaks.
   top, so the wordmark and the glow rise out of the page, the way the
   hero's viewer fades into it. The night is whole before the first line of
   the footer's text, so its contrast holds. No copy changed.
+- **Product demos (2026-12-04, Josh, the same day).** "The entire thing
+  being navy blue feels too bland. Needs either texture, or some like
+  graphics / demos or something / the whole thing just feels too bland and
+  unprofessional". Measured screen by screen at 1440 against Profound,
+  Attio and Mercury: Profound is as dark as we are, but its product fills
+  most of every screen; ours was eight screens of text cards. Offered
+  product demos, demos with a grain, or texture and light, he chose
+  **product demos**, with the engines **named in our own chips, no logos**
+  (their brand rules limit logo use, and the copy rules are legal
+  posture). Decisions (CLAUDE.md, "Product demos"):
+  1. **The answer demo** replaces the question bubbles (§2, item 2).
+  2. **The findings tour** replaces the findings rows and the two showcase
+     cards (§2, item 4), so each figure shows once.
+  3. **The figures are drawn** where they have numbers to draw; the
+     projection stays words.
+  4. **Each step shows its artifact.**
+  5. **No texture, grain or light pools**; colour comes from the product.
+  6. **NEW, awaiting Josh's read**: the demo's answer, written for the home
+     in the engine's voice (`SAMPLE_ANSWER` in lib/sample.ts, checked
+     against the run counts at build time), and its interface words:
+     "Questions customers ask", "Five runs of this question", "Not named in
+     this answer", "Sources"; the steps' window labels ("Fact sheet",
+     "Approved", "A 20-minute call first" and the three fact-sheet fields).
+     No marketing copy changed: every heading, lede and body is as approved,
+     and "Read a full sample report" moved from the problem to the tour.
+- **No cards round the graphics (2026-12-04, Josh, the same day).**
+  "remove the segmenting / carding of the graphics. and have them fit more
+  seamlessly onto the page". Decisions (CLAUDE.md, "Product demos"):
+  1. **Every graphic on the home stands on the night itself**: no card, no
+     well, no rule. The hero's report pages, the answer demo, the drawn
+     figures, the findings tour's page, the run panel's table and the
+     steps' pictures.
+  2. **The answer demo became three open columns**: the questions, the
+     conversation, and the audit's five-run readout beside the answer
+     (under the verdict below 1280px). It had a window, a ruled-off sidebar
+     and a card floating over its corner.
+  3. **Fades where an edge would be**: the hero's sheets and the tour's page
+     fade into the page at their foot.
+  4. **Cards stay where the thing is not a graphic**: the two price cards
+     and the FAQ.
+  5. No copy changed.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

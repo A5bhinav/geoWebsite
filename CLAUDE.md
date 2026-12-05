@@ -104,8 +104,8 @@ that fails its own audit.
 
 `app/` (one folder per route — see scaffold.md §2 for the full tree) ·
 `components/` (Header, Footer, Cta, ActionPair, ActionLink, Scenery,
-HeroReport, RunPanel, RunStrip, QuestionBubbles, StepNotes, ReportPanels,
-ShowcaseCard, FounderCards, Icon, Eyebrow, StatTile, FindingsPanel, StageTabs,
+HeroReport, AnswerDemo, FindingsTour, RunPanel, RunStrip, StepNotes,
+FounderCards, Icon, Eyebrow, StatTile, FindingsPanel, StageTabs,
 HonestyBlock, FaqSection, ReportTour, ReportSections, ReportPages, FreeCheckForm,
 ContactForm, and the render-nothing islands BarFill, StageAutoplay and
 AccordionClose)
@@ -298,7 +298,53 @@ visual.spec.ts, security.spec.ts, motion.spec.ts) · `public/`.
   option. If a feature seems to need a heavy dependency, it's probably the
   wrong feature.
 
-## Design system (the sky rework of Sable, 2026-11-30; night to dawn, the night theme, and the Attio and Profound pass, 2026-12-03)
+## Design system (the sky rework of Sable, 2026-11-30; night to dawn, the night theme, and the Attio and Profound pass, 2026-12-03; product demos, 2026-12-04)
+
+**Product demos (2026-12-04). What fills the page.** On the night theme
+after the hairline frame went, Josh: "The entire thing being navy blue
+feels too bland. Needs either texture, or some like graphics / demos or
+something / the whole thing just feels too bland and unprofessional".
+Measured screen by screen at 1440 against Profound, Attio and Mercury:
+Profound is as dark as we are, and what keeps it from bland is its product
+filling most of every screen; ours was eight screens of near-identical text
+cards, the "SaaS card kit" Anthropic's frontend-design guidance lists among
+the generated-page tells. Offered product demos, demos plus a grain, or
+texture and light, he chose **product demos**, and the engines **by name in
+our own chips, never their logos**. So, on the home:
+- **The answer demo** (`AnswerDemo`) under "Your customers are asking AI
+  for recommendations.": an AI's answer laid out on the page in three open
+  columns (the questions customers ask, the one asked with the answer and
+  the businesses it names marked, and the audit's readout of the same
+  question's five runs beside it). Ours, never an engine's interface. It is the page's one orchestrated moment
+  ("Motion", "Arrival").
+- **The findings tour** (`FindingsTour`) for "What our audit tells you":
+  each finding a tab, the sample report's own page beside it on paper, the
+  fix list last. It absorbed the findings rows and the two showcase cards.
+- **Pictures of the figures** (`StatTile` `chart`): a stat is drawn in
+  plume marks where lib/stats.ts gives it numbers to draw; a projection
+  stays words, as a strip under the drawn tiles.
+- **Each step shows its artifact** (`StepNotes`): a small window over each
+  step's words.
+- No grain, no texture, no light pools: texture was offered and not chosen,
+  and haze is still a tell. Colour comes from the product (the report's
+  paper, cobalt, the status chips, the Sky line), never from decoration.
+- Varied structures over a grid of cards: a window, a bento, a tour, a
+  table. A new section takes the form its artifact needs; it does not
+  default to a row of cards.
+- **No card, well or rule round a graphic** (Josh, the same day: "remove
+  the segmenting / carding of the graphics. and have them fit more
+  seamlessly onto the page"). The home's graphics stand on the night
+  itself: the hero's report pages, the answer demo (its questions, its
+  conversation and the audit's readout as three open columns), the drawn
+  figures, the findings tour's page, the run panel's table (no card, no
+  rules between rows) and the steps' pictures. Alignment and the room
+  between things group them; where a graphic would end in a hard edge, it
+  fades into the page instead (the hero's sheets, the tour's page). The
+  report's pages stay paper, because a sheet is the artifact. Cards remain
+  for what is not a graphic: the price cards and the FAQ. Without a card,
+  proximity is the only grouping, so a graphic sits nearer its own words
+  than anything else (the 45% field beside its figure, never midway to
+  the next stat).
 
 **The Attio and Profound pass (2026-12-03, late). How the page is built.**
 On the night theme, Josh: "I think one issue is how big the title text is.
@@ -328,13 +374,15 @@ the headline 64px at 1440 and 85px at 1920, a section head 55px and 72px. So:
   room between them; a grid is cards or plain columns with gaps. A
   reference's signature device stays its own, even where the rest of its
   manner is borrowed.
-- **The product sits under the copy.** The hero's report is three pages in
-  a viewer (`.well.hero-frame`, the deep night inside a hairline) whose last
-  fifth fades into the page, so it rises out of the page and never reads as
-  a block laid under the copy. No sky behind it: the dawn band that
-  brightened behind the report is what read as a disconnected blue section.
-  The showcase panels and the /how-it-works console sit in wells too. No
-  page shows a generated sky any more.
+- **The product sits under the copy.** The hero's report is three pages
+  standing on the page (`.hero-frame`) whose last fifth fades into it, so
+  it rises out of the page and never reads as a block laid under the copy.
+  They sat in a well, the deep night inside a hairline, until the
+  product-demos pass took the boxes off the home's graphics (2026-12-04,
+  above). No sky behind it: the dawn band that brightened behind the report
+  is what read as a disconnected blue section. The /how-it-works console
+  and the /sample-report viewer still sit in wells. No page shows a
+  generated sky any more.
 - **Nothing pins.** The fold no longer holds by its foot under a sheet.
 - **The header** is a solid bar with a hairline, the nav beside the lockup,
   "Book a call" outlined beside "Get your audit" ("Header").
@@ -548,9 +596,10 @@ stops anything wider than the column from scrolling the page sideways;
 apart by the room between them, never by rules or rails (the frame of
 hairlines lasted one night, "The Attio and Profound pass"). On the ground,
 a card is paper-dim with a hairline and a form field is a well of the ground
-in its card. A **well** (`.well`, the deep night inside a
-hairline) holds the product: the hero's report pages, the showcase panels,
-the /how-it-works console. A **navy panel** (`.navy-panel`, flat, a step
+in its card. On the home the product stands on the page itself, with no
+box (2026-12-04, "Product demos"). A **well** (`.well`, the deep night
+inside a hairline) holds the product elsewhere: the /how-it-works console,
+and the sample report's viewer is one in all but name. A **navy panel** (`.navy-panel`, flat, a step
 lighter than a card, with a Sky-tinted hairline) is the card that leads:
 the audit's price card on the home and the audit's tier on /pricing. The
 **deep night** (`night`, #08111f) is the wells, the sample report's viewer
@@ -678,6 +727,17 @@ preference:
   that positions absolute children: the reveal's translate overrides the
   one and becomes the other's containing block mid-move, so it sits on an
   inner wrapper or on each item instead.
+- **The answer demo's arrival** (2026-12-04, globals.css "The answer
+  demo"): the home's one orchestrated moment. One `view()` timeline on the
+  figure drives it all: the question rises, the answer streams down under
+  a moving mask (never opacity), the named businesses are marked in turn,
+  then the verdict and the audit's readout arrive. Each part plays in the
+  lower half of the screen and is whole before its own top can reach the
+  upper 40%; the ranges were worked out for a phone (393 by 659), the
+  tightest case, so re-measure them if the demo's height or the order of
+  its parts changes. A demo that plays on a timer would leave words half
+  shown wherever someone had scrolled to, so a demo's words move with the
+  scroll and only its graphics (marks, bars) run on a clock.
 - **Data fills**: rate bars (`.bar-fill`) fill once their panel is in view.
   The panel carries `data-fill` and the `BarFill` island puts `.is-in` on it
   once; each row's delay is its inline `--stagger`. The run panel's marks fill
@@ -713,6 +773,14 @@ preference:
   hands on to the next stage, and the panels crossfade. The timing is CSS; the
   one script is the behavior-only `StageAutoplay` island that moves the radio
   on ("Interactive without JavaScript" below).
+- **The findings tour** on the home (2026-12-04) runs on the same island
+  (`input` and `fill` name its inputs and its `finding-fill`): the checked
+  tab's Sky line fills down its edge over `--finds-dwell` and hands on to
+  the next. Its pages never crossfade: the one on show is visible, the rest
+  hidden, and a new sheet only slides up 14px, so no text is ever caught
+  half-faded. The same rules as the console: paused off screen, in a hidden
+  tab or with focus inside, stopped for good by the reader's first pick,
+  never started with reduced motion.
 Everything animates opacity, translate, scale or rotate, never a layout
 property, using the individual `translate` / `scale` / `rotate` properties so
 they compose. The one exception is the accordion's answer row, because a
@@ -803,8 +871,9 @@ something) · Chip (`solid` | `outline` | `sky`) · Scenery (a generated sky;
 on no page since the Attio and Profound pass) · RunStrip (the five-run marker) · Icon (ten line icons,
 drawn here, no library) · ArtifactCard (a card with a deep-night mono header strip) ·
 SamplingCard · FindingsPanel (a titled panel of finding rows, each with a bar
-or a note and a status chip) · StatTile (a card: the figure on top, the
-sentence under it, the named source at the foot) · HonestyBlock · FaqSection (`columns`, or `accordion` for native
+or a note and a status chip) · StatTile (the figure on top, the sentence
+under it, the named source at the foot, on the page with no card since
+2026-12-04; `chart` draws it, `strip` sets it in one row) · HonestyBlock · FaqSection (`columns`, or `accordion` for native
 `<details>`) · Cta (the close on every page, the home included: a centred
 heading, line and pair since the Attio and Profound pass; a starred night
 for an evening before) · ActionPair (THE conversion pair) · ActionLink (a link that may
@@ -821,10 +890,16 @@ pages of the sample report in the fold's viewer, the verbatim answers in
 front, the cover and the fix list behind, with one floating label, "Fix
 list"), RunPanel (one question, five runs on each engine, the client's marks
 in cobalt beside its top competitor's in slate, with each engine's
-crawlers), QuestionBubbles (the questions in a plain grid, each in a
-heel-shaped bubble over the kind of business asking), StepNotes (the four
-steps as four cards; the name is kept from when they were sticky notes), ReportPanels (`VisibilityPanel`,
-`FixListPanel`) and ShowcaseCard (a panel in a well over its caption). FoldPin was deleted with the pinned fold (2026-12-03). BarFill (fills the bars in any `data-fill` panel) is
+crawlers), AnswerDemo (2026-12-04: one customer question asked and
+answered, beside the list of questions customers ask and the audit's readout
+of its five runs, three open columns on the page; `SAMPLE_ANSWER`), FindingsTour (2026-12-04: the six
+findings and the fix list as tabs beside the sample report's own page for
+each, radio inputs and `:has()` like the console, autoplay through
+`StageAutoplay`), StepNotes (the four steps as four cards, each with a small
+window of its artifact; the name is kept from when they were sticky notes)
+and StatTile's charts. QuestionBubbles, ReportPanels (`VisibilityPanel`,
+`FixListPanel`) and ShowcaseCard were deleted in the product-demos pass
+(2026-12-04) and are in git before it. FoldPin was deleted with the pinned fold (2026-12-03). BarFill (fills the bars in any `data-fill` panel) is
 site-wide, in the layout. AccordionClose (holds a FAQ close until the answer
 has rolled up) mounts with FaqSection's accordion. Deleted in the sky rework and in git at the commit
 before it: GlassPanels, Showcase, FeatureColumns, FoldList, StepStack and the
@@ -883,10 +958,10 @@ of the pages are left-aligned, and the close is centred.
   business / recommended by AI.", Josh, 2026-11-30), one line, ActionPair,
   and the proof line
   (a full five-run strip and "Every question runs five times on each engine")
-  where the reference runs five stars. Then the viewer (`.well.hero-frame`)
-  with the report in it: three pages of the PDF, hung a short way under the
-  viewer's top, the viewer's last fifth fading into the page, so each
-  sheet's head is always on show and the viewer never ends in a hard edge. The fold shows the report because the PDF and a walkthrough call are
+  where the reference runs five stars. Then the report (`.hero-frame`):
+  three pages of the PDF standing on the page, hung a short way under the
+  proof line, their last fifth fading into the page, so each sheet's head
+  is always on show and nothing ends in a hard edge. The fold shows the report because the PDF and a walkthrough call are
   what an audit buyer receives; the dashboard comes only with the monthly
   plans (Josh, 2026-12-03). About 45 words above a 1440x900 fold. **Adding a sixth thing to the fold
   needs a reason, not a preference**, and so does lengthening any of the five.
@@ -916,12 +991,15 @@ and **each section may use only what the sections above it have said**
 (Josh, 2026-12-03: "check the UI order sanity. Does it make sense to go from
 the intial page to five engines five runs each? ... the user doesn't know
 what that means"). What it is (the fold) · why it matters (the problem
-heading among the question bubbles, the reference's portraits) · how much
-(the statement over three stat tiles) · what the audit finds (the navy
-deliverables list, its service list) · what you get (two showcase cards, its
-captioned photo cards) · how it is measured (the run panel) · what happens
-after you pay (the four steps) · what it costs (the pricing) · the buying
-questions · the close. The run
+heading over the answer demo: one customer's question, answered without
+the client) · how much (the statement over the drawn figures) · what the
+audit finds and what you get (the findings tour: each finding beside the
+report page that answers it, the fix list last) · how it is measured (the
+run panel) · what happens after you pay (the four steps) · what it costs
+(the pricing) · the buying questions · the close. Until 2026-12-04 the
+problem heading stood over a grid of question bubbles, the findings were
+rows with a mono line each, and two showcase cards (the visibility page
+and the fix list) followed them. The run
 panel opened the sheet for a day, in the reference's client-logo slot; the
 method came before the problem, so it moved. Before adding or moving a
 section, read the page top to bottom as a stranger and check it.
@@ -940,39 +1018,44 @@ section, read the page top to bottom as a stranger and check it.
   heading, then its copy under it), so the headings line up down the page,
   as Attio and Profound set theirs. Only the hero and the close centre.
 - **One ground** ("The page and the grounds"): the hero's copy over the
-  report's viewer, then the sections on the night, told apart by the room
-  between them: the questions in a plain grid, the figures and the steps as
-  cards, the findings as rows, the two artifacts in wells, the run panel and
-  the prices as cards, and the close over the footer.
+  report's pages, then the sections on the night, told apart by the room
+  between them, every graphic on the ground itself: the answer demo in
+  three open columns, the drawn figures, the findings tour with its page
+  fading into the night, the run panel's table, the steps over their
+  pictures; the prices as cards, and the close over the footer.
 - The grids reflow by columns only (three, two, one across), so the markup
   order never changes and the copy comes first for phones, screen readers
   and crawlers.
 
 **Claim + artifact rule.** No section ships as text-only. Every claim is paired
-with a concrete artifact (the hero's report pages, the run panel, the report
-panels, the stat tiles, the console's stage cards, the query set card, the
-judge verdict). Every page gets one signature element (home: the report on
-its sky;
-/how-it-works: the console; /sample-report: the report viewer). On the home every one of the six deliverables also
-carries one mono line from the illustrative report, computed from
-lib/sample.ts, in the navy list, so each claim shows its artifact in
-miniature.
+with a concrete artifact (the hero's report pages, the answer demo, the
+run panel, the findings tour's pages, the drawn figures, the steps'
+windows, the console's stage cards, the query set card, the judge verdict).
+Every page gets one signature element (home: the report in its viewer;
+/how-it-works: the console; /sample-report: the report viewer). On the home
+every one of the six findings shows the whole report page that answers it
+(the findings tour, 2026-12-04); until then each carried one mono line from
+the report in miniature.
 
 **Sample data honesty.** All illustrative mention-rate numbers come from
 `lib/sample.ts` and are labeled "illustrative example" wherever they render
 (`SAMPLE_LABEL`, "Illustrative example, not a real client"). The Bluequarry
 dataset is ONE canonical set, and every panel that shows it computes from it
-rather than retyping it (the hero's report pages, the run panel, the report
-panels, the navy list's sample lines, the /how-it-works console's stage
-cards, the /sample-report pages). The report's
+rather than retyping it (the hero's report pages, the answer demo, the run
+panel, the findings tour's pages, the steps' windows, the /how-it-works
+console's stage cards, the /sample-report pages). The answer demo's answer
+(`SAMPLE_ANSWER`, 2026-12-04) is the one engine answer written for the
+home: ChatGPT's first run of the category question, checked at build time
+against `SAMPLE_ROWS` and the excerpts (the client is named once on ChatGPT,
+in run 2, so run 1 leaves it out). The report's
 question grid (`SAMPLE_GRID`, its Figure 2) is part of that set: its category row IS
 `SAMPLE_ROWS`, and every row sits where its question type lands in
 `SAMPLE_BY_TYPE`. The Track card's second run (`SAMPLE_RERUN_ROWS`) is the only
 figure set not derived from `SAMPLE_ROWS`: modest and mixed on purpose, with
 Google AI flat, so it cannot read as a promised result. Each report page
 carries `SAMPLE_LABEL` in its footer, on the hero and on /sample-report alike,
-the run panel in its caption, each report panel in its own header, and the
-navy list's sample lines in a caption. The competitors are the fictional cast already verified for
+the run panel in its caption, and the answer demo under it (one caption
+for the window and the card). The competitors are the fictional cast already verified for
 /sample-report, never a real business. Never label invented data as a real or
 anonymized client — swap in a real run via lib/sample.ts when one is cleared
 (website-plan §6).

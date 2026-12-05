@@ -18,8 +18,22 @@ import { useEffect } from "react";
  * are told apart. Keyboard focus inside the console pauses it (CSS), and so do
  * the console leaving the screen and a hidden browser tab. Reduced motion never
  * starts it.
+ *
+ * The home's findings tour (FindingsTour, 2026-12-04) runs on it too, with
+ * its own inputs and its own fill animation: `input` and `fill` name them,
+ * and the console's are the defaults.
  */
-export default function StageAutoplay({ consoleId }: { consoleId: string }) {
+export default function StageAutoplay({
+  consoleId,
+  input = ".stage-input",
+  fill = "stage-fill",
+}: {
+  consoleId: string;
+  /** The radio inputs to step through, as a selector inside the root. */
+  input?: string;
+  /** The CSS animation whose end moves to the next input. */
+  fill?: string;
+}) {
   useEffect(() => {
     const found = document.getElementById(consoleId);
     if (!found || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -27,7 +41,7 @@ export default function StageAutoplay({ consoleId }: { consoleId: string }) {
     }
     const root: HTMLElement = found;
 
-    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>(".stage-input"));
+    const inputs = Array.from(root.querySelectorAll<HTMLInputElement>(input));
     if (inputs.length < 2) return;
 
     const controller = new AbortController();
@@ -60,7 +74,7 @@ export default function StageAutoplay({ consoleId }: { consoleId: string }) {
     root.addEventListener(
       "animationend",
       (event) => {
-        if (event.animationName !== "stage-fill") return;
+        if (event.animationName !== fill) return;
         const current = inputs.findIndex((input) => input.checked);
         inputs[(current + 1) % inputs.length].checked = true;
       },
@@ -70,7 +84,7 @@ export default function StageAutoplay({ consoleId }: { consoleId: string }) {
     // A click on a tab's label reaches its input too, and arrow keys fire change.
     const onReader = (event: Event) => {
       const target = event.target;
-      if (target instanceof HTMLInputElement && target.classList.contains("stage-input")) {
+      if (target instanceof HTMLInputElement && target.matches(input)) {
         stop();
       }
     };
@@ -83,7 +97,7 @@ export default function StageAutoplay({ consoleId }: { consoleId: string }) {
     syncPause();
 
     return stop;
-  }, [consoleId]);
+  }, [consoleId, input, fill]);
 
   return null;
 }
