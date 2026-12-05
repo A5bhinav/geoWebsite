@@ -317,7 +317,9 @@ home:
   figures), the audit (the tour, the runs, the field, the steps), buying
   (the price, the questions, the close). Inside an act, sections are 128px
   apart from 1280px (96px on a phone); between acts, 288px (192px). The room
-  is the act break; no rule, label or band marks it.
+  is the act break; no rule, label or band marks it. Since later the same
+  night each act also stands on its own ground, blended over about a screen
+  so no edge marks it either ("The page and the grounds").
 - **The run panel leads with its result** (`RunPanel`): 5 of 25 against
   17, display-light at up to 104px in the marks' own colours (cobalt for the
   client, slate for its rival), stand over their columns as the page's
@@ -649,7 +651,24 @@ lighter than a card, with a Sky-tinted hairline) is the card that leads:
 the audit's price card on the home and the audit's tier on /pricing. The
 **deep night** (`night`, #08111f) is the wells, the sample report's viewer
 and the footer. Every page ends on `Cta`, a centred close, which runs into
-the footer. The history,
+the footer.
+- **The home's acts each stand on a ground** (2026-12-04, late; Josh, after
+  a background brainstorm: "try 5 but make it a smoother transtiion of
+  colour than hard"). The problem is on the navy, the audit on the deep
+  night, and buying on the lift (`--act-lift`, #151b3c, darker than a card
+  so cards still stand out of it). Each act's `::before` lies under every
+  section (`.site-main` isolates on the home), never a background on a
+  section, since a blend reaches into the act before it. Each blend runs
+  about a screen (`--act-blend`, 560 to 900px), centred on the act break,
+  on a smoothstep curve in nine stops mixed in Oklab. The brainstorm's
+  220px straight ramp read as a hard band. The header's bar takes the
+  ground under its foot on the acts' view timelines (a colour, so it runs
+  under reduced motion too). The steps' chips read `--ground`, and the
+  footer's fade starts from the lift (`--ground-foot`) and runs longer.
+  Inner pages keep the one navy. Never shorten a blend or give an act a
+  hard edge without asking.
+
+The history,
 so none of it comes back by accident: the sky rework set the page in a
 white rounded sheet inset on a pale sky (2026-11-30); it went white from
 edge to edge on the morning of 2026-12-03 (Josh: "just make tahe whoel
@@ -685,7 +704,8 @@ left edge (`tone="dark"`) with the nav right beside it, and on the right
 Earlier that night it was one bar with the nav dead centre, clear over the
 home's sky and solid on scroll, and before that the reference's three
 floating white pills, which read as stickers on the night; never bring them
-back without asking. One dress on every page. `.site-main` pads 64px to
+back without asking. One dress on every page; on the home its colour
+follows the act's ground under it ("The page and the grounds"). `.site-main` pads 64px to
 clear it. Below 1024px: the lockup, the button and a round outlined menu
 button (`.nav-cta`), with "Book a call" moved into the MobileNav card
 (`.nav-panel`). The current page's link carries a faint fill (`.nav-on`, set
@@ -722,8 +742,10 @@ from every other (website-plan §1).
   the middle of the wordmark, so the letters and the glow rise out of the
   page. The fade ends above the first line of text at every width
   (`clamp(96px, 13vw, 300px)` against the wordmark's `clamp(130px, 22vw,
-  500px)`), so the footer's contrast is measured on the night alone. Never
-  give the band a hard top edge without asking.
+  500px)`), so the footer's contrast is measured on the night alone. On the
+  home the fade starts from the act lift (`--ground-foot`) and runs to
+  `clamp(110px, 19vw, 440px)`, still above the text. Never give the band a
+  hard top edge without asking.
 
 **Shapes and buttons.** **The plume's heel:** everything that speaks
 (buttons, label capsules, chips, the question bubbles, the note and cursor

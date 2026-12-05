@@ -260,6 +260,203 @@ body {
   color: #fff;
 }
 
+/* ---- The home's grounds, one per act (2026-12-04, late) ------------------
+   Josh, picking idea 5 of the background brainstorm: "try 5 but make it a
+   smoother transtiion of colour than hard". The home's three acts (the
+   rhythm pass, lib/layout.ts) each stand on their own night: the problem on
+   the page's navy (paper), the audit in the deep night (night, the colour
+   of the console and the footer), buying lifted toward indigo (--act-lift).
+   The home is the one page whose ground moves; inner pages keep the navy.
+
+   No edge anywhere. The brainstorm's mock-up blended the acts over 220px in
+   a straight ramp, and that read as a band. Each blend here runs about a
+   screen (--act-blend: 560px on a phone, 900px from about 1450px), centred
+   on the act break, on a smoothstep curve sampled in nine stops and mixed
+   in Oklab. It leaves one ground and reaches the next with no slope, so no
+   line marks where it starts or stops, and it moves fastest in the long
+   pause between two acts.
+
+   The ground is a layer UNDER everything: each act's ::before, at z-index
+   -1 inside `.site-main`, which isolates on the home so the layer lies over
+   the page's navy and under every section. Never a background on a
+   section: a blend reaches half a screen above its act, into the act
+   before, where a section's background would cover that act's words.
+
+   Contrast holds on both new grounds, so on every blend between them:
+   ink-faint 6.7:1 on the deep night and 5.9:1 on the lift, slate 5.0:1 on
+   the lift. The lift is darker than a card (paper-dim) and the audit's
+   navy panel, so both still stand a step out of it.
+
+   Three things take the act's ground, so none sits on it as a block:
+   - The header's bar, on the acts' view timelines (below), so it never
+     reads as a navy strip over the deep night or the lift. It is a colour,
+     not a movement, so it runs under reduced motion too. Without scroll
+     timelines the bar stays navy.
+   - The steps' number chips (`--ground`), which the Sky line passes behind.
+   - The footer's fade (`--ground-foot`), which starts from the lift and runs
+     longer here, since the lift is a bigger step from the footer's night
+     than the navy is. It still ends above the footer's first line of text
+     (19vw against the wordmark's 22vw), so the footer's contrast is still
+     measured on the night alone. */
+:root {
+  --act-blend: clamp(560px, 62vw, 900px);
+  --act-lift: #151b3c;
+}
+
+.site-main:has(> .act) {
+  isolation: isolate;
+}
+
+.act {
+  position: relative;
+}
+
+.act::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--act-blend) / -2) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  /* A straight ramp over the same distance, for a browser without
+     color-mix(). */
+  background: linear-gradient(180deg, var(--act-from) 0, var(--act-to) var(--act-blend));
+}
+
+/* The eased blend sits in its own @supports on purpose. Written as a second
+   declaration in the rule above, Lightning CSS (Tailwind's minifier) cannot
+   resolve color-mix() over var() and swaps in a fallback of its own, the
+   first colour held to the last stop, which is a 112px ramp: the hard band
+   this replaced. Behind the guard it leaves both alone. */
+@supports (color: color-mix(in oklab, red, red)) {
+  .act::before {
+    background: linear-gradient(
+      180deg,
+      var(--act-from) 0,
+      color-mix(in oklab, var(--act-from), var(--act-to) 4.3%) calc(var(--act-blend) * 0.125),
+      color-mix(in oklab, var(--act-from), var(--act-to) 15.6%) calc(var(--act-blend) * 0.25),
+      color-mix(in oklab, var(--act-from), var(--act-to) 31.6%) calc(var(--act-blend) * 0.375),
+      color-mix(in oklab, var(--act-from), var(--act-to) 50%) calc(var(--act-blend) * 0.5),
+      color-mix(in oklab, var(--act-from), var(--act-to) 68.4%) calc(var(--act-blend) * 0.625),
+      color-mix(in oklab, var(--act-from), var(--act-to) 84.4%) calc(var(--act-blend) * 0.75),
+      color-mix(in oklab, var(--act-from), var(--act-to) 95.7%) calc(var(--act-blend) * 0.875),
+      var(--act-to) var(--act-blend)
+    );
+  }
+}
+
+.act-audit {
+  --act-from: var(--color-paper);
+  --act-to: var(--color-night);
+  --ground: var(--color-night);
+}
+
+.act-buying {
+  --act-from: var(--color-night);
+  --act-to: var(--act-lift);
+  --ground: var(--act-lift);
+}
+
+body:has(.act-buying) {
+  --ground-foot: var(--act-lift);
+}
+
+body:has(.act-buying) .footer-band::before {
+  height: clamp(110px, 19vw, 440px);
+}
+
+/* The header takes the ground under its foot. Each act is a view timeline
+   scoped to the body, where the header can reach it; the bar's colour runs
+   the same nine stops over the same distance as the blend, starting when
+   the blend's top reaches the bar's foot (64px down) and finishing when its
+   end does. The second animation fills forwards only, so before its act it
+   leaves the first in charge. */
+@supports (animation-timeline: view()) and (timeline-scope: --a) {
+  body:has(.act) {
+    timeline-scope: --act-audit, --act-buying;
+  }
+
+  /* The inset is zeroed because a view timeline insets itself by the
+     scroller's scroll-padding, and the root's 88px (for anchored headings)
+     put the bar 88px ahead of the ground. */
+  .act-audit {
+    view-timeline: --act-audit block;
+    view-timeline-inset: 0px;
+  }
+
+  .act-buying {
+    view-timeline: --act-buying block;
+    view-timeline-inset: 0px;
+  }
+
+  body:has(.act) .site-header {
+    animation:
+      ground-audit linear both,
+      ground-buying linear forwards;
+    animation-timeline: --act-audit, --act-buying;
+    animation-range: entry calc(100% - var(--act-blend) / 2 - 64px) contain calc(var(--act-blend) / 2 - 64px);
+  }
+}
+
+@keyframes ground-audit {
+  0% {
+    background-color: var(--color-paper);
+  }
+  12.5% {
+    background-color: color-mix(in oklab, var(--color-paper), var(--color-night) 4.3%);
+  }
+  25% {
+    background-color: color-mix(in oklab, var(--color-paper), var(--color-night) 15.6%);
+  }
+  37.5% {
+    background-color: color-mix(in oklab, var(--color-paper), var(--color-night) 31.6%);
+  }
+  50% {
+    background-color: color-mix(in oklab, var(--color-paper), var(--color-night) 50%);
+  }
+  62.5% {
+    background-color: color-mix(in oklab, var(--color-paper), var(--color-night) 68.4%);
+  }
+  75% {
+    background-color: color-mix(in oklab, var(--color-paper), var(--color-night) 84.4%);
+  }
+  87.5% {
+    background-color: color-mix(in oklab, var(--color-paper), var(--color-night) 95.7%);
+  }
+  100% {
+    background-color: var(--color-night);
+  }
+}
+
+@keyframes ground-buying {
+  0% {
+    background-color: var(--color-night);
+  }
+  12.5% {
+    background-color: color-mix(in oklab, var(--color-night), var(--act-lift) 4.3%);
+  }
+  25% {
+    background-color: color-mix(in oklab, var(--color-night), var(--act-lift) 15.6%);
+  }
+  37.5% {
+    background-color: color-mix(in oklab, var(--color-night), var(--act-lift) 31.6%);
+  }
+  50% {
+    background-color: color-mix(in oklab, var(--color-night), var(--act-lift) 50%);
+  }
+  62.5% {
+    background-color: color-mix(in oklab, var(--color-night), var(--act-lift) 68.4%);
+  }
+  75% {
+    background-color: color-mix(in oklab, var(--color-night), var(--act-lift) 84.4%);
+  }
+  87.5% {
+    background-color: color-mix(in oklab, var(--color-night), var(--act-lift) 95.7%);
+  }
+  100% {
+    background-color: var(--act-lift);
+  }
+}
+
 /* ---- Display type --------------------------------------------------------
    Headings are Manrope at a medium weight, tracked in a little (the Attio
    and Profound pass, 2026-12-03: Attio sets its headings at 500 to 600 and
@@ -1089,7 +1286,8 @@ body {
   width: var(--node-w);
   height: 26px;
   border: 1px solid var(--color-line-dark);
-  background: var(--color-paper);
+  /* The ground under it: the deep night in the home's audit act. */
+  background: var(--ground, var(--color-paper));
   font-size: 12.5px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -2133,7 +2331,9 @@ body {
   inset: 0 0 auto;
   z-index: -1;
   height: clamp(96px, 13vw, 300px);
-  background: var(--color-paper);
+  /* The ground above the footer: the navy, or on the home the act lift,
+     where the fade also runs longer ("The home's grounds"). */
+  background: var(--ground-foot, var(--color-paper));
   pointer-events: none;
   -webkit-mask-image: linear-gradient(
     180deg,

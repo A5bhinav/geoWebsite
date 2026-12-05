@@ -74,7 +74,8 @@ and **Book a call**.
 Since the rhythm pass (2026-12-04, §6) the sections after the fold fall
 into three acts, close together inside an act and a long pause between:
 **the problem** (items 2 and 3), **the audit** (items 4 to 7) and
-**buying** (items 8 to 10).
+**buying** (items 8 to 10). Since later that night each act also stands on
+its own ground, blended over about a screen (§6, "A ground per act").
 
 1. **Fold**, centred, five things and about 45 words, then the product in
    a viewer that fades into the page (§6, "The Attio and Profound pass" and
@@ -1549,6 +1550,22 @@ call bookings) so you know where the funnel leaks.
      a centred rest, the tour opening on its page, the report beside the
      price card, one report page at full size, a run's answer on a mark,
      and the answer demo's questions switching its conversation.
+- **A ground per act (2026-12-04, Josh, late).** "brainstorm some
+  background changes or something. the existing feels far too boring".
+  Seven ideas were rendered on the built home and compared in a private
+  artifact: the dawn down the page, a rising horizon, stars, light from the
+  paper, a ground per act, grain, and plume marks behind the wordmark. Dawn,
+  stars and grain together were recommended. Josh: "try 5 but make it a
+  smoother transtiion of colour than hard". Decisions (CLAUDE.md, "The page
+  and the grounds"):
+  1. **The problem on the navy, the audit on the deep night, buying lifted
+     toward indigo** (#151b3c). Inner pages keep the one navy.
+  2. **Every blend is about a screen long and eased**, centred on the act
+     break. The mock-up's 220px straight ramp read as a hard band.
+  3. **The header's bar and the footer's fade follow the ground**, so
+     neither sits on it as a block.
+  4. No copy changed. Still offered: the other six, notably the dawn down
+     the page and the stars.
 
 **Security launch checklist (added 2026-07-25) — must clear before go-live:**
 

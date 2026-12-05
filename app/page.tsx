@@ -252,207 +252,217 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- WHAT THE AUDIT FINDS, AS THE REPORT SHOWS IT -------------------
-          The findings tour (2026-12-04): each finding a tab, the sample
-          report's own page beside it, and the fix list last. It took the
-          place of six rows of copy and the two showcase cards that followed
-          them (the visibility page and the fix list), so the page shows each
-          figure once.
+      {/* ACT TWO stands on the deep night, blended in from the navy over
+          about a screen centred on the act break (globals.css, "The home's
+          grounds", 2026-12-04, Josh: "try 5 but make it a smoother
+          transtiion of colour than hard"). */}
+      <div className="act act-audit">
+        {/* ---- WHAT THE AUDIT FINDS, AS THE REPORT SHOWS IT -------------------
+            The findings tour (2026-12-04): each finding a tab, the sample
+            report's own page beside it, and the fix list last. It took the
+            place of six rows of copy and the two showcase cards that followed
+            them (the visibility page and the fix list), so the page shows each
+            figure once.
 
-          ACT TWO, the audit: this, the runs, the field and the steps. */}
-      <section className={OPENS}>
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <div className={HEAD}>
-            <h2 className={H2}>{DELIVERABLES.heading}</h2>
-            <p className={LEDE}>{DELIVERABLES.body}</p>
-          </div>
-          <Link
-            href={DELIVERABLES.link.href}
-            className="reveal btn btn-soft px-4 py-[8px] text-[14.5px]"
-          >
-            {DELIVERABLES.link.label}
-          </Link>
-        </div>
-        <div className="mt-10 md:mt-12">
-          <FindingsTour />
-        </div>
-      </section>
-
-      {/* ---- HOW IT IS MEASURED: the five runs ------------------------------
-          One question, five runs on each of the five engines, drawn large
-          (2026-12-03, the home benchmark). It opened the page, in the
-          reference's client-logo slot, until Josh read the page in order the
-          same night: "Does it make sense to go from the intial page to five
-          engines five runs each? ... the user doesn't know what that means".
-          So it comes once the visitor knows the problem, what the audit
-          finds and the report it ends in: the method behind the numbers they
-          have just seen, before the steps and the price.
-
-          The panel leads with its totals, 5 of 25 against 17, set large over
-          their columns (the rhythm pass). It is too tall to fade in as one
-          block: its totals arrive, and each engine's row fills its marks as
-          it comes into view. */}
-      <section className={IN}>
-        <div className={HEAD}>
-          <h2 className={H2}>{RUNS.heading}</h2>
-          <p className={LEDE}>{RUNS.lede}</p>
-        </div>
-        <div className="mt-12 md:mt-14">
-          <RunPanel />
-        </div>
-      </section>
-
-      {/* ---- WHERE AI NAMES YOU: the whole sample audit --------------------
-          The step up from one question to the whole audit (the rhythm pass,
-          2026-12-04): the sample's 2,500 answers, one mark each, lit where
-          they named the client, in five blocks by what the customer asked.
-          The field is wider than the column (AnswerField), so this section
-          has no gutter of its own: the head and the closing line keep the
-          column's edge, and the field takes the window. */}
-      <section className={`${SECTION_IN_TOP} ${SECTION_IN_BOTTOM}`}>
-        <div className={SECTION_X}>
-          <div className={HEAD}>
-            <h2 className={H2}>{FIELD.heading}</h2>
-            <p className={LEDE}>{FIELD.lede}</p>
-          </div>
-        </div>
-        <div className="mt-12 md:mt-14">
-          <AnswerField />
-        </div>
-      </section>
-
-      {/* ---- WHAT HAPPENS AFTER YOU PAY -------------------------------------
-          A real sequence, so the steps are numbered, down one line (the
-          rhythm pass, 2026-12-04). It closes act two. */}
-      <section className={CLOSES}>
-        <div className={HEAD}>
-          <h2 className={H2}>{STEPS.heading}</h2>
-          <p className={LEDE}>{STEPS.body}</p>
-        </div>
-        <div className="mt-12 md:mt-16">
-          <StepNotes />
-        </div>
-      </section>
-
-      {/* ---- WHAT IT COSTS --------------------------------------------------
-          On the page. The audit leads, as the navy card. Beside it, the
-          Ongoing GEO plans as one range (Josh, 2026-11-30: "just the GEO
-          plans"), so a buyer sees what the work after the audit costs and
-          nobody reads a price list. The no-rankings line sits beside the
-          prices, where the decision is made, and the free check is the quiet
-          way out for anyone not ready.
-
-          ACT THREE, buying: this, the buying questions and the close. */}
-      <section id="pricing" className={OPENS}>
-        <div className={HEAD}>
-          <h2 className={H2}>{PRICE.heading}</h2>
-          <p className={LEDE}>{PRICE.body}</p>
-        </div>
-
-        <div className="mt-10 grid gap-4 md:mt-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <article className="navy-panel flex min-w-0 flex-col rounded-[16px] p-6 sm:p-8">
-            <div className="reveal flex h-full flex-col">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className={`${TYPE.h3} text-ink`}>{AUDIT_TITLE}</h3>
-                <span className="heel border border-line-dark bg-paper px-3 py-1 text-[12.5px] font-semibold text-ink-soft">
-                  {PRICE.audit.badge}
-                </span>
-              </div>
-              <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="display display-light text-[clamp(44px,4.4vw,56px)] leading-none text-ink">
-                  {PRICING.audit}
-                </span>
-                <span className="text-[15px] text-ink-soft">{PRICE.audit.unit}</span>
-              </p>
-              <p className="mt-5 max-w-[50ch] text-[15px] leading-[1.6] text-ink-soft">
-                {PRICE.audit.description}
-              </p>
-              <ul className="mt-6 grid gap-x-8 gap-y-3 border-t border-line-dark pt-6 sm:grid-cols-2">
-                {PRICE.audit.includes.map((item) => (
-                  <li key={item} className="flex gap-2.5 text-[15px] leading-[1.5] text-ink">
-                    <Check className="mt-[0.2em] h-4 w-4 text-sky" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <ActionPair size="md" className="mt-8" />
+            ACT TWO, the audit: this, the runs, the field and the steps. */}
+        <section className={OPENS}>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <div className={HEAD}>
+              <h2 className={H2}>{DELIVERABLES.heading}</h2>
+              <p className={LEDE}>{DELIVERABLES.body}</p>
             </div>
-          </article>
-
-          <article className="flex min-w-0 flex-col rounded-[16px] border border-line-dark p-6 sm:p-8">
-            <div className="reveal flex h-full flex-col" style={{ "--i": 1 } as React.CSSProperties}>
-              <h3 className={`${TYPE.h3} text-ink`}>{PRICE.geo.name}</h3>
-              <p className="mt-1 text-[14.5px] text-ink-faint">{PRICE.geo.lead}</p>
-              <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="display display-light text-[clamp(32px,3.2vw,40px)] leading-none text-ink">
-                  {PRICE.geo.range}
-                </span>
-                <span className="text-[15px] text-ink-soft">{PRICE.geo.unit}</span>
-              </p>
-              <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.6] text-ink-soft">
-                {PRICE.geo.description}
-              </p>
-              {PRICE.geo.fineprint && (
-                <p className="mt-5 max-w-[46ch] border-t border-line-dark pt-5 text-[13.5px] leading-[1.6] text-ink-faint">
-                  {PRICE.geo.fineprint}
-                </p>
-              )}
-              <div className="mt-auto pt-8">
-                <ActionLink href={CALL_HREF} className="btn btn-outline px-4 py-[8px] text-[14.5px]">
-                  {CALL_CTA}
-                </ActionLink>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div className="mt-6 flex flex-wrap justify-between gap-x-10 gap-y-3 text-[14px] leading-[1.6]">
-          <p className="max-w-[62ch] text-ink-faint">{PRICE.honesty}</p>
-          <p className="text-ink-soft">
-            {`${PRICE.fallback.lead} `}
             <Link
-              href="/free-check/"
-              className="border-b border-ink/30 pb-px font-semibold text-ink transition-colors hover:border-ink"
+              href={DELIVERABLES.link.href}
+              className="reveal btn btn-soft px-4 py-[8px] text-[14.5px]"
             >
-              {PRICE.fallback.link}
+              {DELIVERABLES.link.label}
             </Link>
-          </p>
-        </div>
-      </section>
+          </div>
+          <div className="mt-10 md:mt-12">
+            <FindingsTour />
+          </div>
+        </section>
 
-      {/* ---- BEFORE YOU BUY ------------------------------------------------
-          The objections a buyer raises before paying, as an accordion with
-          its own FAQPage JSON-LD (FaqSection). Native <details>: no script,
-          and every answer is in the raw HTML whether it is open or not. The
-          answers unroll as they open and roll up as they close (globals.css
-          "The FAQ accordion", with the AccordionClose island). */}
-      <section className={IN}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div className="reveal min-w-0">
-            <h2 className={`${H2} max-w-[12ch]`}>Before you buy</h2>
-            <p className={LEDE}>
-              {"Something else? Email "}
-              <a
-                href={`mailto:${EMAIL}`}
-                className="border-b border-ink/30 font-semibold text-ink transition-colors hover:border-ink"
+        {/* ---- HOW IT IS MEASURED: the five runs ------------------------------
+            One question, five runs on each of the five engines, drawn large
+            (2026-12-03, the home benchmark). It opened the page, in the
+            reference's client-logo slot, until Josh read the page in order the
+            same night: "Does it make sense to go from the intial page to five
+            engines five runs each? ... the user doesn't know what that means".
+            So it comes once the visitor knows the problem, what the audit
+            finds and the report it ends in: the method behind the numbers they
+            have just seen, before the steps and the price.
+
+            The panel leads with its totals, 5 of 25 against 17, set large over
+            their columns (the rhythm pass). It is too tall to fade in as one
+            block: its totals arrive, and each engine's row fills its marks as
+            it comes into view. */}
+        <section className={IN}>
+          <div className={HEAD}>
+            <h2 className={H2}>{RUNS.heading}</h2>
+            <p className={LEDE}>{RUNS.lede}</p>
+          </div>
+          <div className="mt-12 md:mt-14">
+            <RunPanel />
+          </div>
+        </section>
+
+        {/* ---- WHERE AI NAMES YOU: the whole sample audit --------------------
+            The step up from one question to the whole audit (the rhythm pass,
+            2026-12-04): the sample's 2,500 answers, one mark each, lit where
+            they named the client, in five blocks by what the customer asked.
+            The field is wider than the column (AnswerField), so this section
+            has no gutter of its own: the head and the closing line keep the
+            column's edge, and the field takes the window. */}
+        <section className={`${SECTION_IN_TOP} ${SECTION_IN_BOTTOM}`}>
+          <div className={SECTION_X}>
+            <div className={HEAD}>
+              <h2 className={H2}>{FIELD.heading}</h2>
+              <p className={LEDE}>{FIELD.lede}</p>
+            </div>
+          </div>
+          <div className="mt-12 md:mt-14">
+            <AnswerField />
+          </div>
+        </section>
+
+        {/* ---- WHAT HAPPENS AFTER YOU PAY -------------------------------------
+            A real sequence, so the steps are numbered, down one line (the
+            rhythm pass, 2026-12-04). It closes act two. */}
+        <section className={CLOSES}>
+          <div className={HEAD}>
+            <h2 className={H2}>{STEPS.heading}</h2>
+            <p className={LEDE}>{STEPS.body}</p>
+          </div>
+          <div className="mt-12 md:mt-16">
+            <StepNotes />
+          </div>
+        </section>
+      </div>
+
+      {/* ACT THREE is lifted toward indigo, the same blend again, and the
+          footer's fade starts from it. */}
+      <div className="act act-buying">
+        {/* ---- WHAT IT COSTS --------------------------------------------------
+            On the page. The audit leads, as the navy card. Beside it, the
+            Ongoing GEO plans as one range (Josh, 2026-11-30: "just the GEO
+            plans"), so a buyer sees what the work after the audit costs and
+            nobody reads a price list. The no-rankings line sits beside the
+            prices, where the decision is made, and the free check is the quiet
+            way out for anyone not ready.
+
+            ACT THREE, buying: this, the buying questions and the close. */}
+        <section id="pricing" className={OPENS}>
+          <div className={HEAD}>
+            <h2 className={H2}>{PRICE.heading}</h2>
+            <p className={LEDE}>{PRICE.body}</p>
+          </div>
+
+          <div className="mt-10 grid gap-4 md:mt-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <article className="navy-panel flex min-w-0 flex-col rounded-[16px] p-6 sm:p-8">
+              <div className="reveal flex h-full flex-col">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className={`${TYPE.h3} text-ink`}>{AUDIT_TITLE}</h3>
+                  <span className="heel border border-line-dark bg-paper px-3 py-1 text-[12.5px] font-semibold text-ink-soft">
+                    {PRICE.audit.badge}
+                  </span>
+                </div>
+                <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="display display-light text-[clamp(44px,4.4vw,56px)] leading-none text-ink">
+                    {PRICING.audit}
+                  </span>
+                  <span className="text-[15px] text-ink-soft">{PRICE.audit.unit}</span>
+                </p>
+                <p className="mt-5 max-w-[50ch] text-[15px] leading-[1.6] text-ink-soft">
+                  {PRICE.audit.description}
+                </p>
+                <ul className="mt-6 grid gap-x-8 gap-y-3 border-t border-line-dark pt-6 sm:grid-cols-2">
+                  {PRICE.audit.includes.map((item) => (
+                    <li key={item} className="flex gap-2.5 text-[15px] leading-[1.5] text-ink">
+                      <Check className="mt-[0.2em] h-4 w-4 text-sky" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <ActionPair size="md" className="mt-8" />
+              </div>
+            </article>
+
+            <article className="flex min-w-0 flex-col rounded-[16px] border border-line-dark p-6 sm:p-8">
+              <div className="reveal flex h-full flex-col" style={{ "--i": 1 } as React.CSSProperties}>
+                <h3 className={`${TYPE.h3} text-ink`}>{PRICE.geo.name}</h3>
+                <p className="mt-1 text-[14.5px] text-ink-faint">{PRICE.geo.lead}</p>
+                <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="display display-light text-[clamp(32px,3.2vw,40px)] leading-none text-ink">
+                    {PRICE.geo.range}
+                  </span>
+                  <span className="text-[15px] text-ink-soft">{PRICE.geo.unit}</span>
+                </p>
+                <p className="mt-5 max-w-[44ch] text-[15px] leading-[1.6] text-ink-soft">
+                  {PRICE.geo.description}
+                </p>
+                {PRICE.geo.fineprint && (
+                  <p className="mt-5 max-w-[46ch] border-t border-line-dark pt-5 text-[13.5px] leading-[1.6] text-ink-faint">
+                    {PRICE.geo.fineprint}
+                  </p>
+                )}
+                <div className="mt-auto pt-8">
+                  <ActionLink href={CALL_HREF} className="btn btn-outline px-4 py-[8px] text-[14.5px]">
+                    {CALL_CTA}
+                  </ActionLink>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div className="mt-6 flex flex-wrap justify-between gap-x-10 gap-y-3 text-[14px] leading-[1.6]">
+            <p className="max-w-[62ch] text-ink-faint">{PRICE.honesty}</p>
+            <p className="text-ink-soft">
+              {`${PRICE.fallback.lead} `}
+              <Link
+                href="/free-check/"
+                className="border-b border-ink/30 pb-px font-semibold text-ink transition-colors hover:border-ink"
               >
-                {EMAIL}
-              </a>
-              {". We reply within one business day."}
+                {PRICE.fallback.link}
+              </Link>
             </p>
           </div>
-          <div className="reveal min-w-0" style={{ "--i": 1 } as React.CSSProperties}>
-            <FaqSection faqs={AUDIT_FAQS} accordion />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ---- THE ASK, AGAIN ------------------------------------------------- */}
-      <Cta
-        heading={`${CLOSING.heading} ${CLOSING.headingAccent}`}
-        sub={CLOSING.body}
-        fineprint={CLOSING.fineprint}
-      />
+        {/* ---- BEFORE YOU BUY ------------------------------------------------
+            The objections a buyer raises before paying, as an accordion with
+            its own FAQPage JSON-LD (FaqSection). Native <details>: no script,
+            and every answer is in the raw HTML whether it is open or not. The
+            answers unroll as they open and roll up as they close (globals.css
+            "The FAQ accordion", with the AccordionClose island). */}
+        <section className={IN}>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div className="reveal min-w-0">
+              <h2 className={`${H2} max-w-[12ch]`}>Before you buy</h2>
+              <p className={LEDE}>
+                {"Something else? Email "}
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="border-b border-ink/30 font-semibold text-ink transition-colors hover:border-ink"
+                >
+                  {EMAIL}
+                </a>
+                {". We reply within one business day."}
+              </p>
+            </div>
+            <div className="reveal min-w-0" style={{ "--i": 1 } as React.CSSProperties}>
+              <FaqSection faqs={AUDIT_FAQS} accordion />
+            </div>
+          </div>
+        </section>
+
+        {/* ---- THE ASK, AGAIN ------------------------------------------------- */}
+        <Cta
+          heading={`${CLOSING.heading} ${CLOSING.headingAccent}`}
+          sub={CLOSING.body}
+          fineprint={CLOSING.fineprint}
+        />
+      </div>
     </>
   );
 }
