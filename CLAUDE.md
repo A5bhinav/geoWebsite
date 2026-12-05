@@ -915,10 +915,17 @@ illustrative cycle in `lib/sample.ts`). `ReportPreview` folded into
 its content must fit 880 px; a page that runs long grows instead of
 clipping, which reads as a broken PDF, so measure all twelve after any change
 to a page. `--tour-zoom` never goes under 0.8: the sheets' smallest type is
-10px, and it must not render under 8px. At 1440 a sheet is 558 by 722, so a
-whole page fits a laptop screen under the header (Josh, 2026-12-03:
-"everything feels slightly too large ... When I zoom out a few times then it
-feels nicer").
+10px, and it must not render under 8px. **The sheet is big** (Josh,
+2026-12-04: "on the sample report page, make the sample report pages way
+bigger"): it takes the width its notes leave, as a PDF viewer at
+fit-to-width does, 748 by 968 at 1440 and, from 1500px, 816 by 1056, US
+Letter at its true size, where it stops growing. A page runs taller than a
+laptop screen, and the sticky notes hold beside it. For one day
+(2026-12-03, "everything feels slightly too large ... When I zoom out a few
+times then it feels nicer") a sheet was 558 by 722 from 1440 up, so a whole
+page fitted a laptop screen, but its lede rendered at 10.7px. Never shrink
+the sheet to fit the screen again without asking. The notes keep at least
+245px beside it (1280px is the tightest case).
 /contact only: `ContactForm`
 (2026-11-30: three choices as heel-shaped radios, three fields and a note,
 the choice read from `#audit` / `#call` after hydration and from same-page

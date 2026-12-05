@@ -1001,44 +1001,76 @@ body {
    would be too small to read, so it reflows to the phone instead. */
 .tour {
   --tour-top: 64px; /* .site-main's clearance under the fixed header */
-  /* The report's side margin inside the navy panel. The panel's own inset
-     comes first, so this stays small enough for the 1024px layout (260px
-     of notes, the gap and the page) to fit inside it. */
-  --tour-x: clamp(16px, 2.4vw, 56px);
+  /* The report's side margin inside the well. The well's own inset comes
+     first, and the sheet takes the width (the zoom steps below), so this
+     stays a narrow margin. */
+  --tour-x: clamp(16px, 1.4vw, 32px);
   /* Where a page's top lines up when its notes start to hold: under the
      floating header, with room to breathe. */
   --tour-stick: calc(var(--tour-top) + 24px);
   /* Note to page: room enough that a note reads as a margin note, not a
-     caption stuck to the sheet. */
-  --tour-colgap: clamp(40px, 4vw, 88px);
+     caption stuck to the sheet, and that its dashed leader shows. */
+  --tour-colgap: clamp(32px, 2.8vw, 64px);
   /* Page to page, once the notes are in the margin. */
   --tour-gap: clamp(40px, 3.6vw, 80px);
   /* A note's padding and title size. The leader reads both, so it meets
      the note's first line at every width. */
   --note-pad: clamp(16px, 1.25vw, 24px);
   --note-title: clamp(16px, 1.18vw, 22px);
-  --tour-zoom: 0.9;
+  --tour-zoom: 1;
   --tour-page: calc(680px * var(--tour-zoom));
 }
 
-/* The sheet's scale. Josh, 2026-12-03: "everything feels slightly too
-   large, and the pages feel too tight and cramped. When I zoom out a few
-   times then it feels nicer". So a whole page fits a laptop screen under
-   the header with room round it: 558 by 722 px at 1440, about what a 1440
-   window shows at 67% zoom. 0.8 is the floor, because the sheet's smallest
-   type is 10px and must never render under 8px. */
+/* The sheet's scale. Josh, 2026-12-04: "on the sample report page, make the
+   sample report pages way bigger". A sheet had been 558 by 722 px from
+   1440 up (2026-12-03, "everything feels slightly too large"), small
+   enough that a whole page fitted a laptop screen, but its 13px lede then
+   rendered at 10.7px and its 11px tables at 9px. So the sheet takes the
+   width its notes leave it, as a PDF viewer at fit-to-width does, and a
+   page now runs taller than a laptop screen, which the sticky notes are
+   for: 748 by 968 px at 1440, and from 1500px 816 by 1056 px, US Letter at
+   its true size (8.5 by 11 inches at 96px an inch), where it stays. It
+   never grows past that, as the site's type never grows with the screen.
+
+   Each layout starts where its notes first fit, so the sheet steps down at
+   1024px and 1280px, where the notes move into the margin, then grows with
+   the room. The notes keep at least 245px. Never under 0.8: the sheet's
+   smallest type is 10px and must never render under 8px. */
+@media (min-width: 56rem) {
+  .tour {
+    --tour-zoom: 1.15;
+  }
+}
+
 @media (min-width: 64rem) {
   .tour {
-    --tour-zoom: 0.8;
+    --tour-zoom: 0.96;
+  }
+}
+
+@media (min-width: 72rem) {
+  .tour {
+    --tour-zoom: 1.1;
+  }
+}
+
+@media (min-width: 80rem) {
+  .tour {
+    --tour-zoom: 0.96;
   }
 }
 
 @media (min-width: 90rem) {
   .tour {
-    --tour-zoom: 0.82;
+    --tour-zoom: 1.1;
   }
 }
 
+@media (min-width: 93.75rem) {
+  .tour {
+    --tour-zoom: 1.2;
+  }
+}
 
 
 .tour-sheet {

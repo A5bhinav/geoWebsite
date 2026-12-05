@@ -1218,6 +1218,17 @@ call bookings) so you know where the funnel leaks.
      panel. The headline takes the inner pages' common size (4.4vw). The
      pages' own margins did not change: pages 2 and 5 have 15 to 22px to
      spare at 880px.
+     **Superseded the next day: the sheet is way bigger** (2026-12-04,
+     Josh: "on the sample report page, make the sample report pages way
+     bigger"). At 558 px wide the sheet's lede rendered at 10.7px and its
+     tables at 9px, and the Attio and Profound pass had stopped it growing
+     on wide screens, so it was a third of a 1920 screen. It now takes the
+     width its notes leave, like a PDF viewer at fit-to-width: 748 by 968
+     px at 1440, and from 1500px 816 by 1056, US Letter at its true size,
+     where it stops. A page runs taller than a laptop screen, and the
+     sticky notes hold beside it. The margin inside the viewer and the gap
+     from note to page are narrower so the notes keep 245px or more; the
+     notes' type and the page-to-page gap did not change.
   10. **Open:** a phone gets the notes and pages in turn; a phone version of
      the sticky notes was not built.
 
